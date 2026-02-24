@@ -1,0 +1,96 @@
+
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { GraduationCap, ArrowLeft, User, Phone, IdentificationCard, Lock } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
+
+export default function RegisterPage() {
+  const router = useRouter();
+  const [loading, setLoading] = useState(false);
+
+  const handleRegister = (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    // Simulate registration
+    setTimeout(() => {
+      router.push("/dashboard");
+    }, 1500);
+  };
+
+  return (
+    <div className="min-h-screen bg-background flex flex-col items-center justify-center p-4">
+      <Link href="/" className="mb-8 flex items-center gap-2 text-primary hover:text-accent transition-colors self-start sm:self-center">
+        <ArrowLeft className="h-4 w-4" />
+        Volver al inicio
+      </Link>
+
+      <Card className="w-full max-w-lg shadow-xl border-none">
+        <CardHeader className="text-center space-y-1">
+          <div className="flex justify-center mb-4">
+            <GraduationCap className="h-12 w-12 text-primary" />
+          </div>
+          <CardTitle className="text-2xl font-bold text-primary">Crea tu cuenta</CardTitle>
+          <CardDescription>
+            Únete a nuestra comunidad universitaria y comienza tu preinscripción
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <form onSubmit={handleRegister} className="grid sm:grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <Label htmlFor="name">Nombre</Label>
+              <div className="relative">
+                <Input id="name" placeholder="Tu nombre" required className="pl-10" />
+                <User className="absolute left-3 top-2.5 h-5 w-5 text-muted-foreground" />
+              </div>
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="lastname">Apellido</Label>
+              <div className="relative">
+                <Input id="lastname" placeholder="Tu apellido" required className="pl-10" />
+                <User className="absolute left-3 top-2.5 h-5 w-5 text-muted-foreground" />
+              </div>
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="phone">Número de Teléfono</Label>
+              <div className="relative">
+                <Input id="phone" placeholder="0412-0000000" required className="pl-10" />
+                <Phone className="absolute left-3 top-2.5 h-5 w-5 text-muted-foreground" />
+              </div>
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="cedula">Número de Cédula</Label>
+              <div className="relative">
+                <Input id="cedula" placeholder="V-12.345.678" required className="pl-10" />
+                <IdentificationCard className="absolute left-3 top-2.5 h-5 w-5 text-muted-foreground" />
+              </div>
+            </div>
+            <div className="space-y-2 sm:col-span-2">
+              <Label htmlFor="password">Establecer Contraseña</Label>
+              <div className="relative">
+                <Input id="password" type="password" required className="pl-10" />
+                <Lock className="absolute left-3 top-2.5 h-5 w-5 text-muted-foreground" />
+              </div>
+            </div>
+            <Button type="submit" className="w-full bg-primary sm:col-span-2 mt-2" disabled={loading}>
+              {loading ? "Creando cuenta..." : "Completar Registro"}
+            </Button>
+          </form>
+        </CardContent>
+        <CardFooter className="flex flex-col gap-4 text-center">
+          <div className="text-sm text-muted-foreground">
+            ¿Ya tienes cuenta?{" "}
+            <Link href="/login" className="text-accent font-semibold hover:underline">
+              Inicia sesión aquí
+            </Link>
+          </div>
+        </CardFooter>
+      </Card>
+    </div>
+  );
+}

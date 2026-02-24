@@ -1,0 +1,60 @@
+
+"use client";
+
+import Link from "next/link";
+import { GraduationCap, LogOut, User, LayoutDashboard, Settings } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { usePathname } from "next/navigation";
+
+export function Navbar() {
+  const pathname = usePathname();
+  const isAdmin = pathname.startsWith("/admin");
+  const isAuthPage = ["/", "/login", "/register"].includes(pathname);
+
+  if (isAuthPage) return null;
+
+  return (
+    <nav className="border-b bg-card sticky top-0 z-50">
+      <div className="container mx-auto px-4 h-16 flex items-center justify-between">
+        <Link href="/dashboard" className="flex items-center gap-2">
+          <GraduationCap className="h-8 w-8 text-primary" />
+          <span className="font-headline font-bold text-xl tracking-tight text-primary">
+            Admisiones <span className="text-accent">UPTJAA</span>
+          </span>
+        </Link>
+
+        <div className="flex items-center gap-4">
+          {!isAdmin ? (
+            <>
+              <Link href="/dashboard">
+                <Button variant="ghost" size="sm" className="hidden sm:flex items-center gap-2">
+                  <LayoutDashboard className="h-4 w-4" />
+                  Catálogo
+                </Button>
+              </Link>
+              <Link href="/admin/dashboard">
+                <Button variant="outline" size="sm" className="hidden sm:flex items-center gap-2">
+                  <Settings className="h-4 w-4" />
+                  Admin
+                </Button>
+              </Link>
+            </>
+          ) : (
+            <Link href="/dashboard">
+              <Button variant="ghost" size="sm" className="hidden sm:flex items-center gap-2">
+                <User className="h-4 w-4" />
+                Vista Estudiante
+              </Button>
+            </Link>
+          )}
+
+          <Link href="/">
+            <Button variant="ghost" size="icon" className="text-destructive">
+              <LogOut className="h-5 w-5" />
+            </Button>
+          </Link>
+        </div>
+      </div>
+    </nav>
+  );
+}
