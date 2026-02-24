@@ -32,40 +32,49 @@ export default function Home() {
       {/* Hero Section */}
       <main className="flex-1">
         <section className="container mx-auto px-4 py-12 md:py-24 grid md:grid-cols-2 gap-12 items-center">
-          <div className="space-y-6">
-            <div className="relative w-24 h-24 mb-2 animate-bounce">
+          <div className="flex flex-col space-y-8">
+            {/* Logo encima del título */}
+            <div className="relative w-48 h-48 -ml-6">
               <Image
-                src={sealImage?.imageUrl || "https://picsum.photos/seed/uptjaa-seal/200/200"}
-                alt="Sello UPTJAA"
-                width={96}
-                height={96}
+                src={sealImage?.imageUrl || "https://picsum.photos/seed/uptjaa-logo/400/400"}
+                alt="Logo UPTJAA"
+                width={192}
+                height={192}
                 className="object-contain"
                 data-ai-hint="university logo"
               />
             </div>
-            <h1 className="text-4xl md:text-6xl font-headline font-bold text-primary leading-tight">
-              Forjando el futuro <br />
-              <span className="text-accent">de la nación</span>
-            </h1>
-            <p className="text-lg text-muted-foreground max-w-lg">
+
+            <div className="space-y-1">
+              <h1 className="text-5xl md:text-7xl font-headline font-extrabold text-primary leading-none tracking-tight">
+                Forjando el futuro
+              </h1>
+              <h2 className="text-4xl md:text-6xl font-headline font-bold text-accent leading-none">
+                de la nación
+              </h2>
+            </div>
+
+            <p className="text-xl text-muted-foreground max-w-lg leading-relaxed">
               Bienvenido al portal de preinscripción de la Universidad Politécnica José Antonio Anzoátegui. 
               Inicia tu camino profesional hoy mismo registrándote en nuestras carreras de vanguardia.
             </p>
-            <div className="flex flex-wrap gap-4">
+
+            <div className="flex flex-wrap gap-4 pt-4">
               <Link href="/register">
-                <Button size="lg" className="h-14 px-8 text-lg flex gap-2">
+                <Button size="lg" className="h-14 px-8 text-lg font-bold flex gap-2 rounded-xl bg-primary">
                   Empezar Preinscripción
                   <ArrowRight className="h-5 w-5" />
                 </Button>
               </Link>
               <Link href="/login">
-                <Button size="lg" variant="outline" className="h-14 px-8 text-lg">
+                <Button size="lg" variant="outline" className="h-14 px-8 text-lg font-medium rounded-xl border-2 bg-secondary/30">
                   Consultar Estatus
                 </Button>
               </Link>
             </div>
           </div>
-          <div className="relative rounded-2xl overflow-hidden shadow-2xl aspect-video md:aspect-square">
+
+          <div className="relative rounded-[2.5rem] overflow-hidden shadow-2xl aspect-square">
             <Image
               src={heroImage?.imageUrl || "https://picsum.photos/seed/uptjaa/800/800"}
               alt="UPTJAA University"
@@ -98,7 +107,7 @@ export default function Home() {
                   desc: "Formación profesional con enfoque humanista y compromiso social."
                 }
               ].map((feature, idx) => (
-                <div key={idx} className="p-8 rounded-xl bg-background border hover:border-accent transition-colors">
+                <div key={idx} className="p-8 rounded-xl bg-background border hover:border-accent transition-colors shadow-sm">
                   {feature.icon}
                   <h3 className="text-xl font-bold mt-4 mb-2">{feature.title}</h3>
                   <p className="text-muted-foreground">{feature.desc}</p>
