@@ -4,7 +4,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { GraduationCap, ArrowLeft, User, Phone, IdentificationCard, Lock } from "lucide-react";
+import { GraduationCap, ArrowLeft, User, Phone, IdCard, Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -67,7 +67,7 @@ export default function RegisterPage() {
               <Label htmlFor="cedula">Número de Cédula</Label>
               <div className="relative">
                 <Input id="cedula" placeholder="V-12.345.678" required className="pl-10" />
-                <IdentificationCard className="absolute left-3 top-2.5 h-5 w-5 text-muted-foreground" />
+                <IdCard className="absolute left-3 top-2.5 h-5 w-5 text-muted-foreground" />
               </div>
             </div>
             <div className="space-y-2 sm:col-span-2">

@@ -7,6 +7,12 @@
       "imageHint": "university building campus"
     },
     {
+      "id": "university-seal",
+      "description": "Sello oficial de la UPTJAA",
+      "imageUrl": "https://images.unsplash.com/photo-1728206379417-29fac7328c2f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx1bml2ZXJzaXR5JTIwbG9nb3xlbnwwfHx8fDE3NzE5NDU4MjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "university logo"
+    },
+    {
       "id": "informatica",
       "description": "Computer science and technology",
       "imageUrl": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjb21wdXRlciUyMHNjaWVuY2V8ZW58MHx8fHwxNzcxOTUwMjMxfDA&ixlib=rb-4.1.0&q=80&w=1080",

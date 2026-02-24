@@ -7,6 +7,7 @@ import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 export default function Home() {
   const heroImage = PlaceHolderImages.find(img => img.id === "university-hero");
+  const sealImage = PlaceHolderImages.find(img => img.id === "university-seal");
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -32,6 +33,16 @@ export default function Home() {
       <main className="flex-1">
         <section className="container mx-auto px-4 py-12 md:py-24 grid md:grid-cols-2 gap-12 items-center">
           <div className="space-y-6">
+            <div className="relative w-24 h-24 mb-2 animate-bounce">
+              <Image
+                src={sealImage?.imageUrl || "https://picsum.photos/seed/uptjaa-seal/200/200"}
+                alt="Sello UPTJAA"
+                width={96}
+                height={96}
+                className="object-contain"
+                data-ai-hint="university logo"
+              />
+            </div>
             <h1 className="text-4xl md:text-6xl font-headline font-bold text-primary leading-tight">
               Forjando el futuro <br />
               <span className="text-accent">de la nación</span>
