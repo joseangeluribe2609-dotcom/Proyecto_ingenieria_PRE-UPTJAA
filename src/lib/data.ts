@@ -1,4 +1,3 @@
-
 export interface Career {
   id: string;
   name: string;
@@ -48,5 +47,21 @@ export const careers: Career[] = [
     longDescription: 'Como Ingeniero Industrial de la UPTJAA, serás un experto en la optimización de procesos. Estudiarás gestión de calidad, seguridad industrial, logística y cadena de suministro para mejorar la productividad y competitividad de la industria nacional.',
     enrollmentDates: 'Del 22 al 30 de Septiembre, 2024',
     imageKey: 'ingenieria-industrial'
+  },
+  {
+    id: 'educacion-inicial',
+    name: 'Educación Inicial',
+    description: 'Formación de docentes para la educación y cuidado de la primera infancia.',
+    longDescription: 'El PNF en Educación Inicial forma profesionales comprometidos con el desarrollo integral de niños y niñas de 0 a 6 años. Aprenderás estrategias pedagógicas innovadoras, psicología infantil y gestión de centros educativos iniciales para forjar las bases del futuro.',
+    enrollmentDates: 'Del 10 al 20 de Septiembre, 2024',
+    imageKey: 'educacion-inicial'
+  },
+  {
+    id: 'administracion-industrial',
+    name: 'Administración Industrial',
+    description: 'Gestión administrativa aplicada a la optimización de procesos en la industria.',
+    longDescription: 'Esta carrera combina principios administrativos con conocimientos técnicos industriales. Te especializarás en la gestión de operaciones, control de inventarios y administración de recursos en el sector manufacturero y de servicios bajo una visión eficiente.',
+    enrollmentDates: 'Del 12 al 22 de Septiembre, 2024',
+    imageKey: 'administracion-industrial'
   }
 ];
