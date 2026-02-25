@@ -1,4 +1,3 @@
-
 "use client";
 
 import { Navbar } from "@/components/navbar";
@@ -29,7 +28,7 @@ export default function AdminDashboard() {
   // Mock data for applicants
   const applicants = [
     { id: 1, name: "Maria Garcia", cedula: "V-27.123.456", career: "Informática", date: "2024-05-10", status: "Completado" },
-    { id: 2, name: "Jose Rodriguez", cedula: "V-28.987.654", career: "Ingeniería Industrial", date: "2024-05-11", status: "Pendiente" },
+    { id: 2, name: "Jose Rodriguez", cedula: "V-28.987.654", career: "Administración Industrial", date: "2024-05-11", status: "Pendiente" },
     { id: 3, name: "Ana Martinez", cedula: "V-26.456.789", career: "Contaduría", date: "2024-05-11", status: "Completado" },
     { id: 4, name: "Luis Hernandez", cedula: "V-29.000.111", career: "Turismo", date: "2024-05-12", status: "Revisión" },
     { id: 5, name: "Elena Gomez", cedula: "V-27.333.222", career: "Administración", date: "2024-05-12", status: "Completado" },
@@ -134,7 +133,7 @@ export default function AdminDashboard() {
             <CardContent className="space-y-6">
               {[
                 { name: "Informática", count: 450, percentage: 85 },
-                { name: "Ingeniería Industrial", count: 320, percentage: 65 },
+                { name: "Administración Industrial", count: 320, percentage: 65 },
                 { name: "Administración", count: 280, percentage: 55 },
                 { name: "Contaduría", count: 180, percentage: 35 },
                 { name: "Turismo", count: 120, percentage: 25 }

@@ -37,12 +37,6 @@
       "imageHint": "business administration"
     },
     {
-      "id": "ingenieria-industrial",
-      "description": "Industrial engineering and manufacturing",
-      "imageUrl": "https://images.unsplash.com/photo-1516937941344-00b4e0337589?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxpbmR1c3RyaWFsJTIwZW5naW5lZXJpbmd8ZW58MHx8fHwxNzcxOTY2MjE3fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "industrial engineering"
-    },
-    {
       "id": "educacion-inicial",
       "description": "Kindergarten and early childhood education",
       "imageUrl": "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxraW5kZXJnYXJ0ZW4lMjBlZHVjYXRpb258ZW58MHx8fHwxNzc2NDI1NjAwfDA&ixlib=rb-4.1.0&q=80&w=1080",

@@ -41,14 +41,6 @@ export const careers: Career[] = [
     imageKey: 'administracion'
   },
   {
-    id: 'ingenieria-industrial',
-    name: 'Ingeniería Industrial',
-    description: 'Optimización de procesos productivos y sistemas industriales.',
-    longDescription: 'Como Ingeniero Industrial de la UPTJAA, serás un experto en la optimización de procesos. Estudiarás gestión de calidad, seguridad industrial, logística y cadena de suministro para mejorar la productividad y competitividad de la industria nacional.',
-    enrollmentDates: 'Del 22 al 30 de Septiembre, 2024',
-    imageKey: 'ingenieria-industrial'
-  },
-  {
     id: 'educacion-inicial',
     name: 'Educación Inicial',
     description: 'Formación de docentes para la educación y cuidado de la primera infancia.',
