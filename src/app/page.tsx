@@ -32,13 +32,10 @@ export default function Home() {
       <main className="flex-1">
         <section className="container mx-auto px-4 py-12 md:py-24 grid md:grid-cols-2 gap-12 items-center">
           <div className="flex flex-col space-y-8">
-            <div className="space-y-1">
+            <div className="space-y-4">
               <h1 className="text-5xl md:text-7xl font-headline font-extrabold text-primary leading-none tracking-tight">
                 Forjando el futuro
               </h1>
-              <h2 className="text-4xl md:text-6xl font-headline font-bold text-accent leading-none">
-                de la nación
-              </h2>
             </div>
 
             <p className="text-xl text-muted-foreground max-w-lg leading-relaxed">
