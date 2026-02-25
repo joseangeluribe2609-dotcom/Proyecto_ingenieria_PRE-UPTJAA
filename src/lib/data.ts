@@ -49,10 +49,10 @@ export const careers: Career[] = [
     imageKey: 'educacion-inicial'
   },
   {
-    id: 'administracion-industrial',
-    name: 'Administración Industrial',
-    description: 'Gestión administrativa aplicada a la optimización de procesos en la industria.',
-    longDescription: 'Esta carrera combina principios administrativos con conocimientos técnicos industriales. Te especializarás en la gestión de operaciones, control de inventarios y administración de recursos en el sector manufacturero y de servicios bajo una visión eficiente.',
+    id: 'administracion-empresas',
+    name: 'Administración de Empresas',
+    description: 'Gestión estratégica y liderazgo aplicado a organizaciones de alto nivel.',
+    longDescription: 'Esta carrera prepara líderes capaces de dirigir organizaciones en entornos competitivos. Te especializarás en toma de decisiones estratégicas, gestión de operaciones modernas, finanzas corporativas y liderazgo empresarial con una visión global y eficiente.',
     enrollmentDates: 'Del 12 al 22 de Septiembre, 2024',
     imageKey: 'administracion-industrial'
   }
