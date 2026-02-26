@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 import Image from "next/image";
 import { GraduationCap, ArrowRight, ClipboardCheck, BookOpen } from "lucide-react";
@@ -56,8 +55,7 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Contenedor de imagen ajustado para mostrar la foto completa sin recortes */}
-          <div className="relative rounded-[2.5rem] overflow-hidden shadow-2xl aspect-[16/9] md:aspect-[4/3] bg-muted flex items-center justify-center">
+          <div className="relative rounded-[2.5rem] overflow-hidden shadow-2xl aspect-[16/9] md:aspect-[4/3] bg-muted flex items-center justify-center border">
             <Image
               src={heroImage?.imageUrl || "https://picsum.photos/seed/uptjaa-facade/1200/800"}
               alt="UPTJAA Fachada Real"
