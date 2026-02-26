@@ -2,49 +2,49 @@
   "placeholderImages": [
     {
       "id": "university-hero",
-      "description": "Fachada principal de la sede UPTJAA",
-      "imageUrl": "https://images.unsplash.com/photo-1562774053-701939374585?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx1bml2ZXJzaXR5JTIwY2FtcHVzfGVufDB8fHx8MTc3NjQyNzU0Mnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "university facade"
+      "description": "Campus universitario moderno y vibrante",
+      "imageUrl": "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx1bml2ZXJzaXR5JTIwYnVpbGRpbmd8ZW58MHx8fHwxNzc2NDI3NTQyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "university building"
     },
     {
       "id": "university-seal",
-      "description": "Sello oficial de la UPTJAA",
+      "description": "Sello oficial de la universidad",
       "imageUrl": "https://images.unsplash.com/photo-1728206379417-29fac7328c2f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx1bml2ZXJzaXR5JTIwbG9nb3xlbnwwfHx8fDE3NzE5NDU4MjJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "university logo"
     },
     {
       "id": "informatica",
-      "description": "Computer science and technology",
+      "description": "Desarrollo de software y tecnología",
       "imageUrl": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjb21wdXRlciUyMHNjaWVuY2V8ZW58MHx8fHwxNzcxOTUwMjMxfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "computer science"
     },
     {
       "id": "contaduria",
-      "description": "Accounting and finance",
+      "description": "Contabilidad y finanzas corporativas",
       "imageUrl": "https://images.unsplash.com/photo-1621378864046-0122e4a415a5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxhY2NvdW50aW5nJTIwZmluYW5jZXxlbnwwfHx8fDE3NzE5NjYyMTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "accounting finance"
     },
     {
       "id": "turismo",
-      "description": "Tourism and hospitality",
+      "description": "Gestión turística y hotelera",
       "imageUrl": "https://images.unsplash.com/photo-1718799338949-b86e3192a4e5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx0b3VyaXNtJTIwdHJhdmVsfGVufDB8fHx8MTc3MTk2NjIxN3ww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "tourism travel"
     },
     {
       "id": "administracion",
-      "description": "Business administration",
+      "description": "Administración y gestión de procesos",
       "imageUrl": "https://images.unsplash.com/photo-1573164574511-73c773193279?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxidXNpbmVzcyUyMGFkbWluaXN0cmF0aW9ufGVufDB8fHx8MTc3MTk2NjIxN3ww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "business administration"
     },
     {
       "id": "educacion-inicial",
-      "description": "Kindergarten and early childhood education",
+      "description": "Educación y pedagogía infantil",
       "imageUrl": "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxraW5kZXJnYXJ0ZW4lMjBlZHVjYXRpb258ZW58MHx8fHwxNzc2NDI1NjAwfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "kindergarten education"
     },
     {
       "id": "administracion-empresas",
-      "description": "Liderazgo empresarial y gestión estratégica corporativa",
+      "description": "Gestión estratégica y liderazgo corporativo",
       "imageUrl": "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxtb2Rlcm4lMjBmYWN0b3J5JTIwY29ycG9yYXRlfGVufDB8fHx8MTc3NjQyNzU0Mnww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "corporate leadership"
     }
