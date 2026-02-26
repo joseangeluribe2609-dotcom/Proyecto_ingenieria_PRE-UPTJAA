@@ -6,7 +6,6 @@ import {
   FileText, 
   Calendar, 
   TrendingUp, 
-  CheckCircle,
   MoreVertical,
   ArrowRight,
   Sparkles
@@ -136,6 +135,7 @@ export default function AdminDashboard() {
                 { name: "Administración de Empresas", count: 320, percentage: 65 },
                 { name: "Administración", count: 280, percentage: 55 },
                 { name: "Contaduría", count: 180, percentage: 35 },
+                { name: "Educación Inicial", count: 150, percentage: 30 },
                 { name: "Turismo", count: 120, percentage: 25 }
               ].map((c, i) => (
                 <div key={i} className="space-y-2">
