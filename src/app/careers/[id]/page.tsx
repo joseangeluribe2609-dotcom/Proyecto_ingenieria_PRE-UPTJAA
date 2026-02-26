@@ -18,7 +18,8 @@ import {
   ShieldCheck, 
   AlertCircle,
   CheckCircle2,
-  Upload
+  Upload,
+  Mail
 } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { useToast } from "@/hooks/use-toast";
@@ -121,6 +122,13 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
                     <div className="space-y-2">
                       <Label htmlFor="id-number">Número de Cédula</Label>
                       <Input id="id-number" placeholder="V-25123456" required />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="email">Correo Electrónico</Label>
+                      <div className="relative">
+                        <Input id="email" type="email" placeholder="ejemplo@correo.com" required className="pl-10" />
+                        <Mail className="absolute left-3 top-2.5 h-5 w-5 text-muted-foreground" />
+                      </div>
                     </div>
                     <div className="space-y-2">
                       <Label htmlFor="phone">Número de Teléfono</Label>
