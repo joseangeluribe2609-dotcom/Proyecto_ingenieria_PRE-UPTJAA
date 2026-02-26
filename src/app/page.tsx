@@ -58,11 +58,10 @@ export default function Home() {
 
           <div className="relative rounded-[2.5rem] overflow-hidden shadow-2xl aspect-[16/9] md:aspect-[4/3] bg-muted flex items-center justify-center border">
             <Image 
-              src={heroImage?.imageUrl || "https://picsum.photos/seed/uptjaa-hero/600/400"}
+              src={heroImage?.imageUrl || "https://picsum.photos/seed/uptjaa-hero/1200/800"}
               alt="Sede de la UPTJAA"
-              width={600} 
-              height={400}
-              style={{ objectFit: 'cover' }}
+              fill
+              className="object-cover"
               data-ai-hint="university campus"
               priority
             />
