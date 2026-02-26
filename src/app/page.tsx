@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 import Image from "next/image";
 import { GraduationCap, ArrowRight, ClipboardCheck, BookOpen } from "lucide-react";
@@ -60,10 +61,10 @@ export default function Home() {
           <div className="relative rounded-[2.5rem] overflow-hidden shadow-2xl aspect-square">
             <Image
               src={heroImage?.imageUrl || "https://picsum.photos/seed/uptjaa/800/800"}
-              alt="UPTJAA University"
+              alt="UPTJAA Fachada"
               fill
               className="object-cover"
-              data-ai-hint="university building"
+              data-ai-hint="university facade"
             />
           </div>
         </section>

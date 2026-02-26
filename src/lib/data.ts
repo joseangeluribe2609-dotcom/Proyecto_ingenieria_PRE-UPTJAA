@@ -1,3 +1,4 @@
+
 export interface Career {
   id: string;
   name: string;
@@ -54,6 +55,6 @@ export const careers: Career[] = [
     description: 'Gestión estratégica y liderazgo aplicado a organizaciones de alto nivel.',
     longDescription: 'Esta carrera prepara líderes capaces de dirigir organizaciones en entornos competitivos. Te especializarás en toma de decisiones estratégicas, gestión de operaciones modernas, finanzas corporativas y liderazgo empresarial con una visión global y eficiente.',
     enrollmentDates: 'Del 12 al 22 de Septiembre, 2024',
-    imageKey: 'administracion-industrial'
+    imageKey: 'administracion-empresas'
   }
 ];

@@ -2,9 +2,9 @@
   "placeholderImages": [
     {
       "id": "university-hero",
-      "description": "UPTJAA University building and students",
-      "imageUrl": "https://images.unsplash.com/photo-1631599143424-5bc234fbebf1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx1bml2ZXJzaXR5JTIwYnVpbGRpbmclMjBjYW1wdXN8ZW58MHx8fHwxNzcxODc0MDUxfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "university building campus"
+      "description": "Fachada principal de la sede UPTJAA",
+      "imageUrl": "https://images.unsplash.com/photo-1562774053-701939374585?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx1bml2ZXJzaXR5JTIwY2FtcHVzfGVufDB8fHx8MTc3NjQyNzU0Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "university facade"
     },
     {
       "id": "university-seal",
@@ -43,10 +43,10 @@
       "imageHint": "kindergarten education"
     },
     {
-      "id": "administracion-industrial",
-      "description": "Modern industrial management corporate",
+      "id": "administracion-empresas",
+      "description": "Liderazgo empresarial y gestión estratégica corporativa",
       "imageUrl": "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxtb2Rlcm4lMjBmYWN0b3J5JTIwY29ycG9yYXRlfGVufDB8fHx8MTc3NjQyNzU0Mnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "modern factory corporate"
+      "imageHint": "corporate leadership"
     }
   ]
 }
