@@ -124,7 +124,7 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
                       <Input id="id-number" placeholder="V-25123456" required />
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="email">Correo Electrónico</Label>
+                      <Label htmlFor="email">Ingrese su correo electrónico</Label>
                       <div className="relative">
                         <Input id="email" type="email" placeholder="ejemplo@correo.com" required className="pl-10" />
                         <Mail className="absolute left-3 top-2.5 h-5 w-5 text-muted-foreground" />

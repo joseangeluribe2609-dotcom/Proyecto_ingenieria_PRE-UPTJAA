@@ -32,7 +32,7 @@ export default function Home() {
       <main className="flex-1">
         <section className="container mx-auto px-4 py-12 md:py-24 grid md:grid-cols-2 gap-12 items-center">
           <div className="flex flex-col space-y-8">
-            <h1 className="text-5xl mdxt-7xl font-headline font-extrabold text-primary leading-none tracking-tight">
+            <h1 className="text-5xl md:text-7xl font-headline font-extrabold text-primary leading-none tracking-tight">
               Forjando el futuro
             </h1>
 
@@ -56,12 +56,12 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="relative rounded-[2.5rem] overflow-hidden shadow-2xl aspect-[16/9] md:aspect-[4/3] bg-muted flex items-center justify-center border">
+          <div className="relative rounded-[2.5rem] overflow-hidden shadow-2xl aspect-[16/9] md:aspect-[4/3] bg-muted flex items-center justify-center border p-4">
             <Image 
               src={heroImage?.imageUrl || "https://picsum.photos/seed/uptjaa-hero/1200/800"}
               alt="Sede de la UPTJAA"
               fill
-              className="object-cover"
+              className="object-contain"
               data-ai-hint="university campus"
               priority
             />
