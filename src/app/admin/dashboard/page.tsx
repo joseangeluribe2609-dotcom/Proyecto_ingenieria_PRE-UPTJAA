@@ -22,7 +22,9 @@ import {
   Eye,
   Clock,
   CheckCircle2,
-  Trash2
+  Trash2,
+  FileSearch,
+  BookOpen
 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { 
@@ -63,13 +65,64 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { isUserAdmin } from "@/lib/auth-constants";
 import { useToast } from "@/hooks/use-toast";
+import { Separator } from "@/components/ui/separator";
 
 const INITIAL_APPLICANTS = [
-  { id: 1, name: "Maria Garcia", cedula: "V-27.123.456", career: "Informática", date: "2024-05-10", status: "Completado" },
-  { id: 2, name: "Jose Rodriguez", cedula: "V-28.987.654", career: "Administración de Empresas", date: "2024-05-11", status: "Pendiente" },
-  { id: 3, name: "Ana Martinez", cedula: "V-26.456.789", career: "Contaduría", date: "2024-05-11", status: "Completado" },
-  { id: 4, name: "Luis Hernandez", cedula: "V-29.000.111", career: "Turismo", date: "2024-05-12", status: "Revisión" },
-  { id: 5, name: "Elena Gomez", cedula: "V-27.333.222", career: "Administración", date: "2024-05-12", status: "Completado" },
+  { 
+    id: 1, 
+    name: "Maria Garcia", 
+    cedula: "V-27.123.456", 
+    career: "Informática", 
+    date: "2024-05-10", 
+    status: "Completado",
+    email: "m.garcia@example.com",
+    phone: "0412-1112233",
+    address: "Av. Principal, Sector El Tigre, Casa #45"
+  },
+  { 
+    id: 2, 
+    name: "Jose Rodriguez", 
+    cedula: "V-28.987.654", 
+    career: "Administración de Empresas", 
+    date: "2024-05-11", 
+    status: "Pendiente",
+    email: "j.rodriguez@example.com",
+    phone: "0424-4445566",
+    address: "Urbanización San José, Calle 4, Apto 12-B"
+  },
+  { 
+    id: 3, 
+    name: "Ana Martinez", 
+    cedula: "V-26.456.789", 
+    career: "Contaduría", 
+    date: "2024-05-11", 
+    status: "Completado",
+    email: "ana.mtz@example.com",
+    phone: "0416-7778899",
+    address: "Calle Los Próceres, Res. Las Piedras, Piso 2"
+  },
+  { 
+    id: 4, 
+    name: "Luis Hernandez", 
+    cedula: "V-29.000.111", 
+    career: "Turismo", 
+    date: "2024-05-12", 
+    status: "Revisión",
+    email: "luis.h@example.com",
+    phone: "0414-0001122",
+    address: "Sector La Charneca, Vereda 10, Casa 5"
+  },
+  { 
+    id: 5, 
+    name: "Elena Gomez", 
+    cedula: "V-27.333.222", 
+    career: "Administración", 
+    date: "2024-05-12", 
+    status: "Completado",
+    email: "elena.g@example.com",
+    phone: "0426-3334455",
+    address: "Pueblo Nuevo, Calle Miranda, Edif. El Sol"
+  },
 ];
 
 export default function AdminDashboard() {
@@ -77,6 +130,8 @@ export default function AdminDashboard() {
   const { toast } = useToast();
   const [isAuthorized, setIsAuthorized] = useState<boolean | null>(null);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [isExpedienteOpen, setIsExpedienteOpen] = useState(false);
+  const [selectedApplicant, setSelectedApplicant] = useState<any>(null);
   const [applicants, setApplicants] = useState(INITIAL_APPLICANTS);
 
   useEffect(() => {
@@ -113,6 +168,11 @@ export default function AdminDashboard() {
       title: "Registro Eliminado",
       description: "El aspirante ha sido removido de la lista.",
     });
+  };
+
+  const handleViewExpediente = (applicant: any) => {
+    setSelectedApplicant(applicant);
+    setIsExpedienteOpen(true);
   };
 
   if (isAuthorized === false) {
@@ -298,7 +358,7 @@ export default function AdminDashboard() {
                           </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end">
-                          <DropdownMenuItem onClick={() => toast({ title: "Ver Detalles", description: `Abriendo expediente de ${item.name}` })}>
+                          <DropdownMenuItem onClick={() => handleViewExpediente(item)}>
                             <Eye className="mr-2 h-4 w-4" />
                             Ver expediente
                           </DropdownMenuItem>
@@ -324,6 +384,99 @@ export default function AdminDashboard() {
               </TableBody>
             </Table>
           </Card>
+
+          {/* Detailed Expediente Dialog */}
+          <Dialog open={isExpedienteOpen} onOpenChange={setIsExpedienteOpen}>
+            <DialogContent className="sm:max-w-[600px]">
+              <DialogHeader>
+                <div className="flex items-center gap-2 text-accent mb-2">
+                  <FileSearch className="h-6 w-6" />
+                  <span className="font-bold uppercase tracking-widest text-xs">Expediente Académico</span>
+                </div>
+                <DialogTitle className="text-3xl font-bold text-primary">{selectedApplicant?.name}</DialogTitle>
+                <DialogDescription>
+                  Detalles del registro de preinscripción - ID: #{selectedApplicant?.id}
+                </DialogDescription>
+              </DialogHeader>
+              
+              <div className="grid gap-6 py-4">
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-1">
+                    <Label className="text-muted-foreground text-xs uppercase font-bold">Cédula de Identidad</Label>
+                    <div className="flex items-center gap-2 font-medium">
+                      <IdCard className="h-4 w-4 text-accent" />
+                      {selectedApplicant?.cedula}
+                    </div>
+                  </div>
+                  <div className="space-y-1">
+                    <Label className="text-muted-foreground text-xs uppercase font-bold">Estado de Solicitud</Label>
+                    <div>
+                      <Badge variant={selectedApplicant?.status === "Completado" ? "default" : "secondary"}>
+                        {selectedApplicant?.status}
+                      </Badge>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-1">
+                  <Label className="text-muted-foreground text-xs uppercase font-bold">Carrera Solicitada (PNF)</Label>
+                  <div className="flex items-center gap-2 font-bold text-primary">
+                    <BookOpen className="h-4 w-4 text-accent" />
+                    {selectedApplicant?.career}
+                  </div>
+                </div>
+
+                <Separator />
+
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-1">
+                    <Label className="text-muted-foreground text-xs uppercase font-bold">Correo Electrónico</Label>
+                    <div className="flex items-center gap-2 text-sm">
+                      <Mail className="h-4 w-4 text-accent" />
+                      {selectedApplicant?.email}
+                    </div>
+                  </div>
+                  <div className="space-y-1">
+                    <Label className="text-muted-foreground text-xs uppercase font-bold">Teléfono de Contacto</Label>
+                    <div className="flex items-center gap-2 text-sm">
+                      <Phone className="h-4 w-4 text-accent" />
+                      {selectedApplicant?.phone}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-1">
+                  <Label className="text-muted-foreground text-xs uppercase font-bold">Dirección de Habitación</Label>
+                  <div className="flex items-start gap-2 text-sm bg-secondary/30 p-3 rounded-lg border border-dashed border-accent/20">
+                    <MapPin className="h-4 w-4 text-accent mt-0.5 shrink-0" />
+                    {selectedApplicant?.address}
+                  </div>
+                </div>
+
+                <div className="space-y-1">
+                  <Label className="text-muted-foreground text-xs uppercase font-bold">Fecha de Registro</Label>
+                  <div className="flex items-center gap-2 text-xs">
+                    <Calendar className="h-4 w-4 text-accent" />
+                    Registrado el {selectedApplicant?.date}
+                  </div>
+                </div>
+              </div>
+
+              <DialogFooter className="sm:justify-between gap-4">
+                <div className="flex gap-2">
+                  <Button variant="outline" size="sm" onClick={() => handleUpdateStatus(selectedApplicant?.id, "Completado")}>
+                    Validar
+                  </Button>
+                  <Button variant="outline" size="sm" className="text-destructive border-destructive hover:bg-destructive hover:text-white" onClick={() => handleDeleteApplicant(selectedApplicant?.id)}>
+                    Rechazar
+                  </Button>
+                </div>
+                <Button className="bg-primary" onClick={() => setIsExpedienteOpen(false)}>
+                  Cerrar Expediente
+                </Button>
+              </DialogFooter>
+            </DialogContent>
+          </Dialog>
 
           <Card className="lg:col-span-1 border-none shadow-sm">
             <CardHeader>
