@@ -1,4 +1,4 @@
 import { config } from 'dotenv';
 config();
 
-import '@/ai/flows/generate-career-description.ts';
+// AI flows can be imported here for local development and testing

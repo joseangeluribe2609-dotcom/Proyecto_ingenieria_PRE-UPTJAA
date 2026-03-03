@@ -14,12 +14,10 @@ Este es un sistema integral para la gestión de nuevos ingresos de la Universida
 - **Dashboard Estadístico:** Métricas en tiempo real sobre la afluencia de aspirantes.
 - **Gestión de Solicitudes:** Tabla de seguimiento de preinscritos y sus estatus.
 - **Distribución de Cupos:** Visualización de la demanda por cada PNF.
-- **Generador AI:** Redacción automática de marketing académico utilizando Genkit y Google Gemini.
 
 ## Tecnologías Utilizadas
 - **Frontend:** Next.js 15 (App Router), React 19, Tailwind CSS.
 - **UI Components:** ShadCN UI & Lucide Icons.
-- **IA:** Genkit para la generación de contenidos académicos.
 - **Backend:** Preparado para Firebase (Auth & Firestore).
 
 ## Instalación y Desarrollo

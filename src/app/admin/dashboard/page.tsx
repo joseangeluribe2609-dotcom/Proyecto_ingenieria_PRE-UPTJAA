@@ -1,4 +1,3 @@
-
 "use client";
 
 import { Navbar } from "@/components/navbar";
@@ -8,8 +7,7 @@ import {
   Calendar, 
   TrendingUp, 
   MoreVertical,
-  ArrowRight,
-  Sparkles
+  ArrowRight
 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { 
@@ -45,12 +43,6 @@ export default function AdminDashboard() {
             <p className="text-muted-foreground">Control de nuevos ingresos - Periodo 2024-II</p>
           </div>
           <div className="flex gap-2">
-            <Link href="/admin/careers">
-              <Button className="bg-accent hover:bg-accent/90 text-primary font-bold flex gap-2">
-                <Sparkles className="h-4 w-4" />
-                Generador de Descripciones AI
-              </Button>
-            </Link>
             <Button variant="outline">Descargar Reporte</Button>
           </div>
         </header>
