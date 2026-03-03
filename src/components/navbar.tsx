@@ -16,10 +16,10 @@ export function Navbar() {
   if (isAuthPage) return null;
 
   return (
-    <nav className="border-b bg-card sticky top-0 z-50">
-      <div className="container mx-auto px-4 h-20 flex items-center justify-between">
-        <Link href="/dashboard" className="flex items-center gap-3">
-          <div className="relative w-12 h-12">
+    <nav className="border-b bg-card sticky top-0 z-50 shadow-sm">
+      <div className="container mx-auto px-4 h-24 flex items-center justify-between">
+        <Link href="/dashboard" className="flex items-center gap-4">
+          <div className="relative w-16 h-16">
             <Image 
               src={logoImage?.imageUrl || ""} 
               alt="Logo" 
@@ -27,7 +27,7 @@ export function Navbar() {
               className="object-contain"
             />
           </div>
-          <span className="font-headline font-black text-3xl tracking-tighter text-primary">
+          <span className="font-headline font-black text-4xl tracking-tighter text-primary">
             PRE-<span className="text-accent">UPJAA</span>
           </span>
         </Link>
@@ -36,30 +36,30 @@ export function Navbar() {
           {!isAdmin ? (
             <>
               <Link href="/dashboard">
-                <Button variant="ghost" size="sm" className="hidden sm:flex items-center gap-2 font-bold">
-                  <LayoutDashboard className="h-4 w-4" />
+                <Button variant="ghost" className="hidden sm:flex items-center gap-2 font-bold text-lg">
+                  <LayoutDashboard className="h-5 w-5" />
                   Catálogo
                 </Button>
               </Link>
               <Link href="/admin/dashboard">
-                <Button variant="outline" size="sm" className="hidden sm:flex items-center gap-2 font-bold">
-                  <Settings className="h-4 w-4" />
+                <Button variant="outline" className="hidden sm:flex items-center gap-2 font-bold text-lg">
+                  <Settings className="h-5 w-5" />
                   Admin
                 </Button>
               </Link>
             </>
           ) : (
             <Link href="/dashboard">
-              <Button variant="ghost" size="sm" className="hidden sm:flex items-center gap-2 font-bold">
-                <User className="h-4 w-4" />
+              <Button variant="ghost" className="hidden sm:flex items-center gap-2 font-bold text-lg">
+                <User className="h-5 w-5" />
                 Vista Estudiante
               </Button>
             </Link>
           )}
 
           <Link href="/">
-            <Button variant="ghost" size="icon" className="text-destructive">
-              <LogOut className="h-5 w-5" />
+            <Button variant="ghost" size="icon" className="text-destructive h-12 w-12">
+              <LogOut className="h-6 w-6" />
             </Button>
           </Link>
         </div>
