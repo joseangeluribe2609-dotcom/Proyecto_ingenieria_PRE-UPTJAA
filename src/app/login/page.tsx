@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -63,6 +64,11 @@ export default function LoginPage() {
               <div className="relative">
                 <Input id="password" type="password" required className="pl-10" />
                 <Lock className="absolute left-3 top-2.5 h-5 w-5 text-muted-foreground" />
+              </div>
+              <div className="text-right">
+                <Link href="#" className="text-xs text-accent hover:underline font-medium">
+                  ¿Olvidaste tu contraseña?
+                </Link>
               </div>
             </div>
             <Button type="submit" className="w-full bg-primary font-bold text-lg h-12" disabled={loading}>
