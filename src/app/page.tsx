@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 import Image from "next/image";
 import { GraduationCap, ArrowRight, ClipboardCheck, BookOpen } from "lucide-react";
@@ -6,7 +5,9 @@ import { Button } from "@/components/ui/button";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 export default function Home() {
-  const heroImage = PlaceHolderImages.find(img => img.id === "university-hero");
+  // Intentamos buscar primero la imagen personalizada, si no, usamos la de defecto
+  const heroImage = PlaceHolderImages.find(img => img.id === "custom-google-photo") || 
+                    PlaceHolderImages.find(img => img.id === "university-hero");
 
   return (
     <div className="flex flex-col min-h-screen">
