@@ -1,0 +1,126 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * PROTOTYPING MODE SECURITY RULES
+     * 
+     * Core Philosophy:
+     * This ruleset implements a robust, multi-tier authorization model designed for a university 
+     * registration system. It prioritizes strict data ownership and administrative control while 
+     * maintaining high flexibility for data schema iteration.
+     * 
+     * Data Structure:
+     * - /students/{studentId}: Private user profiles, strictly owner-accessible.
+     * - /careers/{careerId}: Public academic catalog, readable by all, managed by admins.
+     * - /students/{studentId}/preRegistrations/{preRegistrationId}: User-specific applications 
+     *   nested under the student profile for logical grouping and path-based security.
+     * - /roles_admin/{adminId}: A specialized collection for Database Access Control (DBAC).
+     * 
+     * Key Security Decisions:
+     * 1. Path-Based Ownership: User data is secured by matching the {studentId} in the URL 
+     *    path directly to the request.auth.uid, ensuring high performance and simple logic.
+     * 2. Administrative Role via Existence: Admin privileges are granted based on the 
+     *    existence of a document in the /roles_admin collection for a specific UID.
+     * 3. Denormalization for Integrity: The studentId is required inside pre-registration 
+     *    documents to ensure the data matches the secure path it is stored under.
+     * 4. Public Accessibility: Career information is globally readable to allow prospective 
+     *    students to browse programs without being signed in.
+     */
+
+    // --- Helper Functions ---
+
+    /** @description Checks if the request is from an authenticated user. */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /** @description Checks if the authenticated user's UID matches the provided userId. */
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    /** @description Checks if the document exists and the current user is the owner. */
+    function isExistingOwner(userId) {
+      return resource != null && isOwner(userId);
+    }
+
+    /** @description Checks if the current user has an entry in the administrative roles collection. */
+    function isAdmin() {
+      return isSignedIn() && exists(/databases/$(database)/documents/roles_admin/$(request.auth.uid));
+    }
+
+    // --- Collection Rules ---
+
+    /**
+     * @description Rules for student profile documents.
+     * @path /students/{studentId}
+     * @allow Authenticated user (create) where document ID matches their UID.
+     * @deny User A (update) attempting to modify User B's profile.
+     * @principle Strict path-based ownership and relational integrity.
+     */
+    match /students/{studentId} {
+      allow get: if isOwner(studentId) || isAdmin();
+      allow list: if isOwner(studentId) || isAdmin();
+      
+      allow create: if isOwner(studentId) 
+                    && request.resource.data.id == studentId;
+      
+      allow update: if isExistingOwner(studentId) 
+                    && request.resource.data.id == resource.data.id;
+      
+      allow delete: if isExistingOwner(studentId) || isAdmin();
+    }
+
+    /**
+     * @description Rules for the academic career catalog.
+     * @path /careers/{careerId}
+     * @allow Anonymous user (get) to view career details.
+     * @deny Authenticated student (create) attempting to add a new career.
+     * @principle Public read access with administrative-only write control.
+     */
+    match /careers/{careerId} {
+      allow get, list: if true;
+      
+      allow create, update: if isAdmin();
+      allow delete: if isAdmin() && resource != null;
+    }
+
+    /**
+     * @description Rules for student pre-registration applications.
+     * @path /students/{studentId}/preRegistrations/{preRegistrationId}
+     * @allow Authenticated student (list) their own applications.
+     * @deny User A (get) attempting to read User B's pre-registration.
+     * @principle Nested ownership and cross-field validation for data integrity.
+     */
+    match /students/{studentId}/preRegistrations/{preRegistrationId} {
+      allow get: if isOwner(studentId) || isAdmin();
+      allow list: if isOwner(studentId) || isAdmin();
+      
+      allow create: if isOwner(studentId) 
+                    && request.resource.data.studentId == studentId;
+      
+      allow update: if (isExistingOwner(studentId) || isAdmin())
+                    && request.resource.data.studentId == resource.data.studentId;
+      
+      allow delete: if isExistingOwner(studentId) || isAdmin();
+    }
+
+    /**
+     * @description Rules for the administrative roles collection.
+     * @path /roles_admin/{adminId}
+     * @allow Admin (get) to verify their own status.
+     * @deny Any user (create) attempting to grant themselves admin rights.
+     * @principle Role-based access control (RBAC) via existence checks.
+     */
+    match /roles_admin/{adminId} {
+      // Only the user themselves or an existing admin can see these records to prevent leaking the admin list.
+      allow get: if isOwner(adminId) || isAdmin();
+      allow list: if isAdmin();
+      
+      // Admin records must be managed by a higher-level process or an initial admin.
+      // In prototyping, we assume these are seeded or managed via Firebase Console/Cloud Functions.
+      allow create, update, delete: if false; 
+    }
+  }
+}
