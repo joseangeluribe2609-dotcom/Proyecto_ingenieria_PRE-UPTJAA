@@ -33,7 +33,7 @@ import {
   MapPin,
   UserCircle
 } from "lucide-react";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Alert, AlertDescription, AlertTitle } from "@/alert";
 import { useToast } from "@/hooks/use-toast";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
@@ -61,6 +61,14 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
           variant: "destructive",
           title: "Fecha de Nacimiento Inválida",
           description: "La fecha de nacimiento debe ser a partir del año 1956.",
+        });
+        return;
+      }
+      if (selectedYear > 2025) {
+        toast({
+          variant: "destructive",
+          title: "Fecha de Nacimiento Inválida",
+          description: "El año de nacimiento no puede ser mayor a 2025.",
         });
         return;
       }
@@ -154,7 +162,7 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
                               <Info className="h-4 w-4 text-accent cursor-help" />
                             </TooltipTrigger>
                             <TooltipContent>
-                              <p>Poner el nombre y apellido completo sin alias ni sobre nombre</p>
+                              <p>Poner el nombre completo sin alias ni sobre nombre</p>
                             </TooltipContent>
                           </Tooltip>
                         </div>
@@ -198,7 +206,14 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
 
                       <div className="space-y-2">
                         <Label htmlFor="birthdate">Fecha de Nacimiento</Label>
-                        <Input name="birthdate" id="birthdate" type="date" required min="1956-01-01" />
+                        <Input 
+                          name="birthdate" 
+                          id="birthdate" 
+                          type="date" 
+                          required 
+                          min="1956-01-01" 
+                          max="2025-12-31" 
+                        />
                       </div>
 
                       <div className="space-y-2">
