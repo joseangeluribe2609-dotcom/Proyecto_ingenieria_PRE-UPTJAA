@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 import Image from "next/image";
 import { GraduationCap, ArrowRight, ClipboardCheck, BookOpen } from "lucide-react";
@@ -57,9 +58,9 @@ export default function Home() {
           </div>
 
           <div className="relative flex justify-center items-center">
-            <div className="relative w-full max-w-[450px] aspect-[4/3] rounded-[2rem] overflow-hidden shadow-2xl bg-white p-2 transform md:translate-x-4">
+            <div className="relative w-full max-w-[500px] aspect-[4/3] rounded-[2rem] overflow-hidden shadow-2xl bg-white p-2">
               <Image 
-                src={heroImage?.imageUrl || "https://picsum.photos/seed/uptjaa-facade/800/600"}
+                src={heroImage?.imageUrl || "https://picsum.photos/seed/uptjaa/800/600"}
                 alt="Fachada UPTJAA"
                 fill
                 className="object-cover rounded-[1.8rem]"

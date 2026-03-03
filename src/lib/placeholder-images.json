@@ -7,18 +7,6 @@
       "imageHint": "university building"
     },
     {
-      "id": "custom-google-photo",
-      "description": "Foto de la fachada proporcionada por el usuario via Google Fotos",
-      "imageUrl": "https://photos.google.com/u/0/photo/AF1QipP-GPaajj2LnxjtJu4IfR89lsQyYR3MueOpt0Sj?hl=es",
-      "imageHint": "university campus"
-    },
-    {
-      "id": "university-seal",
-      "description": "Sello oficial de la universidad",
-      "imageUrl": "https://images.unsplash.com/photo-1728206379417-29fac7328c2f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHh8fHVuaXZlcnNpdHklMjBsb2dofGVufDB8fHx8MTc3MjQ4NjQwMnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "university logo"
-    },
-    {
       "id": "informatica",
       "description": "Desarrollo de software y tecnología",
       "imageUrl": "https://images.unsplash.com/photo-1610563166150-b34df4f3bcd6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxzb2Z0d2FyZSUyMGRldmVsb3BtZW50fGVufDB8fHx8MTc3MjUwMjQxNXww&ixlib=rb-4.1.0&q=80&w=1080",
