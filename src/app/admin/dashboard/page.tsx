@@ -3,6 +3,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 import { Navbar } from "@/components/navbar";
 import { 
   Users, 
@@ -24,7 +25,8 @@ import {
   CheckCircle2,
   Trash2,
   FileSearch,
-  BookOpen
+  BookOpen,
+  Image as ImageIcon
 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { 
@@ -66,6 +68,7 @@ import {
 import { isUserAdmin } from "@/lib/auth-constants";
 import { useToast } from "@/hooks/use-toast";
 import { Separator } from "@/components/ui/separator";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 const INITIAL_APPLICANTS = [
   { 
@@ -77,7 +80,11 @@ const INITIAL_APPLICANTS = [
     status: "Completado",
     email: "m.garcia@example.com",
     phone: "0412-1112233",
-    address: "Av. Principal, Sector El Tigre, Casa #45"
+    address: "Av. Principal, Sector El Tigre, Casa #45",
+    docs: {
+      opsu: "https://picsum.photos/seed/opsu1/800/1100",
+      notas: "https://picsum.photos/seed/notas1/800/1100"
+    }
   },
   { 
     id: 2, 
@@ -88,7 +95,11 @@ const INITIAL_APPLICANTS = [
     status: "Pendiente",
     email: "j.rodriguez@example.com",
     phone: "0424-4445566",
-    address: "Urbanización San José, Calle 4, Apto 12-B"
+    address: "Urbanización San José, Calle 4, Apto 12-B",
+    docs: {
+      opsu: "https://picsum.photos/seed/opsu2/800/1100",
+      notas: "https://picsum.photos/seed/notas2/800/1100"
+    }
   },
   { 
     id: 3, 
@@ -99,7 +110,11 @@ const INITIAL_APPLICANTS = [
     status: "Completado",
     email: "ana.mtz@example.com",
     phone: "0416-7778899",
-    address: "Calle Los Próceres, Res. Las Piedras, Piso 2"
+    address: "Calle Los Próceres, Res. Las Piedras, Piso 2",
+    docs: {
+      opsu: "https://picsum.photos/seed/opsu3/800/1100",
+      notas: "https://picsum.photos/seed/notas3/800/1100"
+    }
   },
   { 
     id: 4, 
@@ -110,7 +125,11 @@ const INITIAL_APPLICANTS = [
     status: "Revisión",
     email: "luis.h@example.com",
     phone: "0414-0001122",
-    address: "Sector La Charneca, Vereda 10, Casa 5"
+    address: "Sector La Charneca, Vereda 10, Casa 5",
+    docs: {
+      opsu: "https://picsum.photos/seed/opsu4/800/1100",
+      notas: "https://picsum.photos/seed/notas4/800/1100"
+    }
   },
   { 
     id: 5, 
@@ -121,7 +140,11 @@ const INITIAL_APPLICANTS = [
     status: "Completado",
     email: "elena.g@example.com",
     phone: "0426-3334455",
-    address: "Pueblo Nuevo, Calle Miranda, Edif. El Sol"
+    address: "Pueblo Nuevo, Calle Miranda, Edif. El Sol",
+    docs: {
+      opsu: "https://picsum.photos/seed/opsu5/800/1100",
+      notas: "https://picsum.photos/seed/notas5/800/1100"
+    }
   },
 ];
 
@@ -387,8 +410,8 @@ export default function AdminDashboard() {
 
           {/* Detailed Expediente Dialog */}
           <Dialog open={isExpedienteOpen} onOpenChange={setIsExpedienteOpen}>
-            <DialogContent className="sm:max-w-[600px]">
-              <DialogHeader>
+            <DialogContent className="sm:max-w-[700px] max-h-[90vh] p-0 overflow-hidden flex flex-col">
+              <DialogHeader className="p-6 pb-0">
                 <div className="flex items-center gap-2 text-accent mb-2">
                   <FileSearch className="h-6 w-6" />
                   <span className="font-bold uppercase tracking-widest text-xs">Expediente Académico</span>
@@ -399,70 +422,112 @@ export default function AdminDashboard() {
                 </DialogDescription>
               </DialogHeader>
               
-              <div className="grid gap-6 py-4">
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="space-y-1">
-                    <Label className="text-muted-foreground text-xs uppercase font-bold">Cédula de Identidad</Label>
-                    <div className="flex items-center gap-2 font-medium">
-                      <IdCard className="h-4 w-4 text-accent" />
-                      {selectedApplicant?.cedula}
+              <ScrollArea className="flex-1 p-6">
+                <div className="grid gap-6">
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-1">
+                      <Label className="text-muted-foreground text-xs uppercase font-bold">Cédula de Identidad</Label>
+                      <div className="flex items-center gap-2 font-medium">
+                        <IdCard className="h-4 w-4 text-accent" />
+                        {selectedApplicant?.cedula}
+                      </div>
+                    </div>
+                    <div className="space-y-1">
+                      <Label className="text-muted-foreground text-xs uppercase font-bold">Estado de Solicitud</Label>
+                      <div>
+                        <Badge variant={selectedApplicant?.status === "Completado" ? "default" : "secondary"}>
+                          {selectedApplicant?.status}
+                        </Badge>
+                      </div>
                     </div>
                   </div>
+
                   <div className="space-y-1">
-                    <Label className="text-muted-foreground text-xs uppercase font-bold">Estado de Solicitud</Label>
-                    <div>
-                      <Badge variant={selectedApplicant?.status === "Completado" ? "default" : "secondary"}>
-                        {selectedApplicant?.status}
-                      </Badge>
+                    <Label className="text-muted-foreground text-xs uppercase font-bold">Carrera Solicitada (PNF)</Label>
+                    <div className="flex items-center gap-2 font-bold text-primary">
+                      <BookOpen className="h-4 w-4 text-accent" />
+                      {selectedApplicant?.career}
+                    </div>
+                  </div>
+
+                  <Separator />
+
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-1">
+                      <Label className="text-muted-foreground text-xs uppercase font-bold">Correo Electrónico</Label>
+                      <div className="flex items-center gap-2 text-sm">
+                        <Mail className="h-4 w-4 text-accent" />
+                        {selectedApplicant?.email}
+                      </div>
+                    </div>
+                    <div className="space-y-1">
+                      <Label className="text-muted-foreground text-xs uppercase font-bold">Teléfono de Contacto</Label>
+                      <div className="flex items-center gap-2 text-sm">
+                        <Phone className="h-4 w-4 text-accent" />
+                        {selectedApplicant?.phone}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-1">
+                    <Label className="text-muted-foreground text-xs uppercase font-bold">Dirección de Habitación</Label>
+                    <div className="flex items-start gap-2 text-sm bg-secondary/30 p-3 rounded-lg border border-dashed border-accent/20">
+                      <MapPin className="h-4 w-4 text-accent mt-0.5 shrink-0" />
+                      {selectedApplicant?.address}
+                    </div>
+                  </div>
+
+                  {/* Sección de Documentos */}
+                  <div className="space-y-4 pt-4">
+                    <Label className="text-primary font-bold flex items-center gap-2">
+                      <ImageIcon className="h-4 w-4 text-accent" />
+                      Documentos Adjuntos
+                    </Label>
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="space-y-2">
+                        <span className="text-xs text-muted-foreground font-medium uppercase">Certificado OPSU</span>
+                        <div className="relative aspect-[3/4] rounded-lg border overflow-hidden bg-muted group cursor-zoom-in">
+                          <Image 
+                            src={selectedApplicant?.docs?.opsu || "https://picsum.photos/seed/opsu/400/600"} 
+                            alt="Certificado OPSU" 
+                            fill 
+                            className="object-cover group-hover:scale-110 transition-transform duration-300"
+                            data-ai-hint="document paper certificate"
+                          />
+                          <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+                            <Button variant="secondary" size="sm">Ver Documento</Button>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="space-y-2">
+                        <span className="text-xs text-muted-foreground font-medium uppercase">Notas Certificadas</span>
+                        <div className="relative aspect-[3/4] rounded-lg border overflow-hidden bg-muted group cursor-zoom-in">
+                          <Image 
+                            src={selectedApplicant?.docs?.notas || "https://picsum.photos/seed/notas/400/600"} 
+                            alt="Notas Certificadas" 
+                            fill 
+                            className="object-cover group-hover:scale-110 transition-transform duration-300"
+                            data-ai-hint="document grades sheet"
+                          />
+                          <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+                            <Button variant="secondary" size="sm">Ver Documento</Button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-1">
+                    <Label className="text-muted-foreground text-xs uppercase font-bold">Fecha de Registro</Label>
+                    <div className="flex items-center gap-2 text-xs">
+                      <Calendar className="h-4 w-4 text-accent" />
+                      Registrado el {selectedApplicant?.date}
                     </div>
                   </div>
                 </div>
+              </ScrollArea>
 
-                <div className="space-y-1">
-                  <Label className="text-muted-foreground text-xs uppercase font-bold">Carrera Solicitada (PNF)</Label>
-                  <div className="flex items-center gap-2 font-bold text-primary">
-                    <BookOpen className="h-4 w-4 text-accent" />
-                    {selectedApplicant?.career}
-                  </div>
-                </div>
-
-                <Separator />
-
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="space-y-1">
-                    <Label className="text-muted-foreground text-xs uppercase font-bold">Correo Electrónico</Label>
-                    <div className="flex items-center gap-2 text-sm">
-                      <Mail className="h-4 w-4 text-accent" />
-                      {selectedApplicant?.email}
-                    </div>
-                  </div>
-                  <div className="space-y-1">
-                    <Label className="text-muted-foreground text-xs uppercase font-bold">Teléfono de Contacto</Label>
-                    <div className="flex items-center gap-2 text-sm">
-                      <Phone className="h-4 w-4 text-accent" />
-                      {selectedApplicant?.phone}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="space-y-1">
-                  <Label className="text-muted-foreground text-xs uppercase font-bold">Dirección de Habitación</Label>
-                  <div className="flex items-start gap-2 text-sm bg-secondary/30 p-3 rounded-lg border border-dashed border-accent/20">
-                    <MapPin className="h-4 w-4 text-accent mt-0.5 shrink-0" />
-                    {selectedApplicant?.address}
-                  </div>
-                </div>
-
-                <div className="space-y-1">
-                  <Label className="text-muted-foreground text-xs uppercase font-bold">Fecha de Registro</Label>
-                  <div className="flex items-center gap-2 text-xs">
-                    <Calendar className="h-4 w-4 text-accent" />
-                    Registrado el {selectedApplicant?.date}
-                  </div>
-                </div>
-              </div>
-
-              <DialogFooter className="sm:justify-between gap-4">
+              <DialogFooter className="p-6 border-t bg-muted/20 sm:justify-between gap-4">
                 <div className="flex gap-2">
                   <Button variant="outline" size="sm" onClick={() => handleUpdateStatus(selectedApplicant?.id, "Completado")}>
                     Validar
