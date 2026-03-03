@@ -1,18 +1,26 @@
 import Link from "next/link";
 import Image from "next/image";
-import { GraduationCap, ArrowRight, ClipboardCheck, BookOpen } from "lucide-react";
+import { ArrowRight, ClipboardCheck, BookOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 export default function Home() {
   const heroImage = PlaceHolderImages.find(img => img.id === "university-hero");
+  const logoImage = PlaceHolderImages.find(img => img.id === "university-logo");
 
   return (
     <div className="flex flex-col min-h-screen bg-[#F8FAFC]">
       {/* Header */}
       <header className="container mx-auto px-6 py-6 flex justify-between items-center">
         <div className="flex items-center gap-2">
-          < GraduationCap className="h-8 w-8 text-[#284D99]" />
+          <div className="relative w-10 h-10">
+            <Image 
+              src={logoImage?.imageUrl || ""} 
+              alt="Logo" 
+              fill 
+              className="object-contain"
+            />
+          </div>
           <span className="font-headline font-bold text-xl tracking-tight text-[#284D99]">
             pre-<span className="text-[#4DCEE5]">UPJAA</span>
           </span>
@@ -60,7 +68,7 @@ export default function Home() {
             <div className="relative w-full max-w-[550px] aspect-[4/3] rounded-[2.5rem] overflow-hidden shadow-2xl bg-white p-3 border border-gray-100">
               <div className="relative w-full h-full rounded-[2rem] overflow-hidden">
                 <Image 
-                  src={heroImage?.imageUrl || "https://picsum.photos/seed/uptjaa/800/600"}
+                  src={heroImage?.imageUrl || ""}
                   alt="Fachada UPTJAA"
                   fill
                   className="object-contain"
@@ -89,7 +97,9 @@ export default function Home() {
                   desc: "Programas adaptados a las necesidades industriales y tecnológicas del país."
                 },
                 {
-                  icon: < GraduationCap className="h-6 w-6 text-[#4DCEE5]" />,
+                  icon: <div className="relative w-6 h-6">
+                    <Image src={logoImage?.imageUrl || ""} alt="Logo Icon" fill className="object-contain" />
+                  </div>,
                   title: "Excelencia Académica",
                   desc: "Formación profesional con enfoque humanista y compromiso social."
                 }

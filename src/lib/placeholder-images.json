@@ -1,6 +1,12 @@
 {
   "placeholderImages": [
     {
+      "id": "university-logo",
+      "description": "Logo institucional pre-UPJAA",
+      "imageUrl": "https://i.postimg.cc/jqkxh8kP/Gemini-Generated-Image-aa48p5aa48p5aa48.png",
+      "imageHint": "university logo"
+    },
+    {
       "id": "university-hero",
       "description": "Fachada real de la UPTJAA",
       "imageUrl": "https://i.postimg.cc/05K3LcyB/fachada_uptjaa_jpg.jpg",

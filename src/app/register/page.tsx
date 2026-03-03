@@ -2,16 +2,19 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { GraduationCap, ArrowLeft, User, Phone, IdCard, Lock, Mail } from "lucide-react";
+import { ArrowLeft, User, Phone, IdCard, Lock, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
+import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 export default function RegisterPage() {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
+  const logoImage = PlaceHolderImages.find(img => img.id === "university-logo");
 
   const handleRegister = (e: React.FormEvent) => {
     e.preventDefault();
@@ -32,7 +35,14 @@ export default function RegisterPage() {
       <Card className="w-full max-w-lg shadow-xl border-none">
         <CardHeader className="text-center space-y-1">
           <div className="flex justify-center mb-4">
-            <GraduationCap className="h-12 w-12 text-primary" />
+            <div className="relative w-16 h-16">
+              <Image 
+                src={logoImage?.imageUrl || ""} 
+                alt="Logo Institucional" 
+                fill 
+                className="object-contain"
+              />
+            </div>
           </div>
           <CardTitle className="text-2xl font-bold text-primary">Crea tu cuenta</CardTitle>
           <CardDescription>

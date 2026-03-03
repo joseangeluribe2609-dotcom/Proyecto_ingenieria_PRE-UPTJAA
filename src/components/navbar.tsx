@@ -1,15 +1,17 @@
-
 "use client";
 
 import Link from "next/link";
-import { GraduationCap, LogOut, User, LayoutDashboard, Settings } from "lucide-react";
+import Image from "next/image";
+import { LogOut, User, LayoutDashboard, Settings } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { usePathname } from "next/navigation";
+import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 export function Navbar() {
   const pathname = usePathname();
   const isAdmin = pathname.startsWith("/admin");
   const isAuthPage = ["/", "/login", "/register"].includes(pathname);
+  const logoImage = PlaceHolderImages.find(img => img.id === "university-logo");
 
   if (isAuthPage) return null;
 
@@ -17,7 +19,14 @@ export function Navbar() {
     <nav className="border-b bg-card sticky top-0 z-50">
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
         <Link href="/dashboard" className="flex items-center gap-2">
-          <GraduationCap className="h-8 w-8 text-primary" />
+          <div className="relative w-8 h-8">
+            <Image 
+              src={logoImage?.imageUrl || ""} 
+              alt="Logo" 
+              fill 
+              className="object-contain"
+            />
+          </div>
           <span className="font-headline font-bold text-xl tracking-tight text-primary">
             pre-<span className="text-accent">UPJAA</span>
           </span>
