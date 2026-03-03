@@ -1,5 +1,5 @@
 /**
- * Archivo de conexión a base de datos (PG) desactivado para evitar errores 500
- * si las variables de entorno no están configuradas en el servidor.
+ * El acceso a bases de datos relacionales ha sido desactivado.
+ * El proyecto utiliza exclusivamente Firebase (Firestore).
  */
 export default {};
