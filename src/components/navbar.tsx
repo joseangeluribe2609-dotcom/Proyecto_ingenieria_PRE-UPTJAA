@@ -19,7 +19,7 @@ export function Navbar() {
         <Link href="/dashboard" className="flex items-center gap-2">
           <GraduationCap className="h-8 w-8 text-primary" />
           <span className="font-headline font-bold text-xl tracking-tight text-primary">
-            Admisiones <span className="text-accent">UPTJAA</span>
+            pre-<span className="text-accent">UPJAA</span>
           </span>
         </Link>
 

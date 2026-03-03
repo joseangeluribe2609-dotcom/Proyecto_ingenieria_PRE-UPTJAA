@@ -14,7 +14,7 @@ export default function Home() {
         <div className="flex items-center gap-2">
           < GraduationCap className="h-8 w-8 text-[#284D99]" />
           <span className="font-headline font-bold text-xl tracking-tight text-[#284D99]">
-            Admisiones <span className="text-[#4DCEE5]">UPTJAA</span>
+            pre-<span className="text-[#4DCEE5]">UPJAA</span>
           </span>
         </div>
         <div className="flex items-center gap-6">

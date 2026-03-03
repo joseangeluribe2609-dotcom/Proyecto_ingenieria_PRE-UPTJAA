@@ -4,7 +4,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'Admisiones UPTJAA - Portal de Preinscripción',
+  title: 'pre-UPJAA - Portal de Preinscripción',
   description: 'Portal oficial de preinscripción para nuevos estudiantes de la Universidad Politécnica José Antonio Anzoátegui.',
 };
 
