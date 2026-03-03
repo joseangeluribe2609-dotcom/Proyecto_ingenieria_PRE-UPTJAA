@@ -33,7 +33,7 @@ import {
   MapPin,
   UserCircle
 } from "lucide-react";
-import { Alert, AlertDescription, AlertTitle } from "@/alert";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { useToast } from "@/hooks/use-toast";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
@@ -55,19 +55,19 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
     const birthdateValue = formData.get('birthdate') as string;
 
     if (birthdateValue) {
-      const selectedYear = new Date(birthdateValue).getFullYear();
+      const selectedYear = parseInt(birthdateValue, 10);
       if (selectedYear < 1956) {
         toast({
           variant: "destructive",
-          title: "Fecha de Nacimiento Inválida",
-          description: "La fecha de nacimiento debe ser a partir del año 1956.",
+          title: "Año de Nacimiento Inválido",
+          description: "El año de nacimiento debe ser a partir de 1956.",
         });
         return;
       }
       if (selectedYear > 2025) {
         toast({
           variant: "destructive",
-          title: "Fecha de Nacimiento Inválida",
+          title: "Año de Nacimiento Inválido",
           description: "El año de nacimiento no puede ser mayor a 2025.",
         });
         return;
@@ -205,14 +205,20 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
                       </div>
 
                       <div className="space-y-2">
-                        <Label htmlFor="birthdate">Fecha de Nacimiento</Label>
-                        <Input 
-                          name="birthdate" 
-                          id="birthdate" 
-                          type="date" 
-                          required 
-                          min="1956-01-01" 
-                          max="2025-12-31" 
+                        <Label htmlFor="birthdate">Año de Nacimiento</Label>
+                        <Input
+                          name="birthdate"
+                          id="birthdate"
+                          type="text"
+                          maxLength={4}
+                          placeholder="YYYY"
+                          required
+                          pattern="[0-9]{4}"
+                          onKeyPress={(e) => {
+                            if (!/[0-9]/.test(e.key)) {
+                              e.preventDefault();
+                            }
+                          }}
                         />
                       </div>
 
