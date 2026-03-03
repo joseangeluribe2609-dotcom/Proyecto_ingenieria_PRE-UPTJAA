@@ -50,6 +50,22 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const form = e.target as HTMLFormElement;
+    const formData = new FormData(form);
+    const birthdateValue = formData.get('birthdate') as string;
+
+    if (birthdateValue) {
+      const selectedYear = new Date(birthdateValue).getFullYear();
+      if (selectedYear < 1956) {
+        toast({
+          variant: "destructive",
+          title: "Fecha de Nacimiento Inválida",
+          description: "La fecha de nacimiento debe ser a partir del año 1956.",
+        });
+        return;
+      }
+    }
+
     setLoading(true);
     // Simulate API call
     setTimeout(() => {
@@ -142,7 +158,7 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
                             </TooltipContent>
                           </Tooltip>
                         </div>
-                        <Input id="fullname" placeholder="Ej: Juan Antonio Pérez" required />
+                        <Input name="fullname" id="fullname" placeholder="Ej: Juan Antonio Pérez" required />
                       </div>
 
                       <div className="grid grid-cols-2 gap-4">
@@ -150,6 +166,7 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
                           <Label htmlFor="id-number">Cédula</Label>
                           <div className="relative">
                             <Input 
+                              name="id-number"
                               id="id-number" 
                               placeholder="27123456" 
                               required 
@@ -167,7 +184,7 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
                         </div>
                         <div className="space-y-2">
                           <Label htmlFor="sex">Sexo</Label>
-                          <Select required>
+                          <Select name="sex" required>
                             <SelectTrigger id="sex">
                               <SelectValue placeholder="Seleccione" />
                             </SelectTrigger>
@@ -181,13 +198,13 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
 
                       <div className="space-y-2">
                         <Label htmlFor="birthdate">Fecha de Nacimiento</Label>
-                        <Input id="birthdate" type="date" required />
+                        <Input name="birthdate" id="birthdate" type="date" required min="1956-01-01" />
                       </div>
 
                       <div className="space-y-2">
                         <Label htmlFor="email">Correo electrónico</Label>
                         <div className="relative">
-                          <Input id="email" type="email" placeholder="ejemplo@correo.com" required className="pl-9" />
+                          <Input name="email" id="email" type="email" placeholder="ejemplo@correo.com" required className="pl-9" />
                           <Mail className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
                         </div>
                       </div>
@@ -195,6 +212,7 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
                       <div className="space-y-2">
                         <Label htmlFor="phone">Teléfono</Label>
                         <Input 
+                          name="phone"
                           id="phone" 
                           placeholder="04247654321" 
                           required 
@@ -211,6 +229,7 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
                       <div className="space-y-2">
                         <Label htmlFor="address">Dirección de Habitación</Label>
                         <Textarea 
+                          name="address"
                           id="address" 
                           placeholder="Ingrese su dirección completa (Sector, Calle, Casa/Apto)..." 
                           className="min-h-[100px] resize-none"
