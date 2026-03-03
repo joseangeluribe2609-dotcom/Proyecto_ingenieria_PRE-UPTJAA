@@ -210,10 +210,8 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
                           name="birthdate"
                           id="birthdate"
                           type="text"
-                          maxLength={4}
                           placeholder="YYYY"
                           required
-                          pattern="[0-9]{4}"
                           onKeyPress={(e) => {
                             if (!/[0-9]/.test(e.key)) {
                               e.preventDefault();
