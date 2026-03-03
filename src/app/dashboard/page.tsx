@@ -52,6 +52,7 @@ export default function DashboardPage() {
                     src={careerImg?.imageUrl || "https://picsum.photos/seed/career/400/300"}
                     alt={career.name}
                     fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                     data-ai-hint={career.name}
                   />

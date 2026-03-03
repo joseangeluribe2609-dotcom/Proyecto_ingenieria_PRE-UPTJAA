@@ -502,6 +502,7 @@ export default function AdminDashboard() {
                             src={selectedApplicant?.docs?.opsu || OFFICIAL_DOC_IMAGE} 
                             alt="Certificado OPSU" 
                             fill 
+                            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                             className="object-cover group-hover:scale-110 transition-transform duration-300"
                             data-ai-hint="document paper certificate"
                           />
@@ -525,6 +526,7 @@ export default function AdminDashboard() {
                             src={selectedApplicant?.docs?.notas || OFFICIAL_DOC_IMAGE} 
                             alt="Notas Certificadas" 
                             fill 
+                            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                             className="object-cover group-hover:scale-110 transition-transform duration-300"
                             data-ai-hint="document grades sheet"
                           />
@@ -573,7 +575,7 @@ export default function AdminDashboard() {
           {/* Full-size Document Zoom Dialog - Optimized for True Full Screen */}
           <Dialog open={isZoomOpen} onOpenChange={setIsZoomOpen}>
             <DialogContent className="max-w-[100vw] w-screen h-screen p-0 border-none bg-black/95 shadow-none overflow-hidden flex items-center justify-center rounded-none translate-x-[-50%] translate-y-[-50%]">
-              <DialogTitle className="sr-only">Visualización de {zoomedDoc?.title}</DialogTitle>
+              <DialogTitle className="sr-only">Visualización de {zoomedDoc?.title || "Documento"}</DialogTitle>
               <div className="relative w-full h-full flex items-center justify-center">
                 {zoomedDoc && (
                   <div className="relative w-full h-full p-4 md:p-10">
@@ -581,6 +583,7 @@ export default function AdminDashboard() {
                       src={zoomedDoc.url} 
                       alt={zoomedDoc.title} 
                       fill 
+                      sizes="100vw"
                       className="object-contain"
                       priority
                     />

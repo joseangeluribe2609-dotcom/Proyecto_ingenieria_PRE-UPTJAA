@@ -8,6 +8,9 @@ export default function Home() {
   const heroImage = PlaceHolderImages.find(img => img.id === "university-hero");
   const logoImage = PlaceHolderImages.find(img => img.id === "university-logo");
 
+  const fallbackLogo = "https://picsum.photos/seed/logo/200/200";
+  const fallbackHero = "https://picsum.photos/seed/hero/1200/800";
+
   return (
     <div className="flex flex-col min-h-screen bg-[#F8FAFC]">
       {/* Header */}
@@ -15,9 +18,10 @@ export default function Home() {
         <div className="flex items-center gap-8">
           <div className="relative w-28 h-28 md:w-36 md:h-36">
             <Image 
-              src={logoImage?.imageUrl || ""} 
+              src={logoImage?.imageUrl || fallbackLogo} 
               alt="Logo PRE-UPJAA" 
               fill 
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
               className="object-contain"
               priority
             />
@@ -69,9 +73,10 @@ export default function Home() {
             <div className="relative w-full max-w-[700px] aspect-[4/3] rounded-[4rem] overflow-hidden shadow-2xl bg-white p-6 border border-gray-100">
               <div className="relative w-full h-full rounded-[3rem] overflow-hidden">
                 <Image 
-                  src={heroImage?.imageUrl || ""}
+                  src={heroImage?.imageUrl || fallbackHero}
                   alt="Fachada UPTJAA"
                   fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   className="object-contain"
                   data-ai-hint="university building exterior"
                   priority
@@ -99,7 +104,13 @@ export default function Home() {
                 },
                 {
                   icon: <div className="relative w-14 h-14">
-                    <Image src={logoImage?.imageUrl || ""} alt="Logo Icon" fill className="object-contain" />
+                    <Image 
+                      src={logoImage?.imageUrl || fallbackLogo} 
+                      alt="Logo Icon" 
+                      fill 
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      className="object-contain" 
+                    />
                   </div>,
                   title: "Excelencia Académica",
                   desc: "Formación profesional con enfoque humanista y compromiso social."
