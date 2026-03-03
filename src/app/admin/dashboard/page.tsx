@@ -568,29 +568,31 @@ export default function AdminDashboard() {
             </DialogContent>
           </Dialog>
 
-          {/* Full-size Document Zoom Dialog */}
+          {/* Full-size Document Zoom Dialog - Optimized for True Full Screen */}
           <Dialog open={isZoomOpen} onOpenChange={setIsZoomOpen}>
-            <DialogContent className="max-w-[95vw] max-h-[95vh] p-0 border-none bg-black/90 shadow-2xl overflow-hidden flex items-center justify-center">
+            <DialogContent className="max-w-[100vw] w-screen h-screen p-0 border-none bg-black/95 shadow-none overflow-hidden flex items-center justify-center rounded-none translate-x-[-50%] translate-y-[-50%]">
               <DialogTitle className="sr-only">Visualización de {zoomedDoc?.title}</DialogTitle>
-              <div className="relative w-full h-[90vh]">
+              <div className="relative w-full h-full flex items-center justify-center">
                 {zoomedDoc && (
-                  <Image 
-                    src={zoomedDoc.url} 
-                    alt={zoomedDoc.title} 
-                    fill 
-                    className="object-contain"
-                    priority
-                  />
+                  <div className="relative w-full h-full p-4 md:p-10">
+                    <Image 
+                      src={zoomedDoc.url} 
+                      alt={zoomedDoc.title} 
+                      fill 
+                      className="object-contain"
+                      priority
+                    />
+                  </div>
                 )}
                 <Button 
                   variant="ghost" 
                   size="icon" 
-                  className="absolute top-4 right-4 text-white hover:bg-white/20"
+                  className="absolute top-6 right-6 text-white hover:bg-white/20 z-50 h-12 w-12"
                   onClick={() => setIsZoomOpen(false)}
                 >
-                  <X className="h-8 w-8" />
+                  <X className="h-10 w-10" />
                 </Button>
-                <div className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-black/60 text-white px-4 py-2 rounded-full font-bold">
+                <div className="absolute bottom-10 left-1/2 -translate-x-1/2 bg-black/40 backdrop-blur-md text-white px-6 py-3 rounded-full font-bold text-lg border border-white/10">
                   {zoomedDoc?.title}
                 </div>
               </div>
