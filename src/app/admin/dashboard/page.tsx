@@ -1,5 +1,8 @@
+
 "use client";
 
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { Navbar } from "@/components/navbar";
 import { 
   Users, 
@@ -7,7 +10,8 @@ import {
   Calendar, 
   TrendingUp, 
   MoreVertical,
-  ArrowRight
+  ArrowRight,
+  ShieldAlert
 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { 
@@ -20,9 +24,22 @@ import {
 } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import Link from "next/link";
+import { isUserAdmin } from "@/lib/auth-constants";
 
 export default function AdminDashboard() {
+  const router = useRouter();
+  const [isAuthorized, setIsAuthorized] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    const cedula = localStorage.getItem("userCedula");
+    if (!isUserAdmin(cedula)) {
+      setIsAuthorized(false);
+      setTimeout(() => router.push("/dashboard"), 3000);
+    } else {
+      setIsAuthorized(true);
+    }
+  }, [router]);
+
   // Mock data for applicants
   const applicants = [
     { id: 1, name: "Maria Garcia", cedula: "V-27.123.456", career: "Informática", date: "2024-05-10", status: "Completado" },
@@ -31,6 +48,19 @@ export default function AdminDashboard() {
     { id: 4, name: "Luis Hernandez", cedula: "V-29.000.111", career: "Turismo", date: "2024-05-12", status: "Revisión" },
     { id: 5, name: "Elena Gomez", cedula: "V-27.333.222", career: "Administración", date: "2024-05-12", status: "Completado" },
   ];
+
+  if (isAuthorized === false) {
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center p-4 text-center">
+        <ShieldAlert className="h-20 w-20 text-destructive mb-6" />
+        <h1 className="text-3xl font-bold text-primary mb-2">Acceso Denegado</h1>
+        <p className="text-muted-foreground mb-6">No tienes permisos para acceder al panel de admisiones.</p>
+        <p className="text-sm text-muted-foreground animate-pulse">Redirigiendo al catálogo...</p>
+      </div>
+    );
+  }
+
+  if (isAuthorized === null) return null;
 
   return (
     <div className="min-h-screen bg-background">

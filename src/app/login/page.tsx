@@ -16,12 +16,17 @@ export default function LoginPage() {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const [cedula, setCedula] = useState("");
   const logoImage = PlaceHolderImages.find(img => img.id === "university-logo");
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    // Simulate auth
+    
+    // Guardamos la cédula en localStorage para simular una sesión
+    localStorage.setItem("userCedula", cedula);
+    
+    // Simulación de autenticación
     setTimeout(() => {
       router.push("/dashboard");
     }, 1000);
@@ -63,6 +68,8 @@ export default function LoginPage() {
                   className="pl-10 h-12"
                   inputMode="numeric"
                   pattern="[0-9]*"
+                  value={cedula}
+                  onChange={(e) => setCedula(e.target.value)}
                   onKeyPress={(e) => {
                     if (!/[0-9]/.test(e.key)) {
                       e.preventDefault();
