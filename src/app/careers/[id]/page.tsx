@@ -1,3 +1,4 @@
+
 "use client";
 
 import { use, useState } from "react";
@@ -18,7 +19,8 @@ import {
   AlertCircle,
   CheckCircle2,
   Upload,
-  Mail
+  Mail,
+  IdCard
 } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { useToast } from "@/hooks/use-toast";
@@ -120,7 +122,17 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
                     </div>
                     <div className="space-y-2">
                       <Label htmlFor="id-number">Número de Cédula</Label>
-                      <Input id="id-number" placeholder="V-25123456" required />
+                      <div className="relative">
+                        <Input 
+                          id="id-number" 
+                          placeholder="V-25.123.456" 
+                          required 
+                          className="pl-10"
+                          pattern="^[VEve]-[0-9]{1,2}\.?[0-9]{3}\.?[0-9]{3}$"
+                          title="Por favor use el formato V-12.345.678 o V-12345678"
+                        />
+                        <IdCard className="absolute left-3 top-2.5 h-5 w-5 text-muted-foreground" />
+                      </div>
                     </div>
                     <div className="space-y-2">
                       <Label htmlFor="email">Ingrese su correo electrónico</Label>

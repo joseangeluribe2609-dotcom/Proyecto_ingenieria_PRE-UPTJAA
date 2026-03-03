@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -75,7 +76,14 @@ export default function RegisterPage() {
             <div className="space-y-2">
               <Label htmlFor="cedula">Número de Cédula</Label>
               <div className="relative">
-                <Input id="cedula" placeholder="V-12.345.678" required className="pl-10" />
+                <Input 
+                  id="cedula" 
+                  placeholder="V-12.345.678" 
+                  required 
+                  className="pl-10" 
+                  pattern="^[VEve]-[0-9]{1,2}\.?[0-9]{3}\.?[0-9]{3}$"
+                  title="Por favor use el formato V-12.345.678 o V-12345678"
+                />
                 <IdCard className="absolute left-3 top-2.5 h-5 w-5 text-muted-foreground" />
               </div>
             </div>
