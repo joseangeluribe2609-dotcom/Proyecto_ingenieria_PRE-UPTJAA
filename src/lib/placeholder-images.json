@@ -2,8 +2,8 @@
   "placeholderImages": [
     {
       "id": "university-hero",
-      "description": "Imagen de portada personalizada de la UPTJAA",
-      "imageUrl": "https://images.unsplash.com/photo-1541339907198-e08756ebafe3?q=80&w=1200&h=800&auto=format&fit=crop",
+      "description": "Fachada real de la UPTJAA",
+      "imageUrl": "https://i.postimg.cc/05K3LcyB/fachada_uptjaa_jpg.jpg",
       "imageHint": "university building facade"
     },
     {

@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 import Image from "next/image";
 import { GraduationCap, ArrowRight, ClipboardCheck, BookOpen } from "lucide-react";
@@ -64,7 +63,7 @@ export default function Home() {
                   src={heroImage?.imageUrl || "https://picsum.photos/seed/uptjaa/800/600"}
                   alt="Fachada UPTJAA"
                   fill
-                  className="object-cover"
+                  className="object-contain"
                   data-ai-hint="university building exterior"
                   priority
                 />
