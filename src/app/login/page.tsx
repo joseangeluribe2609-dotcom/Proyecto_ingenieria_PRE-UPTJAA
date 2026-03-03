@@ -35,7 +35,7 @@ export default function LoginPage() {
       <Card className="w-full max-w-md shadow-xl border-none">
         <CardHeader className="text-center space-y-1">
           <div className="flex justify-center mb-4">
-            <div className="relative w-16 h-16">
+            <div className="relative w-24 h-24">
               <Image 
                 src={logoImage?.imageUrl || ""} 
                 alt="Logo Institucional" 

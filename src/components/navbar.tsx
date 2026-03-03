@@ -19,7 +19,7 @@ export function Navbar() {
     <nav className="border-b bg-card sticky top-0 z-50">
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
         <Link href="/dashboard" className="flex items-center gap-2">
-          <div className="relative w-8 h-8">
+          <div className="relative w-10 h-10">
             <Image 
               src={logoImage?.imageUrl || ""} 
               alt="Logo" 

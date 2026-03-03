@@ -13,7 +13,7 @@ export default function Home() {
       {/* Header */}
       <header className="container mx-auto px-6 py-6 flex justify-between items-center">
         <div className="flex items-center gap-2">
-          <div className="relative w-10 h-10">
+          <div className="relative w-12 h-12">
             <Image 
               src={logoImage?.imageUrl || ""} 
               alt="Logo" 
@@ -97,7 +97,7 @@ export default function Home() {
                   desc: "Programas adaptados a las necesidades industriales y tecnológicas del país."
                 },
                 {
-                  icon: <div className="relative w-6 h-6">
+                  icon: <div className="relative w-8 h-8">
                     <Image src={logoImage?.imageUrl || ""} alt="Logo Icon" fill className="object-contain" />
                   </div>,
                   title: "Excelencia Académica",
