@@ -26,7 +26,9 @@ import {
   Trash2,
   FileSearch,
   BookOpen,
-  Image as ImageIcon
+  Image as ImageIcon,
+  ZoomIn,
+  X
 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { 
@@ -82,8 +84,8 @@ const INITIAL_APPLICANTS = [
     phone: "0412-1112233",
     address: "Av. Principal, Sector El Tigre, Casa #45",
     docs: {
-      opsu: "https://picsum.photos/seed/opsu1/800/1100",
-      notas: "https://picsum.photos/seed/notas1/800/1100"
+      opsu: "https://picsum.photos/seed/opsu1/1200/1600",
+      notas: "https://picsum.photos/seed/notas1/1200/1600"
     }
   },
   { 
@@ -97,8 +99,8 @@ const INITIAL_APPLICANTS = [
     phone: "0424-4445566",
     address: "Urbanización San José, Calle 4, Apto 12-B",
     docs: {
-      opsu: "https://picsum.photos/seed/opsu2/800/1100",
-      notas: "https://picsum.photos/seed/notas2/800/1100"
+      opsu: "https://picsum.photos/seed/opsu2/1200/1600",
+      notas: "https://picsum.photos/seed/notas2/1200/1600"
     }
   },
   { 
@@ -112,8 +114,8 @@ const INITIAL_APPLICANTS = [
     phone: "0416-7778899",
     address: "Calle Los Próceres, Res. Las Piedras, Piso 2",
     docs: {
-      opsu: "https://picsum.photos/seed/opsu3/800/1100",
-      notas: "https://picsum.photos/seed/notas3/800/1100"
+      opsu: "https://picsum.photos/seed/opsu3/1200/1600",
+      notas: "https://picsum.photos/seed/notas3/1200/1600"
     }
   },
   { 
@@ -127,8 +129,8 @@ const INITIAL_APPLICANTS = [
     phone: "0414-0001122",
     address: "Sector La Charneca, Vereda 10, Casa 5",
     docs: {
-      opsu: "https://picsum.photos/seed/opsu4/800/1100",
-      notas: "https://picsum.photos/seed/notas4/800/1100"
+      opsu: "https://picsum.photos/seed/opsu4/1200/1600",
+      notas: "https://picsum.photos/seed/notas4/1200/1600"
     }
   },
   { 
@@ -142,8 +144,8 @@ const INITIAL_APPLICANTS = [
     phone: "0426-3334455",
     address: "Pueblo Nuevo, Calle Miranda, Edif. El Sol",
     docs: {
-      opsu: "https://picsum.photos/seed/opsu5/800/1100",
-      notas: "https://picsum.photos/seed/notas5/800/1100"
+      opsu: "https://picsum.photos/seed/opsu5/1200/1600",
+      notas: "https://picsum.photos/seed/notas5/1200/1600"
     }
   },
 ];
@@ -154,6 +156,8 @@ export default function AdminDashboard() {
   const [isAuthorized, setIsAuthorized] = useState<boolean | null>(null);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [isExpedienteOpen, setIsExpedienteOpen] = useState(false);
+  const [isZoomOpen, setIsZoomOpen] = useState(false);
+  const [zoomedDoc, setZoomedDoc] = useState<{url: string, title: string} | null>(null);
   const [selectedApplicant, setSelectedApplicant] = useState<any>(null);
   const [applicants, setApplicants] = useState(INITIAL_APPLICANTS);
 
@@ -196,6 +200,11 @@ export default function AdminDashboard() {
   const handleViewExpediente = (applicant: any) => {
     setSelectedApplicant(applicant);
     setIsExpedienteOpen(true);
+  };
+
+  const handleZoom = (url: string, title: string) => {
+    setZoomedDoc({ url, title });
+    setIsZoomOpen(true);
   };
 
   if (isAuthorized === false) {
@@ -495,7 +504,15 @@ export default function AdminDashboard() {
                             data-ai-hint="document paper certificate"
                           />
                           <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
-                            <Button variant="secondary" size="sm">Ver Documento</Button>
+                            <Button 
+                              variant="secondary" 
+                              size="sm"
+                              className="gap-2"
+                              onClick={() => handleZoom(selectedApplicant?.docs?.opsu || "https://picsum.photos/seed/opsu/1200/1600", "Certificado OPSU")}
+                            >
+                              <ZoomIn className="h-4 w-4" />
+                              Ver en Grande
+                            </Button>
                           </div>
                         </div>
                       </div>
@@ -510,7 +527,15 @@ export default function AdminDashboard() {
                             data-ai-hint="document grades sheet"
                           />
                           <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
-                            <Button variant="secondary" size="sm">Ver Documento</Button>
+                            <Button 
+                              variant="secondary" 
+                              size="sm"
+                              className="gap-2"
+                              onClick={() => handleZoom(selectedApplicant?.docs?.notas || "https://picsum.photos/seed/notas/1200/1600", "Notas Certificadas")}
+                            >
+                              <ZoomIn className="h-4 w-4" />
+                              Ver en Grande
+                            </Button>
                           </div>
                         </div>
                       </div>
@@ -540,6 +565,35 @@ export default function AdminDashboard() {
                   Cerrar Expediente
                 </Button>
               </DialogFooter>
+            </DialogContent>
+          </Dialog>
+
+          {/* Full-size Document Zoom Dialog */}
+          <Dialog open={isZoomOpen} onOpenChange={setIsZoomOpen}>
+            <DialogContent className="max-w-[95vw] max-h-[95vh] p-0 border-none bg-black/90 shadow-2xl overflow-hidden flex items-center justify-center">
+              <DialogTitle className="sr-only">Visualización de {zoomedDoc?.title}</DialogTitle>
+              <div className="relative w-full h-[90vh]">
+                {zoomedDoc && (
+                  <Image 
+                    src={zoomedDoc.url} 
+                    alt={zoomedDoc.title} 
+                    fill 
+                    className="object-contain"
+                    priority
+                  />
+                )}
+                <Button 
+                  variant="ghost" 
+                  size="icon" 
+                  className="absolute top-4 right-4 text-white hover:bg-white/20"
+                  onClick={() => setIsZoomOpen(false)}
+                >
+                  <X className="h-8 w-8" />
+                </Button>
+                <div className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-black/60 text-white px-4 py-2 rounded-full font-bold">
+                  {zoomedDoc?.title}
+                </div>
+              </div>
             </DialogContent>
           </Dialog>
 
