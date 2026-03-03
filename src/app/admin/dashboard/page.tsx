@@ -11,7 +11,9 @@ import {
   TrendingUp, 
   MoreVertical,
   ArrowRight,
-  ShieldAlert
+  ShieldAlert,
+  UserPlus,
+  Download
 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { 
@@ -73,7 +75,14 @@ export default function AdminDashboard() {
             <p className="text-muted-foreground">Control de nuevos ingresos - Periodo 2024-II</p>
           </div>
           <div className="flex gap-2">
-            <Button variant="outline">Descargar Reporte</Button>
+            <Button variant="outline" className="flex items-center gap-2">
+              <UserPlus className="h-4 w-4" />
+              Agregar admin
+            </Button>
+            <Button variant="outline" className="flex items-center gap-2">
+              <Download className="h-4 w-4" />
+              Descargar Reporte
+            </Button>
           </div>
         </header>
 
