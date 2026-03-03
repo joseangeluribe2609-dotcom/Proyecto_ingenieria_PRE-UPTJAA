@@ -2,9 +2,9 @@
   "placeholderImages": [
     {
       "id": "university-hero",
-      "description": "Entrada principal de la Universidad Politécnica José Antonio Anzoátegui (UPTJAA)",
+      "description": "Imagen de portada personalizada de la UPTJAA",
       "imageUrl": "https://images.unsplash.com/photo-1541339907198-e08756ebafe3?q=80&w=1200&h=800&auto=format&fit=crop",
-      "imageHint": "university building entrance"
+      "imageHint": "university building facade"
     },
     {
       "id": "informatica",
