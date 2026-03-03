@@ -149,7 +149,19 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
                     </div>
                     <div className="space-y-2">
                       <Label htmlFor="phone">Número de Teléfono</Label>
-                      <Input id="phone" placeholder="04247654321" required inputMode="tel" />
+                      <Input 
+                        id="phone" 
+                        placeholder="04247654321" 
+                        required 
+                        inputMode="tel"
+                        pattern="[0-9]*"
+                        onKeyPress={(e) => {
+                          if (!/[0-9]/.test(e.key)) {
+                            e.preventDefault();
+                          }
+                        }}
+                        title="Por favor, ingrese solo números para el teléfono"
+                      />
                     </div>
                     <div className="space-y-2">
                       <Label>Certificado de la OPSU (PDF/JPG)</Label>
