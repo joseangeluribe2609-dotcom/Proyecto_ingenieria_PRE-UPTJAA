@@ -13,7 +13,7 @@ export default function Home() {
       {/* Header */}
       <header className="container mx-auto px-6 py-6 flex justify-between items-center">
         <div className="flex items-center gap-2">
-          <GraduationCap className="h-8 w-8 text-[#284D99]" />
+          < GraduationCap className="h-8 w-8 text-[#284D99]" />
           <span className="font-headline font-bold text-xl tracking-tight text-[#284D99]">
             Admisiones <span className="text-[#4DCEE5]">UPTJAA</span>
           </span>
@@ -71,10 +71,6 @@ export default function Home() {
                 />
               </div>
             </div>
-            {/* Decoración flotante */}
-            <div className="absolute -bottom-6 -left-6 w-12 h-12 bg-[#284D99] rounded-full flex items-center justify-center text-white font-bold text-xs shadow-xl">
-              N
-            </div>
           </div>
         </section>
 
@@ -95,7 +91,7 @@ export default function Home() {
                     desc: "Programas adaptados a las necesidades industriales y tecnológicas del país."
                   },
                   {
-                    icon: <GraduationCap className="h-6 w-6 text-[#4DCEE5]" />,
+                    icon: < GraduationCap className="h-6 w-6 text-[#4DCEE5]" />,
                     title: "Excelencia Académica",
                     desc: "Formación profesional con enfoque humanista y compromiso social."
                   }
