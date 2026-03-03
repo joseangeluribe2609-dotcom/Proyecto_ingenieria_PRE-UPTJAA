@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 export default function Home() {
-  // Intentamos buscar primero la imagen personalizada, si no, usamos la de defecto
   const heroImage = PlaceHolderImages.find(img => img.id === "custom-google-photo") || 
                     PlaceHolderImages.find(img => img.id === "university-hero");
 

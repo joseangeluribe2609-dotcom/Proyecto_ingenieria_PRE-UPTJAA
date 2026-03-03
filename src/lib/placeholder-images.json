@@ -8,14 +8,14 @@
     },
     {
       "id": "custom-google-photo",
-      "description": "Espacio reservado para tu foto de Google Fotos",
-      "imageUrl": "https://images.unsplash.com/photo-1541339907198-e08756ebafe1?q=80&w=1200&h=800",
+      "description": "Foto de la fachada proporcionada por el usuario via Google Fotos",
+      "imageUrl": "https://photos.google.com/u/0/photo/AF1QipP-GPaajj2LnxjtJu4IfR89lsQyYR3MueOpt0Sj?hl=es",
       "imageHint": "university campus"
     },
     {
       "id": "university-seal",
       "description": "Sello oficial de la universidad",
-      "imageUrl": "https://images.unsplash.com/photo-1728206379417-29fac7328c2f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx1bml2ZXJzaXR5JTIwbG9nb3xlbnwwfHx8fDE3NzI0ODY0MDJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1728206379417-29fac7328c2f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHh8fHVuaXZlcnNpdHklMjBsb2dofGVufDB8fHx8MTc3MjQ4NjQwMnww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "university logo"
     },
     {
