@@ -35,7 +35,7 @@ export default function LoginPage() {
       <Card className="w-full max-w-md shadow-xl border-none">
         <CardHeader className="text-center space-y-1">
           <div className="flex justify-center mb-4">
-            <div className="relative w-24 h-24">
+            <div className="relative w-32 h-32">
               <Image 
                 src={logoImage?.imageUrl || ""} 
                 alt="Logo Institucional" 
@@ -44,8 +44,8 @@ export default function LoginPage() {
               />
             </div>
           </div>
-          <CardTitle className="text-2xl font-bold text-primary">Bienvenido de nuevo</CardTitle>
-          <CardDescription>
+          <CardTitle className="text-3xl font-black text-primary tracking-tight">PRE-UPJAA</CardTitle>
+          <CardDescription className="text-base">
             Ingresa tu cédula y contraseña para acceder a tu perfil
           </CardDescription>
         </CardHeader>
@@ -65,7 +65,7 @@ export default function LoginPage() {
                 <Lock className="absolute left-3 top-2.5 h-5 w-5 text-muted-foreground" />
               </div>
             </div>
-            <Button type="submit" className="w-full bg-primary" disabled={loading}>
+            <Button type="submit" className="w-full bg-primary font-bold text-lg h-12" disabled={loading}>
               {loading ? "Iniciando sesión..." : "Entrar"}
             </Button>
           </form>

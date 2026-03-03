@@ -11,26 +11,26 @@ export default function Home() {
   return (
     <div className="flex flex-col min-h-screen bg-[#F8FAFC]">
       {/* Header */}
-      <header className="container mx-auto px-6 py-6 flex justify-between items-center">
-        <div className="flex items-center gap-3">
-          <div className="relative w-14 h-14">
+      <header className="container mx-auto px-6 py-8 flex justify-between items-center">
+        <div className="flex items-center gap-4">
+          <div className="relative w-20 h-20">
             <Image 
               src={logoImage?.imageUrl || ""} 
-              alt="Logo" 
+              alt="Logo PRE-UPJAA" 
               fill 
               className="object-contain"
             />
           </div>
-          <span className="font-headline font-bold text-3xl tracking-tighter text-[#284D99]">
+          <span className="font-headline font-black text-5xl md:text-6xl tracking-tighter text-[#284D99]">
             PRE-<span className="text-[#4DCEE5]">UPJAA</span>
           </span>
         </div>
         <div className="flex items-center gap-6">
-          <Link href="/login" className="text-sm font-medium text-[#284D99] hover:underline">
+          <Link href="/login" className="text-sm font-semibold text-[#284D99] hover:underline">
             Iniciar Sesión
           </Link>
           <Link href="/register">
-            <Button className="bg-[#284D99] hover:bg-[#284D99]/90 rounded-md px-6">
+            <Button className="bg-[#284D99] hover:bg-[#284D99]/90 rounded-md px-6 font-bold">
               Registrarse
             </Button>
           </Link>
@@ -97,7 +97,7 @@ export default function Home() {
                   desc: "Programas adaptados a las necesidades industriales y tecnológicas del país."
                 },
                 {
-                  icon: <div className="relative w-8 h-8">
+                  icon: <div className="relative w-10 h-10">
                     <Image src={logoImage?.imageUrl || ""} alt="Logo Icon" fill className="object-contain" />
                   </div>,
                   title: "Excelencia Académica",

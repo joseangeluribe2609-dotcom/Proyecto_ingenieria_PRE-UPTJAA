@@ -17,9 +17,9 @@ export function Navbar() {
 
   return (
     <nav className="border-b bg-card sticky top-0 z-50">
-      <div className="container mx-auto px-4 h-16 flex items-center justify-between">
-        <Link href="/dashboard" className="flex items-center gap-2">
-          <div className="relative w-10 h-10">
+      <div className="container mx-auto px-4 h-20 flex items-center justify-between">
+        <Link href="/dashboard" className="flex items-center gap-3">
+          <div className="relative w-12 h-12">
             <Image 
               src={logoImage?.imageUrl || ""} 
               alt="Logo" 
@@ -27,7 +27,7 @@ export function Navbar() {
               className="object-contain"
             />
           </div>
-          <span className="font-headline font-bold text-2xl tracking-tighter text-primary">
+          <span className="font-headline font-black text-3xl tracking-tighter text-primary">
             PRE-<span className="text-accent">UPJAA</span>
           </span>
         </Link>
@@ -36,13 +36,13 @@ export function Navbar() {
           {!isAdmin ? (
             <>
               <Link href="/dashboard">
-                <Button variant="ghost" size="sm" className="hidden sm:flex items-center gap-2">
+                <Button variant="ghost" size="sm" className="hidden sm:flex items-center gap-2 font-bold">
                   <LayoutDashboard className="h-4 w-4" />
                   Catálogo
                 </Button>
               </Link>
               <Link href="/admin/dashboard">
-                <Button variant="outline" size="sm" className="hidden sm:flex items-center gap-2">
+                <Button variant="outline" size="sm" className="hidden sm:flex items-center gap-2 font-bold">
                   <Settings className="h-4 w-4" />
                   Admin
                 </Button>
@@ -50,7 +50,7 @@ export function Navbar() {
             </>
           ) : (
             <Link href="/dashboard">
-              <Button variant="ghost" size="sm" className="hidden sm:flex items-center gap-2">
+              <Button variant="ghost" size="sm" className="hidden sm:flex items-center gap-2 font-bold">
                 <User className="h-4 w-4" />
                 Vista Estudiante
               </Button>

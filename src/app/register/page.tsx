@@ -35,7 +35,7 @@ export default function RegisterPage() {
       <Card className="w-full max-w-lg shadow-xl border-none">
         <CardHeader className="text-center space-y-1">
           <div className="flex justify-center mb-4">
-            <div className="relative w-20 h-20">
+            <div className="relative w-28 h-28">
               <Image 
                 src={logoImage?.imageUrl || ""} 
                 alt="Logo Institucional" 
@@ -44,8 +44,8 @@ export default function RegisterPage() {
               />
             </div>
           </div>
-          <CardTitle className="text-2xl font-bold text-primary">Crea tu cuenta</CardTitle>
-          <CardDescription>
+          <CardTitle className="text-3xl font-black text-primary tracking-tight">PRE-UPJAA</CardTitle>
+          <CardDescription className="text-base">
             Únete a nuestra comunidad universitaria y comienza tu preinscripción
           </CardDescription>
         </CardHeader>
@@ -93,7 +93,7 @@ export default function RegisterPage() {
                 <Lock className="absolute left-3 top-2.5 h-5 w-5 text-muted-foreground" />
               </div>
             </div>
-            <Button type="submit" className="w-full bg-primary sm:col-span-2 mt-2" disabled={loading}>
+            <Button type="submit" className="w-full bg-primary sm:col-span-2 mt-2 font-bold h-12 text-lg" disabled={loading}>
               {loading ? "Creando cuenta..." : "Completar Registro"}
             </Button>
           </form>
