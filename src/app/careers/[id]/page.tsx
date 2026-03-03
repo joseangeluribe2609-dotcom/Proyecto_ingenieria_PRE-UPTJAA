@@ -10,6 +10,14 @@ import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { 
+  Select, 
+  SelectContent, 
+  SelectItem, 
+  SelectTrigger, 
+  SelectValue 
+} from "@/components/ui/select";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
 import { 
   ArrowLeft, 
@@ -21,7 +29,9 @@ import {
   Upload,
   Mail,
   IdCard,
-  Info
+  Info,
+  MapPin,
+  UserCircle
 } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { useToast } from "@/hooks/use-toast";
@@ -109,78 +119,125 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
           {/* Enrollment Form */}
           <div className="lg:col-span-1">
             {!isSubmitted ? (
-              <Card className="sticky top-24 shadow-xl border-none">
+              <Card className="shadow-xl border-none">
                 <CardHeader className="bg-primary text-white rounded-t-xl">
                   <CardTitle className="text-xl">Formulario de Preinscripción</CardTitle>
                   <CardDescription className="text-white/80">
                     Completa todos los campos para reservar tu cupo.
                   </CardDescription>
                 </CardHeader>
-                <CardContent className="pt-6 space-y-4">
+                <CardContent className="pt-6 space-y-6">
                   <form id="enrollment-form" onSubmit={handleSubmit} className="space-y-4">
-                    <div className="space-y-2">
-                      <div className="flex items-center gap-2">
-                        <Label htmlFor="fullname">Nombre y Apellido Completo</Label>
-                        <Tooltip>
-                          <TooltipTrigger asChild>
-                            <Info className="h-4 w-4 text-accent cursor-help" />
-                          </TooltipTrigger>
-                          <TooltipContent>
-                            <p>Poner el nombre y apellido completo sin alias ni sobre nombre</p>
-                          </TooltipContent>
-                        </Tooltip>
+                    {/* Datos Personales */}
+                    <div className="space-y-4">
+                      <div className="space-y-2">
+                        <div className="flex items-center gap-2">
+                          <Label htmlFor="fullname">Nombre y Apellido Completo</Label>
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                              <Info className="h-4 w-4 text-accent cursor-help" />
+                            </TooltipTrigger>
+                            <TooltipContent>
+                              <p>Poner el nombre y apellido completo sin alias ni sobre nombre</p>
+                            </TooltipContent>
+                          </Tooltip>
+                        </div>
+                        <Input id="fullname" placeholder="Ej: Juan Antonio Pérez" required />
                       </div>
-                      <Input id="fullname" placeholder="Ej: Juan Antonio Pérez" required />
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="id-number">Número de Cédula</Label>
-                      <div className="relative">
+
+                      <div className="grid grid-cols-2 gap-4">
+                        <div className="space-y-2">
+                          <Label htmlFor="id-number">Cédula</Label>
+                          <div className="relative">
+                            <Input 
+                              id="id-number" 
+                              placeholder="27123456" 
+                              required 
+                              className="pl-9"
+                              inputMode="numeric"
+                              pattern="[0-9]*"
+                              onKeyPress={(e) => {
+                                if (!/[0-9]/.test(e.key)) {
+                                  e.preventDefault();
+                                }
+                              }}
+                            />
+                            <IdCard className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
+                          </div>
+                        </div>
+                        <div className="space-y-2">
+                          <Label htmlFor="sex">Sexo</Label>
+                          <Select required>
+                            <SelectTrigger id="sex">
+                              <SelectValue placeholder="Seleccione" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="masculino">Masculino</SelectItem>
+                              <SelectItem value="femenino">Femenino</SelectItem>
+                              <SelectItem value="otro">Otro</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+                      </div>
+
+                      <div className="space-y-2">
+                        <Label htmlFor="birthdate">Fecha de Nacimiento</Label>
+                        <Input id="birthdate" type="date" required />
+                      </div>
+
+                      <div className="space-y-2">
+                        <Label htmlFor="email">Correo electrónico</Label>
+                        <div className="relative">
+                          <Input id="email" type="email" placeholder="ejemplo@correo.com" required className="pl-9" />
+                          <Mail className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
+                        </div>
+                      </div>
+
+                      <div className="space-y-2">
+                        <Label htmlFor="phone">Teléfono</Label>
                         <Input 
-                          id="id-number" 
-                          placeholder="Ej: 27123456" 
+                          id="phone" 
+                          placeholder="04247654321" 
                           required 
-                          className="pl-10"
-                          inputMode="numeric"
+                          inputMode="tel"
                           pattern="[0-9]*"
                           onKeyPress={(e) => {
                             if (!/[0-9]/.test(e.key)) {
                               e.preventDefault();
                             }
                           }}
-                          title="Por favor, ingrese solo números para la cédula"
                         />
-                        <IdCard className="absolute left-3 top-2.5 h-5 w-5 text-muted-foreground" />
+                      </div>
+
+                      <div className="space-y-2">
+                        <Label htmlFor="address">Dirección de Habitación</Label>
+                        <Textarea 
+                          id="address" 
+                          placeholder="Ingrese su dirección completa (Sector, Calle, Casa/Apto)..." 
+                          className="min-h-[100px] resize-none"
+                          required
+                        />
                       </div>
                     </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="email">Ingrese su correo electrónico</Label>
-                      <div className="relative">
-                        <Input id="email" type="email" placeholder="ejemplo@correo.com" required className="pl-10" />
-                        <Mail className="absolute left-3 top-2.5 h-5 w-5 text-muted-foreground" />
+
+                    {/* Documentos */}
+                    <div className="space-y-4 pt-4 border-t">
+                      <div className="space-y-2">
+                        <Label>Notas Certificadas (Imagen JPG/PNG)</Label>
+                        <div className="border-2 border-dashed border-muted-foreground/20 rounded-xl p-4 text-center hover:border-accent transition-colors cursor-pointer bg-muted/5 group">
+                          <Upload className="h-6 w-6 text-muted-foreground mx-auto mb-2 group-hover:text-accent" />
+                          <span className="text-xs text-muted-foreground block">Subir imagen de notas</span>
+                          <Input type="file" className="hidden" accept="image/*" />
+                        </div>
                       </div>
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="phone">Número de Teléfono</Label>
-                      <Input 
-                        id="phone" 
-                        placeholder="04247654321" 
-                        required 
-                        inputMode="tel"
-                        pattern="[0-9]*"
-                        onKeyPress={(e) => {
-                          if (!/[0-9]/.test(e.key)) {
-                            e.preventDefault();
-                          }
-                        }}
-                        title="Por favor, ingrese solo números para el teléfono"
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <Label>Certificado de la OPSU (PDF/JPG)</Label>
-                      <div className="border-2 border-dashed border-muted-foreground/20 rounded-xl p-6 text-center hover:border-accent transition-colors cursor-pointer bg-muted/5 group">
-                        <Upload className="h-8 w-8 text-muted-foreground mx-auto mb-2 group-hover:text-accent" />
-                        <span className="text-xs text-muted-foreground block">Arrastra o haz clic para subir</span>
-                        <Input type="file" className="hidden" accept=".pdf,.jpg,.jpeg,.png" />
+
+                      <div className="space-y-2">
+                        <Label>Certificado OPSU (PDF/JPG)</Label>
+                        <div className="border-2 border-dashed border-muted-foreground/20 rounded-xl p-4 text-center hover:border-accent transition-colors cursor-pointer bg-muted/5 group">
+                          <Upload className="h-6 w-6 text-muted-foreground mx-auto mb-2 group-hover:text-accent" />
+                          <span className="text-xs text-muted-foreground block">Subir certificado OPSU</span>
+                          <Input type="file" className="hidden" accept=".pdf,.jpg,.jpeg,.png" />
+                        </div>
                       </div>
                     </div>
                   </form>
