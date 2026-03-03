@@ -56,13 +56,13 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="relative rounded-[2.5rem] overflow-hidden shadow-2xl aspect-[16/9] md:aspect-[4/3] bg-muted flex items-center justify-center border p-4">
+          <div className="relative rounded-[2.5rem] overflow-hidden shadow-2xl aspect-video bg-white flex items-center justify-center border-4 border-primary/10">
             <Image 
               src={heroImage?.imageUrl || "https://picsum.photos/seed/uptjaa-hero/1200/800"}
               alt="Sede de la UPTJAA"
               fill
-              className="object-contain"
-              data-ai-hint="university campus"
+              className="object-contain p-4"
+              data-ai-hint={heroImage?.imageHint || "university campus"}
               priority
             />
           </div>

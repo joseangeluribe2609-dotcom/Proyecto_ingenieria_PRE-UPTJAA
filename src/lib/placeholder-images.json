@@ -2,51 +2,51 @@
   "placeholderImages": [
     {
       "id": "university-hero",
-      "description": "Fachada principal de la universidad",
-      "imageUrl": "https://images.unsplash.com/photo-1590579906355-9ea60292515b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8dW5pdmVyc2l0eSUyMGJ1aWxkaW5nfGVufDB8fHx8MTc3MjA5MDU5N3ww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "university building"
+      "description": "Fachada principal de la UPTJAA",
+      "imageUrl": "https://images.unsplash.com/photo-1762135881451-e2563dfe5093?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx1bml2ZXJzaXR5JTIwZW50cmFuY2V8ZW58MHx8fHwxNzcyNTAyNDE1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "university entrance"
     },
     {
       "id": "university-seal",
       "description": "Sello oficial de la universidad",
-      "imageUrl": "https://images.unsplash.com/photo-1637433496898-763a0a9ed579?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx1bml2ZXJzaXR5JTIwbG9nb3xlbnwwfHx8fDE3NzIwNjgxMzF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1728206379417-29fac7328c2f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx1bml2ZXJzaXR5JTIwbG9nb3xlbnwwfHx8fDE3NzI0ODY0MDJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "university logo"
     },
     {
       "id": "informatica",
       "description": "Desarrollo de software y tecnología",
-      "imageUrl": "https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjb21wdXRlciUyMHNjaWVuY2V8ZW58MHx8fHwxNzcyMDk4MzkyfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "computer science"
+      "imageUrl": "https://images.unsplash.com/photo-1610563166150-b34df4f3bcd6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxzb2Z0d2FyZSUyMGRldmVsb3BtZW50fGVufDB8fHx8MTc3MjUwMjQxNXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "software development"
     },
     {
       "id": "contaduria",
       "description": "Contabilidad y finanzas corporativas",
-      "imageUrl": "https://images.unsplash.com/photo-1554224154-26032ffc0d07?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxhY2NvdW50aW5nfGVufDB8fHx8MTc3MjExMDE1Mnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "accounting"
+      "imageUrl": "https://images.unsplash.com/photo-1621378864046-0122e4a415a5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxhY2NvdW50aW5nJTIwZmluYW5jZXxlbnwwfHx8fDE3NzI1MDI0MTV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "accounting finance"
     },
     {
       "id": "turismo",
       "description": "Gestión turística y hotelera",
-      "imageUrl": "https://images.unsplash.com/photo-1524467128837-00f6644866d7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8dG91cmlzbXxlbnwwfHx8fDE3NzIxMTAxNTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "tourism"
+      "imageUrl": "https://images.unsplash.com/photo-1718799338718-79010975db20?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx0cmF2ZWwlMjB0b3VyaXNtfGVufDB8fHx8MTc3MjUwMjQxNXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "travel tourism"
     },
     {
       "id": "administracion",
       "description": "Administración y gestión de procesos",
-      "imageUrl": "https://images.unsplash.com/39/lIZrwvbeRuuzqOoWJUEn_Photoaday_CSD%20%281%20of%201%29-5.jpg?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxidXNpbmVzc3xlbnwwfHx8fDE3NzIxMTAxNTN8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "business"
+      "imageUrl": "https://images.unsplash.com/photo-1568992687947-868a62a9f521?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxvZmZpY2UlMjBtYW5hZ2VtZW50fGVufDB8fHx8MTc3MjUwMjQxNXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "office management"
     },
     {
       "id": "educacion-inicial",
       "description": "Educación y pedagogía infantil",
-      "imageUrl": "https://images.unsplash.com/photo-1620398722262-969d8f2bc875?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxraW5kZXJnYXJ0ZW58ZW58MHx8fHwxNzcyMTEwMTUyfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "kindergarten"
+      "imageUrl": "https://images.unsplash.com/photo-1564429238817-393bd4286b2d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8a2luZGVyZ2FydGVuJTIwc2Nob29sfGVufDB8fHx8MTc3MjUwMjQxNXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "kindergarten school"
     },
     {
       "id": "administracion-empresas",
       "description": "Gestión estratégica y liderazgo corporativo",
-      "imageUrl": "https://images.unsplash.com/photo-1531403009284-440f080d1e12?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxtYW5hZ2VtZW50fGVufDB8fHx8MTc3MjExMDE1M3ww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "management"
+      "imageUrl": "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxidXNpbmVzcyUyMHN0cmF0ZWd5fGVufDB8fHx8MTc3MjQ5MjY2MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "business strategy"
     }
   ]
 }
