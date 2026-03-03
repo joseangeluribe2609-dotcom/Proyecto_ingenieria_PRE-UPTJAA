@@ -12,8 +12,8 @@ export default function Home() {
     <div className="flex flex-col min-h-screen bg-[#F8FAFC]">
       {/* Header */}
       <header className="container mx-auto px-6 py-6 flex justify-between items-center">
-        <div className="flex items-center gap-2">
-          <div className="relative w-12 h-12">
+        <div className="flex items-center gap-3">
+          <div className="relative w-14 h-14">
             <Image 
               src={logoImage?.imageUrl || ""} 
               alt="Logo" 
@@ -21,8 +21,8 @@ export default function Home() {
               className="object-contain"
             />
           </div>
-          <span className="font-headline font-bold text-xl tracking-tight text-[#284D99]">
-            pre-<span className="text-[#4DCEE5]">UPJAA</span>
+          <span className="font-headline font-bold text-3xl tracking-tighter text-[#284D99]">
+            PRE-<span className="text-[#4DCEE5]">UPJAA</span>
           </span>
         </div>
         <div className="flex items-center gap-6">

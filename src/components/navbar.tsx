@@ -27,8 +27,8 @@ export function Navbar() {
               className="object-contain"
             />
           </div>
-          <span className="font-headline font-bold text-xl tracking-tight text-primary">
-            pre-<span className="text-accent">UPJAA</span>
+          <span className="font-headline font-bold text-2xl tracking-tighter text-primary">
+            PRE-<span className="text-accent">UPJAA</span>
           </span>
         </Link>
 

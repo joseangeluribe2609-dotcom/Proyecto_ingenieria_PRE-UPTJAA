@@ -1,10 +1,9 @@
-
 import type {Metadata} from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'pre-UPJAA - Portal de Preinscripción',
+  title: 'PRE-UPJAA - Portal de Preinscripción',
   description: 'Portal oficial de preinscripción para nuevos estudiantes de la Universidad Politécnica José Antonio Anzoátegui.',
 };
 
