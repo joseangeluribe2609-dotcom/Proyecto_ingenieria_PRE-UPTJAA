@@ -5,12 +5,13 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, User, Phone, IdCard, Lock, Mail } from "lucide-react";
+import { ArrowLeft, User, Phone, IdCard, Lock, Mail, Info } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -33,10 +34,10 @@ export default function RegisterPage() {
         Volver al inicio
       </Link>
 
-      <Card className="w-full max-w-lg shadow-xl border-none">
-        <CardHeader className="text-center space-y-1">
-          <div className="flex justify-center mb-4">
-            <div className="relative w-28 h-28">
+      <Card className="w-full max-w-2xl shadow-xl border-none">
+        <CardHeader className="text-center space-y-4">
+          <div className="flex justify-center">
+            <div className="relative w-40 h-40">
               <Image 
                 src={logoImage?.imageUrl || ""} 
                 alt="Logo Institucional" 
@@ -45,25 +46,45 @@ export default function RegisterPage() {
               />
             </div>
           </div>
-          <CardTitle className="text-3xl font-black text-primary tracking-tight">PRE-UPJAA</CardTitle>
-          <CardDescription className="text-base">
+          <CardTitle className="text-5xl font-black text-primary tracking-tighter">PRE-UPJAA</CardTitle>
+          <CardDescription className="text-lg">
             Únete a nuestra comunidad universitaria y comienza tu preinscripción
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <form onSubmit={handleRegister} className="grid sm:grid-cols-2 gap-4">
+          <form onSubmit={handleRegister} className="grid sm:grid-cols-2 gap-6">
             <div className="space-y-2">
-              <Label htmlFor="name">Nombre</Label>
+              <div className="flex items-center gap-2">
+                <Label htmlFor="name">Nombre</Label>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Info className="h-4 w-4 text-accent cursor-help" />
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    <p>Poner el nombre completo sin alias ni sobre nombre</p>
+                  </TooltipContent>
+                </Tooltip>
+              </div>
               <div className="relative">
-                <Input id="name" placeholder="Tu nombre" required className="pl-10" />
-                <User className="absolute left-3 top-2.5 h-5 w-5 text-muted-foreground" />
+                <Input id="name" placeholder="Tu nombre" required className="pl-10 h-12" />
+                <User className="absolute left-3 top-3.5 h-5 w-5 text-muted-foreground" />
               </div>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="lastname">Apellido</Label>
+              <div className="flex items-center gap-2">
+                <Label htmlFor="lastname">Apellido</Label>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Info className="h-4 w-4 text-accent cursor-help" />
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    <p>Poner el apellido completo sin alias ni sobre nombre</p>
+                  </TooltipContent>
+                </Tooltip>
+              </div>
               <div className="relative">
-                <Input id="lastname" placeholder="Tu apellido" required className="pl-10" />
-                <User className="absolute left-3 top-2.5 h-5 w-5 text-muted-foreground" />
+                <Input id="lastname" placeholder="Tu apellido" required className="pl-10 h-12" />
+                <User className="absolute left-3 top-3.5 h-5 w-5 text-muted-foreground" />
               </div>
             </div>
             <div className="space-y-2">
@@ -73,7 +94,7 @@ export default function RegisterPage() {
                   id="phone" 
                   placeholder="04120000000" 
                   required 
-                  className="pl-10" 
+                  className="pl-10 h-12" 
                   inputMode="tel"
                   pattern="[0-9]*"
                   onKeyPress={(e) => {
@@ -83,7 +104,7 @@ export default function RegisterPage() {
                   }}
                   title="Por favor, ingrese solo números para el teléfono"
                 />
-                <Phone className="absolute left-3 top-2.5 h-5 w-5 text-muted-foreground" />
+                <Phone className="absolute left-3 top-3.5 h-5 w-5 text-muted-foreground" />
               </div>
             </div>
             <div className="space-y-2">
@@ -93,7 +114,7 @@ export default function RegisterPage() {
                   id="cedula" 
                   placeholder="Ej: 27123456" 
                   required 
-                  className="pl-10" 
+                  className="pl-10 h-12" 
                   inputMode="numeric"
                   pattern="[0-9]*"
                   onKeyPress={(e) => {
@@ -103,29 +124,29 @@ export default function RegisterPage() {
                   }}
                   title="Por favor, ingrese solo números para la cédula"
                 />
-                <IdCard className="absolute left-3 top-2.5 h-5 w-5 text-muted-foreground" />
+                <IdCard className="absolute left-3 top-3.5 h-5 w-5 text-muted-foreground" />
               </div>
             </div>
             <div className="space-y-2 sm:col-span-2">
               <Label htmlFor="email">Ingrese su correo electrónico</Label>
               <div className="relative">
-                <Input id="email" type="email" placeholder="ejemplo@correo.com" required className="pl-10" />
-                <Mail className="absolute left-3 top-2.5 h-5 w-5 text-muted-foreground" />
+                <Input id="email" type="email" placeholder="ejemplo@correo.com" required className="pl-10 h-12" />
+                <Mail className="absolute left-3 top-3.5 h-5 w-5 text-muted-foreground" />
               </div>
             </div>
             <div className="space-y-2 sm:col-span-2">
               <Label htmlFor="password">Establecer Contraseña</Label>
               <div className="relative">
-                <Input id="password" type="password" required className="pl-10" />
-                <Lock className="absolute left-3 top-2.5 h-5 w-5 text-muted-foreground" />
+                <Input id="password" type="password" required className="pl-10 h-12" />
+                <Lock className="absolute left-3 top-3.5 h-5 w-5 text-muted-foreground" />
               </div>
             </div>
-            <Button type="submit" className="w-full bg-primary sm:col-span-2 mt-2 font-bold h-12 text-lg" disabled={loading}>
+            <Button type="submit" className="w-full bg-primary sm:col-span-2 mt-4 font-bold h-14 text-xl rounded-xl shadow-lg hover:shadow-primary/20 transition-all" disabled={loading}>
               {loading ? "Creando cuenta..." : "Completar Registro"}
             </Button>
           </form>
         </CardContent>
-        <CardFooter className="flex flex-col gap-4 text-center">
+        <CardFooter className="flex flex-col gap-4 text-center pb-8">
           <div className="text-sm text-muted-foreground">
             ¿Ya tienes cuenta?{" "}
             <Link href="/login" className="text-accent font-semibold hover:underline">

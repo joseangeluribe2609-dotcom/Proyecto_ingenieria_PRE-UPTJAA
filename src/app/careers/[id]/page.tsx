@@ -20,10 +20,12 @@ import {
   CheckCircle2,
   Upload,
   Mail,
-  IdCard
+  IdCard,
+  Info
 } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { useToast } from "@/hooks/use-toast";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
 export default function CareerDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
@@ -117,7 +119,17 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
                 <CardContent className="pt-6 space-y-4">
                   <form id="enrollment-form" onSubmit={handleSubmit} className="space-y-4">
                     <div className="space-y-2">
-                      <Label htmlFor="fullname">Nombre y Apellido Completo</Label>
+                      <div className="flex items-center gap-2">
+                        <Label htmlFor="fullname">Nombre y Apellido Completo</Label>
+                        <Tooltip>
+                          <TooltipTrigger asChild>
+                            <Info className="h-4 w-4 text-accent cursor-help" />
+                          </TooltipTrigger>
+                          <TooltipContent>
+                            <p>Poner el nombre y apellido completo sin alias ni sobre nombre</p>
+                          </TooltipContent>
+                        </Tooltip>
+                      </div>
                       <Input id="fullname" placeholder="Ej: Juan Antonio Pérez" required />
                     </div>
                     <div className="space-y-2">
