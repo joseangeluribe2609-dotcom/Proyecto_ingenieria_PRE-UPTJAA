@@ -13,7 +13,7 @@ export default function Home() {
       {/* Header */}
       <header className="container mx-auto px-6 py-12 flex justify-between items-center">
         <div className="flex items-center gap-8">
-          <div className="relative w-32 h-32 md:w-44 md:h-44">
+          <div className="relative w-28 h-28 md:w-36 md:h-36">
             <Image 
               src={logoImage?.imageUrl || ""} 
               alt="Logo PRE-UPJAA" 
@@ -22,7 +22,7 @@ export default function Home() {
               priority
             />
           </div>
-          <span className="font-headline font-black text-6xl md:text-9xl tracking-tighter text-[#284D99]">
+          <span className="font-headline font-black text-5xl md:text-8xl tracking-tighter text-[#284D99]">
             PRE-<span className="text-[#4DCEE5]">UPJAA</span>
           </span>
         </div>
