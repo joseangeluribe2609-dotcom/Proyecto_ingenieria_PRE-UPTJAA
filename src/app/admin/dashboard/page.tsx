@@ -72,6 +72,8 @@ import { useToast } from "@/hooks/use-toast";
 import { Separator } from "@/components/ui/separator";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
+const OFFICIAL_DOC_IMAGE = "https://i.postimg.cc/MHpM84JS/Opera-Instantanea-2025-05-29-155822-es-scribd-com.png";
+
 const INITIAL_APPLICANTS = [
   { 
     id: 1, 
@@ -84,8 +86,8 @@ const INITIAL_APPLICANTS = [
     phone: "0412-1112233",
     address: "Av. Principal, Sector El Tigre, Casa #45",
     docs: {
-      opsu: "https://picsum.photos/seed/opsu1/1200/1600",
-      notas: "https://picsum.photos/seed/notas1/1200/1600"
+      opsu: OFFICIAL_DOC_IMAGE,
+      notas: OFFICIAL_DOC_IMAGE
     }
   },
   { 
@@ -99,8 +101,8 @@ const INITIAL_APPLICANTS = [
     phone: "0424-4445566",
     address: "Urbanización San José, Calle 4, Apto 12-B",
     docs: {
-      opsu: "https://picsum.photos/seed/opsu2/1200/1600",
-      notas: "https://picsum.photos/seed/notas2/1200/1600"
+      opsu: OFFICIAL_DOC_IMAGE,
+      notas: OFFICIAL_DOC_IMAGE
     }
   },
   { 
@@ -114,8 +116,8 @@ const INITIAL_APPLICANTS = [
     phone: "0416-7778899",
     address: "Calle Los Próceres, Res. Las Piedras, Piso 2",
     docs: {
-      opsu: "https://picsum.photos/seed/opsu3/1200/1600",
-      notas: "https://picsum.photos/seed/notas3/1200/1600"
+      opsu: OFFICIAL_DOC_IMAGE,
+      notas: OFFICIAL_DOC_IMAGE
     }
   },
   { 
@@ -129,8 +131,8 @@ const INITIAL_APPLICANTS = [
     phone: "0414-0001122",
     address: "Sector La Charneca, Vereda 10, Casa 5",
     docs: {
-      opsu: "https://picsum.photos/seed/opsu4/1200/1600",
-      notas: "https://picsum.photos/seed/notas4/1200/1600"
+      opsu: OFFICIAL_DOC_IMAGE,
+      notas: OFFICIAL_DOC_IMAGE
     }
   },
   { 
@@ -144,8 +146,8 @@ const INITIAL_APPLICANTS = [
     phone: "0426-3334455",
     address: "Pueblo Nuevo, Calle Miranda, Edif. El Sol",
     docs: {
-      opsu: "https://picsum.photos/seed/opsu5/1200/1600",
-      notas: "https://picsum.photos/seed/notas5/1200/1600"
+      opsu: OFFICIAL_DOC_IMAGE,
+      notas: OFFICIAL_DOC_IMAGE
     }
   },
 ];
@@ -497,7 +499,7 @@ export default function AdminDashboard() {
                         <span className="text-xs text-muted-foreground font-medium uppercase">Certificado OPSU</span>
                         <div className="relative aspect-[3/4] rounded-lg border overflow-hidden bg-muted group cursor-zoom-in">
                           <Image 
-                            src={selectedApplicant?.docs?.opsu || "https://picsum.photos/seed/opsu/400/600"} 
+                            src={selectedApplicant?.docs?.opsu || OFFICIAL_DOC_IMAGE} 
                             alt="Certificado OPSU" 
                             fill 
                             className="object-cover group-hover:scale-110 transition-transform duration-300"
@@ -508,7 +510,7 @@ export default function AdminDashboard() {
                               variant="secondary" 
                               size="sm"
                               className="gap-2"
-                              onClick={() => handleZoom(selectedApplicant?.docs?.opsu || "https://picsum.photos/seed/opsu/1200/1600", "Certificado OPSU")}
+                              onClick={() => handleZoom(selectedApplicant?.docs?.opsu || OFFICIAL_DOC_IMAGE, "Certificado OPSU")}
                             >
                               <ZoomIn className="h-4 w-4" />
                               Ver en Grande
@@ -520,7 +522,7 @@ export default function AdminDashboard() {
                         <span className="text-xs text-muted-foreground font-medium uppercase">Notas Certificadas</span>
                         <div className="relative aspect-[3/4] rounded-lg border overflow-hidden bg-muted group cursor-zoom-in">
                           <Image 
-                            src={selectedApplicant?.docs?.notas || "https://picsum.photos/seed/notas/400/600"} 
+                            src={selectedApplicant?.docs?.notas || OFFICIAL_DOC_IMAGE} 
                             alt="Notas Certificadas" 
                             fill 
                             className="object-cover group-hover:scale-110 transition-transform duration-300"
@@ -531,7 +533,7 @@ export default function AdminDashboard() {
                               variant="secondary" 
                               size="sm"
                               className="gap-2"
-                              onClick={() => handleZoom(selectedApplicant?.docs?.notas || "https://picsum.photos/seed/notas/1200/1600", "Notas Certificadas")}
+                              onClick={() => handleZoom(selectedApplicant?.docs?.notas || OFFICIAL_DOC_IMAGE, "Notas Certificadas")}
                             >
                               <ZoomIn className="h-4 w-4" />
                               Ver en Grande
