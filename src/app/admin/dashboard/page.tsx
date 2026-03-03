@@ -18,7 +18,11 @@ import {
   Mail,
   Phone,
   MapPin,
-  User
+  User,
+  Eye,
+  Clock,
+  CheckCircle2,
+  Trash2
 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { 
@@ -50,14 +54,30 @@ import {
   SelectTrigger, 
   SelectValue 
 } from "@/components/ui/select";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { isUserAdmin } from "@/lib/auth-constants";
 import { useToast } from "@/hooks/use-toast";
+
+const INITIAL_APPLICANTS = [
+  { id: 1, name: "Maria Garcia", cedula: "V-27.123.456", career: "Informática", date: "2024-05-10", status: "Completado" },
+  { id: 2, name: "Jose Rodriguez", cedula: "V-28.987.654", career: "Administración de Empresas", date: "2024-05-11", status: "Pendiente" },
+  { id: 3, name: "Ana Martinez", cedula: "V-26.456.789", career: "Contaduría", date: "2024-05-11", status: "Completado" },
+  { id: 4, name: "Luis Hernandez", cedula: "V-29.000.111", career: "Turismo", date: "2024-05-12", status: "Revisión" },
+  { id: 5, name: "Elena Gomez", cedula: "V-27.333.222", career: "Administración", date: "2024-05-12", status: "Completado" },
+];
 
 export default function AdminDashboard() {
   const router = useRouter();
   const { toast } = useToast();
   const [isAuthorized, setIsAuthorized] = useState<boolean | null>(null);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [applicants, setApplicants] = useState(INITIAL_APPLICANTS);
 
   useEffect(() => {
     const cedula = localStorage.getItem("userCedula");
@@ -71,7 +91,6 @@ export default function AdminDashboard() {
 
   const handleAddAdmin = (e: React.FormEvent) => {
     e.preventDefault();
-    // Simulación de guardado
     toast({
       title: "Administrador Agregado",
       description: "El nuevo usuario ahora tiene permisos de acceso al panel.",
@@ -79,14 +98,22 @@ export default function AdminDashboard() {
     setIsDialogOpen(false);
   };
 
-  // Mock data for applicants
-  const applicants = [
-    { id: 1, name: "Maria Garcia", cedula: "V-27.123.456", career: "Informática", date: "2024-05-10", status: "Completado" },
-    { id: 2, name: "Jose Rodriguez", cedula: "V-28.987.654", career: "Administración de Empresas", date: "2024-05-11", status: "Pendiente" },
-    { id: 3, name: "Ana Martinez", cedula: "V-26.456.789", career: "Contaduría", date: "2024-05-11", status: "Completado" },
-    { id: 4, name: "Luis Hernandez", cedula: "V-29.000.111", career: "Turismo", date: "2024-05-12", status: "Revisión" },
-    { id: 5, name: "Elena Gomez", cedula: "V-27.333.222", career: "Administración", date: "2024-05-12", status: "Completado" },
-  ];
+  const handleUpdateStatus = (id: number, newStatus: string) => {
+    setApplicants(prev => prev.map(a => a.id === id ? { ...a, status: newStatus } : a));
+    toast({
+      title: "Estado Actualizado",
+      description: `El aspirante ha sido marcado como ${newStatus}.`,
+    });
+  };
+
+  const handleDeleteApplicant = (id: number) => {
+    setApplicants(prev => prev.filter(a => a.id !== id));
+    toast({
+      variant: "destructive",
+      title: "Registro Eliminado",
+      description: "El aspirante ha sido removido de la lista.",
+    });
+  };
 
   if (isAuthorized === false) {
     return (
@@ -264,7 +291,33 @@ export default function AdminDashboard() {
                       </Badge>
                     </TableCell>
                     <TableCell className="text-right">
-                      <Button variant="ghost" size="icon"><MoreVertical className="h-4 w-4" /></Button>
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                          <Button variant="ghost" size="icon">
+                            <MoreVertical className="h-4 w-4" />
+                          </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end">
+                          <DropdownMenuItem onClick={() => toast({ title: "Ver Detalles", description: `Abriendo expediente de ${item.name}` })}>
+                            <Eye className="mr-2 h-4 w-4" />
+                            Ver expediente
+                          </DropdownMenuItem>
+                          <DropdownMenuSeparator />
+                          <DropdownMenuItem onClick={() => handleUpdateStatus(item.id, "Pendiente")}>
+                            <Clock className="mr-2 h-4 w-4 text-amber-500" />
+                            Marcar como Pendiente
+                          </DropdownMenuItem>
+                          <DropdownMenuItem onClick={() => handleUpdateStatus(item.id, "Completado")}>
+                            <CheckCircle2 className="mr-2 h-4 w-4 text-green-500" />
+                            Marcar como Completado
+                          </DropdownMenuItem>
+                          <DropdownMenuSeparator />
+                          <DropdownMenuItem className="text-destructive" onClick={() => handleDeleteApplicant(item.id)}>
+                            <Trash2 className="mr-2 h-4 w-4" />
+                            Eliminar registro
+                          </DropdownMenuItem>
+                        </DropdownMenuContent>
+                      </DropdownMenu>
                     </TableCell>
                   </TableRow>
                 ))}
