@@ -5,7 +5,7 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, User, Phone, IdCard, Lock, Mail, Info } from "lucide-react";
+import { ArrowLeft, User, Phone, IdCard, Lock, Mail, Info, Eye, EyeOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -18,6 +18,8 @@ export default function RegisterPage() {
   const router = useRouter();
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     lastname: "",
@@ -193,13 +195,20 @@ export default function RegisterPage() {
               <div className="relative">
                 <Input 
                   id="password" 
-                  type="password" 
+                  type={showPassword ? "text" : "password"} 
                   required 
-                  className="pl-10 h-12"
+                  className="pl-10 pr-10 h-12"
                   value={formData.password}
                   onChange={handleInputChange}
                 />
                 <Lock className="absolute left-3 top-3.5 h-5 w-5 text-muted-foreground" />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-3 top-3.5 text-muted-foreground hover:text-primary transition-colors"
+                >
+                  {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+                </button>
               </div>
             </div>
             <div className="space-y-2 sm:col-span-2">
@@ -207,13 +216,20 @@ export default function RegisterPage() {
               <div className="relative">
                 <Input 
                   id="confirmPassword" 
-                  type="password" 
+                  type={showConfirmPassword ? "text" : "password"} 
                   required 
-                  className="pl-10 h-12"
+                  className="pl-10 pr-10 h-12"
                   value={formData.confirmPassword}
                   onChange={handleInputChange}
                 />
                 <Lock className="absolute left-3 top-3.5 h-5 w-5 text-muted-foreground" />
+                <button
+                  type="button"
+                  onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                  className="absolute right-3 top-3.5 text-muted-foreground hover:text-primary transition-colors"
+                >
+                  {showConfirmPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+                </button>
               </div>
             </div>
             <Button type="submit" className="w-full bg-primary sm:col-span-2 mt-4 font-bold h-14 text-xl rounded-xl shadow-lg hover:shadow-primary/20 transition-all" disabled={loading}>

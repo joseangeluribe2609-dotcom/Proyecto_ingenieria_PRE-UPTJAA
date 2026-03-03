@@ -5,7 +5,7 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Mail, Lock, IdCard } from "lucide-react";
+import { ArrowLeft, Lock, IdCard, Eye, EyeOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -15,6 +15,7 @@ import { PlaceHolderImages } from "@/lib/placeholder-images";
 export default function LoginPage() {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const logoImage = PlaceHolderImages.find(img => img.id === "university-logo");
 
   const handleLogin = (e: React.FormEvent) => {
@@ -59,7 +60,7 @@ export default function LoginPage() {
                   id="cedula" 
                   placeholder="Ej: 27123456" 
                   required 
-                  className="pl-10"
+                  className="pl-10 h-12"
                   inputMode="numeric"
                   pattern="[0-9]*"
                   onKeyPress={(e) => {
@@ -69,14 +70,26 @@ export default function LoginPage() {
                   }}
                   title="Por favor, ingrese solo números para la cédula"
                 />
-                <IdCard className="absolute left-3 top-2.5 h-5 w-5 text-muted-foreground" />
+                <IdCard className="absolute left-3 top-3.5 h-5 w-5 text-muted-foreground" />
               </div>
             </div>
             <div className="space-y-2">
               <Label htmlFor="password">Contraseña</Label>
               <div className="relative">
-                <Input id="password" type="password" required className="pl-10" />
-                <Lock className="absolute left-3 top-2.5 h-5 w-5 text-muted-foreground" />
+                <Input 
+                  id="password" 
+                  type={showPassword ? "text" : "password"} 
+                  required 
+                  className="pl-10 pr-10 h-12" 
+                />
+                <Lock className="absolute left-3 top-3.5 h-5 w-5 text-muted-foreground" />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-3 top-3.5 text-muted-foreground hover:text-primary transition-colors"
+                >
+                  {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+                </button>
               </div>
               <div className="text-right">
                 <Link href="#" className="text-xs text-accent hover:underline font-medium">
