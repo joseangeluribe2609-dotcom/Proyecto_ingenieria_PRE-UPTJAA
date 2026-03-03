@@ -69,7 +69,7 @@ export default function RegisterPage() {
             <div className="space-y-2">
               <Label htmlFor="phone">Número de Teléfono</Label>
               <div className="relative">
-                <Input id="phone" placeholder="0412-0000000" required className="pl-10" />
+                <Input id="phone" placeholder="04120000000" required className="pl-10" inputMode="tel" />
                 <Phone className="absolute left-3 top-2.5 h-5 w-5 text-muted-foreground" />
               </div>
             </div>
@@ -78,11 +78,17 @@ export default function RegisterPage() {
               <div className="relative">
                 <Input 
                   id="cedula" 
-                  placeholder="V-12.345.678" 
+                  placeholder="Ej: 27123456" 
                   required 
                   className="pl-10" 
-                  pattern="^[VEve]-[0-9]{1,2}\.?[0-9]{3}\.?[0-9]{3}$"
-                  title="Por favor use el formato V-12.345.678 o V-12345678"
+                  inputMode="numeric"
+                  pattern="[0-9]*"
+                  onKeyPress={(e) => {
+                    if (!/[0-9]/.test(e.key)) {
+                      e.preventDefault();
+                    }
+                  }}
+                  title="Por favor, ingrese solo números para la cédula"
                 />
                 <IdCard className="absolute left-3 top-2.5 h-5 w-5 text-muted-foreground" />
               </div>
