@@ -174,7 +174,6 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
                             <SelectContent>
                               <SelectItem value="masculino">Masculino</SelectItem>
                               <SelectItem value="femenino">Femenino</SelectItem>
-                              <SelectItem value="otro">Otro</SelectItem>
                             </SelectContent>
                           </Select>
                         </div>
