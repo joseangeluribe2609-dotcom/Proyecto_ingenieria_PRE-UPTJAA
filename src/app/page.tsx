@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 import Image from "next/image";
 import { GraduationCap, ArrowRight, ClipboardCheck, BookOpen } from "lucide-react";
@@ -58,7 +57,7 @@ export default function Home() {
           </div>
 
           <div className="relative flex justify-center items-center">
-            {/* Contenedor de imagen estilizado como en la captura */}
+            {/* Contenedor de imagen estilizado */}
             <div className="relative w-full max-w-[500px] aspect-[4/3] rounded-[2.5rem] overflow-hidden shadow-2xl bg-white p-3 border border-gray-100">
               <div className="relative w-full h-full rounded-[2rem] overflow-hidden">
                 <Image 
@@ -66,7 +65,7 @@ export default function Home() {
                   alt="Fachada UPTJAA"
                   fill
                   className="object-cover"
-                  data-ai-hint="university facade"
+                  data-ai-hint="university facade entrance"
                   priority
                 />
               </div>
