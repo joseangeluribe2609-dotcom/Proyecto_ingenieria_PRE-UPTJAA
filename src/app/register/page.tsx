@@ -12,19 +12,47 @@ import { Label } from "@/components/ui/label";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { useToast } from "@/hooks/use-toast";
 
 export default function RegisterPage() {
   const router = useRouter();
+  const { toast } = useToast();
   const [loading, setLoading] = useState(false);
+  const [formData, setFormData] = useState({
+    name: "",
+    lastname: "",
+    phone: "",
+    cedula: "",
+    email: "",
+    password: "",
+    confirmPassword: ""
+  });
+
   const logoImage = PlaceHolderImages.find(img => img.id === "university-logo");
 
   const handleRegister = (e: React.FormEvent) => {
     e.preventDefault();
+    
+    if (formData.password !== formData.confirmPassword) {
+      toast({
+        variant: "destructive",
+        title: "Error de validación",
+        description: "Las contraseñas no coinciden.",
+      });
+      return;
+    }
+
     setLoading(true);
     // Simulate registration
     setTimeout(() => {
+      setLoading(false);
       router.push("/dashboard");
     }, 1500);
+  };
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { id, value } = e.target;
+    setFormData(prev => ({ ...prev, [id]: value }));
   };
 
   return (
@@ -46,7 +74,7 @@ export default function RegisterPage() {
               />
             </div>
           </div>
-          <CardTitle className="text-5xl font-black text-primary tracking-tighter">PRE-UPJAA</CardTitle>
+          <CardTitle className="text-5xl font-black text-primary tracking-tighter uppercase">PRE-UPJAA</CardTitle>
           <CardDescription className="text-lg">
             Únete a nuestra comunidad universitaria y comienza tu preinscripción
           </CardDescription>
@@ -66,7 +94,14 @@ export default function RegisterPage() {
                 </Tooltip>
               </div>
               <div className="relative">
-                <Input id="name" placeholder="Tu nombre" required className="pl-10 h-12" />
+                <Input 
+                  id="name" 
+                  placeholder="Tu nombre" 
+                  required 
+                  className="pl-10 h-12"
+                  value={formData.name}
+                  onChange={handleInputChange}
+                />
                 <User className="absolute left-3 top-3.5 h-5 w-5 text-muted-foreground" />
               </div>
             </div>
@@ -83,7 +118,14 @@ export default function RegisterPage() {
                 </Tooltip>
               </div>
               <div className="relative">
-                <Input id="lastname" placeholder="Tu apellido" required className="pl-10 h-12" />
+                <Input 
+                  id="lastname" 
+                  placeholder="Tu apellido" 
+                  required 
+                  className="pl-10 h-12"
+                  value={formData.lastname}
+                  onChange={handleInputChange}
+                />
                 <User className="absolute left-3 top-3.5 h-5 w-5 text-muted-foreground" />
               </div>
             </div>
@@ -103,6 +145,8 @@ export default function RegisterPage() {
                     }
                   }}
                   title="Por favor, ingrese solo números para el teléfono"
+                  value={formData.phone}
+                  onChange={handleInputChange}
                 />
                 <Phone className="absolute left-3 top-3.5 h-5 w-5 text-muted-foreground" />
               </div>
@@ -123,6 +167,8 @@ export default function RegisterPage() {
                     }
                   }}
                   title="Por favor, ingrese solo números para la cédula"
+                  value={formData.cedula}
+                  onChange={handleInputChange}
                 />
                 <IdCard className="absolute left-3 top-3.5 h-5 w-5 text-muted-foreground" />
               </div>
@@ -130,14 +176,43 @@ export default function RegisterPage() {
             <div className="space-y-2 sm:col-span-2">
               <Label htmlFor="email">Ingrese su correo electrónico</Label>
               <div className="relative">
-                <Input id="email" type="email" placeholder="ejemplo@correo.com" required className="pl-10 h-12" />
+                <Input 
+                  id="email" 
+                  type="email" 
+                  placeholder="ejemplo@correo.com" 
+                  required 
+                  className="pl-10 h-12"
+                  value={formData.email}
+                  onChange={handleInputChange}
+                />
                 <Mail className="absolute left-3 top-3.5 h-5 w-5 text-muted-foreground" />
               </div>
             </div>
             <div className="space-y-2 sm:col-span-2">
               <Label htmlFor="password">Establecer Contraseña</Label>
               <div className="relative">
-                <Input id="password" type="password" required className="pl-10 h-12" />
+                <Input 
+                  id="password" 
+                  type="password" 
+                  required 
+                  className="pl-10 h-12"
+                  value={formData.password}
+                  onChange={handleInputChange}
+                />
+                <Lock className="absolute left-3 top-3.5 h-5 w-5 text-muted-foreground" />
+              </div>
+            </div>
+            <div className="space-y-2 sm:col-span-2">
+              <Label htmlFor="confirmPassword">Confirmar Contraseña</Label>
+              <div className="relative">
+                <Input 
+                  id="confirmPassword" 
+                  type="password" 
+                  required 
+                  className="pl-10 h-12"
+                  value={formData.confirmPassword}
+                  onChange={handleInputChange}
+                />
                 <Lock className="absolute left-3 top-3.5 h-5 w-5 text-muted-foreground" />
               </div>
             </div>
