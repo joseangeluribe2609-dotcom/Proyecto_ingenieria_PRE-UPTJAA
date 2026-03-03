@@ -1,10 +1,11 @@
 
 /**
  * Lista de cédulas autorizadas para acceder al panel de administración.
- * Solo estas 5 personas tendrán permisos de administrador.
+ * Solo estas personas tendrán permisos de administrador.
  */
 export const ADMIN_CEDULAS = [
-  "27123456", // Admin de Prueba (Usar para testeo)
+  "31964109", // Admin de Prueba solicitado
+  "27123456", // Admin de Prueba anterior
   "12345678", // Admin 2
   "20112233", // Admin 3
   "25445566", // Admin 4
