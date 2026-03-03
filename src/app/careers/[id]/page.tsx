@@ -227,7 +227,17 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
                       </div>
 
                       <div className="space-y-2">
-                        <Label htmlFor="address">Dirección de Habitación</Label>
+                        <div className="flex items-center gap-2">
+                          <Label htmlFor="address">Dirección de Habitación</Label>
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                              <Info className="h-4 w-4 text-accent cursor-help" />
+                            </TooltipTrigger>
+                            <TooltipContent>
+                              <p>poner el lugar de residencia actual</p>
+                            </TooltipContent>
+                          </Tooltip>
+                        </div>
                         <Textarea 
                           name="address"
                           id="address" 
