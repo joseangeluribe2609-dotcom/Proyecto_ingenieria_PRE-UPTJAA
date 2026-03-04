@@ -413,7 +413,19 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
                          <AccordionItem value="equivalencia" className="border-none bg-muted/20 px-4 rounded-xl">
                            <AccordionTrigger className="hover:no-underline py-3">
                              <div className="flex items-center gap-2 text-left">
-                               <span className="text-xs font-bold uppercase text-muted-foreground">Asignado por Equivalencia</span>
+                               <div className="flex items-center gap-1">
+                                 <span className="text-xs font-bold uppercase text-muted-foreground">Asignado por Equivalencia</span>
+                                 <Tooltip>
+                                   <TooltipTrigger asChild>
+                                     <Info className="h-3 w-3 text-accent cursor-help" />
+                                   </TooltipTrigger>
+                                   <TooltipContent className="max-w-[300px] p-4">
+                                     <p className="text-xs leading-relaxed">
+                                       <strong>Asignado por Equivalencia:</strong> Es el reconocimiento legal de materias aprobadas en otra universidad para que no tengas que cursarlas de nuevo. El resultado es una Resolución de Equivalencias que valida tu avance académico. tambien se puede insertar el titulo de tecnico superios universitario
+                                     </p>
+                                   </TooltipContent>
+                                 </Tooltip>
+                               </div>
                                {docs.equivalencia && <CheckCircle2 className="h-4 w-4 text-green-500" />}
                              </div>
                            </AccordionTrigger>
