@@ -138,6 +138,16 @@ export default function AdminDashboard() {
     toast({ title: "Fechas Actualizadas", description: "El calendario de inscripciones ha sido modificado en todo el sistema." });
   };
 
+  const handleViewExpediente = (reg: any) => {
+    setSelectedRegistration(reg);
+    setIsExpedienteOpen(true);
+  };
+
+  const handleZoom = (url: string, title: string) => {
+    setZoomedDoc({ url, title });
+    setIsZoomOpen(true);
+  };
+
   if (isAuthorized === false) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center p-4 text-center">
@@ -303,27 +313,29 @@ export default function AdminDashboard() {
                           <h3 className="text-3xl font-black text-primary tracking-tighter mb-2">Cronograma de Ingreso</h3>
                           <p className="text-muted-foreground font-medium">Define las fechas de preinscripción digital.</p>
                         </div>
-                        <div className="p-8 bg-blue-50 rounded-[2.5rem] border-2 border-dashed border-blue-200">
+                        <div className="p-8 bg-blue-50/50 rounded-[2.5rem] border-2 border-dashed border-blue-200">
                           <div className="flex flex-col items-center gap-6">
-                            <div className="bg-white p-4 rounded-3xl shadow-xl">
+                            <div className="bg-white p-6 rounded-[2rem] shadow-2xl border border-blue-100">
                               <CalendarUI
                                 mode="range"
                                 selected={{ from: enrollmentRange.from, to: enrollmentRange.to }}
                                 onSelect={(range) => setEnrollmentRange({ from: range?.from, to: range?.to })}
                                 locale={es}
-                                className="rounded-2xl"
+                                className="rounded-xl"
                               />
                             </div>
-                            <div className="text-center space-y-2">
-                              <p className="text-xs font-black text-primary uppercase tracking-widest">Periodo Seleccionado:</p>
-                              <p className="text-xl font-black text-[#284D99]">
-                                {enrollmentRange.from && enrollmentRange.to ? (
-                                  `Del ${format(enrollmentRange.from, 'dd')} al ${format(enrollmentRange.to, 'dd')} de ${format(enrollmentRange.to, 'MMMM', {locale: es})}, ${format(enrollmentRange.to, 'yyyy')}`
-                                ) : "Por favor, seleccione un rango"}
-                              </p>
+                            <div className="text-center space-y-3">
+                              <p className="text-[10px] font-black text-primary/40 uppercase tracking-[0.3em]">Periodo Académico:</p>
+                              <div className="bg-white px-8 py-4 rounded-2xl shadow-sm border border-blue-50">
+                                <p className="text-xl font-black text-[#284D99]">
+                                  {enrollmentRange.from && enrollmentRange.to ? (
+                                    `Del ${format(enrollmentRange.from, 'dd')} al ${format(enrollmentRange.to, 'dd')} de ${format(enrollmentRange.to, 'MMMM', {locale: es})}, ${format(enrollmentRange.to, 'yyyy')}`
+                                  ) : "Seleccione el rango en el calendario"}
+                                </p>
+                              </div>
                             </div>
-                            <Button onClick={handleUpdateDates} className="w-full h-14 rounded-2xl font-black text-lg bg-primary text-white shadow-xl">
-                              Establecer Fecha Global
+                            <Button onClick={handleUpdateDates} className="w-full h-14 rounded-2xl font-black text-lg bg-primary text-white shadow-xl hover:scale-[1.02] transition-transform">
+                              Actualizar Calendario Global
                             </Button>
                           </div>
                         </div>
