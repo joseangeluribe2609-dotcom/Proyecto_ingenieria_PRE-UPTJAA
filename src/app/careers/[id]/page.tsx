@@ -1,3 +1,4 @@
+
 "use client";
 
 import { use, useState } from "react";
@@ -20,7 +21,7 @@ import {
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
 import { 
   ArrowLeft, 
-  Calendar, 
+  Calendar as CalendarIcon, 
   FileCheck, 
   ShieldCheck, 
   AlertCircle,
@@ -35,6 +36,11 @@ import {
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { useToast } from "@/hooks/use-toast";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Calendar } from "@/components/ui/calendar";
+import { format } from "date-fns";
+import { es } from "date-fns/locale";
+import { cn } from "@/lib/utils";
 
 export default function CareerDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
@@ -42,6 +48,7 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
   const { toast } = useToast();
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [date, setDate] = useState<Date | undefined>(undefined);
 
   if (!career) return <div>Carrera no encontrada</div>;
 
@@ -49,28 +56,32 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const form = e.target as HTMLFormElement;
-    const formData = new FormData(form);
-    const birthdateValue = formData.get('birthdate') as string;
+    
+    if (!date) {
+      toast({
+        variant: "destructive",
+        title: "Dato Requerido",
+        description: "Por favor, selecciona tu fecha de nacimiento.",
+      });
+      return;
+    }
 
-    if (birthdateValue) {
-      const selectedYear = parseInt(birthdateValue, 10);
-      if (selectedYear < 1956) {
-        toast({
-          variant: "destructive",
-          title: "Año de Nacimiento Inválido",
-          description: "El año de nacimiento debe ser a partir de 1956.",
-        });
-        return;
-      }
-      if (selectedYear > 2025) {
-        toast({
-          variant: "destructive",
-          title: "Año de Nacimiento Inválido",
-          description: "El año de nacimiento no puede ser mayor a 2025.",
-        });
-        return;
-      }
+    const selectedYear = date.getFullYear();
+    if (selectedYear < 1956) {
+      toast({
+        variant: "destructive",
+        title: "Fecha Inválida",
+        description: "El año de nacimiento debe ser a partir de 1956.",
+      });
+      return;
+    }
+    if (selectedYear > 2025) {
+      toast({
+        variant: "destructive",
+        title: "Fecha Inválida",
+        description: "El año de nacimiento no puede ser mayor a 2025.",
+      });
+      return;
     }
 
     setLoading(true);
@@ -124,7 +135,7 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
 
             <section className="bg-secondary p-8 rounded-2xl border border-accent/20 space-y-4">
               <h2 className="text-2xl font-bold text-primary flex items-center gap-2">
-                <Calendar className="h-6 w-6 text-accent" />
+                <CalendarIcon className="h-6 w-6 text-accent" />
                 Inscripciones Presenciales
               </h2>
               <p className="text-primary/80">
@@ -209,19 +220,32 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
                       </div>
 
                       <div className="space-y-2">
-                        <Label htmlFor="birthdate">Año de Nacimiento</Label>
-                        <Input
-                          name="birthdate"
-                          id="birthdate"
-                          type="text"
-                          placeholder="YYYY"
-                          required
-                          onKeyPress={(e) => {
-                            if (!/[0-9]/.test(e.key)) {
-                              e.preventDefault();
-                            }
-                          }}
-                        />
+                        <Label>Fecha de Nacimiento</Label>
+                        <Popover>
+                          <PopoverTrigger asChild>
+                            <Button
+                              variant={"outline"}
+                              className={cn(
+                                "w-full justify-start text-left font-normal h-12",
+                                !date && "text-muted-foreground"
+                              )}
+                            >
+                              <CalendarIcon className="mr-2 h-4 w-4" />
+                              {date ? format(date, "PPP", { locale: es }) : <span>Seleccione una fecha</span>}
+                            </Button>
+                          </PopoverTrigger>
+                          <PopoverContent className="w-auto p-0" align="start">
+                            <Calendar
+                              mode="single"
+                              selected={date}
+                              onSelect={setDate}
+                              initialFocus
+                              disabled={(date) =>
+                                date > new Date() || date < new Date("1900-01-01")
+                              }
+                            />
+                          </PopoverContent>
+                        </Popover>
                       </div>
 
                       <div className="space-y-2">
