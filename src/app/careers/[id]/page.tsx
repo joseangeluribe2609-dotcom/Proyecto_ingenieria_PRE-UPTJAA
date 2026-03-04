@@ -173,11 +173,31 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
                   <form id="enrollment-form" onSubmit={handleSubmit} className="space-y-4">
                     <div className="grid grid-cols-2 gap-4">
                       <div className="space-y-2">
-                        <Label htmlFor="firstname">Nombre</Label>
+                        <div className="flex items-center gap-2">
+                          <Label htmlFor="firstname">Nombre</Label>
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                              <Info className="h-4 w-4 text-accent cursor-help" />
+                            </TooltipTrigger>
+                            <TooltipContent>
+                              <p>poner el nombre real del estudiante, sin apodos ni sobrenombre</p>
+                            </TooltipContent>
+                          </Tooltip>
+                        </div>
                         <Input name="firstname" id="firstname" required />
                       </div>
                       <div className="space-y-2">
-                        <Label htmlFor="lastname">Apellido</Label>
+                        <div className="flex items-center gap-2">
+                          <Label htmlFor="lastname">Apellido</Label>
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                              <Info className="h-4 w-4 text-accent cursor-help" />
+                            </TooltipTrigger>
+                            <TooltipContent>
+                              <p>poner el nombre real del estudiante, sin apodos ni sobrenombre</p>
+                            </TooltipContent>
+                          </Tooltip>
+                        </div>
                         <Input name="lastname" id="lastname" required />
                       </div>
                     </div>
