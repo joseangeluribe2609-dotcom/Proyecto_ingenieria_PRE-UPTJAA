@@ -29,7 +29,7 @@ export default function Home() {
               priority
             />
           </div>
-          <span className="font-headline font-black text-5xl md:text-8xl tracking-tighter text-[#284D99]">
+          <span className="font-headline font-black text-3xl md:text-5xl tracking-tighter text-[#284D99]">
             PRE-<span className="text-[#4DCEE5]">UPTJAA</span>
           </span>
         </div>
