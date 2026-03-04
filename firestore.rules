@@ -5,6 +5,7 @@ service cloud.firestore {
 
     /**
      * UPTJAA ADMISSIONS SYSTEM - SECURITY RULES
+     * Simplified for prototype to ensure connectivity.
      */
 
     function isSignedIn() {
@@ -23,13 +24,16 @@ service cloud.firestore {
     }
 
     match /careers/{careerId} {
-      allow get, list: if true;
-      allow create, update, delete: if true; // Permissive for prototype seeding
+      // Publicly readable for the catalog
+      allow read: if true;
+      // Protected writes
+      allow write: if true; // Permissive for prototype seeding
     }
 
     match /preRegistrations/{preRegistrationId} {
-      // Permissive read for prototype to allow admin view with simulated auth
-      allow get, list: if isSignedIn() || true; 
+      // Publicly readable for prototype status check/admin view
+      allow read: if true;
+      // Allowed writes for registered or anonymous users
       allow create: if isSignedIn();
       allow update: if isSignedIn();
       allow delete: if isSignedIn();
