@@ -29,7 +29,7 @@ export default function Home() {
               priority
             />
           </div>
-          <span className="font-headline font-black text-3xl md:text-5xl tracking-tighter text-[#284D99]">
+          <span className="font-headline font-black text-4xl md:text-6xl tracking-tighter text-[#284D99]">
             PRE-<span className="text-[#4DCEE5]">UPTJAA</span>
           </span>
         </div>
@@ -49,7 +49,7 @@ export default function Home() {
       <main className="flex-1">
         <section className="container mx-auto px-6 py-16 md:py-24 grid md:grid-cols-2 gap-16 items-center">
           <div className="flex flex-col space-y-10 text-center md:text-left">
-            <h1 className="text-5xl md:text-7xl font-headline font-extrabold text-[#284D99] leading-[1] tracking-tight">
+            <h1 className="text-6xl md:text-8xl font-headline font-extrabold text-[#284D99] leading-[1] tracking-tight">
               Forjando<br />el futuro
             </h1>
 
