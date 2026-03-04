@@ -50,7 +50,7 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
   const [date, setDate] = useState<Date | undefined>(undefined);
   const [isCalendarOpen, setIsCalendarOpen] = useState(false);
 
-  // Cálculo del año máximo permitido (ajustado a 16 años)
+  // Cálculo del año máximo permitido (16 años atrás del actual)
   const currentYear = new Date().getFullYear();
   const maxAllowedYear = currentYear - 16;
 
