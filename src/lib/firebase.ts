@@ -1,22 +1,17 @@
+/**
+ * Este archivo ha sido desactivado para evitar conflictos de inicialización.
+ * Por favor, utiliza los hooks oficiales desde '@/firebase' o el contexto de FirebaseProvider.
+ * Para compatibilidad, exportamos las instancias centralizadas.
+ */
+'use client';
 
-import { initializeApp, getApps, getApp } from "firebase/app";
-import { getFirestore } from "firebase/firestore";
-import { getStorage } from "firebase/storage";
+import { initializeFirebase } from '@/firebase';
 
-// Este objeto de configuración lee las variables de entorno de tu archivo .env
-// Asegúrate de que tu archivo .env tenga las credenciales correctas de Firebase.
-const firebaseConfig = {
-  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
-  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
-  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
-  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
-  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
-};
+const services = initializeFirebase();
 
-// Inicializamos Firebase para evitar errores de recarga en el entorno de desarrollo.
-const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
-const db = getFirestore(app);
-const storage = getStorage(app); // Configuración de Firebase Storage para la subida de archivos.
+export const app = services.firebaseApp;
+export const db = services.firestore;
+export const auth = services.auth;
+export const storage = services.storage;
 
-export { app, db, storage };
+export default services;
