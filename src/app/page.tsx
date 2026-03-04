@@ -22,7 +22,7 @@ export default function Home() {
           <div className="relative w-28 h-28 md:w-36 md:h-36">
             <Image 
               src={logoImage?.imageUrl || fallbackLogo} 
-              alt="Logo PRE-UPJAA" 
+              alt="Logo PRE-UPTJAA" 
               fill 
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
               className="object-contain"
@@ -30,7 +30,7 @@ export default function Home() {
             />
           </div>
           <span className="font-headline font-black text-5xl md:text-8xl tracking-tighter text-[#284D99]">
-            PRE-<span className="text-[#4DCEE5]">UPJAA</span>
+            PRE-<span className="text-[#4DCEE5]">UPTJAA</span>
           </span>
         </div>
         <div className="flex items-center gap-10">
@@ -172,7 +172,7 @@ export default function Home() {
       {/* Footer */}
       <footer className="py-20">
         <div className="container mx-auto px-6 text-center border-t border-gray-100 pt-12">
-          <p className="text-lg font-medium text-[#284D99]/30">&copy; 2024 Universidad Politécnica José Antonio Anzoátegui. Todos los derechos reservados.</p>
+          <p className="text-lg font-medium text-[#284D99]/30">&copy; 2024 Universidad Politécnica Territorial José Antonio Anzoátegui. Todos los derechos reservados.</p>
         </div>
       </footer>
     </div>

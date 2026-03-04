@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -77,7 +76,7 @@ export default function RegisterPage() {
               />
             </div>
           </div>
-          <CardTitle className="text-5xl font-black text-primary tracking-tighter uppercase">PRE-UPJAA</CardTitle>
+          <CardTitle className="text-5xl font-black text-primary tracking-tighter uppercase">PRE-UPTJAA</CardTitle>
           <CardDescription className="text-lg">
             Únete a nuestra comunidad universitaria y comienza tu preinscripción
           </CardDescription>

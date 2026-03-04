@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -57,7 +56,7 @@ export default function LoginPage() {
               />
             </div>
           </div>
-          <CardTitle className="text-3xl font-black text-primary tracking-tight">PRE-UPJAA</CardTitle>
+          <CardTitle className="text-3xl font-black text-primary tracking-tight">PRE-UPTJAA</CardTitle>
           <CardDescription className="text-base">
             Ingresa tu cédula y contraseña para acceder a tu perfil
           </CardDescription>
