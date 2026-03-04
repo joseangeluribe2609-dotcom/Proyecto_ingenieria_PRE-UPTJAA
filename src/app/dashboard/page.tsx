@@ -8,12 +8,38 @@ import { careers } from "@/lib/data";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Search, CalendarDays, ArrowRight, Phone } from "lucide-react";
+import { Search, CalendarDays, ArrowRight, Phone, X } from "lucide-react";
 import { Input } from "@/components/ui/input";
-import { useState } from "react";
+import { useState, useEffect, Suspense } from "react";
+import { useSearchParams, useRouter } from "next/navigation";
 
-export default function DashboardPage() {
-  const [searchTerm, setSearchTerm] = useState("");
+function DashboardContent() {
+  const searchParams = useSearchParams();
+  const router = useRouter();
+  const query = searchParams.get("q") || "";
+  const [searchTerm, setSearchTerm] = useState(query);
+
+  // Sincronizar el estado local con la URL cuando esta cambie (ej. al pulsar Catálogo en la Navbar)
+  useEffect(() => {
+    setSearchTerm(query);
+  }, [query]);
+
+  const handleSearchChange = (term: string) => {
+    setSearchTerm(term);
+    const params = new URLSearchParams(searchParams.toString());
+    if (term) {
+      params.set("q", term);
+    } else {
+      params.delete("q");
+    }
+    // Usamos replace para no llenar el historial de navegación con cada tecla pulsada
+    router.replace(`/dashboard?${params.toString()}`);
+  };
+
+  const clearSearch = () => {
+    setSearchTerm("");
+    router.push("/dashboard");
+  };
 
   const filteredCareers = careers.filter(career => 
     career.name.toLowerCase().includes(searchTerm.toLowerCase())
@@ -31,25 +57,36 @@ export default function DashboardPage() {
             Haz clic en "Ver detalles" para conocer más e iniciar tu preinscripción.
           </p>
           
-          <div className="relative max-w-md">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+          <div className="relative max-w-md group">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground group-focus-within:text-accent transition-colors" />
             <Input 
               placeholder="Buscar carrera..." 
-              className="pl-10" 
+              className="pl-10 pr-10 h-12 rounded-xl border-2 focus-visible:ring-accent" 
               value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
+              onChange={(e) => handleSearchChange(e.target.value)}
             />
+            {searchTerm && (
+              <button 
+                onClick={clearSearch}
+                className="absolute right-3 top-1/2 -translate-y-1/2 p-1 hover:bg-secondary rounded-full text-muted-foreground hover:text-primary transition-all"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            )}
           </div>
+          {searchTerm && (
+            <p className="mt-4 text-sm text-muted-foreground animate-in fade-in slide-in-from-left-2">
+              Mostrando resultados para: <span className="font-bold text-primary">"{searchTerm}"</span>
+            </p>
+          )}
         </header>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {filteredCareers.map((career) => {
-            const careerImg = PlaceHolderImages.find(img => img.id === "career-detail"); // Use a general placeholder if specific not found
-            // Use specific ID logic if possible, otherwise fallback
             const specificImg = PlaceHolderImages.find(img => img.id === career.imageKey);
             
             return (
-              <Card key={career.id} className="group overflow-hidden border-none shadow-md hover:shadow-xl transition-all flex flex-col">
+              <Card key={career.id} className="group overflow-hidden border-none shadow-md hover:shadow-xl transition-all flex flex-col hover:-translate-y-1 duration-300">
                 <div className="relative h-48 overflow-hidden">
                   <Image
                     src={specificImg?.imageUrl || "https://picsum.photos/seed/career/400/300"}
@@ -60,13 +97,13 @@ export default function DashboardPage() {
                     data-ai-hint={career.name}
                   />
                   <div className="absolute top-4 right-4">
-                    <span className="bg-primary/90 text-white text-xs font-bold px-3 py-1 rounded-full backdrop-blur-sm">
+                    <span className="bg-primary/90 text-white text-xs font-bold px-3 py-1 rounded-full backdrop-blur-sm shadow-lg">
                       PNF Disponible
                     </span>
                   </div>
                 </div>
                 <CardHeader>
-                  <CardTitle className="text-xl text-primary">{career.name}</CardTitle>
+                  <CardTitle className="text-xl text-primary group-hover:text-accent transition-colors">{career.name}</CardTitle>
                   <CardDescription className="line-clamp-2">
                     {career.description}
                   </CardDescription>
@@ -74,14 +111,14 @@ export default function DashboardPage() {
                 <CardContent className="flex-1">
                   <div className="flex items-center gap-2 text-sm text-muted-foreground mb-4">
                     <CalendarDays className="h-4 w-4 text-accent" />
-                    <span>Inscripciones: {career.enrollmentDates}</span>
+                    <span className="font-medium">Inscripciones: {career.enrollmentDates}</span>
                   </div>
                 </CardContent>
                 <CardFooter className="pt-0">
                   <Link href={`/careers/${career.id}`} className="w-full">
-                    <Button className="w-full bg-primary flex items-center gap-2">
+                    <Button className="w-full bg-primary hover:bg-primary/90 flex items-center justify-between group/btn px-6 py-6 rounded-xl text-lg font-bold">
                       Ver detalles
-                      <ArrowRight className="h-4 w-4" />
+                      <ArrowRight className="h-5 w-5 transition-transform group-hover/btn:translate-x-2" />
                     </Button>
                   </Link>
                 </CardFooter>
@@ -91,20 +128,47 @@ export default function DashboardPage() {
         </div>
 
         {filteredCareers.length === 0 && (
-          <div className="text-center py-20">
-            <p className="text-lg text-muted-foreground">No se encontraron carreras con ese nombre.</p>
+          <div className="text-center py-20 animate-in zoom-in-95 duration-500">
+            <div className="bg-secondary/30 inline-block p-6 rounded-full mb-4">
+              <Search className="h-12 w-12 text-muted-foreground opacity-20" />
+            </div>
+            <p className="text-xl font-bold text-primary mb-2">No se encontraron carreras</p>
+            <p className="text-muted-foreground mb-8">Intenta con otros términos o limpia la búsqueda.</p>
+            <Button onClick={clearSearch} variant="outline" className="border-accent text-accent hover:bg-accent hover:text-white rounded-xl px-8 h-12 font-bold">
+              Ver todas las carreras
+            </Button>
           </div>
         )}
       </main>
 
-      <footer className="border-t py-8 bg-card mt-12">
+      <footer className="border-t py-12 bg-card mt-12">
         <div className="container mx-auto px-4 text-center">
-          <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
-            <Phone className="h-4 w-4 text-accent" />
-            <span>¿Necesitas ayuda con el proceso? Contacta a Control de Estudios: <strong>0412-312-9614</strong></span>
+          <div className="inline-flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-10 p-6 rounded-3xl bg-secondary/20 border border-accent/10">
+            <div className="flex items-center gap-3">
+              <Phone className="h-6 w-6 text-accent" />
+              <span className="text-lg text-primary font-medium">Control de Estudios: <strong className="font-black">0412-312-9614</strong></span>
+            </div>
           </div>
+          <p className="mt-8 text-sm text-muted-foreground/60">
+            &copy; {new Date().getFullYear()} Universidad Politécnica Territorial José Antonio Anzoátegui.
+          </p>
         </div>
       </footer>
     </div>
+  );
+}
+
+export default function DashboardPage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen flex items-center justify-center bg-background">
+        <div className="flex flex-col items-center gap-4">
+          <div className="h-12 w-12 border-4 border-accent border-t-transparent rounded-full animate-spin" />
+          <p className="text-primary font-bold animate-pulse">Cargando catálogo...</p>
+        </div>
+      </div>
+    }>
+      <DashboardContent />
+    </Suspense>
   );
 }
