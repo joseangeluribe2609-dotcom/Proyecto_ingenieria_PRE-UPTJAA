@@ -1,4 +1,3 @@
-
 "use client";
 
 import { use, useState } from "react";
@@ -182,8 +181,12 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
                               className="pl-9"
                               inputMode="numeric"
                               pattern="[0-9]*"
+                              maxLength={14}
                               onKeyPress={(e) => {
                                 if (!/[0-9]/.test(e.key)) {
+                                  e.preventDefault();
+                                }
+                                if (e.currentTarget.value.length >= 14) {
                                   e.preventDefault();
                                 }
                               }}

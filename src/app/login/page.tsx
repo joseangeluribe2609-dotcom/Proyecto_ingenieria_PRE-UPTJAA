@@ -73,14 +73,18 @@ export default function LoginPage() {
                   className="pl-10 h-12"
                   inputMode="numeric"
                   pattern="[0-9]*"
+                  maxLength={14}
                   value={cedula}
                   onChange={(e) => setCedula(e.target.value)}
                   onKeyPress={(e) => {
                     if (!/[0-9]/.test(e.key)) {
                       e.preventDefault();
                     }
+                    if (e.currentTarget.value.length >= 14) {
+                      e.preventDefault();
+                    }
                   }}
-                  title="Por favor, ingrese solo números para la cédula"
+                  title="Por favor, ingrese solo números para la cédula (máximo 14)"
                 />
                 <IdCard className="absolute left-3 top-3.5 h-5 w-5 text-muted-foreground" />
               </div>

@@ -163,12 +163,16 @@ export default function RegisterPage() {
                   className="pl-10 h-12" 
                   inputMode="numeric"
                   pattern="[0-9]*"
+                  maxLength={14}
                   onKeyPress={(e) => {
                     if (!/[0-9]/.test(e.key)) {
                       e.preventDefault();
                     }
+                    if (e.currentTarget.value.length >= 14) {
+                      e.preventDefault();
+                    }
                   }}
-                  title="Por favor, ingrese solo números para la cédula"
+                  title="Por favor, ingrese solo números para la cédula (máximo 14)"
                   value={formData.cedula}
                   onChange={handleInputChange}
                 />
