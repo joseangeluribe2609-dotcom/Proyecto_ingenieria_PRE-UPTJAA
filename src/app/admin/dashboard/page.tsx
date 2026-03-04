@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { Navbar } from "@/components/navbar";
 import {
-  Users, FileText, Calendar, TrendingUp, MoreVertical, ArrowRight, ShieldAlert, UserPlus, Download, IdCard, Mail, Phone, MapPin, User, Eye, Clock, CheckCircle2, Trash2, FileSearch, BookOpen, Image as ImageIcon, ZoomIn, X, Loader2
+  Users, FileText, Calendar, TrendingUp, MoreVertical, ArrowRight, ShieldAlert, UserPlus, Download, IdCard, Mail, Phone, MapPin, User, Eye, Clock, CheckCircle2, Trash2, FileSearch, BookOpen, Image as ImageIcon, ZoomIn, X, Loader2, Database
 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -19,18 +19,70 @@ import { isUserAdmin } from "@/lib/auth-constants";
 import { useToast } from "@/hooks/use-toast";
 import { Separator } from "@/components/ui/separator";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { useFirestore, useCollection, useMemoFirebase, updateDocumentNonBlocking, deleteDocumentNonBlocking } from "@/firebase";
-import { collection, doc, query, orderBy } from "firebase/firestore";
+import { useFirestore, useCollection, useMemoFirebase, updateDocumentNonBlocking, deleteDocumentNonBlocking, setDocumentNonBlocking } from "@/firebase";
+import { collection, doc, query, orderBy, getDocs } from "firebase/firestore";
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
 
 const OFFICIAL_DOC_IMAGE = "https://i.postimg.cc/MHpM84JS/Opera-Instantanea-2025-05-29-155822-es-scribd-com.png";
+
+const CAREERS_TO_SEED = [
+  {
+    id: 'informatica',
+    name: 'Informática',
+    description: 'Formación en desarrollo de software, redes y sistemas de información.',
+    longDescription: 'El egresado en Informática de la UPTJAA posee una sólida formación técnica y ética para el diseño, implementación y gestión de soluciones tecnológicas avanzadas. Aprenderás programación, bases de datos, redes de computadoras y seguridad informática para enfrentar los retos del mundo digital actual.',
+    enrollmentDates: 'Del 15 al 30 de Septiembre, 2024',
+    imageKey: 'informatica'
+  },
+  {
+    id: 'contaduria',
+    name: 'Contaduría',
+    description: 'Gestión financiera, contable y auditoría para organizaciones.',
+    longDescription: 'Nuestra carrera de Contaduría Pública prepara profesionales capaces de manejar la información financiera de manera transparente y eficiente. Estudiarás contabilidad de costos, auditoría, impuestos y gestión administrativa bajo los estándares internacionales.',
+    enrollmentDates: 'Del 18 al 25 de Septiembre, 2024',
+    imageKey: 'contaduria'
+  },
+  {
+    id: 'turismo',
+    name: 'Turismo',
+    description: 'Desarrollo sustentable de la actividad turística y hotelera.',
+    longDescription: 'El Programa Nacional de Formación en Turismo busca potenciar el desarrollo económico y cultural del país. Te formarás en gestión hotelera, planificación de rutas turísticas, gastronomía y atención al cliente con un enfoque en la preservación del patrimonio.',
+    enrollmentDates: 'Del 20 al 28 de Septiembre, 2024',
+    imageKey: 'turismo'
+  },
+  {
+    id: 'administracion',
+    name: 'Administración',
+    description: 'Liderazgo y gestión estratégica de recursos organizacionales.',
+    longDescription: 'La carrera de Administración forma líderes con visión global. Desarrollarás habilidades en planeación estratégica, marketing, recursos humanos y finanzas corporativas, preparándote para dirigir con éxito cualquier tipo de organización.',
+    enrollmentDates: 'Del 16 al 22 de Septiembre, 2024',
+    imageKey: 'administracion'
+  },
+  {
+    id: 'educacion-inicial',
+    name: 'Educación Inicial',
+    description: 'Formación de docentes para la educación y cuidado de la primera infancia.',
+    longDescription: 'El PNF en Educación Inicial forma profesionales comprometidos con el desarrollo integral de los niños y niñas de 0 a 6 años. Aprenderás estrategias pedagógicas innovadoras, psicología infantil y gestión de centros educativos iniciales para forjar las bases del futuro.',
+    enrollmentDates: 'Del 10 al 20 de Septiembre, 2024',
+    imageKey: 'educacion-inicial'
+  },
+  {
+    id: 'administracion-empresas',
+    name: 'Administración de Empresas',
+    description: 'Gestión estratégica y liderazgo aplicado a organizaciones de alto nivel.',
+    longDescription: 'Esta carrera prepara líderes capaces de dirigir organizaciones en entornos competitivos. Te especializarás en toma de decisiones estratégicas, gestión de operaciones modernas, finanzas corporativas y liderazgo empresarial con una visión global y eficiente.',
+    enrollmentDates: 'Del 12 al 22 de Septiembre, 2024',
+    imageKey: 'administracion-empresas'
+  }
+];
 
 export default function AdminDashboard() {
   const router = useRouter();
   const { toast } = useToast();
   const db = useFirestore();
   const [isAuthorized, setIsAuthorized] = useState<boolean | null>(null);
+  const [isSeeding, setIsSeeding] = useState(false);
   
   const applicantsQuery = useMemoFirebase(() => query(collection(db, "applicants"), orderBy("createdAt", "desc")), [db]);
   const { data: applicants, isLoading: loading } = useCollection(applicantsQuery);
@@ -49,6 +101,28 @@ export default function AdminDashboard() {
       setIsAuthorized(true);
     }
   }, [router]);
+
+  const handleSeedDatabase = async () => {
+    setIsSeeding(true);
+    try {
+      for (const career of CAREERS_TO_SEED) {
+        const careerRef = doc(db, "careers", career.id);
+        setDocumentNonBlocking(careerRef, { ...career, updatedAt: new Date().toISOString() }, { merge: true });
+      }
+      toast({
+        title: "Base de Datos Sincronizada",
+        description: "Las carreras originales han sido restauradas en Firestore.",
+      });
+    } catch (error) {
+      toast({
+        variant: "destructive",
+        title: "Error al sincronizar",
+        description: "No se pudieron cargar los datos iniciales.",
+      });
+    } finally {
+      setIsSeeding(false);
+    }
+  };
 
   const handleUpdateStatus = (id: string, newStatus: string) => {
     const applicantRef = doc(db, "applicants", id);
@@ -94,6 +168,14 @@ export default function AdminDashboard() {
             <h1 className="text-3xl font-bold text-primary">Panel de Admisiones</h1>
             <p className="text-muted-foreground">Control de nuevos ingresos - Periodo 2024-II</p>
           </div>
+          <Button 
+            onClick={handleSeedDatabase} 
+            disabled={isSeeding}
+            className="bg-accent hover:bg-accent/90 text-primary font-bold gap-2"
+          >
+            {isSeeding ? <Loader2 className="h-4 w-4 animate-spin" /> : <Database className="h-4 w-4" />}
+            Restaurar Carreras en BD
+          </Button>
         </header>
 
         <Card className="border-none shadow-sm overflow-hidden">
@@ -114,36 +196,44 @@ export default function AdminDashboard() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {(applicants || []).map((item) => (
-                <TableRow key={item.id}>
-                  <TableCell>
-                    <div>
-                      <div className="font-bold">{item.fullname}</div>
-                      <div className="text-xs text-muted-foreground">CI: {item["id-number"]}</div>
-                    </div>
-                  </TableCell>
-                  <TableCell>{item.careerName}</TableCell>
-                  <TableCell>{item.createdAt ? format(new Date(item.createdAt), 'dd/MM/yyyy') : 'N/A'}</TableCell>
-                  <TableCell>
-                    <Badge variant={item.status === "Completado" ? "default" : item.status === "Pendiente" ? "secondary" : "outline"}>
-                      {item.status}
-                    </Badge>
-                  </TableCell>
-                  <TableCell className="text-right">
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild><Button variant="ghost" size="icon"><MoreVertical className="h-4 w-4" /></Button></DropdownMenuTrigger>
-                      <DropdownMenuContent align="end">
-                        <DropdownMenuItem onClick={() => handleViewExpediente(item)}><Eye className="mr-2 h-4 w-4" />Ver expediente</DropdownMenuItem>
-                        <DropdownMenuSeparator />
-                        <DropdownMenuItem onClick={() => handleUpdateStatus(item.id, "Pendiente")}><Clock className="mr-2 h-4 w-4 text-amber-500" />Marcar Pendiente</DropdownMenuItem>
-                        <DropdownMenuItem onClick={() => handleUpdateStatus(item.id, "Completado")}><CheckCircle2 className="mr-2 h-4 w-4 text-green-500" />Marcar Completado</DropdownMenuItem>
-                        <DropdownMenuSeparator />
-                        <DropdownMenuItem className="text-destructive" onClick={() => handleDeleteApplicant(item.id)}><Trash2 className="mr-2 h-4 w-4" />Eliminar registro</DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
+              {(applicants || []).length === 0 ? (
+                <TableRow>
+                  <TableCell colSpan={5} className="text-center py-10 text-muted-foreground">
+                    No hay solicitudes registradas todavía.
                   </TableCell>
                 </TableRow>
-              ))}
+              ) : (
+                applicants?.map((item) => (
+                  <TableRow key={item.id}>
+                    <TableCell>
+                      <div>
+                        <div className="font-bold">{item.fullname}</div>
+                        <div className="text-xs text-muted-foreground">CI: {item["id-number"]}</div>
+                      </div>
+                    </TableCell>
+                    <TableCell>{item.careerName}</TableCell>
+                    <TableCell>{item.createdAt ? format(new Date(item.createdAt), 'dd/MM/yyyy') : 'N/A'}</TableCell>
+                    <TableCell>
+                      <Badge variant={item.status === "Completado" ? "default" : item.status === "Pendiente" ? "secondary" : "outline"}>
+                        {item.status}
+                      </Badge>
+                    </TableCell>
+                    <TableCell className="text-right">
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild><Button variant="ghost" size="icon"><MoreVertical className="h-4 w-4" /></Button></DropdownMenuTrigger>
+                        <DropdownMenuContent align="end">
+                          <DropdownMenuItem onClick={() => handleViewExpediente(item)}><Eye className="mr-2 h-4 w-4" />Ver expediente</DropdownMenuItem>
+                          <DropdownMenuSeparator />
+                          <DropdownMenuItem onClick={() => handleUpdateStatus(item.id, "Pendiente")}><Clock className="mr-2 h-4 w-4 text-amber-500" />Marcar Pendiente</DropdownMenuItem>
+                          <DropdownMenuItem onClick={() => handleUpdateStatus(item.id, "Completado")}><CheckCircle2 className="mr-2 h-4 w-4 text-green-500" />Marcar Completado</DropdownMenuItem>
+                          <DropdownMenuSeparator />
+                          <DropdownMenuItem className="text-destructive" onClick={() => handleDeleteApplicant(item.id)}><Trash2 className="mr-2 h-4 w-4" />Eliminar registro</DropdownMenuItem>
+                        </DropdownMenuContent>
+                      </DropdownMenu>
+                    </TableCell>
+                  </TableRow>
+                ))
+              )}
             </TableBody>
           </Table>
         </Card>
