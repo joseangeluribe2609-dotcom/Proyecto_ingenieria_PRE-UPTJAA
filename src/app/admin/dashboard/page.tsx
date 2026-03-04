@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { Navbar } from "@/components/navbar";
 import {
-  Users, FileText, Calendar, TrendingUp, MoreVertical, ArrowRight, ShieldAlert, UserPlus, Download, IdCard, Mail, Phone, MapPin, User, Eye, Clock, CheckCircle2, Trash2, FileSearch, BookOpen, Image as ImageIcon, ZoomIn, X, Loader2, Database, UserCheck, Paperclip, Settings2, CalendarDays, Key, Plus, PieChart
+  Users, FileText, Calendar, TrendingUp, MoreVertical, ArrowRight, ShieldAlert, UserPlus, IdCard, Eye, Clock, CheckCircle2, Trash2, FileSearch, BookOpen, ZoomIn, X, Loader2, Database, UserCheck, Paperclip, Settings2, CalendarDays, Key, PieChart as PieChartIcon
 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -15,11 +15,10 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { Progress } from "@/components/ui/progress";
 import { isUserAdmin } from "@/lib/auth-constants";
 import { useToast } from "@/hooks/use-toast";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { useFirestore, useCollection, useMemoFirebase, updateDocumentNonBlocking, deleteDocumentNonBlocking, addDocumentNonBlocking, setDocumentNonBlocking, useDoc } from "@/firebase";
+import { useFirestore, useCollection, useMemoFirebase, updateDocumentNonBlocking, deleteDocumentNonBlocking, setDocumentNonBlocking, useDoc } from "@/firebase";
 import { collection, doc, query, orderBy } from "firebase/firestore";
 import { format, isToday } from 'date-fns';
 import { es } from 'date-fns/locale';
@@ -32,6 +31,38 @@ import {
   SelectTrigger, 
   SelectValue 
 } from "@/components/ui/select";
+import { 
+  Pie, 
+  PieChart, 
+  Cell, 
+  LabelList 
+} from "recharts";
+import { 
+  ChartConfig, 
+  ChartContainer, 
+  ChartTooltip, 
+  ChartTooltipContent, 
+  ChartLegend, 
+  ChartLegendContent 
+} from "@/components/ui/chart";
+
+const chartConfig = {
+  count: {
+    label: "Aspirantes",
+  },
+  opsu: {
+    label: "OPSU",
+    color: "hsl(var(--primary))",
+  },
+  convenio: {
+    label: "Convenio",
+    color: "hsl(var(--accent))",
+  },
+  equivalencia: {
+    label: "Equivalencia",
+    color: "hsl(var(--muted-foreground))",
+  },
+} satisfies ChartConfig;
 
 export default function AdminDashboard() {
   const router = useRouter();
@@ -39,7 +70,6 @@ export default function AdminDashboard() {
   const db = useFirestore();
   const [isAuthorized, setIsAuthorized] = useState<boolean | null>(null);
   
-  // Queries
   const registrationsQuery = useMemoFirebase(() => query(collection(db, "preRegistrations"), orderBy("submissionDateTime", "desc")), [db]);
   const { data: registrations, isLoading: loading } = useCollection(registrationsQuery);
   
@@ -49,13 +79,11 @@ export default function AdminDashboard() {
   const settingsRef = useMemoFirebase(() => doc(db, "appSettings", "enrollment"), [db]);
   const { data: globalSettings } = useDoc(settingsRef);
 
-  // States
   const [isExpedienteOpen, setIsExpedienteOpen] = useState(false);
   const [isZoomOpen, setIsZoomOpen] = useState(false);
   const [zoomedDoc, setZoomedDoc] = useState<{url: string, title: string} | null>(null);
   const [selectedRegistration, setSelectedRegistration] = useState<any>(null);
 
-  // Admin+ States
   const [isAdminPlusOpen, setIsAdminPlusOpen] = useState(false);
   const [adminPlusTab, setAdminPlusTab] = useState<"new" | "list" | "dates">("new");
   const [newAdmin, setNewAdmin] = useState({ name: "", cedula: "", email: "", password: "", nationality: "V" });
@@ -112,7 +140,12 @@ export default function AdminDashboard() {
         name,
         count: `${data.total} solicitudes`,
         val: stats.total > 0 ? (data.total / stats.total) * 100 : 0,
-        breakdown: data
+        breakdown: data,
+        chartData: [
+          { modality: "opsu", count: data.opsu, fill: "hsl(var(--primary))" },
+          { modality: "convenio", count: data.convenio, fill: "hsl(var(--accent))" },
+          { modality: "equivalencia", count: data.equivalencia, fill: "hsl(var(--muted-foreground))" },
+        ].filter(d => d.count > 0)
       }))
       .sort((a, b) => b.breakdown.total - a.breakdown.total);
   }, [registrations, stats.total]);
@@ -495,47 +528,60 @@ export default function AdminDashboard() {
                           <span className="font-bold text-primary group-hover/item:text-accent transition-colors">{career.name}</span>
                           <div className="flex items-center gap-2">
                             <span className="text-xs font-bold text-muted-foreground">{career.count}</span>
-                            <PieChart className="h-3 w-3 text-muted-foreground/40 group-hover/item:text-accent transition-colors" />
+                            <PieChartIcon className="h-3 w-3 text-muted-foreground/40 group-hover/item:text-accent transition-colors" />
                           </div>
                         </div>
                       </PopoverTrigger>
-                      <PopoverContent className="w-80 rounded-[2.5rem] p-8 shadow-2xl border-none">
+                      <PopoverContent className="w-[380px] rounded-[2.5rem] p-8 shadow-2xl border-none">
                         <div className="space-y-6">
                           <div>
                             <h4 className="font-black text-primary text-xl tracking-tighter mb-1">{career.name}</h4>
-                            <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Desglose de Modalidad de Ingreso</p>
+                            <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Distribución Modalidad de Ingreso</p>
                           </div>
-                          <div className="grid gap-4">
-                            <div className="flex justify-between items-center p-4 bg-blue-50 rounded-2xl">
-                              <div className="flex flex-col">
-                                <span className="text-[10px] font-black uppercase text-blue-600 tracking-widest">Asignados OPSU</span>
-                                <span className="text-2xl font-black text-primary">{career.breakdown.opsu}</span>
-                              </div>
-                              <div className="h-10 w-10 rounded-xl bg-blue-100 flex items-center justify-center text-blue-600">
-                                <FileCheck className="h-5 w-5" />
-                              </div>
-                            </div>
-                            <div className="flex justify-between items-center p-4 bg-accent/5 rounded-2xl">
-                              <div className="flex flex-col">
-                                <span className="text-[10px] font-black uppercase text-accent tracking-widest">Por Convenio</span>
-                                <span className="text-2xl font-black text-primary">{career.breakdown.convenio}</span>
-                              </div>
-                              <div className="h-10 w-10 rounded-xl bg-accent/10 flex items-center justify-center text-accent">
-                                <Users className="h-5 w-5" />
-                              </div>
-                            </div>
-                            <div className="flex justify-between items-center p-4 bg-gray-50 rounded-2xl">
-                              <div className="flex flex-col">
-                                <span className="text-[10px] font-black uppercase text-gray-500 tracking-widest">Equivalencia / TSU</span>
-                                <span className="text-2xl font-black text-primary">{career.breakdown.equivalencia}</span>
-                              </div>
-                              <div className="h-10 w-10 rounded-xl bg-gray-200 flex items-center justify-center text-gray-600">
-                                <Database className="h-5 w-5" />
-                              </div>
-                            </div>
+                          
+                          <div className="h-[250px] w-full">
+                            <ChartContainer config={chartConfig}>
+                              <PieChart>
+                                <ChartTooltip content={<ChartTooltipContent hideLabel />} />
+                                <Pie
+                                  data={career.chartData}
+                                  dataKey="count"
+                                  nameKey="modality"
+                                  innerRadius={60}
+                                  outerRadius={80}
+                                  paddingAngle={5}
+                                >
+                                  <LabelList
+                                    dataKey="count"
+                                    position="inside"
+                                    className="fill-white font-black text-[10px]"
+                                    formatter={(value: number) => {
+                                      const total = career.breakdown.total;
+                                      return `${Math.round((value / total) * 100)}%`;
+                                    }}
+                                  />
+                                </Pie>
+                                <ChartLegend 
+                                  content={<ChartLegendContent />} 
+                                  className="flex-wrap gap-2 text-[10px] font-black uppercase tracking-tighter"
+                                />
+                              </PieChart>
+                            </ChartContainer>
                           </div>
-                          <div className="pt-2 border-t text-center">
-                            <p className="text-[10px] font-bold text-muted-foreground">Total de Expedientes: {career.breakdown.total}</p>
+
+                          <div className="grid grid-cols-3 gap-2 pt-4 border-t">
+                            <div className="text-center">
+                              <p className="text-[8px] font-black uppercase text-blue-600">OPSU</p>
+                              <p className="text-lg font-black text-primary">{career.breakdown.opsu}</p>
+                            </div>
+                            <div className="text-center">
+                              <p className="text-[8px] font-black uppercase text-accent">CONV.</p>
+                              <p className="text-lg font-black text-primary">{career.breakdown.convenio}</p>
+                            </div>
+                            <div className="text-center">
+                              <p className="text-[8px] font-black uppercase text-gray-500">EQUIV.</p>
+                              <p className="text-lg font-black text-primary">{career.breakdown.equivalencia}</p>
+                            </div>
                           </div>
                         </div>
                       </PopoverContent>
@@ -621,11 +667,11 @@ export default function AdminDashboard() {
                 <div className="grid md:grid-cols-2 gap-10">
                    <div className="space-y-6">
                     <h4 className="font-black text-primary uppercase text-sm border-b-4 border-accent/20 pb-3 flex items-center gap-3">
-                      <User className="h-5 w-5 text-accent" /> Información de Contacto
+                      <Users className="h-5 w-5 text-accent" /> Información de Contacto
                     </h4>
                     <div className="space-y-4">
                       <div className="flex items-center gap-4 text-lg font-bold text-primary/80">
-                        <div className="p-2 bg-blue-50 rounded-lg"><Phone className="h-5 w-5 text-accent" /></div>
+                        <div className="p-2 bg-blue-50 rounded-lg"><Users className="h-5 w-5 text-accent" /></div>
                         {selectedRegistration?.applicationPhoneNumber}
                       </div>
                       <div className="flex items-center gap-4 text-lg font-bold text-primary/80">
@@ -633,7 +679,7 @@ export default function AdminDashboard() {
                         {selectedRegistration?.applicationBirthDate ? format(new Date(selectedRegistration.applicationBirthDate), 'dd/MM/yyyy') : 'N/A'}
                       </div>
                       <div className="flex items-start gap-4 text-lg font-bold italic text-primary/60 bg-[#F8FAFC] p-6 rounded-[2rem] border-2 border-dashed">
-                        <MapPin className="h-6 w-6 text-accent shrink-0 mt-1" /> 
+                        <Users className="h-6 w-6 text-accent shrink-0 mt-1" /> 
                         {selectedRegistration?.applicationAddress}
                       </div>
                     </div>
