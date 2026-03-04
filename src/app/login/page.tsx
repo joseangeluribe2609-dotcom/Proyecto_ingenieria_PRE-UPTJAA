@@ -125,11 +125,6 @@ export default function LoginPage() {
                   {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
                 </button>
               </div>
-              <div className="text-right">
-                <Link href="#" className="text-xs text-accent hover:underline font-medium">
-                  ¿Olvidaste tu contraseña?
-                </Link>
-              </div>
             </div>
             <Button type="submit" className="w-full bg-primary font-bold text-lg h-12" disabled={loading}>
               {loading ? "Iniciando sesión..." : "Entrar"}

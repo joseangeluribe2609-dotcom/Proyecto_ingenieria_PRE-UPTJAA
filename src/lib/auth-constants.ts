@@ -4,8 +4,8 @@
  * Solo estas personas tendrán permisos de administrador.
  */
 export const ADMIN_CEDULAS = [
-  "31964109", // Admin de Prueba
-  "27123456", // Admin de Prueba anterior
+  "31964109", // Cédula del Administrador Principal
+  "27123456", // Admin de Respaldo
   "12345678", // Admin 2
   "20112233", // Admin 3
   "25445566", // Admin 4
