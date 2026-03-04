@@ -4,7 +4,7 @@
  * Solo estas personas tendrán permisos de administrador.
  */
 export const ADMIN_CEDULAS = [
-  "31964109", // Admin de Prueba solicitado
+  "31964109", // Admin de Prueba
   "27123456", // Admin de Prueba anterior
   "12345678", // Admin 2
   "20112233", // Admin 3
@@ -14,5 +14,7 @@ export const ADMIN_CEDULAS = [
 
 export function isUserAdmin(cedula: string | null): boolean {
   if (!cedula) return false;
-  return ADMIN_CEDULAS.includes(cedula);
+  // Limpiamos la cadena de prefijos como 'V-' o 'E-' para la comparación
+  const cleanCedula = cedula.includes('-') ? cedula.split('-')[1] : cedula;
+  return ADMIN_CEDULAS.includes(cleanCedula);
 }
