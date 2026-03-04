@@ -4,7 +4,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Navbar } from "@/components/navbar";
-import { careers } from "@/lib/data";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -12,12 +11,33 @@ import { Search, CalendarDays, ArrowRight, Phone, X } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { useState, useEffect, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
+import { db } from "@/lib/firebase"; // Importar la configuración de Firebase
+import { collection, getDocs } from "firebase/firestore"; // Importar funciones de Firestore
 
 function DashboardContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const query = searchParams.get("q") || "";
   const [searchTerm, setSearchTerm] = useState(query);
+  const [careers, setCareers] = useState<any[]>([]); // Estado para las carreras de Firestore
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchCareers = async () => {
+      try {
+        const careersCollection = collection(db, 'careers');
+        const careerSnapshot = await getDocs(careersCollection);
+        const careersList = careerSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        setCareers(careersList);
+      } catch (error) {
+        console.error("Error fetching careers: ", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchCareers();
+  }, []);
 
   // Sincronizar el estado local con la URL cuando esta cambie (ej. al pulsar Catálogo en la Navbar)
   useEffect(() => {
@@ -44,6 +64,17 @@ function DashboardContent() {
   const filteredCareers = careers.filter(career => 
     career.name.toLowerCase().includes(searchTerm.toLowerCase())
   );
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background">
+        <div className="flex flex-col items-center gap-4">
+          <div className="h-12 w-12 border-4 border-accent border-t-transparent rounded-full animate-spin" />
+          <p className="text-primary font-bold animate-pulse">Cargando carreras...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
@@ -127,7 +158,7 @@ function DashboardContent() {
           })}
         </div>
 
-        {filteredCareers.length === 0 && (
+        {filteredCareers.length === 0 && !loading && (
           <div className="text-center py-20 animate-in zoom-in-95 duration-500">
             <div className="bg-secondary/30 inline-block p-6 rounded-full mb-4">
               <Search className="h-12 w-12 text-muted-foreground opacity-20" />
