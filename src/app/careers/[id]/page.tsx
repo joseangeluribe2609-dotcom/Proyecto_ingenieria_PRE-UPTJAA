@@ -308,7 +308,21 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
 
                       <div className="space-y-2">
                         <Label htmlFor="phone">Teléfono de Contacto</Label>
-                        <Input name="phone" id="phone" required placeholder="04120000000" className="h-11" />
+                        <Input 
+                          name="phone" 
+                          id="phone" 
+                          required 
+                          placeholder="04120000000" 
+                          className="h-11" 
+                          maxLength={11} 
+                          pattern="[0-9]*"
+                          inputMode="tel"
+                          onKeyPress={(e) => {
+                            if (!/[0-9]/.test(e.key)) {
+                              e.preventDefault();
+                            }
+                          }}
+                        />
                       </div>
 
                       <div className="space-y-2">

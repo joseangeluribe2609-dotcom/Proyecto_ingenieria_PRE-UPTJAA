@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -150,6 +149,7 @@ export default function RegisterPage() {
                   className="pl-10 h-12" 
                   inputMode="tel"
                   pattern="[0-9]*"
+                  maxLength={11}
                   onKeyPress={(e) => {
                     if (!/[0-9]/.test(e.key)) {
                       e.preventDefault();
