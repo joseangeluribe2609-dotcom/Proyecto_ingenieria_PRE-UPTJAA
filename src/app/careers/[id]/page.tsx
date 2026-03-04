@@ -328,7 +328,19 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
                          <AccordionItem value="opsu" className="border-none bg-muted/20 px-4 rounded-xl mb-2">
                            <AccordionTrigger className="hover:no-underline py-3">
                              <div className="flex items-center gap-2 text-left">
-                               <span className="text-xs font-bold uppercase text-muted-foreground">Asignado por la OPSU</span>
+                               <div className="flex items-center gap-1">
+                                 <span className="text-xs font-bold uppercase text-muted-foreground">Asignado por la OPSU</span>
+                                 <Tooltip>
+                                   <TooltipTrigger asChild>
+                                     <Info className="h-3 w-3 text-accent cursor-help" />
+                                   </TooltipTrigger>
+                                   <TooltipContent className="max-w-[300px] p-4">
+                                     <p className="text-xs leading-relaxed">
+                                       <strong>Asignación por la OPSU:</strong> Significa que obtuviste un cupo universitario a través del Sistema Nacional de Ingreso (SNI) en una universidad pública. El documento principal es la Planilla o Certificado de Asignación.
+                                     </p>
+                                   </TooltipContent>
+                                 </Tooltip>
+                               </div>
                                {docs.opsu && <CheckCircle2 className="h-4 w-4 text-green-500" />}
                              </div>
                            </AccordionTrigger>
