@@ -4,16 +4,15 @@ service cloud.firestore {
   match /databases/{database}/documents {
 
     /**
-     * UPTJAA ADMISSIONS SYSTEM - SECURITY RULES
-     * Configuración flexible para prototipado: permite lectura y escritura 
-     * en todas las colecciones para facilitar el flujo Estudiante <-> Admin.
+     * UPTJAA ADMISSIONS SYSTEM - PROTOTYPE SECURITY RULES
+     * Permite acceso total para facilitar el flujo entre Estudiantes y Admins en esta fase de pruebas.
      */
 
     match /{document=**} {
       allow read, write: if true;
     }
 
-    // Reglas específicas por si se desea granularidad en el futuro
+    // Reglas explícitas para mayor claridad en el desarrollo
     match /students/{studentId} {
       allow read, write: if true;
     }

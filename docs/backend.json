@@ -7,138 +7,54 @@
       "type": "object",
       "description": "Represents a student who has registered an account in the UPTJAA admissions system.",
       "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the Student entity."
-        },
-        "firstName": {
-          "type": "string",
-          "description": "The first name of the student as provided during registration."
-        },
-        "lastName": {
-          "type": "string",
-          "description": "The last name of the student as provided during registration."
-        },
-        "phoneNumber": {
-          "type": "string",
-          "description": "The contact phone number of the student."
-        },
-        "cedulaNumber": {
-          "type": "string",
-          "description": "The national identification number (cédula) of the student."
-        },
-        "email": {
-          "type": "string",
-          "description": "The email address of the student.",
-          "format": "email"
-        },
-        "registrationDateTime": {
-          "type": "string",
-          "description": "The date and time when the student account was registered.",
-          "format": "date-time"
-        }
+        "id": { "type": "string" },
+        "firstName": { "type": "string" },
+        "lastName": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "cedulaNumber": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "registrationDateTime": { "type": "string", "format": "date-time" }
       },
-      "required": [
-        "id",
-        "firstName",
-        "lastName",
-        "phoneNumber",
-        "cedulaNumber",
-        "email",
-        "registrationDateTime"
-      ]
+      "required": ["id", "firstName", "lastName", "phoneNumber", "cedulaNumber", "email", "registrationDateTime"]
     },
     "Career": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "Career",
       "type": "object",
-      "description": "Represents an academic program or career offered by UPTJAA.",
+      "description": "Academic program offered by UPTJAA.",
       "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the Career entity."
-        },
-        "name": {
-          "type": "string",
-          "description": "The official name of the academic career."
-        },
-        "description": {
-          "type": "string",
-          "description": "A detailed description of the career program."
-        },
-        "inPersonEnrollmentDates": {
-          "type": "array",
-          "description": "A list of specific dates for in-person enrollments.",
-          "items": {
-            "type": "string"
-          }
-        },
-        "createdAt": {
-          "type": "string",
-          "description": "The date and time when this career record was created.",
-          "format": "date-time"
-        }
-      },
-      "required": [
-        "id",
-        "name",
-        "description",
-        "createdAt"
-      ]
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "longDescription": { "type": "string" },
+        "enrollmentDates": { "type": "string" },
+        "imageKey": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
     },
     "PreRegistration": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "PreRegistration",
       "type": "object",
-      "description": "Stores the details of a student's pre-enrollment application.",
+      "description": "Student application details.",
       "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the PreRegistration application."
-        },
-        "studentId": {
-          "type": "string",
-          "description": "Reference to the Student."
-        },
-        "careerId": {
-          "type": "string",
-          "description": "Reference to the Career."
-        },
-        "careerName": {
-          "type": "string",
-          "description": "Denormalized name of the career."
-        },
-        "status": {
-          "type": "string",
-          "description": "The current status (Pendiente, Aprobado, Rechazado)."
-        },
-        "submissionDateTime": {
-          "type": "string",
-          "format": "date-time"
-        },
-        "notes": {
-          "type": "string",
-          "description": "Corrections or observations from administrators."
-        },
-        "appointmentDate": {
-          "type": "string",
-          "format": "date-time",
-          "description": "Scheduled date for in-person enrollment."
-        }
-      },
-      "required": [
-        "id",
-        "studentId",
-        "careerId",
-        "status",
-        "submissionDateTime"
-      ]
+        "id": { "type": "string" },
+        "studentId": { "type": "string" },
+        "careerId": { "type": "string" },
+        "careerName": { "type": "string" },
+        "status": { "type": "string", "enum": ["Pendiente", "Aprobado", "Rechazado"] },
+        "submissionDateTime": { "type": "string", "format": "date-time" },
+        "notes": { "type": "string", "description": "Corrections or notes from admin" },
+        "appointmentDate": { "type": "string", "format": "date-time", "description": "In-person enrollment date" },
+        "opsuCertificateUrl": { "type": "string" },
+        "convenioCertificateUrl": { "type": "string" },
+        "equivalenciaCertificateUrl": { "type": "string" }
+      }
     },
     "AppSetting": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "AppSetting",
       "type": "object",
-      "description": "Global application settings like enrollment periods.",
       "properties": {
         "startDate": { "type": "string", "format": "date-time" },
         "endDate": { "type": "string", "format": "date-time" }
@@ -146,52 +62,29 @@
     }
   },
   "auth": {
-    "providers": [
-      "password",
-      "anonymous"
-    ]
+    "providers": ["password", "anonymous"]
   },
   "firestore": {
     "structure": [
       {
         "path": "/students/{studentId}",
-        "definition": {
-          "entityName": "Student",
-          "schema": { "$ref": "#/backend/entities/Student" },
-          "description": "Student profiles."
-        }
+        "definition": { "entityName": "Student", "schema": { "$ref": "#/backend/entities/Student" } }
       },
       {
         "path": "/careers/{careerId}",
-        "definition": {
-          "entityName": "Career",
-          "schema": { "$ref": "#/backend/entities/Career" },
-          "description": "Career details."
-        }
+        "definition": { "entityName": "Career", "schema": { "$ref": "#/backend/entities/Career" } }
       },
       {
         "path": "/preRegistrations/{preRegistrationId}",
-        "definition": {
-          "entityName": "PreRegistration",
-          "schema": { "$ref": "#/backend/entities/PreRegistration" },
-          "description": "Pre-registration applications."
-        }
-      },
-      {
-        "path": "/roles_admin/{adminUid}",
-        "definition": {
-          "entityName": "AdminRole",
-          "schema": { "$ref": "#/backend/entities/Student" },
-          "description": "Administrator roles."
-        }
+        "definition": { "entityName": "PreRegistration", "schema": { "$ref": "#/backend/entities/PreRegistration" } }
       },
       {
         "path": "/appSettings/{settingId}",
-        "definition": {
-          "entityName": "AppSetting",
-          "schema": { "$ref": "#/backend/entities/AppSetting" },
-          "description": "Global settings like enrollment dates."
-        }
+        "definition": { "entityName": "AppSetting", "schema": { "$ref": "#/backend/entities/AppSetting" } }
+      },
+      {
+        "path": "/roles_admin/{adminUid}",
+        "definition": { "entityName": "Admin", "schema": { "$ref": "#/backend/entities/Student" } }
       }
     ]
   }
