@@ -23,7 +23,7 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased bg-background">
         <FirebaseClientProvider>
-          <TooltipProvider>
+          <TooltipProvider delayDuration={0}>
             {children}
             <Toaster />
           </TooltipProvider>
