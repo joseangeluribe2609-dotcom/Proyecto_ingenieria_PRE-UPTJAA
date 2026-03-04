@@ -8,7 +8,7 @@ import { careers } from "@/lib/data";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Search, CalendarDays, ArrowRight } from "lucide-react";
+import { Search, CalendarDays, ArrowRight, Phone } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { useState } from "react";
 
@@ -44,12 +44,15 @@ export default function DashboardPage() {
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {filteredCareers.map((career) => {
-            const careerImg = PlaceHolderImages.find(img => img.id === career.imageKey);
+            const careerImg = PlaceHolderImages.find(img => img.id === "career-detail"); // Use a general placeholder if specific not found
+            // Use specific ID logic if possible, otherwise fallback
+            const specificImg = PlaceHolderImages.find(img => img.id === career.imageKey);
+            
             return (
               <Card key={career.id} className="group overflow-hidden border-none shadow-md hover:shadow-xl transition-all flex flex-col">
                 <div className="relative h-48 overflow-hidden">
                   <Image
-                    src={careerImg?.imageUrl || "https://picsum.photos/seed/career/400/300"}
+                    src={specificImg?.imageUrl || "https://picsum.photos/seed/career/400/300"}
                     alt={career.name}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
@@ -96,7 +99,10 @@ export default function DashboardPage() {
 
       <footer className="border-t py-8 bg-card mt-12">
         <div className="container mx-auto px-4 text-center">
-          <p className="text-sm text-muted-foreground">¿Necesitas ayuda con el proceso? Contacta a Control de Estudios: (0283) 241.11.22</p>
+          <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
+            <Phone className="h-4 w-4 text-accent" />
+            <span>¿Necesitas ayuda con el proceso? Contacta a Control de Estudios: <strong>(0283) 241.11.22</strong></span>
+          </div>
         </div>
       </footer>
     </div>

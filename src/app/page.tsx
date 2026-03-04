@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, ClipboardCheck, BookOpen, MapPin, ExternalLink } from "lucide-react";
+import { ArrowRight, ClipboardCheck, BookOpen, MapPin, ExternalLink, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
@@ -143,11 +143,17 @@ export default function Home() {
                   Ubicación Central
                 </div>
                 <h2 className="text-4xl font-black text-[#284D99]">Visítanos en nuestra sede</h2>
-                <p className="text-lg text-[#284D99]/70 leading-relaxed">
-                  Sede Principal "Menca de Leoni".<br />
-                  Carretera Nacional El Tigre - Ciudad Bolívar,<br />
-                  Sector San José de Guanipa, El Tigre, Anzoátegui.
-                </p>
+                <div className="space-y-6">
+                  <p className="text-lg text-[#284D99]/70 leading-relaxed">
+                    Sede Principal "Menca de Leoni".<br />
+                    Carretera Nacional El Tigre - Ciudad Bolívar,<br />
+                    Sector San José de Guanipa, El Tigre, Anzoátegui.
+                  </p>
+                  <div className="flex items-center gap-3 text-2xl font-black text-[#284D99] bg-[#F8FAFC] p-6 rounded-2xl border border-gray-100">
+                    <Phone className="h-8 w-8 text-[#4DCEE5]" />
+                    (0283) 241.11.22
+                  </div>
+                </div>
                 <Link href={googleMapsUrl} target="_blank">
                   <Button className="bg-[#284D99] hover:bg-[#284D99]/90 text-white font-bold px-8 py-6 rounded-2xl flex items-center gap-3">
                     Abrir en Google Maps
