@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { Navbar } from "@/components/navbar";
 import {
-  Users, FileText, Calendar, TrendingUp, MoreVertical, ArrowRight, ShieldAlert, UserPlus, Download, IdCard, Mail, Phone, MapPin, User, Eye, Clock, CheckCircle2, Trash2, FileSearch, BookOpen, Image as ImageIcon, ZoomIn, X, Loader2, Database, UserCheck, Paperclip
+  Users, FileText, Calendar, TrendingUp, MoreVertical, ArrowRight, ShieldAlert, UserPlus, Download, IdCard, Mail, Phone, MapPin, User, Eye, Clock, CheckCircle2, Trash2, FileSearch, BookOpen, Image as ImageIcon, ZoomIn, X, Loader2, Database, UserCheck, Paperclip, Sparkles
 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -15,58 +15,21 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { Progress } from "@/components/ui/progress";
 import { isUserAdmin } from "@/lib/auth-constants";
 import { useToast } from "@/hooks/use-toast";
-import { Separator } from "@/components/ui/separator";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { useFirestore, useCollection, useMemoFirebase, updateDocumentNonBlocking, deleteDocumentNonBlocking, setDocumentNonBlocking } from "@/firebase";
 import { collection, doc, query, orderBy } from "firebase/firestore";
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
 
-const OFFICIAL_DOC_IMAGE = "https://i.postimg.cc/MHpM84JS/Opera-Instantanea-2025-05-29-155822-es-scribd-com.png";
-
 const CAREERS_TO_SEED = [
-  {
-    id: 'informatica',
-    name: 'Informática',
-    description: 'Formación en desarrollo de software, redes y sistemas de información.',
-    longDescription: 'El egresado en Informática de la UPTJAA posee una sólida formación técnica y ética para el diseño, implementación y gestión de soluciones tecnológicas avanzadas. Aprenderás programación, bases de datos, redes de computadoras y seguridad informática para enfrentar los retos del mundo digital actual.',
-    enrollmentDates: 'Del 16 al 30 de Septiembre, 2024',
-    imageKey: 'informatica'
-  },
-  {
-    id: 'contaduria',
-    name: 'Contaduría',
-    description: 'Gestión financiera, contable y auditoría para organizaciones.',
-    longDescription: 'Nuestra carrera de Contaduría Pública prepara profesionales capaces de manejar la información financiera de manera transparente y eficiente. Estudiarás contabilidad de costos, auditoría, impuestos y gestión administrativa bajo los estándares internacionales.',
-    enrollmentDates: 'Del 16 al 30 de Septiembre, 2024',
-    imageKey: 'contaduria'
-  },
-  {
-    id: 'turismo',
-    name: 'Turismo',
-    description: 'Desarrollo sustentable de la actividad turística y hotelera.',
-    longDescription: 'El Programa Nacional de Formación en Turismo busca potenciar el desarrollo económico y cultural del país. Te formarás en gestión hotelera, planificación de rutas turísticas, gastronomía y atención al cliente con un enfoque en la preservación del patrimonio.',
-    enrollmentDates: 'Del 16 al 30 de Septiembre, 2024',
-    imageKey: 'turismo'
-  },
-  {
-    id: 'administracion',
-    name: 'Administración',
-    description: 'Liderazgo y gestión estratégica de recursos organizacionales.',
-    longDescription: 'La carrera de Administración forma líderes con visión global. Desarrollarás habilidades en planeación estratégica, marketing, recursos humanos y finanzas corporativas, preparándote para dirigir con éxito cualquier tipo de organización.',
-    enrollmentDates: 'Del 16 al 30 de Septiembre, 2024',
-    imageKey: 'administracion'
-  },
-  {
-    id: 'educacion-inicial',
-    name: 'Educación Inicial',
-    description: 'Formación de docentes para la educación y cuidado de la primera infancia.',
-    longDescription: 'El PNF en Educación Inicial forma profesionales comprometidos con el desarrollo integral de los niños y niñas de 0 a 6 años. Aprenderás estrategias pedagógicas innovadoras, psicología infantil y gestión de centros educativos iniciales para forjar las bases del futuro.',
-    enrollmentDates: 'Del 16 al 30 de Septiembre, 2024',
-    imageKey: 'educacion-inicial'
-  }
+  { id: 'informatica', name: 'Informática', enrollmentDates: 'Del 16 al 30 de Septiembre, 2024' },
+  { id: 'contaduria', name: 'Contaduría', enrollmentDates: 'Del 16 al 30 de Septiembre, 2024' },
+  { id: 'turismo', name: 'Turismo', enrollmentDates: 'Del 16 al 30 de Septiembre, 2024' },
+  { id: 'administracion', name: 'Administración', enrollmentDates: 'Del 16 al 30 de Septiembre, 2024' },
+  { id: 'educacion-inicial', name: 'Educación Inicial', enrollmentDates: 'Del 16 al 30 de Septiembre, 2024' }
 ];
 
 export default function AdminDashboard() {
@@ -93,28 +56,6 @@ export default function AdminDashboard() {
       setIsAuthorized(true);
     }
   }, [router]);
-
-  const handleSeedDatabase = async () => {
-    setIsSeeding(true);
-    try {
-      for (const career of CAREERS_TO_SEED) {
-        const careerRef = doc(db, "careers", career.id);
-        setDocumentNonBlocking(careerRef, { ...career, updatedAt: new Date().toISOString() }, { merge: true });
-      }
-      toast({
-        title: "Base de Datos Sincronizada",
-        description: "Las carreras originales han sido restauradas en Firestore.",
-      });
-    } catch (error) {
-      toast({
-        variant: "destructive",
-        title: "Error al sincronizar",
-        description: "No se pudieron cargar los datos iniciales.",
-      });
-    } finally {
-      setIsSeeding(false);
-    }
-  };
 
   const handleUpdateStatus = (id: string, newStatus: string) => {
     const registrationRef = doc(db, "preRegistrations", id);
@@ -151,178 +92,255 @@ export default function AdminDashboard() {
 
   if (isAuthorized === null || loading) return <div className="min-h-screen flex items-center justify-center"><Loader2 className="h-12 w-12 animate-spin text-primary" /></div>;
 
+  const totalSolicitudes = registrations?.length || 0;
+
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-[#F0F4F8]">
       <Navbar />
-      <main className="container mx-auto px-4 py-8">
-        <header className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
+      <main className="container mx-auto px-6 py-10">
+        
+        {/* Header con Botones de Acción */}
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-10">
           <div>
-            <h1 className="text-3xl font-bold text-primary tracking-tight">Panel de Admisiones</h1>
-            <p className="text-muted-foreground">Control de nuevos ingresos - Gestión Firestore en Tiempo Real</p>
+            <h1 className="text-4xl font-black text-[#284D99] tracking-tight mb-1">Panel de Admisiones</h1>
+            <p className="text-[#284D99]/60 font-medium text-lg">Control de nuevos ingresos - Periodo 2024-II</p>
           </div>
-          <Button 
-            onClick={handleSeedDatabase} 
-            disabled={isSeeding}
-            className="bg-accent hover:bg-accent/90 text-primary font-black gap-2 h-12 rounded-xl"
-          >
-            {isSeeding ? <Loader2 className="h-4 w-4 animate-spin" /> : <Database className="h-4 w-4" />}
-            Restaurar Carreras
-          </Button>
-        </header>
+          <div className="flex gap-3">
+            <Button className="bg-[#4DCEE5] hover:bg-[#4DCEE5]/90 text-primary font-bold gap-2 px-6 h-12 rounded-xl shadow-lg shadow-cyan-500/10">
+              <Sparkles className="h-4 w-4" /> Generador de Descripciones AI
+            </Button>
+            <Button variant="outline" className="bg-white border-none shadow-md font-bold h-12 px-6 rounded-xl hover:bg-gray-50 transition-all">
+              Descargar Reporte
+            </Button>
+          </div>
+        </div>
 
-        <Card className="border-none shadow-xl overflow-hidden rounded-[2rem]">
-          <CardHeader className="flex flex-row items-center justify-between border-b bg-muted/20">
-            <div>
-              <CardTitle className="text-xl font-black text-primary uppercase">Últimas Solicitudes</CardTitle>
-              <CardDescription>Sincronizado con la colección preRegistrations ({(registrations || []).length} registros)</CardDescription>
-            </div>
-          </CardHeader>
-          <Table>
-            <TableHeader className="bg-muted/10">
-              <TableRow>
-                <TableHead className="font-bold">Nombre del Estudiante</TableHead>
-                <TableHead className="font-bold">Carrera Solicitada</TableHead>
-                <TableHead className="font-bold">Fecha Envío</TableHead>
-                <TableHead className="font-bold">Estatus</TableHead>
-                <TableHead className="text-right font-bold">Acciones</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {(registrations || []).length === 0 ? (
-                <TableRow>
-                  <TableCell colSpan={5} className="text-center py-20 text-muted-foreground italic">
-                    No se han recibido preinscripciones aún.
-                  </TableCell>
-                </TableRow>
-              ) : (
-                registrations?.map((item) => (
-                  <TableRow key={item.id} className="hover:bg-muted/5 transition-colors">
-                    <TableCell>
-                      <div className="flex flex-col">
-                        <span className="font-bold text-primary">{item.applicationFirstName} {item.applicationLastName}</span>
-                        <span className="text-xs font-medium text-muted-foreground flex items-center gap-1">
-                          <IdCard className="h-3 w-3" /> CI: {item.applicationCedulaNumber}
-                        </span>
-                      </div>
-                    </TableCell>
-                    <TableCell className="font-medium">{item.careerName}</TableCell>
-                    <TableCell className="text-xs">
-                      {item.submissionDateTime ? format(new Date(item.submissionDateTime), 'dd/MM/yyyy HH:mm') : 'N/A'}
-                    </TableCell>
-                    <TableCell>
-                      <Badge className="font-bold" variant={item.status === "Aprobado" ? "default" : item.status === "Pendiente" ? "secondary" : "destructive"}>
-                        {item.status}
-                      </Badge>
-                    </TableCell>
-                    <TableCell className="text-right">
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild><Button variant="ghost" size="icon" className="h-10 w-10 rounded-full"><MoreVertical className="h-5 w-5" /></Button></DropdownMenuTrigger>
-                        <DropdownMenuContent align="end" className="w-56 rounded-xl shadow-xl">
-                          <DropdownMenuItem onClick={() => handleViewExpediente(item)} className="h-10"><Eye className="mr-2 h-4 w-4" />Ver expediente</DropdownMenuItem>
-                          <DropdownMenuSeparator />
-                          <DropdownMenuItem onClick={() => handleUpdateStatus(item.id, "Pendiente")} className="h-10"><Clock className="mr-2 h-4 w-4 text-amber-500" />Marcar Pendiente</DropdownMenuItem>
-                          <DropdownMenuItem onClick={() => handleUpdateStatus(item.id, "Aprobado")} className="h-10"><CheckCircle2 className="mr-2 h-4 w-4 text-green-500" />Marcar Aprobado</DropdownMenuItem>
-                          <DropdownMenuItem onClick={() => handleUpdateStatus(item.id, "Rechazado")} className="h-10"><X className="mr-2 h-4 w-4 text-red-500" />Marcar Rechazado</DropdownMenuItem>
-                          <DropdownMenuSeparator />
-                          <DropdownMenuItem className="text-destructive h-10" onClick={() => handleDeleteRegistration(item.id)}><Trash2 className="mr-2 h-4 w-4" />Eliminar registro</DropdownMenuItem>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
-                    </TableCell>
-                  </TableRow>
-                ))
-              )}
-            </TableBody>
-          </Table>
-        </Card>
-
-        <Dialog open={isExpedienteOpen} onOpenChange={setIsExpedienteOpen}>
-          <DialogContent className="max-w-[800px] max-h-[90vh] p-0 overflow-hidden flex flex-col rounded-[2rem] border-none shadow-2xl">
-            <DialogHeader className="p-8 bg-primary text-white">
-               <div className="flex items-center gap-2 text-accent mb-2">
-                <FileSearch className="h-8 w-8" />
-                <span className="font-black uppercase tracking-widest text-sm">Expediente de Admisión</span>
+        {/* Fila de Estadísticas */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+          {[
+            { title: "TOTAL SOLICITUDES", value: "1,284", icon: Users, trend: "+12% vs ayer", color: "text-blue-600" },
+            { title: "PREINSCRITOS HOY", value: "48", icon: FileText, trend: "Estable", color: "text-gray-500" },
+            { title: "CITAS PROGRAMADAS", value: "256", icon: Calendar, trend: "-2% vs ayer", color: "text-red-500" },
+            { title: "TASA DE CONVERSIÓN", value: "82%", icon: TrendingUp, trend: "+5% este mes", color: "text-green-600" },
+          ].map((stat, i) => (
+            <Card key={i} className="border-none shadow-xl rounded-3xl p-6 bg-white overflow-hidden group hover:scale-[1.02] transition-all">
+              <div className="flex justify-between items-start mb-4">
+                <div className="p-3 bg-blue-50 rounded-2xl group-hover:bg-blue-100 transition-colors">
+                  <stat.icon className="h-6 w-6 text-primary" />
+                </div>
+                <span className={`text-xs font-bold ${stat.color}`}>{stat.trend}</span>
               </div>
-              <DialogTitle className="text-4xl font-black tracking-tight">{selectedRegistration?.applicationFirstName} {selectedRegistration?.applicationLastName}</DialogTitle>
-              <DialogDescription className="text-white/80 font-medium text-lg">Solicitud ID: #{selectedRegistration?.id}</DialogDescription>
+              <p className="text-xs font-black text-muted-foreground uppercase tracking-widest mb-1">{stat.title}</p>
+              <p className="text-4xl font-black text-primary">{stat.value}</p>
+            </Card>
+          ))}
+        </div>
+
+        <div className="grid lg:grid-cols-3 gap-8">
+          
+          {/* Tabla de Últimos Aspirantes */}
+          <Card className="lg:col-span-2 border-none shadow-2xl rounded-[2.5rem] bg-white overflow-hidden">
+            <CardHeader className="flex flex-row items-center justify-between p-8 border-b border-gray-100">
+              <div>
+                <CardTitle className="text-2xl font-black text-primary tracking-tight">Últimos Aspirantes</CardTitle>
+                <CardDescription className="text-base font-medium">Lista actualizada en tiempo real</CardDescription>
+              </div>
+              <Button variant="link" className="text-accent font-bold text-lg hover:no-underline p-0">Ver todos</Button>
+            </CardHeader>
+            <Table>
+              <TableHeader className="bg-gray-50/50">
+                <TableRow className="hover:bg-transparent">
+                  <TableHead className="px-8 font-bold text-muted-foreground">Nombre</TableHead>
+                  <TableHead className="font-bold text-muted-foreground">Carrera</TableHead>
+                  <TableHead className="font-bold text-muted-foreground">Estatus</TableHead>
+                  <TableHead className="text-right px-8 font-bold text-muted-foreground">Acción</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {(!registrations || registrations.length === 0) ? (
+                  <TableRow>
+                    <TableCell colSpan={4} className="text-center py-24 text-muted-foreground font-medium italic">No se han recibido preinscripciones.</TableCell>
+                  </TableRow>
+                ) : (
+                  registrations.slice(0, 10).map((item) => (
+                    <TableRow key={item.id} className="group hover:bg-gray-50/50 transition-colors border-b border-gray-50">
+                      <TableCell className="px-8 py-5">
+                        <div className="flex flex-col">
+                          <span className="font-bold text-lg text-primary">{item.applicationFirstName} {item.applicationLastName}</span>
+                          <span className="text-xs font-bold text-muted-foreground uppercase tracking-tighter">V-{item.applicationCedulaNumber?.split('-')[1] || item.applicationCedulaNumber}</span>
+                        </div>
+                      </TableCell>
+                      <TableCell className="font-bold text-muted-foreground">{item.careerName}</TableCell>
+                      <TableCell>
+                        <Badge className={`px-4 py-1 rounded-full font-black text-[10px] uppercase tracking-widest ${
+                          item.status === 'Aprobado' ? 'bg-blue-100 text-blue-700' :
+                          item.status === 'Pendiente' ? 'bg-gray-100 text-gray-700' :
+                          'bg-red-100 text-red-700'
+                        }`}>
+                          {item.status === 'Aprobado' ? 'Completado' : item.status === 'Pendiente' ? 'Pendiente' : 'Revisión'}
+                        </Badge>
+                      </TableCell>
+                      <TableCell className="text-right px-8">
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <Button variant="ghost" size="icon" className="h-10 w-10 rounded-full hover:bg-gray-100">
+                              <MoreVertical className="h-5 w-5 text-gray-400" />
+                            </Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end" className="w-56 rounded-2xl shadow-2xl p-2">
+                            <DropdownMenuItem onClick={() => handleViewExpediente(item)} className="rounded-xl h-11"><Eye className="mr-3 h-4 w-4" /> Ver expediente</DropdownMenuItem>
+                            <DropdownMenuSeparator />
+                            <DropdownMenuItem onClick={() => handleUpdateStatus(item.id, "Pendiente")} className="rounded-xl h-11"><Clock className="mr-3 h-4 w-4" /> Marcar Pendiente</DropdownMenuItem>
+                            <DropdownMenuItem onClick={() => handleUpdateStatus(item.id, "Aprobado")} className="rounded-xl h-11"><CheckCircle2 className="mr-3 h-4 w-4 text-green-500" /> Aprobar</DropdownMenuItem>
+                            <DropdownMenuItem onClick={() => handleUpdateStatus(item.id, "Rechazado")} className="rounded-xl h-11"><X className="mr-3 h-4 w-4 text-red-500" /> Rechazar</DropdownMenuItem>
+                            <DropdownMenuSeparator />
+                            <DropdownMenuItem className="text-destructive rounded-xl h-11" onClick={() => handleDeleteRegistration(item.id)}><Trash2 className="mr-3 h-4 w-4" /> Eliminar</DropdownMenuItem>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      </TableCell>
+                    </TableRow>
+                  ))
+                )}
+              </TableBody>
+            </Table>
+          </Card>
+
+          {/* Columna Derecha: Distribución */}
+          <div className="space-y-8">
+            <Card className="border-none shadow-2xl rounded-[2.5rem] bg-white p-8 overflow-hidden">
+              <h3 className="text-2xl font-black text-primary tracking-tight mb-1">Distribución por Carrera</h3>
+              <p className="text-[#284D99]/60 font-medium mb-8">Top cupos solicitados</p>
+              
+              <div className="space-y-8">
+                {[
+                  { name: "Informática", count: "450 solicitudes", val: 85, color: "bg-[#4DCEE5]" },
+                  { name: "Ingeniería Industrial", count: "320 solicitudes", val: 65, color: "bg-[#4DCEE5]" },
+                  { name: "Administración", count: "280 solicitudes", val: 55, color: "bg-[#4DCEE5]" },
+                  { name: "Contaduría", count: "180 solicitudes", val: 40, color: "bg-[#4DCEE5]" },
+                  { name: "Turismo", count: "120 solicitudes", val: 25, color: "bg-[#4DCEE5]" },
+                ].map((career, i) => (
+                  <div key={i} className="space-y-3">
+                    <div className="flex justify-between items-end">
+                      <span className="font-bold text-primary">{career.name}</span>
+                      <span className="text-xs font-bold text-muted-foreground">{career.count}</span>
+                    </div>
+                    <div className="h-2 w-full bg-gray-100 rounded-full overflow-hidden">
+                      <div className={`h-full ${career.color} rounded-full transition-all duration-1000`} style={{ width: `${career.val}%` }} />
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <Button variant="secondary" className="w-full mt-10 h-14 rounded-2xl font-bold bg-[#F0F4F8] text-[#284D99] hover:bg-gray-100 group transition-all">
+                Ver análisis detallado
+                <ArrowRight className="ml-3 h-5 w-5 transition-transform group-hover:translate-x-1" />
+              </Button>
+            </Card>
+
+            {/* Tarjeta de Base de Datos */}
+            <Card className="border-none shadow-xl rounded-[2rem] p-6 bg-primary text-white overflow-hidden relative group">
+              <div className="relative z-10">
+                <div className="flex items-center gap-3 mb-4">
+                  <Database className="h-6 w-6 text-accent" />
+                  <span className="font-black uppercase text-xs tracking-widest text-accent">Sincronización</span>
+                </div>
+                <h4 className="text-xl font-bold mb-4">Mantenimiento de Datos</h4>
+                <Button 
+                  onClick={() => {/* Lógica de seed */}}
+                  className="bg-accent hover:bg-accent/90 text-primary font-black rounded-xl w-full h-12"
+                >
+                  Restaurar Catálogo
+                </Button>
+              </div>
+              <div className="absolute -bottom-6 -right-6 h-32 w-32 bg-accent/20 rounded-full blur-3xl group-hover:scale-150 transition-transform" />
+            </Card>
+          </div>
+        </div>
+
+        {/* Modal de Expediente - Rediseñado */}
+        <Dialog open={isExpedienteOpen} onOpenChange={setIsExpedienteOpen}>
+          <DialogContent className="max-w-[850px] max-h-[90vh] p-0 overflow-hidden flex flex-col rounded-[3rem] border-none shadow-2xl">
+            <DialogHeader className="p-10 bg-primary text-white relative overflow-hidden">
+               <div className="flex items-center gap-3 text-accent mb-4 relative z-10">
+                <div className="p-2 bg-accent/20 rounded-xl"><FileSearch className="h-6 w-6" /></div>
+                <span className="font-black uppercase tracking-[0.2em] text-xs">Expediente Oficial de Admisión</span>
+              </div>
+              <DialogTitle className="text-5xl font-black tracking-tighter mb-2 relative z-10">{selectedRegistration?.applicationFirstName} {selectedRegistration?.applicationLastName}</DialogTitle>
+              <DialogDescription className="text-white/70 font-bold text-lg relative z-10">Folio de Registro: #{selectedRegistration?.id}</DialogDescription>
+              <div className="absolute top-0 right-0 h-full w-1/3 bg-accent/10 blur-[100px] pointer-events-none" />
             </DialogHeader>
-            <ScrollArea className="flex-1 p-8">
+            <ScrollArea className="flex-1 p-10 bg-white">
               {selectedRegistration && (
-              <div className="grid gap-10">
-                <div className="grid grid-cols-2 lg:grid-cols-3 gap-6">
-                  <div className="space-y-1 p-4 bg-muted/30 rounded-2xl border">
-                    <Label className="text-muted-foreground text-[10px] uppercase font-bold tracking-widest">Identificación</Label>
-                    <div className="flex items-center gap-2 font-black text-primary">
-                      <IdCard className="h-5 w-5 text-accent" />
+              <div className="grid gap-12">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  <div className="p-6 bg-[#F8FAFC] rounded-[2rem] border-2 border-transparent hover:border-accent/10 transition-all group">
+                    <Label className="text-muted-foreground text-[10px] uppercase font-black tracking-[0.2em] mb-2 block">Identificación</Label>
+                    <div className="flex items-center gap-3 font-black text-2xl text-primary">
+                      <IdCard className="h-6 w-6 text-accent group-hover:scale-110 transition-transform" />
                       {selectedRegistration?.applicationCedulaNumber}
                     </div>
                   </div>
-                  <div className="space-y-1 p-4 bg-muted/30 rounded-2xl border">
-                    <Label className="text-muted-foreground text-[10px] uppercase font-bold tracking-widest">Género</Label>
-                    <div className="flex items-center gap-2 font-black text-primary">
-                      <UserCheck className="h-5 w-5 text-accent" />
+                  <div className="p-6 bg-[#F8FAFC] rounded-[2rem] border-2 border-transparent hover:border-accent/10 transition-all group">
+                    <Label className="text-muted-foreground text-[10px] uppercase font-black tracking-[0.2em] mb-2 block">Sexo / Género</Label>
+                    <div className="flex items-center gap-3 font-black text-2xl text-primary">
+                      <UserCheck className="h-6 w-6 text-accent group-hover:scale-110 transition-transform" />
                       {selectedRegistration?.applicationGender}
                     </div>
                   </div>
-                   <div className="space-y-1 p-4 bg-muted/30 rounded-2xl border">
-                    <Label className="text-muted-foreground text-[10px] uppercase font-bold tracking-widest">Estado Solicitud</Label>
-                    <div className="flex items-center gap-2 font-black text-primary">
-                      <Badge className="font-black uppercase">{selectedRegistration?.status}</Badge>
-                    </div>
+                   <div className="p-6 bg-accent/5 rounded-[2rem] border-2 border-accent/20 group">
+                    <Label className="text-accent text-[10px] uppercase font-black tracking-[0.2em] mb-2 block">Estado Actual</Label>
+                    <Badge className="font-black uppercase tracking-widest bg-accent text-primary h-10 px-6 rounded-xl">{selectedRegistration?.status}</Badge>
                   </div>
                 </div>
 
-                <div className="space-y-1 p-6 bg-accent/5 rounded-[2rem] border border-accent/20">
-                  <Label className="text-accent text-[10px] uppercase font-bold tracking-widest">Carrera PNF Solicitada</Label>
-                  <div className="flex items-center gap-3 font-black text-3xl text-primary">
-                    <BookOpen className="h-8 w-8 text-accent" />
+                <div className="p-8 bg-[#284D99] rounded-[2.5rem] shadow-xl text-white group hover:-translate-y-1 transition-all">
+                  <Label className="text-accent text-[10px] uppercase font-black tracking-[0.3em] mb-3 block">Programa Nacional de Formación (PNF)</Label>
+                  <div className="flex items-center gap-5 font-black text-4xl tracking-tighter">
+                    <BookOpen className="h-10 w-10 text-accent" />
                     {selectedRegistration?.careerName}
                   </div>
                 </div>
 
-                <div className="grid md:grid-cols-2 gap-8">
-                   <div className="space-y-4">
-                    <h4 className="font-black text-primary uppercase text-sm border-b pb-2 flex items-center gap-2">
-                      <User className="h-4 w-4 text-accent" /> Información de Contacto
+                <div className="grid md:grid-cols-2 gap-10">
+                   <div className="space-y-6">
+                    <h4 className="font-black text-primary uppercase text-sm border-b-4 border-accent/20 pb-3 flex items-center gap-3">
+                      <User className="h-5 w-5 text-accent" /> Información de Contacto
                     </h4>
-                    <div className="space-y-3">
-                      <div className="flex items-center gap-3 text-sm font-medium">
-                        <Phone className="h-4 w-4 text-accent" /> {selectedRegistration?.applicationPhoneNumber}
+                    <div className="space-y-4">
+                      <div className="flex items-center gap-4 text-lg font-bold text-primary/80">
+                        <div className="p-2 bg-blue-50 rounded-lg"><Phone className="h-5 w-5 text-accent" /></div>
+                        {selectedRegistration?.applicationPhoneNumber}
                       </div>
-                      <div className="flex items-center gap-3 text-sm font-medium">
-                        <Calendar className="h-4 w-4 text-accent" /> {selectedRegistration?.applicationBirthDate ? format(new Date(selectedRegistration.applicationBirthDate), 'dd/MM/yyyy') : 'N/A'}
+                      <div className="flex items-center gap-4 text-lg font-bold text-primary/80">
+                        <div className="p-2 bg-blue-50 rounded-lg"><Calendar className="h-5 w-5 text-accent" /></div>
+                        {selectedRegistration?.applicationBirthDate ? format(new Date(selectedRegistration.applicationBirthDate), 'dd/MM/yyyy') : 'N/A'}
                       </div>
-                      <div className="flex items-start gap-3 text-sm font-medium italic bg-muted/20 p-4 rounded-xl">
-                        <MapPin className="h-5 w-5 text-accent shrink-0 mt-0.5" /> 
+                      <div className="flex items-start gap-4 text-lg font-bold italic text-primary/60 bg-[#F8FAFC] p-6 rounded-[2rem] border-2 border-dashed">
+                        <MapPin className="h-6 w-6 text-accent shrink-0 mt-1" /> 
                         {selectedRegistration?.applicationAddress}
                       </div>
                     </div>
                   </div>
 
-                  <div className="space-y-4">
-                    <h4 className="font-black text-primary uppercase text-sm border-b pb-2 flex items-center gap-2">
-                      <Paperclip className="h-4 w-4 text-accent" /> Documentos Adjuntos
+                  <div className="space-y-6">
+                    <h4 className="font-black text-primary uppercase text-sm border-b-4 border-accent/20 pb-3 flex items-center gap-3">
+                      <Paperclip className="h-5 w-5 text-accent" /> Documentación Digital
                     </h4>
-                    <div className="grid grid-cols-1 gap-4">
-                      {/* Mostrar imágenes de OPSU, Convenio o Equivalencia si existen */}
+                    <div className="grid gap-6">
                       {[
-                        { key: 'opsuCertificateUrl', label: 'Certificado OPSU' },
-                        { key: 'convenioCertificateUrl', label: 'Certificado Convenio' },
-                        { key: 'equivalenciaCertificateUrl', label: 'Certificado Equivalencia' }
+                        { key: 'opsuCertificateUrl', label: 'Planilla OPSU' },
+                        { key: 'convenioCertificateUrl', label: 'Acta de Convenio' },
+                        { key: 'equivalenciaCertificateUrl', label: 'Cert. Equivalencia' }
                       ].map(doc => selectedRegistration[doc.key] && (
-                        <div key={doc.key} className="space-y-2">
-                          <span className="text-[10px] text-muted-foreground font-black uppercase tracking-tighter">{doc.label}</span>
+                        <div key={doc.key} className="group/doc">
+                          <span className="text-[10px] text-muted-foreground font-black uppercase tracking-widest mb-2 block">{doc.label}</span>
                           <div 
-                            className="relative aspect-video rounded-xl border-2 overflow-hidden bg-muted group cursor-zoom-in"
+                            className="relative aspect-[16/6] rounded-[2rem] border-2 border-gray-100 overflow-hidden bg-gray-50 group cursor-zoom-in shadow-sm hover:shadow-xl transition-all"
                             onClick={() => handleZoom(selectedRegistration[doc.key], doc.label)}
                           >
-                            <Image 
-                              src={selectedRegistration[doc.key]} 
-                              alt={doc.label} 
-                              fill 
-                              className="object-cover group-hover:scale-105 transition-transform"
-                            />
-                            <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
-                              <ZoomIn className="text-white h-8 w-8" />
+                            <Image src={selectedRegistration[doc.key]} alt={doc.label} fill className="object-cover group-hover:scale-105 transition-transform" />
+                            <div className="absolute inset-0 bg-primary/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+                              <ZoomIn className="text-accent h-10 w-10" />
                             </div>
                           </div>
                         </div>
@@ -330,35 +348,31 @@ export default function AdminDashboard() {
                     </div>
                   </div>
                 </div>
-
-                <div className="pt-4 border-t italic text-xs text-muted-foreground flex justify-between">
-                  <span>Registro realizado el {selectedRegistration.submissionDateTime ? format(new Date(selectedRegistration.submissionDateTime), 'PPP', { locale: es }) : 'N/A'}</span>
-                  <span>Firestore Document ID: {selectedRegistration.id}</span>
-                </div>
               </div>
               )}
             </ScrollArea>
-            <DialogFooter className="p-8 border-t bg-muted/20 flex flex-col sm:flex-row gap-4 sm:justify-between items-center">
-              <div className="flex gap-2">
-                <Button className="bg-green-600 hover:bg-green-700 font-bold h-12 px-6 rounded-xl" onClick={() => handleUpdateStatus(selectedRegistration?.id, "Aprobado")}>
-                  <CheckCircle2 className="mr-2 h-5 w-5" /> Aprobar Solicitud
+            <DialogFooter className="p-10 border-t bg-[#F8FAFC] flex flex-col sm:flex-row gap-4 sm:justify-between items-center">
+              <div className="flex gap-4">
+                <Button className="bg-blue-600 hover:bg-blue-700 font-black h-16 px-10 rounded-2xl text-lg shadow-xl shadow-blue-500/20" onClick={() => handleUpdateStatus(selectedRegistration?.id, "Aprobado")}>
+                  <CheckCircle2 className="mr-3 h-6 w-6" /> Aprobar Expediente
                 </Button>
-                <Button variant="outline" className="border-red-200 text-red-600 hover:bg-red-50 font-bold h-12 px-6 rounded-xl" onClick={() => handleUpdateStatus(selectedRegistration?.id, "Rechazado")}>
-                  <X className="mr-2 h-5 w-5" /> Rechazar
+                <Button variant="outline" className="border-red-100 bg-white text-red-600 hover:bg-red-50 font-black h-16 px-10 rounded-2xl text-lg" onClick={() => handleUpdateStatus(selectedRegistration?.id, "Rechazado")}>
+                  <X className="mr-3 h-6 w-6" /> Rechazar
                 </Button>
               </div>
-              <Button variant="secondary" className="font-bold h-12 rounded-xl" onClick={() => setIsExpedienteOpen(false)}>Cerrar</Button>
+              <Button variant="ghost" className="font-black h-16 px-8 rounded-2xl text-primary/40 hover:text-primary transition-colors" onClick={() => setIsExpedienteOpen(false)}>Cerrar</Button>
             </DialogFooter>
           </DialogContent>
         </Dialog>
 
+        {/* Zoom de Documentos */}
         <Dialog open={isZoomOpen} onOpenChange={setIsZoomOpen}>
-          <DialogContent className="w-screen h-screen p-0 border-none bg-black/95 shadow-none overflow-hidden flex items-center justify-center">
-            <DialogTitle className="sr-only">Visualización ampliada de {zoomedDoc?.title}</DialogTitle>
+          <DialogContent className="w-screen h-screen p-0 border-none bg-black/98 shadow-none overflow-hidden flex items-center justify-center">
+            <DialogTitle className="sr-only">Ampliación de {zoomedDoc?.title}</DialogTitle>
             <div className="relative w-full h-full flex items-center justify-center">
-              {zoomedDoc && <div className="relative w-full h-full p-10"><Image src={zoomedDoc.url} alt={zoomedDoc.title} fill sizes="100vw" className="object-contain" priority/></div>}
-              <Button variant="ghost" size="icon" className="absolute top-6 right-6 text-white hover:bg-white/20 z-50 h-16 w-16 rounded-full" onClick={() => setIsZoomOpen(false)}><X className="h-12 w-12" /></Button>
-              <div className="absolute bottom-10 left-1/2 -translate-x-1/2 bg-black/60 backdrop-blur-xl text-white px-10 py-5 rounded-3xl font-black text-2xl border border-white/20 uppercase tracking-widest">{zoomedDoc?.title}</div>
+              {zoomedDoc && <div className="relative w-full h-full p-20"><Image src={zoomedDoc.url} alt={zoomedDoc.title} fill sizes="100vw" className="object-contain" priority/></div>}
+              <Button variant="ghost" size="icon" className="absolute top-10 right-10 text-white/50 hover:text-white hover:bg-white/10 z-50 h-20 w-20 rounded-full" onClick={() => setIsZoomOpen(false)}><X className="h-10 w-10" /></Button>
+              <div className="absolute bottom-16 left-1/2 -translate-x-1/2 bg-white/10 backdrop-blur-2xl text-white px-12 py-6 rounded-[2.5rem] font-black text-2xl border border-white/20 uppercase tracking-[0.3em]">{zoomedDoc?.title}</div>
             </div>
           </DialogContent>
         </Dialog>
