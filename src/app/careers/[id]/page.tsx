@@ -457,7 +457,7 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
                   </form>
                 </CardContent>
                 <CardFooter className="p-8 bg-muted/30">
-                  <Button form="enrollment-form" type="submit" className="w-full h-16 bg-accent hover:bg-accent/90 text-primary font-black text-xl rounded-2xl shadow-xl transition-all hover:scale-[1.02]" disabled={loading}>
+                  <Button form="enrollment-form" type="submit" className="w-full h-16 bg-accent hover:bg-accent/90 text-white font-black text-xl rounded-2xl shadow-xl transition-all hover:scale-[1.02]" disabled={loading}>
                     {loading ? <Loader2 className="mr-2 h-6 w-6 animate-spin" /> : "Enviar Preinscripción"}
                   </Button>
                 </CardFooter>
