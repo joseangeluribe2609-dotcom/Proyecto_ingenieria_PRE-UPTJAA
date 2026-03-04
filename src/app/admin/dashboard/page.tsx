@@ -350,8 +350,8 @@ export default function AdminDashboard() {
                               <CalendarUI
                                 mode="range"
                                 captionLayout="dropdown"
-                                fromYear={2024}
-                                toYear={2030}
+                                fromYear={2026}
+                                toYear={2050}
                                 selected={{ from: enrollmentRange.from, to: enrollmentRange.to }}
                                 onSelect={(range) => setEnrollmentRange({ from: range?.from, to: range?.to })}
                                 locale={es}
