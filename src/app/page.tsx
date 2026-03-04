@@ -1,9 +1,10 @@
+
 'use client';
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, ClipboardCheck, BookOpen, MapPin, ExternalLink, Phone, Instagram, Facebook, Sparkles } from "lucide-react";
+import { ArrowRight, ClipboardCheck, BookOpen, MapPin, ExternalLink, Phone, Instagram, Facebook } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
@@ -25,7 +26,6 @@ export default function Home() {
 
   return (
     <div className="flex flex-col min-h-screen bg-[#F8FAFC] overflow-x-hidden selection:bg-[#4DCEE5]/30">
-      {/* Elementos Decorativos de Fondo */}
       <div className="fixed inset-0 pointer-events-none z-0">
         <div className="absolute top-[-10%] right-[-10%] w-[40%] h-[40%] bg-blue-200/20 blur-[120px] rounded-full animate-pulse" />
         <div className="absolute bottom-[20%] left-[-10%] w-[30%] h-[30%] bg-[#4DCEE5]/10 blur-[100px] rounded-full animate-pulse" style={{ animationDelay: '2s' }} />
@@ -64,7 +64,6 @@ export default function Home() {
       </header>
 
       <main className="flex-1 relative z-10">
-        {/* Hero Section */}
         <section className="container mx-auto px-6 py-16 md:py-28 grid lg:grid-cols-2 gap-20 items-center">
           <div className="flex flex-col space-y-10 text-center lg:text-left animate-in fade-in slide-in-from-left-10 duration-1000 delay-200">
             <div className="inline-flex items-center gap-3 px-6 py-2 rounded-full bg-white border border-blue-100 shadow-sm self-center lg:self-start mb-2">
@@ -108,19 +107,16 @@ export default function Home() {
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   className="object-cover transition-transform duration-1000 group-hover:scale-110"
-                  data-ai-hint="university building facade"
                   priority
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#284D99]/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               </div>
             </div>
-            {/* Elementos flotantes */}
             <div className="absolute -top-10 -right-10 w-40 h-40 bg-gradient-to-br from-[#4DCEE5] to-transparent rounded-full blur-3xl opacity-30 animate-pulse" />
             <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-gradient-to-tr from-[#284D99] to-transparent rounded-full blur-3xl opacity-30 animate-pulse" style={{ animationDelay: '1.5s' }} />
           </div>
         </section>
 
-        {/* Benefits Section */}
         <section className="py-32 relative">
           <div className="container mx-auto px-6">
             <div className="text-center mb-24 space-y-6 animate-in fade-in slide-in-from-bottom-10 duration-1000">
@@ -143,7 +139,7 @@ export default function Home() {
                   color: "bg-gradient-to-br from-[#4DCEE5] to-[#284D99]"
                 },
                 {
-                  icon: <Sparkles className="h-14 w-14 text-white" />,
+                  icon: <MapPin className="h-14 w-14 text-white" />,
                   title: "Valores Sólidos",
                   desc: "Formamos ciudadanos con consciencia social, pensamiento crítico y ética profesional.",
                   color: "bg-gradient-to-br from-[#1e3a8a] to-[#4DCEE5]"
@@ -169,7 +165,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Location Section */}
         <section className="py-32 bg-gradient-to-b from-[#F1F5F9] to-white relative overflow-hidden">
           <div className="container mx-auto px-6 max-w-7xl relative z-10">
             <div className="bg-white rounded-[4rem] overflow-hidden shadow-[0_50px_100px_-30px_rgba(0,0,0,0.1)] border border-white flex flex-col lg:flex-row animate-in fade-in duration-1000">

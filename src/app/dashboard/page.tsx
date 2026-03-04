@@ -7,7 +7,7 @@ import { Navbar } from "@/components/navbar";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Search, CalendarDays, ArrowRight, Phone, X, Loader2, Sparkles } from "lucide-react";
+import { Search, CalendarDays, ArrowRight, Phone, X, Loader2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { useState, useEffect, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
@@ -21,7 +21,6 @@ function DashboardContent() {
   const queryParam = searchParams.get("q") || "";
   const [searchTerm, setSearchTerm] = useState(queryParam);
 
-  // Consulta a Firestore: Traemos todas las carreras ordenadas por nombre
   const careersRef = useMemoFirebase(() => query(collection(db, "careers"), orderBy("name", "asc")), [db]);
   const { data: careers, isLoading } = useCollection(careersRef);
 
@@ -67,7 +66,6 @@ function DashboardContent() {
       <main className="flex-1 container mx-auto px-4 py-8">
         <header className="mb-12">
           <div className="flex items-center gap-2 text-accent mb-2">
-            <Sparkles className="h-5 w-5 fill-accent" />
             <span className="font-bold uppercase tracking-widest text-xs">Oferta Académica Digital</span>
           </div>
           <h1 className="text-4xl md:text-5xl font-black text-primary mb-4 tracking-tight">Catálogo de Carreras (PNF)</h1>
@@ -145,9 +143,6 @@ function DashboardContent() {
           <div className="text-center py-24 animate-in zoom-in-95 duration-700 flex flex-col items-center">
             <div className="bg-secondary/40 p-10 rounded-full mb-8 relative">
               <Search className="h-20 w-20 text-muted-foreground opacity-30" />
-              <div className="absolute -top-2 -right-2 bg-accent p-3 rounded-full animate-bounce">
-                <Sparkles className="h-6 w-6 text-white" />
-              </div>
             </div>
             <p className="text-3xl font-black text-primary mb-4">No se encontraron resultados</p>
             <p className="text-xl text-muted-foreground mb-10 max-w-md">

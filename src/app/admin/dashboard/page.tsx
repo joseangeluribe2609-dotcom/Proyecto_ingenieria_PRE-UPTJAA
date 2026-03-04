@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { Navbar } from "@/components/navbar";
 import {
-  Users, FileText, Calendar, TrendingUp, MoreVertical, ArrowRight, ShieldAlert, UserPlus, Download, IdCard, Mail, Phone, MapPin, User, Eye, Clock, CheckCircle2, Trash2, FileSearch, BookOpen, Image as ImageIcon, ZoomIn, X, Loader2, Database, UserCheck, Paperclip, Sparkles
+  Users, FileText, Calendar, TrendingUp, MoreVertical, ArrowRight, ShieldAlert, UserPlus, Download, IdCard, Mail, Phone, MapPin, User, Eye, Clock, CheckCircle2, Trash2, FileSearch, BookOpen, Image as ImageIcon, ZoomIn, X, Loader2, Database, UserCheck, Paperclip
 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -48,9 +48,8 @@ export default function AdminDashboard() {
     }
   }, [router]);
 
-  // Cálculos dinámicos basados en datos reales
   const stats = useMemo(() => {
-    if (!registrations) return { total: 0, hoy: 0, citas: 0, tasa: 0 };
+    if (!registrations || registrations.length === 0) return { total: 0, hoy: 0, citas: 0, tasa: 0 };
     
     const total = registrations.length;
     const hoy = registrations.filter(r => r.submissionDateTime && isToday(new Date(r.submissionDateTime))).length;
@@ -61,7 +60,7 @@ export default function AdminDashboard() {
   }, [registrations]);
 
   const careerDistribution = useMemo(() => {
-    if (!registrations) return [];
+    if (!registrations || registrations.length === 0) return [];
     const counts: Record<string, number> = {};
     registrations.forEach(r => {
       const name = r.careerName || "Desconocida";
@@ -74,8 +73,7 @@ export default function AdminDashboard() {
         count: `${count} solicitudes`,
         val: stats.total > 0 ? (count / stats.total) * 100 : 0
       }))
-      .sort((a, b) => (parseFloat(b.count) - parseFloat(a.count)))
-      .slice(0, 5);
+      .sort((a, b) => (parseFloat(b.count) - parseFloat(a.count)));
   }, [registrations, stats.total]);
 
   const handleUpdateStatus = (id: string, newStatus: string) => {
@@ -118,23 +116,18 @@ export default function AdminDashboard() {
       <Navbar />
       <main className="container mx-auto px-6 py-10">
         
-        {/* Header con Botones de Acción */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-10">
           <div>
             <h1 className="text-4xl font-black text-[#284D99] tracking-tight mb-1">Panel de Admisiones</h1>
             <p className="text-[#284D99]/60 font-medium text-lg">Control de nuevos ingresos - Periodo 2024-II</p>
           </div>
           <div className="flex gap-3">
-            <Button className="bg-[#4DCEE5] hover:bg-[#4DCEE5]/90 text-primary font-bold gap-2 px-6 h-12 rounded-xl shadow-lg shadow-cyan-500/10">
-              <Sparkles className="h-4 w-4" /> Generador de Descripciones AI
-            </Button>
             <Button variant="outline" className="bg-white border-none shadow-md font-bold h-12 px-6 rounded-xl hover:bg-gray-50 transition-all">
               Descargar Reporte
             </Button>
           </div>
         </div>
 
-        {/* Fila de Estadísticas Reales */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
           {[
             { title: "TOTAL SOLICITUDES", value: stats.total, icon: Users, trend: "En tiempo real", color: "text-blue-600" },
@@ -157,14 +150,12 @@ export default function AdminDashboard() {
 
         <div className="grid lg:grid-cols-3 gap-8">
           
-          {/* Tabla de Últimos Aspirantes */}
           <Card className="lg:col-span-2 border-none shadow-2xl rounded-[2.5rem] bg-white overflow-hidden">
             <CardHeader className="flex flex-row items-center justify-between p-8 border-b border-gray-100">
               <div>
                 <CardTitle className="text-2xl font-black text-primary tracking-tight">Últimos Aspirantes</CardTitle>
                 <CardDescription className="text-base font-medium">Lista actualizada en tiempo real</CardDescription>
               </div>
-              <Button variant="link" className="text-accent font-bold text-lg hover:no-underline p-0">Ver todos</Button>
             </CardHeader>
             <Table>
               <TableHeader className="bg-gray-50/50">
@@ -224,7 +215,6 @@ export default function AdminDashboard() {
             </Table>
           </Card>
 
-          {/* Columna Derecha: Distribución Real */}
           <div className="space-y-8">
             <Card className="border-none shadow-2xl rounded-[2.5rem] bg-white p-8 overflow-hidden">
               <h3 className="text-2xl font-black text-primary tracking-tight mb-1">Distribución por Carrera</h3>
@@ -252,7 +242,6 @@ export default function AdminDashboard() {
               </Button>
             </Card>
 
-            {/* Tarjeta de Base de Datos */}
             <Card className="border-none shadow-xl rounded-[2rem] p-6 bg-primary text-white overflow-hidden relative group">
               <div className="relative z-10">
                 <div className="flex items-center gap-3 mb-4">
@@ -273,7 +262,6 @@ export default function AdminDashboard() {
           </div>
         </div>
 
-        {/* Modal de Expediente */}
         <Dialog open={isExpedienteOpen} onOpenChange={setIsExpedienteOpen}>
           <DialogContent className="max-w-[850px] max-h-[90vh] p-0 overflow-hidden flex flex-col rounded-[3rem] border-none shadow-2xl">
             <DialogHeader className="p-10 bg-primary text-white relative overflow-hidden">
@@ -381,7 +369,6 @@ export default function AdminDashboard() {
           </DialogContent>
         </Dialog>
 
-        {/* Zoom de Documentos */}
         <Dialog open={isZoomOpen} onOpenChange={setIsZoomOpen}>
           <DialogContent className="w-screen h-screen p-0 border-none bg-black/98 shadow-none overflow-hidden flex items-center justify-center">
             <DialogTitle className="sr-only">Ampliación de {zoomedDoc?.title}</DialogTitle>
