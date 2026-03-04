@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, ClipboardCheck, BookOpen, MapPin, ExternalLink, Phone, Instagram } from "lucide-react";
+import { ArrowRight, ClipboardCheck, BookOpen, MapPin, ExternalLink, Phone, Instagram, Facebook } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
@@ -161,6 +161,14 @@ export default function Home() {
                     >
                       <Instagram className="h-8 w-8 text-[#E4405F]" />
                       @uptjaa.oficial
+                    </Link>
+                    <Link 
+                      href="https://www.facebook.com/UPTJAA.OFICIAL/" 
+                      target="_blank"
+                      className="flex items-center gap-3 text-2xl font-black text-[#284D99] bg-[#F8FAFC] p-6 rounded-2xl border border-gray-100 hover:bg-gray-50 transition-all hover:shadow-sm"
+                    >
+                      <Facebook className="h-8 w-8 text-[#1877F2]" />
+                      UPTJAA Oficial
                     </Link>
                   </div>
                 </div>
