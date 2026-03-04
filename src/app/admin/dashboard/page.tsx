@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { Navbar } from "@/components/navbar";
@@ -19,25 +19,16 @@ import { Progress } from "@/components/ui/progress";
 import { isUserAdmin } from "@/lib/auth-constants";
 import { useToast } from "@/hooks/use-toast";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { useFirestore, useCollection, useMemoFirebase, updateDocumentNonBlocking, deleteDocumentNonBlocking, setDocumentNonBlocking } from "@/firebase";
+import { useFirestore, useCollection, useMemoFirebase, updateDocumentNonBlocking, deleteDocumentNonBlocking } from "@/firebase";
 import { collection, doc, query, orderBy } from "firebase/firestore";
-import { format } from 'date-fns';
+import { format, isToday } from 'date-fns';
 import { es } from 'date-fns/locale';
-
-const CAREERS_TO_SEED = [
-  { id: 'informatica', name: 'Informática', enrollmentDates: 'Del 16 al 30 de Septiembre, 2024' },
-  { id: 'contaduria', name: 'Contaduría', enrollmentDates: 'Del 16 al 30 de Septiembre, 2024' },
-  { id: 'turismo', name: 'Turismo', enrollmentDates: 'Del 16 al 30 de Septiembre, 2024' },
-  { id: 'administracion', name: 'Administración', enrollmentDates: 'Del 16 al 30 de Septiembre, 2024' },
-  { id: 'educacion-inicial', name: 'Educación Inicial', enrollmentDates: 'Del 16 al 30 de Septiembre, 2024' }
-];
 
 export default function AdminDashboard() {
   const router = useRouter();
   const { toast } = useToast();
   const db = useFirestore();
   const [isAuthorized, setIsAuthorized] = useState<boolean | null>(null);
-  const [isSeeding, setIsSeeding] = useState(false);
   
   const registrationsQuery = useMemoFirebase(() => query(collection(db, "preRegistrations"), orderBy("submissionDateTime", "desc")), [db]);
   const { data: registrations, isLoading: loading } = useCollection(registrationsQuery);
@@ -56,6 +47,36 @@ export default function AdminDashboard() {
       setIsAuthorized(true);
     }
   }, [router]);
+
+  // Cálculos dinámicos basados en datos reales
+  const stats = useMemo(() => {
+    if (!registrations) return { total: 0, hoy: 0, citas: 0, tasa: 0 };
+    
+    const total = registrations.length;
+    const hoy = registrations.filter(r => r.submissionDateTime && isToday(new Date(r.submissionDateTime))).length;
+    const aprobados = registrations.filter(r => r.status === 'Aprobado').length;
+    const tasa = total > 0 ? Math.round((aprobados / total) * 100) : 0;
+
+    return { total, hoy, citas: 0, tasa };
+  }, [registrations]);
+
+  const careerDistribution = useMemo(() => {
+    if (!registrations) return [];
+    const counts: Record<string, number> = {};
+    registrations.forEach(r => {
+      const name = r.careerName || "Desconocida";
+      counts[name] = (counts[name] || 0) + 1;
+    });
+
+    return Object.entries(counts)
+      .map(([name, count]) => ({
+        name,
+        count: `${count} solicitudes`,
+        val: stats.total > 0 ? (count / stats.total) * 100 : 0
+      }))
+      .sort((a, b) => (parseFloat(b.count) - parseFloat(a.count)))
+      .slice(0, 5);
+  }, [registrations, stats.total]);
 
   const handleUpdateStatus = (id: string, newStatus: string) => {
     const registrationRef = doc(db, "preRegistrations", id);
@@ -92,8 +113,6 @@ export default function AdminDashboard() {
 
   if (isAuthorized === null || loading) return <div className="min-h-screen flex items-center justify-center"><Loader2 className="h-12 w-12 animate-spin text-primary" /></div>;
 
-  const totalSolicitudes = registrations?.length || 0;
-
   return (
     <div className="min-h-screen bg-[#F0F4F8]">
       <Navbar />
@@ -115,13 +134,13 @@ export default function AdminDashboard() {
           </div>
         </div>
 
-        {/* Fila de Estadísticas */}
+        {/* Fila de Estadísticas Reales */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
           {[
-            { title: "TOTAL SOLICITUDES", value: "1,284", icon: Users, trend: "+12% vs ayer", color: "text-blue-600" },
-            { title: "PREINSCRITOS HOY", value: "48", icon: FileText, trend: "Estable", color: "text-gray-500" },
-            { title: "CITAS PROGRAMADAS", value: "256", icon: Calendar, trend: "-2% vs ayer", color: "text-red-500" },
-            { title: "TASA DE CONVERSIÓN", value: "82%", icon: TrendingUp, trend: "+5% este mes", color: "text-green-600" },
+            { title: "TOTAL SOLICITUDES", value: stats.total, icon: Users, trend: "En tiempo real", color: "text-blue-600" },
+            { title: "PREINSCRITOS HOY", value: stats.hoy, icon: FileText, trend: "Actualizado", color: "text-gray-500" },
+            { title: "CITAS PROGRAMADAS", value: stats.citas, icon: Calendar, trend: "Sin programar", color: "text-red-500" },
+            { title: "TASA DE APROBACIÓN", value: `${stats.tasa}%`, icon: TrendingUp, trend: "Aspirantes aptos", color: "text-green-600" },
           ].map((stat, i) => (
             <Card key={i} className="border-none shadow-xl rounded-3xl p-6 bg-white overflow-hidden group hover:scale-[1.02] transition-all">
               <div className="flex justify-between items-start mb-4">
@@ -205,30 +224,26 @@ export default function AdminDashboard() {
             </Table>
           </Card>
 
-          {/* Columna Derecha: Distribución */}
+          {/* Columna Derecha: Distribución Real */}
           <div className="space-y-8">
             <Card className="border-none shadow-2xl rounded-[2.5rem] bg-white p-8 overflow-hidden">
               <h3 className="text-2xl font-black text-primary tracking-tight mb-1">Distribución por Carrera</h3>
               <p className="text-[#284D99]/60 font-medium mb-8">Top cupos solicitados</p>
               
               <div className="space-y-8">
-                {[
-                  { name: "Informática", count: "450 solicitudes", val: 85, color: "bg-[#4DCEE5]" },
-                  { name: "Ingeniería Industrial", count: "320 solicitudes", val: 65, color: "bg-[#4DCEE5]" },
-                  { name: "Administración", count: "280 solicitudes", val: 55, color: "bg-[#4DCEE5]" },
-                  { name: "Contaduría", count: "180 solicitudes", val: 40, color: "bg-[#4DCEE5]" },
-                  { name: "Turismo", count: "120 solicitudes", val: 25, color: "bg-[#4DCEE5]" },
-                ].map((career, i) => (
+                {careerDistribution.length > 0 ? careerDistribution.map((career, i) => (
                   <div key={i} className="space-y-3">
                     <div className="flex justify-between items-end">
                       <span className="font-bold text-primary">{career.name}</span>
                       <span className="text-xs font-bold text-muted-foreground">{career.count}</span>
                     </div>
                     <div className="h-2 w-full bg-gray-100 rounded-full overflow-hidden">
-                      <div className={`h-full ${career.color} rounded-full transition-all duration-1000`} style={{ width: `${career.val}%` }} />
+                      <div className={`h-full bg-[#4DCEE5] rounded-full transition-all duration-1000`} style={{ width: `${career.val}%` }} />
                     </div>
                   </div>
-                ))}
+                )) : (
+                  <p className="text-sm text-muted-foreground italic text-center py-10">Esperando datos de inscripciones...</p>
+                )}
               </div>
 
               <Button variant="secondary" className="w-full mt-10 h-14 rounded-2xl font-bold bg-[#F0F4F8] text-[#284D99] hover:bg-gray-100 group transition-all">
@@ -245,11 +260,12 @@ export default function AdminDashboard() {
                   <span className="font-black uppercase text-xs tracking-widest text-accent">Sincronización</span>
                 </div>
                 <h4 className="text-xl font-bold mb-4">Mantenimiento de Datos</h4>
+                <p className="text-xs text-white/60 mb-6">Gestiona la persistencia de los registros oficiales del periodo académico.</p>
                 <Button 
-                  onClick={() => {/* Lógica de seed */}}
-                  className="bg-accent hover:bg-accent/90 text-primary font-black rounded-xl w-full h-12"
+                  variant="outline"
+                  className="bg-transparent border-white/20 hover:bg-white/10 text-white font-black rounded-xl w-full h-12"
                 >
-                  Restaurar Catálogo
+                  Exportar CSV
                 </Button>
               </div>
               <div className="absolute -bottom-6 -right-6 h-32 w-32 bg-accent/20 rounded-full blur-3xl group-hover:scale-150 transition-transform" />
@@ -257,7 +273,7 @@ export default function AdminDashboard() {
           </div>
         </div>
 
-        {/* Modal de Expediente - Rediseñado */}
+        {/* Modal de Expediente */}
         <Dialog open={isExpedienteOpen} onOpenChange={setIsExpedienteOpen}>
           <DialogContent className="max-w-[850px] max-h-[90vh] p-0 overflow-hidden flex flex-col rounded-[3rem] border-none shadow-2xl">
             <DialogHeader className="p-10 bg-primary text-white relative overflow-hidden">
