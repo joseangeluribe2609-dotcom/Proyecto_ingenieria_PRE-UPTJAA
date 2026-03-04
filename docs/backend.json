@@ -115,6 +115,15 @@
         "submissionDateTime": {
           "type": "string",
           "format": "date-time"
+        },
+        "notes": {
+          "type": "string",
+          "description": "Corrections or observations from administrators."
+        },
+        "appointmentDate": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Scheduled date for in-person enrollment."
         }
       },
       "required": [

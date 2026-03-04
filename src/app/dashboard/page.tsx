@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from "next/image";
@@ -6,19 +7,21 @@ import { Navbar } from "@/components/navbar";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Search, CalendarDays, ArrowRight, Phone, X, Loader2 } from "lucide-react";
+import { Search, CalendarDays, ArrowRight, Phone, X, Loader2, CheckCircle2, Clock, AlertCircle, CalendarRange, MessageSquare } from "lucide-react";
 import { Input } from "@/components/ui/input";
-import { useState, useEffect, Suspense } from "react";
+import { useState, useEffect, Suspense, useMemo } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
-import { useCollection, useFirestore, useMemoFirebase, useDoc } from "@/firebase";
-import { collection, query, orderBy, doc } from "firebase/firestore";
+import { useCollection, useFirestore, useMemoFirebase, useDoc, useUser } from "@/firebase";
+import { collection, query, orderBy, doc, where } from "firebase/firestore";
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 function DashboardContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const db = useFirestore();
+  const { user } = useUser();
   const queryParam = searchParams.get("q") || "";
   const [searchTerm, setSearchTerm] = useState(queryParam);
 
@@ -27,6 +30,12 @@ function DashboardContent() {
 
   const settingsRef = useMemoFirebase(() => doc(db, "appSettings", "enrollment"), [db]);
   const { data: globalSettings } = useDoc(settingsRef);
+
+  const myRegistrationsQuery = useMemoFirebase(() => {
+    if (!user) return null;
+    return query(collection(db, "preRegistrations"), where("studentId", "==", user.uid));
+  }, [db, user]);
+  const { data: myRegistrations } = useCollection(myRegistrationsQuery);
 
   useEffect(() => {
     setSearchTerm(queryParam);
@@ -72,6 +81,66 @@ function DashboardContent() {
       <Navbar />
       
       <main className="flex-1 container mx-auto px-4 py-8">
+        {/* Sección de Estatus de Solicitud */}
+        {myRegistrations && myRegistrations.length > 0 && (
+          <div className="mb-12 animate-in slide-in-from-top-4 duration-1000">
+            <h2 className="text-2xl font-black text-primary mb-6 flex items-center gap-3">
+              <CheckCircle2 className="h-7 w-7 text-accent" />
+              Estado de mi Preinscripción
+            </h2>
+            <div className="grid gap-6">
+              {myRegistrations.map((reg) => (
+                <Card key={reg.id} className="border-none shadow-2xl rounded-[2.5rem] overflow-hidden bg-white">
+                  <div className="grid md:grid-cols-4">
+                    <div className={cn(
+                      "p-8 flex flex-col items-center justify-center text-white text-center gap-2",
+                      reg.status === 'Aprobado' ? 'bg-blue-600' : 
+                      reg.status === 'Rechazado' ? 'bg-red-600' : 'bg-gray-500'
+                    )}>
+                      {reg.status === 'Aprobado' ? <CheckCircle2 className="h-12 w-12 mb-2" /> : 
+                       reg.status === 'Rechazado' ? <AlertCircle className="h-12 w-12 mb-2" /> : 
+                       <Clock className="h-12 w-12 mb-2" />}
+                      <p className="font-black text-xs uppercase tracking-[0.2em]">Estatus Actual</p>
+                      <h3 className="text-2xl font-black">{reg.status}</h3>
+                    </div>
+                    <div className="md:col-span-3 p-8">
+                      <div className="flex flex-col md:flex-row justify-between items-start gap-6">
+                        <div className="space-y-4 flex-1">
+                          <div>
+                            <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-1">Carrera Seleccionada</p>
+                            <h4 className="text-2xl font-black text-primary">{reg.careerName}</h4>
+                          </div>
+                          
+                          {reg.notes && (
+                            <div className="bg-orange-50 p-6 rounded-2xl border-2 border-dashed border-orange-200">
+                              <div className="flex items-center gap-2 text-orange-700 font-black text-xs uppercase tracking-widest mb-2">
+                                <MessageSquare className="h-4 w-4" /> Observaciones del Administrador
+                              </div>
+                              <p className="text-orange-900 font-medium">{reg.notes}</p>
+                            </div>
+                          )}
+                        </div>
+
+                        {reg.appointmentDate && (
+                          <div className="bg-blue-50 p-6 rounded-[2rem] border-2 border-blue-100 min-w-[280px]">
+                            <div className="flex items-center gap-2 text-blue-700 font-black text-xs uppercase tracking-widest mb-3">
+                              <CalendarRange className="h-5 w-5" /> Cita Presencial
+                            </div>
+                            <p className="text-3xl font-black text-primary tracking-tighter">
+                              {format(new Date(reg.appointmentDate), 'dd/MM/yyyy')}
+                            </p>
+                            <p className="text-sm font-bold text-blue-600/60 mt-1 uppercase tracking-tighter">Acude a la sede con tus documentos</p>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </Card>
+              ))}
+            </div>
+          </div>
+        )}
+
         <header className="mb-12">
           <div className="flex items-center gap-2 text-accent mb-2">
             <span className="font-bold uppercase tracking-widest text-xs">Oferta Académica Digital</span>
@@ -184,6 +253,8 @@ function DashboardContent() {
     </div>
   );
 }
+
+import { cn } from "@/lib/utils";
 
 export default function DashboardPage() {
   return (

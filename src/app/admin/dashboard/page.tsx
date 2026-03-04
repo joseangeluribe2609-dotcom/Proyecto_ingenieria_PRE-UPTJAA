@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState, useMemo } from "react";
@@ -5,7 +6,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { Navbar } from "@/components/navbar";
 import {
-  Users, FileText, Calendar, TrendingUp, MoreVertical, ArrowRight, ShieldAlert, UserPlus, IdCard, Eye, Clock, CheckCircle2, Trash2, FileSearch, BookOpen, ZoomIn, X, Loader2, Database, UserCheck, Paperclip, Settings2, CalendarDays, Key, PieChart as PieChartIcon
+  Users, FileText, Calendar, TrendingUp, MoreVertical, ArrowRight, ShieldAlert, UserPlus, IdCard, Eye, Clock, CheckCircle2, Trash2, FileSearch, BookOpen, ZoomIn, X, Loader2, Database, UserCheck, Paperclip, Settings2, CalendarDays, Key, PieChart as PieChartIcon, MessageSquare
 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -14,6 +15,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { isUserAdmin } from "@/lib/auth-constants";
 import { useToast } from "@/hooks/use-toast";
@@ -92,6 +94,9 @@ export default function AdminDashboard() {
     to: undefined
   });
 
+  const [adminNotes, setAdminNotes] = useState("");
+  const [appointmentDate, setAppointmentDate] = useState<Date | undefined>(undefined);
+
   useEffect(() => {
     const cedula = localStorage.getItem("userCedula");
     if (!isUserAdmin(cedula)) {
@@ -110,6 +115,13 @@ export default function AdminDashboard() {
       });
     }
   }, [globalSettings]);
+
+  useEffect(() => {
+    if (selectedRegistration) {
+      setAdminNotes(selectedRegistration.notes || "");
+      setAppointmentDate(selectedRegistration.appointmentDate ? new Date(selectedRegistration.appointmentDate) : undefined);
+    }
+  }, [selectedRegistration]);
 
   const stats = useMemo(() => {
     if (!registrations || registrations.length === 0) return { total: 0, hoy: 0, citas: 0, tasa: 0 };
@@ -152,8 +164,23 @@ export default function AdminDashboard() {
 
   const handleUpdateStatus = (id: string, newStatus: string) => {
     const registrationRef = doc(db, "preRegistrations", id);
-    updateDocumentNonBlocking(registrationRef, { status: newStatus });
+    updateDocumentNonBlocking(registrationRef, { 
+      status: newStatus,
+      notes: adminNotes,
+      appointmentDate: appointmentDate ? appointmentDate.toISOString() : null
+    });
     toast({ title: "Estado Actualizado", description: `La solicitud ha sido marcada como ${newStatus}.` });
+    setIsExpedienteOpen(false);
+  };
+
+  const handleSaveExpedienteInfo = () => {
+    if (!selectedRegistration) return;
+    const registrationRef = doc(db, "preRegistrations", selectedRegistration.id);
+    updateDocumentNonBlocking(registrationRef, { 
+      notes: adminNotes,
+      appointmentDate: appointmentDate ? appointmentDate.toISOString() : null
+    });
+    toast({ title: "Información Guardada", description: "Las correcciones y la cita han sido registradas." });
   };
 
   const handleDeleteRegistration = (id: string) => {
@@ -711,6 +738,53 @@ export default function AdminDashboard() {
                     </div>
                   </div>
                 </div>
+
+                {/* Sección de Gestión de Correcciones y Citas */}
+                <div className="p-8 bg-gray-50 rounded-[3rem] border-2 border-dashed space-y-8">
+                  <div className="flex items-center gap-3 text-primary">
+                    <MessageSquare className="h-6 w-6 text-accent" />
+                    <h4 className="font-black uppercase text-sm tracking-widest">Gestión de la Solicitud</h4>
+                  </div>
+                  
+                  <div className="grid md:grid-cols-2 gap-8">
+                    <div className="space-y-2">
+                      <Label className="font-black text-xs uppercase text-muted-foreground tracking-widest">Observaciones / Correcciones</Label>
+                      <Textarea 
+                        placeholder="Escribe correcciones o notas para el estudiante..." 
+                        className="min-h-[120px] rounded-2xl bg-white border-gray-200"
+                        value={adminNotes}
+                        onChange={(e) => setAdminNotes(e.target.value)}
+                      />
+                      <p className="text-[10px] text-muted-foreground font-bold italic">Estas notas serán visibles para el estudiante en su estatus.</p>
+                    </div>
+
+                    <div className="space-y-2">
+                      <Label className="font-black text-xs uppercase text-muted-foreground tracking-widest">Asignar Cita Presencial</Label>
+                      <div className="bg-white p-4 rounded-2xl border border-gray-200 flex flex-col items-center">
+                        <CalendarUI
+                          mode="single"
+                          selected={appointmentDate}
+                          onSelect={setAppointmentDate}
+                          locale={es}
+                          className="rounded-xl scale-90"
+                        />
+                        {appointmentDate && (
+                          <div className="mt-2 text-center">
+                            <Badge className="bg-blue-100 text-blue-700 font-black h-8 px-4 rounded-lg">
+                              Cita: {format(appointmentDate, 'dd/MM/yyyy')}
+                            </Badge>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                  <Button 
+                    onClick={handleSaveExpedienteInfo}
+                    className="w-full bg-primary hover:bg-primary/90 text-white font-black h-12 rounded-xl flex items-center gap-2"
+                  >
+                    Guardar Cambios de Gestión
+                  </Button>
+                </div>
               </div>
               )}
             </ScrollArea>
@@ -742,3 +816,5 @@ export default function AdminDashboard() {
     </div>
   );
 }
+
+const cn = (...inputs: any[]) => inputs.filter(Boolean).join(" ");
