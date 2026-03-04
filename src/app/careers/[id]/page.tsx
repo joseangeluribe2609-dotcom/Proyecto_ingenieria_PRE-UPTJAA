@@ -1,3 +1,4 @@
+
 "use client";
 
 import { use, useState } from "react";
@@ -48,6 +49,7 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [date, setDate] = useState<Date | undefined>(undefined);
+  const [isCalendarOpen, setIsCalendarOpen] = useState(false);
 
   if (!career) return <div>Carrera no encontrada</div>;
 
@@ -220,7 +222,7 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
 
                       <div className="space-y-2">
                         <Label>Fecha de Nacimiento</Label>
-                        <Popover>
+                        <Popover open={isCalendarOpen} onOpenChange={setIsCalendarOpen}>
                           <PopoverTrigger asChild>
                             <Button
                               variant={"outline"}
@@ -233,7 +235,7 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
                               {date ? format(date, "PPP", { locale: es }) : <span>Seleccione una fecha</span>}
                             </Button>
                           </PopoverTrigger>
-                          <PopoverContent className="w-auto p-0" align="start">
+                          <PopoverContent className="w-auto p-0 flex flex-col" align="start">
                             <Calendar
                               mode="single"
                               selected={date}
@@ -247,6 +249,16 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
                                 date > new Date() || date < new Date("1900-01-01")
                               }
                             />
+                            <div className="p-2 border-t flex justify-end bg-muted/20">
+                              <Button 
+                                type="button"
+                                size="sm" 
+                                className="bg-primary text-white font-bold px-6" 
+                                onClick={() => setIsCalendarOpen(false)}
+                              >
+                                OK
+                              </Button>
+                            </div>
                           </PopoverContent>
                         </Popover>
                       </div>
