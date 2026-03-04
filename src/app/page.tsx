@@ -68,13 +68,12 @@ export default function Home() {
         <section className="container mx-auto px-6 py-16 md:py-28 grid lg:grid-cols-2 gap-20 items-center">
           <div className="flex flex-col space-y-10 text-center lg:text-left animate-in fade-in slide-in-from-left-10 duration-1000 delay-200">
             <div className="inline-flex items-center gap-3 px-6 py-2 rounded-full bg-white border border-blue-100 shadow-sm self-center lg:self-start mb-2">
-              <Sparkles className="h-5 w-5 text-[#4DCEE5] animate-bounce" />
               <span className="text-[#284D99] font-bold text-sm tracking-widest uppercase">
                 Admisiones {currentYear || '...'} Abiertas
               </span>
             </div>
 
-            <h1 className="text-6xl md:text-9xl font-headline font-black text-[#284D99] leading-[1.05] tracking-tight">
+            <h1 className="text-6xl md:text-8xl font-headline font-black text-[#284D99] leading-[1.05] tracking-tight">
               Forjando<br />
               <span className="relative inline-block text-transparent bg-clip-text bg-gradient-to-r from-[#4DCEE5] to-[#284D99] animate-gradient">
                 el futuro
@@ -109,7 +108,7 @@ export default function Home() {
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   className="object-cover transition-transform duration-1000 group-hover:scale-110"
-                  data-ai-hint="university building exterior"
+                  data-ai-hint="university building facade"
                   priority
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#284D99]/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
@@ -184,7 +183,7 @@ export default function Home() {
                   <p className="text-2xl text-[#284D99]/70 leading-relaxed font-bold border-l-8 border-[#4DCEE5] pl-6 py-2">
                     Sede Principal "Menca de Leoni". Carretera Nacional El Tigre - Ciudad Bolívar, Sector San José de Guanipa, El Tigre, Anzoátegui.
                   </p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  <div className="flex flex-col gap-6">
                     <div className="flex items-center gap-4 p-8 rounded-3xl bg-[#F8FAFC] border border-blue-50 transition-all hover:bg-white hover:shadow-xl hover:scale-[1.02] group">
                       <div className="p-4 rounded-2xl bg-blue-100/50 group-hover:bg-[#4DCEE5]/20 transition-colors">
                         <Phone className="h-8 w-8 text-[#4DCEE5]" />
@@ -204,7 +203,7 @@ export default function Home() {
                     <Link 
                       href={facebookUrl} 
                       target="_blank"
-                      className="flex items-center gap-4 p-8 rounded-3xl bg-[#F8FAFC] border border-blue-50 hover:bg-white hover:shadow-xl hover:scale-[1.02] transition-all group sm:col-span-2"
+                      className="flex items-center gap-4 p-8 rounded-3xl bg-[#F8FAFC] border border-blue-50 hover:bg-white hover:shadow-xl hover:scale-[1.02] transition-all group"
                     >
                       <div className="p-4 rounded-2xl bg-blue-100/50 group-hover:bg-blue-100 transition-colors">
                         <Facebook className="h-8 w-8 text-[#1877F2]" />
