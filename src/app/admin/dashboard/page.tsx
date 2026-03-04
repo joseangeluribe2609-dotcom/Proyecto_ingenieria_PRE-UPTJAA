@@ -304,7 +304,7 @@ export default function AdminDashboard() {
                                   </div>
                                   <div>
                                     <p className="font-black text-primary">{admin.name}</p>
-                                    <p className="text-xs font-bold text-muted-foreground">{admin.nationality}-{admin.cedula || admin.id}</p>
+                                    <p className="text-xs font-bold text-muted-foreground">{admin.nationality || "V"}-{admin.cedula || admin.id}</p>
                                   </div>
                                 </div>
                                 <Popover>
