@@ -165,7 +165,7 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
   if (pageLoading) return <div className="min-h-screen flex items-center justify-center"><Loader2 className="h-12 w-12 animate-spin text-primary" /></div>;
   if (!career) return <div className="min-h-screen flex items-center justify-center"><Alert variant="destructive"><AlertTitle>Error</AlertTitle><AlertDescription>Carrera no encontrada.</AlertDescription></Alert></div>;
 
-  const careerImg = PlaceHolderImages.find(img => img.id === "informatica"); // Fallback a imagen de ejemplo
+  const careerImg = PlaceHolderImages.find(img => img.id === career.imageKey) || PlaceHolderImages.find(img => img.id === "informatica");
 
   return (
     <div className="min-h-screen bg-background">
@@ -200,6 +200,30 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
               </h2>
               <p className="text-muted-foreground leading-relaxed whitespace-pre-wrap text-lg">
                 {career.longDescription || career.description}
+              </p>
+            </section>
+
+            {/* Sección de Inscripciones Presenciales Restaurada */}
+            <section className="bg-blue-50/50 p-8 rounded-2xl border border-blue-100 space-y-6">
+              <h2 className="text-2xl font-bold text-[#284D99] flex items-center gap-3">
+                <CalendarIcon className="h-7 w-7 text-[#4DCEE5]" />
+                Inscripciones Presenciales
+              </h2>
+              <p className="text-[#284D99]/70 font-medium">
+                Las jornadas de formalización de inscripción se llevarán a cabo en la sede principal (Sede de San José de Guanipa):
+              </p>
+              
+              <div className="bg-white p-5 rounded-2xl shadow-sm border border-blue-50 flex items-center gap-4">
+                <div className="p-2 bg-blue-50 rounded-lg">
+                  <Info className="h-6 w-6 text-[#4DCEE5]" />
+                </div>
+                <span className="text-xl font-black text-[#284D99]">
+                  {career.enrollmentDates || "Fechas por confirmar"}
+                </span>
+              </div>
+
+              <p className="text-xs text-muted-foreground italic">
+                * Es obligatorio haber completado este formulario de preinscripción digital antes de asistir a la sede.
               </p>
             </section>
           </div>
