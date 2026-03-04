@@ -1,4 +1,3 @@
-
 "use client";
 
 import { use, useState } from "react";
@@ -240,6 +239,10 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
                               selected={date}
                               onSelect={setDate}
                               initialFocus
+                              locale={es}
+                              captionLayout="dropdown"
+                              fromYear={1950}
+                              toYear={new Date().getFullYear()}
                               disabled={(date) =>
                                 date > new Date() || date < new Date("1900-01-01")
                               }
