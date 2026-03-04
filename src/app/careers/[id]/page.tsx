@@ -38,7 +38,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
-import { format } from "date-fns";
+import { format, subYears } from "date-fns";
 import { es } from "date-fns/locale";
 import { cn } from "@/lib/utils";
 
@@ -50,6 +50,10 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
   const [loading, setLoading] = useState(false);
   const [date, setDate] = useState<Date | undefined>(undefined);
   const [isCalendarOpen, setIsCalendarOpen] = useState(false);
+
+  // Cálculo del año máximo permitido (18 años atrás del año actual)
+  const currentYear = new Date().getFullYear();
+  const maxAllowedYear = currentYear - 18;
 
   if (!career) return <div>Carrera no encontrada</div>;
 
@@ -68,19 +72,20 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
     }
 
     const selectedYear = date.getFullYear();
-    if (selectedYear < 1956) {
+    if (selectedYear < 1950) {
       toast({
         variant: "destructive",
         title: "Fecha Inválida",
-        description: "El año de nacimiento debe ser a partir de 1956.",
+        description: "El año de nacimiento debe ser a partir de 1950.",
       });
       return;
     }
-    if (selectedYear > 2025) {
+    
+    if (selectedYear > maxAllowedYear) {
       toast({
         variant: "destructive",
-        title: "Fecha Inválida",
-        description: "El año de nacimiento no puede ser mayor a 2025.",
+        title: "Edad No Permitida",
+        description: `Debes tener al menos 18 años para preinscribirte. El año máximo permitido es ${maxAllowedYear}.`,
       });
       return;
     }
@@ -244,9 +249,9 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
                               locale={es}
                               captionLayout="dropdown"
                               fromYear={1950}
-                              toYear={new Date().getFullYear()}
+                              toYear={maxAllowedYear}
                               disabled={(date) =>
-                                date > new Date() || date < new Date("1900-01-01")
+                                date > subYears(new Date(), 18) || date < new Date("1900-01-01")
                               }
                             />
                             <div className="p-2 border-t flex justify-end bg-muted/20">
