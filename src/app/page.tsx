@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect } from "react";
@@ -90,7 +89,7 @@ export default function Home() {
                   <ArrowRight className="h-8 w-8 transition-transform group-hover:translate-x-3" />
                 </Button>
               </Link>
-              <Link href="/register" className="flex-1">
+              <Link href="/login" className="flex-1">
                 <Button size="lg" variant="outline" className="w-full h-24 text-xl font-bold rounded-3xl border-4 border-white bg-white/50 backdrop-blur-md text-[#284D99] hover:bg-white hover:border-[#4DCEE5]/20 shadow-xl transition-all hover:-translate-y-2 hover:text-[#284D99]">
                   Ver Mi Estatus
                 </Button>
