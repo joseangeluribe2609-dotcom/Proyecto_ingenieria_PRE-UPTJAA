@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -11,24 +12,33 @@ import { Label } from "@/components/ui/label";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { isUserAdmin } from "@/lib/auth-constants";
+import { 
+  Select, 
+  SelectContent, 
+  SelectItem, 
+  SelectTrigger, 
+  SelectValue 
+} from "@/components/ui/select";
 
 export default function LoginPage() {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [cedula, setCedula] = useState("");
+  const [nationality, setNationality] = useState("V");
   const logoImage = PlaceHolderImages.find(img => img.id === "university-logo");
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
     
-    // Guardamos la cédula en localStorage para simular una sesión
-    localStorage.setItem("userCedula", cedula);
+    const fullCedula = `${nationality}-${cedula}`;
+    // Guardamos la cédula completa en localStorage para simular una sesión
+    localStorage.setItem("userCedula", fullCedula);
     
     // Simulación de autenticación con redirección inteligente
     setTimeout(() => {
-      if (isUserAdmin(cedula)) {
+      if (isUserAdmin(fullCedula) || isUserAdmin(cedula)) {
         router.push("/admin/dashboard");
       } else {
         router.push("/dashboard");
@@ -64,29 +74,37 @@ export default function LoginPage() {
         <CardContent>
           <form onSubmit={handleLogin} className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="cedula">Número de Cédula (Solo números)</Label>
-              <div className="relative">
-                <Input 
-                  id="cedula" 
-                  placeholder="Ej: 27123456" 
-                  required 
-                  className="pl-10 h-12"
-                  inputMode="numeric"
-                  pattern="[0-9]*"
-                  maxLength={14}
-                  value={cedula}
-                  onChange={(e) => setCedula(e.target.value)}
-                  onKeyPress={(e) => {
-                    if (!/[0-9]/.test(e.key)) {
-                      e.preventDefault();
-                    }
-                    if (e.currentTarget.value.length >= 14) {
-                      e.preventDefault();
-                    }
-                  }}
-                  title="Por favor, ingrese solo números para la cédula (máximo 14)"
-                />
-                <IdCard className="absolute left-3 top-3.5 h-5 w-5 text-muted-foreground" />
+              <Label htmlFor="cedula">Número de Cédula</Label>
+              <div className="flex gap-2">
+                <Select value={nationality} onValueChange={setNationality}>
+                  <SelectTrigger className="w-[70px] h-12">
+                    <SelectValue placeholder="V/E" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="V">V</SelectItem>
+                    <SelectItem value="E">E</SelectItem>
+                  </SelectContent>
+                </Select>
+                <div className="relative flex-1">
+                  <Input 
+                    id="cedula" 
+                    placeholder="Ej: 27123456" 
+                    required 
+                    className="pl-10 h-12"
+                    inputMode="numeric"
+                    pattern="[0-9]*"
+                    maxLength={10}
+                    value={cedula}
+                    onChange={(e) => setCedula(e.target.value)}
+                    onKeyPress={(e) => {
+                      if (!/[0-9]/.test(e.key)) {
+                        e.preventDefault();
+                      }
+                    }}
+                    title="Por favor, ingrese solo números para la cédula"
+                  />
+                  <IdCard className="absolute left-3 top-3.5 h-5 w-5 text-muted-foreground" />
+                </div>
               </div>
             </div>
             <div className="space-y-2">

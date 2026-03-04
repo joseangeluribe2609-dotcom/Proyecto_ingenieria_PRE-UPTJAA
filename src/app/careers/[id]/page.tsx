@@ -83,6 +83,10 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
       const registrationsRef = collection(db, "preRegistrations");
       const registrationId = Math.random().toString(36).substr(2, 9);
       
+      const nationality = formData.get("nationality") as string;
+      const cedulaNumber = formData.get("cedula") as string;
+      const fullCedula = `${nationality}-${cedulaNumber}`;
+
       addDocumentNonBlocking(registrationsRef, {
         id: registrationId,
         studentId: user.uid,
@@ -90,7 +94,7 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
         careerName: career?.name,
         applicationFirstName: formData.get("firstname") as string,
         applicationLastName: formData.get("lastname") as string,
-        applicationCedulaNumber: formData.get("cedula") as string,
+        applicationCedulaNumber: fullCedula,
         applicationPhoneNumber: formData.get("phone") as string,
         applicationGender: formData.get("gender") as string,
         applicationAddress: formData.get("address") as string,
@@ -181,9 +185,20 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
                     <div className="grid grid-cols-2 gap-4">
                       <div className="space-y-2">
                         <Label htmlFor="cedula">Cédula</Label>
-                        <div className="relative">
-                          <Input name="cedula" id="cedula" placeholder="27123456" required className="pl-9" maxLength={14} pattern="[0-9]*" />
-                          <IdCard className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
+                        <div className="flex gap-2">
+                          <Select name="nationality" defaultValue="V">
+                            <SelectTrigger className="w-[80px]">
+                              <SelectValue placeholder="V/E" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="V">V</SelectItem>
+                              <SelectItem value="E">E</SelectItem>
+                            </SelectContent>
+                          </Select>
+                          <div className="relative flex-1">
+                            <Input name="cedula" id="cedula" placeholder="27123456" required className="pl-9" maxLength={10} pattern="[0-9]*" />
+                            <IdCard className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
+                          </div>
                         </div>
                       </div>
                       <div className="space-y-2">

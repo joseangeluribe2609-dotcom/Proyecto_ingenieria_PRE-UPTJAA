@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -12,6 +13,13 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter }
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useToast } from "@/hooks/use-toast";
+import { 
+  Select, 
+  SelectContent, 
+  SelectItem, 
+  SelectTrigger, 
+  SelectValue 
+} from "@/components/ui/select";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -19,6 +27,7 @@ export default function RegisterPage() {
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [nationality, setNationality] = useState("V");
   const [formData, setFormData] = useState({
     name: "",
     lastname: "",
@@ -155,28 +164,36 @@ export default function RegisterPage() {
             </div>
             <div className="space-y-2">
               <Label htmlFor="cedula">Número de Cédula</Label>
-              <div className="relative">
-                <Input 
-                  id="cedula" 
-                  placeholder="Ej: 27123456" 
-                  required 
-                  className="pl-10 h-12" 
-                  inputMode="numeric"
-                  pattern="[0-9]*"
-                  maxLength={14}
-                  onKeyPress={(e) => {
-                    if (!/[0-9]/.test(e.key)) {
-                      e.preventDefault();
-                    }
-                    if (e.currentTarget.value.length >= 14) {
-                      e.preventDefault();
-                    }
-                  }}
-                  title="Por favor, ingrese solo números para la cédula (máximo 14)"
-                  value={formData.cedula}
-                  onChange={handleInputChange}
-                />
-                <IdCard className="absolute left-3 top-3.5 h-5 w-5 text-muted-foreground" />
+              <div className="flex gap-2">
+                <Select value={nationality} onValueChange={setNationality}>
+                  <SelectTrigger className="w-[80px] h-12">
+                    <SelectValue placeholder="V/E" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="V">V</SelectItem>
+                    <SelectItem value="E">E</SelectItem>
+                  </SelectContent>
+                </Select>
+                <div className="relative flex-1">
+                  <Input 
+                    id="cedula" 
+                    placeholder="Ej: 27123456" 
+                    required 
+                    className="pl-10 h-12" 
+                    inputMode="numeric"
+                    pattern="[0-9]*"
+                    maxLength={10}
+                    onKeyPress={(e) => {
+                      if (!/[0-9]/.test(e.key)) {
+                        e.preventDefault();
+                      }
+                    }}
+                    title="Por favor, ingrese solo números para la cédula"
+                    value={formData.cedula}
+                    onChange={handleInputChange}
+                  />
+                  <IdCard className="absolute left-3 top-3.5 h-5 w-5 text-muted-foreground" />
+                </div>
               </div>
             </div>
             <div className="space-y-2 sm:col-span-2">
