@@ -1,4 +1,3 @@
-
 "use client";
 
 import Image from "next/image";
@@ -11,8 +10,10 @@ import { Search, CalendarDays, ArrowRight, Phone, X, Loader2 } from "lucide-reac
 import { Input } from "@/components/ui/input";
 import { useState, useEffect, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
-import { useCollection, useFirestore, useMemoFirebase } from "@/firebase";
-import { collection, query, orderBy } from "firebase/firestore";
+import { useCollection, useFirestore, useMemoFirebase, useDoc } from "@/firebase";
+import { collection, query, orderBy, doc } from "firebase/firestore";
+import { format } from "date-fns";
+import { es } from "date-fns/locale";
 
 function DashboardContent() {
   const searchParams = useSearchParams();
@@ -23,6 +24,9 @@ function DashboardContent() {
 
   const careersRef = useMemoFirebase(() => query(collection(db, "careers"), orderBy("name", "asc")), [db]);
   const { data: careers, isLoading } = useCollection(careersRef);
+
+  const settingsRef = useMemoFirebase(() => doc(db, "appSettings", "enrollment"), [db]);
+  const { data: globalSettings } = useDoc(settingsRef);
 
   useEffect(() => {
     setSearchTerm(queryParam);
@@ -47,6 +51,10 @@ function DashboardContent() {
   const filteredCareers = (careers || []).filter(career => 
     career.name.toLowerCase().includes(searchTerm.toLowerCase())
   );
+
+  const formattedDates = globalSettings?.startDate && globalSettings?.endDate 
+    ? `Del ${format(new Date(globalSettings.startDate), 'dd')} al ${format(new Date(globalSettings.endDate), 'dd')} de ${format(new Date(globalSettings.endDate), 'MMMM', {locale: es})}, ${format(new Date(globalSettings.endDate), 'yyyy')}`
+    : "Fechas por confirmar";
 
   if (isLoading) {
     return (
@@ -124,7 +132,7 @@ function DashboardContent() {
                   <CardContent className="flex-1">
                     <div className="flex items-center gap-3 text-sm text-primary/70 bg-secondary/30 p-3 rounded-xl border border-dashed border-accent/20">
                       <CalendarDays className="h-5 w-5 text-accent" />
-                      <span className="font-bold">Jornada: {career.enrollmentDates}</span>
+                      <span className="font-bold">Jornada: {globalSettings?.startDate ? formattedDates : career.enrollmentDates}</span>
                     </div>
                   </CardContent>
                   <CardFooter className="pt-4">

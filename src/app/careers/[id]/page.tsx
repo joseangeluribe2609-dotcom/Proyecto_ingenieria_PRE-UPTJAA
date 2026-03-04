@@ -1,4 +1,3 @@
-
 "use client";
 
 import { use, useState, useEffect } from "react";
@@ -64,6 +63,9 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
   
   const careerRef = useMemoFirebase(() => doc(db, "careers", id), [db, id]);
   const { data: career, isLoading: pageLoading } = useDoc(careerRef);
+
+  const settingsRef = useMemoFirebase(() => doc(db, "appSettings", "enrollment"), [db]);
+  const { data: globalSettings } = useDoc(settingsRef);
   
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -80,6 +82,10 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
   const currentYear = new Date().getFullYear();
   const minAllowedYear = currentYear - 16; 
 
+  const formattedEnrollmentDates = globalSettings?.startDate && globalSettings?.endDate 
+    ? `Del ${format(new Date(globalSettings.startDate), 'dd')} al ${format(new Date(globalSettings.endDate), 'dd')} de ${format(new Date(globalSettings.endDate), 'MMMM', {locale: es})}, ${format(new Date(globalSettings.endDate), 'yyyy')}`
+    : career?.enrollmentDates || "Fechas por confirmar";
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!user) {
@@ -90,13 +96,11 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
     const form = e.target as HTMLFormElement;
     const formData = new FormData(form);
     
-    // Validación de fecha de nacimiento
     if (!date) {
       toast({ variant: "destructive", title: "Dato Requerido", description: "Por favor, selecciona tu fecha de nacimiento." });
       return;
     }
 
-    // Validación de documentos (Al menos uno es requerido)
     const hasAtLeastOneDoc = docs.opsu || docs.convenio || docs.equivalencia;
     if (!hasAtLeastOneDoc) {
       toast({ 
@@ -203,7 +207,6 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
               </p>
             </section>
 
-            {/* Sección de Inscripciones Presenciales Restaurada */}
             <section className="bg-blue-50/50 p-8 rounded-2xl border border-blue-100 space-y-6">
               <h2 className="text-2xl font-bold text-[#284D99] flex items-center gap-3">
                 <CalendarIcon className="h-7 w-7 text-[#4DCEE5]" />
@@ -218,7 +221,7 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
                   <Info className="h-6 w-6 text-[#4DCEE5]" />
                 </div>
                 <span className="text-xl font-black text-[#284D99]">
-                  {career.enrollmentDates || "Fechas por confirmar"}
+                  {formattedEnrollmentDates}
                 </span>
               </div>
 

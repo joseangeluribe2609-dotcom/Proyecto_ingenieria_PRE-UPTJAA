@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { Navbar } from "@/components/navbar";
 import {
-  Users, FileText, Calendar, TrendingUp, MoreVertical, ArrowRight, ShieldAlert, UserPlus, Download, IdCard, Mail, Phone, MapPin, User, Eye, Clock, CheckCircle2, Trash2, FileSearch, BookOpen, Image as ImageIcon, ZoomIn, X, Loader2, Database, UserCheck, Paperclip
+  Users, FileText, Calendar, TrendingUp, MoreVertical, ArrowRight, ShieldAlert, UserPlus, Download, IdCard, Mail, Phone, MapPin, User, Eye, Clock, CheckCircle2, Trash2, FileSearch, BookOpen, Image as ImageIcon, ZoomIn, X, Loader2, Database, UserCheck, Paperclip, Settings2, CalendarDays, Key, Plus
 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -13,15 +13,18 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Progress } from "@/components/ui/progress";
 import { isUserAdmin } from "@/lib/auth-constants";
 import { useToast } from "@/hooks/use-toast";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { useFirestore, useCollection, useMemoFirebase, updateDocumentNonBlocking, deleteDocumentNonBlocking } from "@/firebase";
+import { useFirestore, useCollection, useMemoFirebase, updateDocumentNonBlocking, deleteDocumentNonBlocking, addDocumentNonBlocking, setDocumentNonBlocking, useDoc } from "@/firebase";
 import { collection, doc, query, orderBy } from "firebase/firestore";
 import { format, isToday } from 'date-fns';
 import { es } from 'date-fns/locale';
+import { Calendar as CalendarUI } from "@/components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 
 export default function AdminDashboard() {
   const router = useRouter();
@@ -29,13 +32,30 @@ export default function AdminDashboard() {
   const db = useFirestore();
   const [isAuthorized, setIsAuthorized] = useState<boolean | null>(null);
   
+  // Queries
   const registrationsQuery = useMemoFirebase(() => query(collection(db, "preRegistrations"), orderBy("submissionDateTime", "desc")), [db]);
   const { data: registrations, isLoading: loading } = useCollection(registrationsQuery);
   
+  const adminsQuery = useMemoFirebase(() => query(collection(db, "roles_admin")), [db]);
+  const { data: admins } = useCollection(adminsQuery);
+
+  const settingsRef = useMemoFirebase(() => doc(db, "appSettings", "enrollment"), [db]);
+  const { data: globalSettings } = useDoc(settingsRef);
+
+  // States
   const [isExpedienteOpen, setIsExpedienteOpen] = useState(false);
   const [isZoomOpen, setIsZoomOpen] = useState(false);
   const [zoomedDoc, setZoomedDoc] = useState<{url: string, title: string} | null>(null);
   const [selectedRegistration, setSelectedRegistration] = useState<any>(null);
+
+  // Admin+ States
+  const [isAdminPlusOpen, setIsAdminPlusOpen] = useState(false);
+  const [adminPlusTab, setAdminPlusTab] = useState<"new" | "list" | "dates">("new");
+  const [newAdmin, setNewAdmin] = useState({ name: "", cedula: "", email: "", password: "" });
+  const [enrollmentRange, setEnrollmentRange] = useState<{ from: Date | undefined; to: Date | undefined }>({
+    from: undefined,
+    to: undefined
+  });
 
   useEffect(() => {
     const cedula = localStorage.getItem("userCedula");
@@ -47,14 +67,21 @@ export default function AdminDashboard() {
     }
   }, [router]);
 
+  useEffect(() => {
+    if (globalSettings?.startDate && globalSettings?.endDate) {
+      setEnrollmentRange({
+        from: new Date(globalSettings.startDate),
+        to: new Date(globalSettings.endDate)
+      });
+    }
+  }, [globalSettings]);
+
   const stats = useMemo(() => {
     if (!registrations || registrations.length === 0) return { total: 0, hoy: 0, citas: 0, tasa: 0 };
-    
     const total = registrations.length;
     const hoy = registrations.filter(r => r.submissionDateTime && isToday(new Date(r.submissionDateTime))).length;
     const aprobados = registrations.filter(r => r.status === 'Aprobado').length;
     const tasa = total > 0 ? Math.round((aprobados / total) * 100) : 0;
-
     return { total, hoy, citas: 0, tasa };
   }, [registrations]);
 
@@ -65,7 +92,6 @@ export default function AdminDashboard() {
       const name = r.careerName || "Desconocida";
       counts[name] = (counts[name] || 0) + 1;
     });
-
     return Object.entries(counts)
       .map(([name, count]) => ({
         name,
@@ -87,14 +113,29 @@ export default function AdminDashboard() {
     setIsExpedienteOpen(false);
   };
 
-  const handleViewExpediente = (registration: any) => {
-    setSelectedRegistration(registration);
-    setIsExpedienteOpen(true);
+  const handleAddAdmin = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newAdmin.cedula || !newAdmin.name) return;
+    const adminRef = doc(db, "roles_admin", newAdmin.cedula);
+    setDocumentNonBlocking(adminRef, {
+      ...newAdmin,
+      role: "admin",
+      createdAt: new Date().toISOString()
+    }, { merge: true });
+    toast({ title: "Admin Registrado", description: `${newAdmin.name} ahora tiene acceso al panel.` });
+    setNewAdmin({ name: "", cedula: "", email: "", password: "" });
   };
 
-  const handleZoom = (url: string, title: string) => {
-    setZoomedDoc({ url, title });
-    setIsZoomOpen(true);
+  const handleUpdateDates = () => {
+    if (!enrollmentRange.from || !enrollmentRange.to) {
+      toast({ variant: "destructive", title: "Error", description: "Debes seleccionar un rango de fechas completo." });
+      return;
+    }
+    setDocumentNonBlocking(settingsRef, {
+      startDate: enrollmentRange.from.toISOString(),
+      endDate: enrollmentRange.to.toISOString()
+    }, { merge: true });
+    toast({ title: "Fechas Actualizadas", description: "El calendario de inscripciones ha sido modificado en todo el sistema." });
   };
 
   if (isAuthorized === false) {
@@ -121,6 +162,177 @@ export default function AdminDashboard() {
             <p className="text-[#284D99]/60 font-medium text-lg">Control de nuevos ingresos - Periodo 2024-II</p>
           </div>
           <div className="flex gap-3">
+            <Dialog open={isAdminPlusOpen} onOpenChange={setIsAdminPlusOpen}>
+              <DialogTrigger asChild>
+                <Button className="bg-primary hover:bg-primary/90 text-white font-black h-12 px-8 rounded-xl shadow-lg flex items-center gap-2">
+                  <Settings2 className="h-5 w-5 text-accent" />
+                  Admin+
+                </Button>
+              </DialogTrigger>
+              <DialogContent className="max-w-4xl p-0 overflow-hidden rounded-[2.5rem] border-none shadow-2xl">
+                <div className="flex h-[600px]">
+                  <div className="w-1/3 bg-primary p-8 text-white flex flex-col gap-4">
+                    <div className="flex items-center gap-3 text-accent mb-8">
+                      <Settings2 className="h-8 w-8" />
+                      <span className="font-black text-2xl tracking-tighter">ADMIN+</span>
+                    </div>
+                    {[
+                      { id: 'new', label: 'Nuevo Admin', icon: UserPlus },
+                      { id: 'list', label: 'Admins Registrados', icon: Users },
+                      { id: 'dates', label: 'Fechas de Proceso', icon: CalendarDays }
+                    ].map(tab => (
+                      <Button 
+                        key={tab.id}
+                        variant="ghost" 
+                        onClick={() => setAdminPlusTab(tab.id as any)}
+                        className={`justify-start h-14 rounded-2xl font-bold px-6 gap-4 hover:bg-white/10 ${adminPlusTab === tab.id ? 'bg-white/10 text-accent' : 'text-white/60'}`}
+                      >
+                        <tab.icon className="h-5 w-5" />
+                        {tab.label}
+                      </Button>
+                    ))}
+                  </div>
+                  <div className="flex-1 bg-white p-10 overflow-auto">
+                    {adminPlusTab === 'new' && (
+                      <div className="space-y-8 animate-in fade-in slide-in-from-right-4">
+                        <div>
+                          <h3 className="text-3xl font-black text-primary tracking-tighter mb-2">Registrar Administrador</h3>
+                          <p className="text-muted-foreground font-medium">Asigna permisos de gestión a un nuevo usuario.</p>
+                        </div>
+                        <form onSubmit={handleAddAdmin} className="space-y-6">
+                          <div className="grid gap-4">
+                            <div className="space-y-2">
+                              <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">Nombre Completo</Label>
+                              <Input 
+                                placeholder="Ej: Juan Perez" 
+                                className="h-12 rounded-xl" 
+                                value={newAdmin.name}
+                                onChange={e => setNewAdmin({...newAdmin, name: e.target.value})}
+                              />
+                            </div>
+                            <div className="grid grid-cols-2 gap-4">
+                              <div className="space-y-2">
+                                <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">Cédula</Label>
+                                <Input 
+                                  placeholder="27123456" 
+                                  className="h-12 rounded-xl"
+                                  value={newAdmin.cedula}
+                                  onChange={e => setNewAdmin({...newAdmin, cedula: e.target.value})}
+                                />
+                              </div>
+                              <div className="space-y-2">
+                                <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">Contraseña de Admin</Label>
+                                <Input 
+                                  type="password"
+                                  placeholder="••••••••" 
+                                  className="h-12 rounded-xl"
+                                  value={newAdmin.password}
+                                  onChange={e => setNewAdmin({...newAdmin, password: e.target.value})}
+                                />
+                              </div>
+                            </div>
+                            <div className="space-y-2">
+                              <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">Correo Institucional</Label>
+                              <Input 
+                                placeholder="admin@uptjaa.edu.ve" 
+                                className="h-12 rounded-xl"
+                                value={newAdmin.email}
+                                onChange={e => setNewAdmin({...newAdmin, email: e.target.value})}
+                              />
+                            </div>
+                          </div>
+                          <Button type="submit" className="w-full h-14 rounded-2xl font-black text-lg bg-accent text-white shadow-xl">
+                            Dar Acceso como Administrador
+                          </Button>
+                        </form>
+                      </div>
+                    )}
+                    {adminPlusTab === 'list' && (
+                      <div className="space-y-8 animate-in fade-in slide-in-from-right-4">
+                        <div>
+                          <h3 className="text-3xl font-black text-primary tracking-tighter mb-2">Equipo de Gestión</h3>
+                          <p className="text-muted-foreground font-medium">Lista de usuarios con acceso al panel.</p>
+                        </div>
+                        <ScrollArea className="h-[400px] border rounded-3xl p-4">
+                          <div className="space-y-4">
+                            {admins?.map((admin) => (
+                              <div key={admin.id} className="p-6 bg-gray-50 rounded-2xl border flex justify-between items-center group">
+                                <div className="flex items-center gap-4">
+                                  <div className="h-12 w-12 rounded-xl bg-blue-100 flex items-center justify-center text-primary font-black">
+                                    {admin.name?.charAt(0)}
+                                  </div>
+                                  <div>
+                                    <p className="font-black text-primary">{admin.name}</p>
+                                    <p className="text-xs font-bold text-muted-foreground">V-{admin.cedula || admin.id}</p>
+                                  </div>
+                                </div>
+                                <Popover>
+                                  <PopoverTrigger asChild>
+                                    <Button variant="ghost" className="h-10 px-4 rounded-xl font-bold gap-2 text-primary">
+                                      <Eye className="h-4 w-4" /> Ver Datos
+                                    </Button>
+                                  </PopoverTrigger>
+                                  <PopoverContent className="w-80 rounded-[2rem] p-6 shadow-2xl">
+                                    <div className="space-y-4">
+                                      <h4 className="font-black text-primary uppercase text-xs tracking-widest border-b pb-2">Información de Acceso</h4>
+                                      <div className="space-y-3">
+                                        <div className="flex flex-col">
+                                          <span className="text-[10px] uppercase font-black text-muted-foreground">Correo</span>
+                                          <span className="font-bold text-primary">{admin.email}</span>
+                                        </div>
+                                        <div className="flex flex-col">
+                                          <span className="text-[10px] uppercase font-black text-muted-foreground">Contraseña</span>
+                                          <div className="flex items-center gap-2">
+                                            <Key className="h-3 w-3 text-accent" />
+                                            <span className="font-black text-primary tracking-tighter">{admin.password || "admin123"}</span>
+                                          </div>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </PopoverContent>
+                                </Popover>
+                              </div>
+                            ))}
+                          </div>
+                        </ScrollArea>
+                      </div>
+                    )}
+                    {adminPlusTab === 'dates' && (
+                      <div className="space-y-8 animate-in fade-in slide-in-from-right-4">
+                        <div>
+                          <h3 className="text-3xl font-black text-primary tracking-tighter mb-2">Cronograma de Ingreso</h3>
+                          <p className="text-muted-foreground font-medium">Define las fechas de preinscripción digital.</p>
+                        </div>
+                        <div className="p-8 bg-blue-50 rounded-[2.5rem] border-2 border-dashed border-blue-200">
+                          <div className="flex flex-col items-center gap-6">
+                            <div className="bg-white p-4 rounded-3xl shadow-xl">
+                              <CalendarUI
+                                mode="range"
+                                selected={{ from: enrollmentRange.from, to: enrollmentRange.to }}
+                                onSelect={(range) => setEnrollmentRange({ from: range?.from, to: range?.to })}
+                                locale={es}
+                                className="rounded-2xl"
+                              />
+                            </div>
+                            <div className="text-center space-y-2">
+                              <p className="text-xs font-black text-primary uppercase tracking-widest">Periodo Seleccionado:</p>
+                              <p className="text-xl font-black text-[#284D99]">
+                                {enrollmentRange.from && enrollmentRange.to ? (
+                                  `Del ${format(enrollmentRange.from, 'dd')} al ${format(enrollmentRange.to, 'dd')} de ${format(enrollmentRange.to, 'MMMM', {locale: es})}, ${format(enrollmentRange.to, 'yyyy')}`
+                                ) : "Por favor, seleccione un rango"}
+                              </p>
+                            </div>
+                            <Button onClick={handleUpdateDates} className="w-full h-14 rounded-2xl font-black text-lg bg-primary text-white shadow-xl">
+                              Establecer Fecha Global
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </DialogContent>
+            </Dialog>
             <Button variant="outline" className="bg-white border-none shadow-md font-bold h-12 px-6 rounded-xl hover:bg-gray-50 transition-all text-[#284D99] hover:text-[#284D99]">
               Descargar Reporte
             </Button>
