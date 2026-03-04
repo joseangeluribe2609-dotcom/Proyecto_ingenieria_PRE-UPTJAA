@@ -28,8 +28,8 @@ function Calendar({
       classNames={{
         months: "flex flex-col sm:flex-row space-y-4 sm:space-x-4 sm:space-y-0",
         month: "space-y-4",
-        month_caption: "flex justify-center pt-1 relative items-center",
-        caption_label: "text-sm font-black text-primary tracking-tighter",
+        month_caption: "flex justify-center pt-1 relative items-center gap-1",
+        caption_label: "hidden", // Ocultamos el label estático si hay dropdowns
         nav: "space-x-1 flex items-center",
         button_previous: cn(
           buttonVariants({ variant: "outline" }),
@@ -59,6 +59,12 @@ function Calendar({
         range_middle:
           "aria-selected:bg-accent aria-selected:text-accent-foreground",
         hidden: "invisible",
+        // Estilos para los selectores de mes y año
+        dropdowns: "flex items-center gap-1",
+        dropdown: "relative inline-flex items-center",
+        dropdown_root: "flex items-center",
+        month_dropdown: "font-black text-primary uppercase text-xs tracking-tighter bg-transparent border-none cursor-pointer focus:ring-0 focus:outline-none",
+        year_dropdown: "font-black text-primary text-xs tracking-tighter bg-transparent border-none cursor-pointer focus:ring-0 focus:outline-none",
         ...classNames,
       }}
       components={{

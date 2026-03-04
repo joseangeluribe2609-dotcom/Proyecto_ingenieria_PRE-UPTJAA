@@ -349,6 +349,9 @@ export default function AdminDashboard() {
                             <div className="bg-white p-6 rounded-[2rem] shadow-2xl border border-blue-100">
                               <CalendarUI
                                 mode="range"
+                                captionLayout="dropdown"
+                                fromYear={2024}
+                                toYear={2030}
                                 selected={{ from: enrollmentRange.from, to: enrollmentRange.to }}
                                 onSelect={(range) => setEnrollmentRange({ from: range?.from, to: range?.to })}
                                 locale={es}
