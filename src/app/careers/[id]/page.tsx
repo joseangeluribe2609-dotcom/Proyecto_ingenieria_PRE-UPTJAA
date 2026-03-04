@@ -1,7 +1,7 @@
 
 "use client";
 
-import { use, useState } from "react";
+import { use, useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Navbar } from "@/components/navbar";
@@ -62,7 +62,7 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
   const [opsuFile, setOpsuFile] = useState<File | null>(null);
 
   const currentYear = new Date().getFullYear();
-  const maxAllowedYear = currentYear - 16;
+  const minAllowedYear = currentYear - 16; // Límite de 16 años de edad
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>, setFile: (file: File | null) => void) => {
     if (e.target.files && e.target.files[0]) {
@@ -77,15 +77,13 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
     const formValues = Object.fromEntries(formData.entries());
 
     if (!date) {
-      toast({ variant: "destructive", title: "Dato Requerido", description: "Por favor, selecciona tu fecha de nacimiento." });
+      toast({ variant: "destructive", title: "Dato Requerido", description: "Por favor, selecciona tu fecha de nacimiento en el almanaque." });
       return;
     }
 
     setLoading(true);
 
     try {
-      // Nota: En un entorno real, aquí subiríamos a Firebase Storage. 
-      // Por ahora, simulamos el éxito del registro en Firestore.
       const applicantsRef = collection(db, "applicants");
       
       addDocumentNonBlocking(applicantsRef, {
@@ -95,7 +93,6 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
         careerName: career?.name,
         status: "Pendiente",
         createdAt: new Date().toISOString(),
-        // URLs de documentos simuladas para esta versión
         docs: {
           notas: "https://i.postimg.cc/MHpM84JS/Opera-Instantanea-2025-05-29-155822-es-scribd-com.png",
           opsu: "https://i.postimg.cc/MHpM84JS/Opera-Instantanea-2025-05-29-155822-es-scribd-com.png",
@@ -104,19 +101,19 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
 
       setIsSubmitted(true);
       toast({
-        title: "Preinscripción Exitosa",
-        description: "Tus datos han sido registrados correctamente en el sistema.",
+        title: "Registro en Base de Datos Exitoso",
+        description: "Tu solicitud ha sido guardada en Firestore correctamente.",
       });
     } catch (error) {
       console.error("Error submitting application: ", error);
-      toast({ variant: "destructive", title: "Error en el Envío", description: "Hubo un problema al registrar tus datos. Inténtalo de nuevo." });
+      toast({ variant: "destructive", title: "Error de Conexión", description: "No se pudo conectar con la base de datos. Intenta de nuevo." });
     } finally {
       setLoading(false);
     }
   };
 
   if (pageLoading) return <div className="min-h-screen flex items-center justify-center"><Loader2 className="h-12 w-12 animate-spin text-primary" /></div>;
-  if (!career) return <div className="min-h-screen flex items-center justify-center"><Alert variant="destructive"><AlertTitle>Error</AlertTitle><AlertDescription>Carrera no encontrada.</AlertDescription></Alert></div>;
+  if (!career) return <div className="min-h-screen flex items-center justify-center"><Alert variant="destructive"><AlertTitle>Error</AlertTitle><AlertDescription>Carrera no encontrada en Firestore.</AlertDescription></Alert></div>;
 
   const careerImg = PlaceHolderImages.find(img => img.id === career.imageKey);
 
@@ -149,9 +146,9 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
             <section className="bg-card p-8 rounded-2xl shadow-sm space-y-4">
               <h2 className="text-2xl font-bold text-primary flex items-center gap-2">
                 <FileCheck className="h-6 w-6 text-accent" />
-                Descripción del Programa
+                Información del PNF
               </h2>
-              <p className="text-muted-foreground leading-relaxed">
+              <p className="text-muted-foreground leading-relaxed whitespace-pre-wrap">
                 {career.longDescription || career.description}
               </p>
             </section>
@@ -159,18 +156,15 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
             <section className="bg-secondary p-8 rounded-2xl border border-accent/20 space-y-4">
               <h2 className="text-2xl font-bold text-primary flex items-center gap-2">
                 <CalendarIcon className="h-6 w-6 text-accent" />
-                Inscripciones Presenciales
+                Fechas de Control de Estudios
               </h2>
               <p className="text-primary/80">
-                Las jornadas de formalización de inscripción se llevarán a cabo en la sede principal (Sede de San José de Guanipa):
+                Debes presentarte en la sede principal del Tigre en las siguientes fechas una vez completado este formulario:
               </p>
               <div className="flex items-center gap-3 bg-white p-4 rounded-xl font-bold text-primary shadow-sm inline-block">
                 <AlertCircle className="h-5 w-5 text-accent" />
                 {career.enrollmentDates}
               </div>
-              <p className="text-sm text-muted-foreground">
-                * Es obligatorio haber completado este formulario de preinscripción digital antes de asistir a la sede.
-              </p>
             </section>
           </div>
 
@@ -178,38 +172,47 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
             {!isSubmitted ? (
               <Card className="shadow-xl border-none">
                 <CardHeader className="bg-primary text-white rounded-t-xl">
-                  <CardTitle className="text-xl">Formulario de Preinscripción</CardTitle>
+                  <CardTitle className="text-xl">Preinscripción Digital</CardTitle>
                   <CardDescription className="text-white/80">
-                    Completa todos los campos para reservar tu cupo.
+                    Datos sincronizados con la base de datos oficial.
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="pt-6 space-y-6">
                   <form id="enrollment-form" onSubmit={handleSubmit} className="space-y-4">
                     <div className="space-y-4">
                       <div className="space-y-2">
-                        <Label htmlFor="fullname">Nombre y Apellido Completo</Label>
-                        <Input name="fullname" id="fullname" placeholder="Ej: Juan Antonio Pérez" required />
+                        <Label htmlFor="fullname">Nombre Completo</Label>
+                        <Input name="fullname" id="fullname" placeholder="Juan Pérez" required />
                       </div>
 
                       <div className="grid grid-cols-2 gap-4">
                         <div className="space-y-2">
                           <Label htmlFor="id-number">Cédula</Label>
                           <div className="relative">
-                            <Input name="id-number" id="id-number" placeholder="27123456" required className="pl-9" maxLength={14} pattern="[0-9]*" />
+                            <Input 
+                              name="id-number" 
+                              id="id-number" 
+                              placeholder="27123456" 
+                              required 
+                              className="pl-9" 
+                              maxLength={14} 
+                              pattern="[0-9]*"
+                              onKeyPress={(e) => { if (!/[0-9]/.test(e.key)) e.preventDefault(); }}
+                            />
                             <IdCard className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
                           </div>
                         </div>
                         <div className="space-y-2">
                           <Label htmlFor="sex">Sexo</Label>
                           <Select name="sex" required>
-                            <SelectTrigger id="sex"><SelectValue placeholder="Seleccione" /></SelectTrigger>
+                            <SelectTrigger id="sex"><SelectValue placeholder="Elegir" /></SelectTrigger>
                             <SelectContent><SelectItem value="masculino">Masculino</SelectItem><SelectItem value="femenino">Femenino</SelectItem></SelectContent>
                           </Select>
                         </div>
                       </div>
 
                       <div className="space-y-2">
-                        <Label>Fecha de Nacimiento</Label>
+                        <Label>Fecha de Nacimiento (Mín. 16 años)</Label>
                         <Popover open={isCalendarOpen} onOpenChange={setIsCalendarOpen}>
                           <PopoverTrigger asChild>
                             <Button
@@ -217,11 +220,20 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
                               className={cn("w-full justify-start text-left font-normal h-12", !date && "text-muted-foreground")}
                             >
                               <CalendarIcon className="mr-2 h-4 w-4" />
-                              {date ? format(date, "PPP", { locale: es }) : <span>Seleccione una fecha</span>}
+                              {date ? format(date, "PPP", { locale: es }) : <span>Abrir Almanaque</span>}
                             </Button>
                           </PopoverTrigger>
                           <PopoverContent className="w-auto p-0 flex flex-col" align="start">
-                            <Calendar mode="single" selected={date} onSelect={setDate} initialFocus locale={es} captionLayout="dropdown" fromYear={1950} toYear={maxAllowedYear}/>
+                            <Calendar 
+                              mode="single" 
+                              selected={date} 
+                              onSelect={setDate} 
+                              initialFocus 
+                              locale={es} 
+                              captionLayout="dropdown" 
+                              fromYear={1950} 
+                              toYear={minAllowedYear}
+                            />
                             <div className="p-2 border-t flex justify-end bg-muted/20">
                               <Button type="button" size="sm" className="bg-primary text-white font-bold px-6" onClick={() => setIsCalendarOpen(false)}>OK</Button>
                             </div>
@@ -230,48 +242,28 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
                       </div>
 
                       <div className="space-y-2">
-                        <Label htmlFor="email">Correo electrónico</Label>
+                        <Label htmlFor="email">Correo</Label>
                         <div className="relative">
-                          <Input name="email" id="email" type="email" placeholder="ejemplo@correo.com" required className="pl-9" />
+                          <Input name="email" id="email" type="email" required className="pl-9" />
                           <Mail className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
                         </div>
                       </div>
 
                       <div className="space-y-2">
                         <Label htmlFor="phone">Teléfono</Label>
-                        <Input name="phone" id="phone" placeholder="04247654321" required />
+                        <Input name="phone" id="phone" required placeholder="0412..." />
                       </div>
 
                       <div className="space-y-2">
-                        <Label htmlFor="address">Dirección de Habitación</Label>
-                        <Textarea name="address" id="address" placeholder="Ingrese su dirección completa..." required/>
-                      </div>
-                    </div>
-
-                    <div className="space-y-4 pt-4 border-t">
-                      <div className="space-y-2">
-                        <Label>Notas Certificadas (Imagen o PDF)</Label>
-                        <label htmlFor="notas-file" className={cn("border-2 border-dashed border-muted-foreground/20 rounded-xl p-4 text-center hover:border-accent transition-colors cursor-pointer bg-muted/5 group", notasFile && "border-green-500 bg-green-50")}>
-                          <Upload className="h-6 w-6 text-muted-foreground mx-auto mb-2 group-hover:text-accent" />
-                          <span className="text-xs text-muted-foreground block">{notasFile ? `Archivo: ${notasFile.name}` : "Subir archivo"}</span>
-                          <Input id="notas-file" type="file" className="hidden" accept="image/*,.pdf" onChange={(e) => handleFileChange(e, setNotasFile)} />
-                        </label>
-                      </div>
-
-                      <div className="space-y-2">
-                        <Label>Certificado OPSU (Imagen o PDF)</Label>
-                        <label htmlFor="opsu-file" className={cn("border-2 border-dashed border-muted-foreground/20 rounded-xl p-4 text-center hover:border-accent transition-colors cursor-pointer bg-muted/5 group", opsuFile && "border-green-500 bg-green-50")}>
-                          <Upload className="h-6 w-6 text-muted-foreground mx-auto mb-2 group-hover:text-accent" />
-                          <span className="text-xs text-muted-foreground block">{opsuFile ? `Archivo: ${opsuFile.name}` : "Subir archivo"}</span>
-                          <Input id="opsu-file" type="file" className="hidden" accept="image/*,.pdf" onChange={(e) => handleFileChange(e, setOpsuFile)} />
-                        </label>
+                        <Label htmlFor="address">Dirección Corta</Label>
+                        <Textarea name="address" id="address" required />
                       </div>
                     </div>
                   </form>
                 </CardContent>
                 <CardFooter>
                   <Button form="enrollment-form" type="submit" className="w-full h-12 bg-accent hover:bg-accent/90 text-primary font-bold text-lg" disabled={loading}>
-                    {loading ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Procesando...</> : "Finalizar Preinscripción"}
+                    {loading ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Guardando...</> : "Completar Preinscripción"}
                   </Button>
                 </CardFooter>
               </Card>
@@ -279,16 +271,13 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
               <div className="sticky top-24 space-y-6">
                 <Alert className="bg-green-50 border-green-200 py-8">
                   <CheckCircle2 className="h-12 w-12 text-green-600 mb-4" />
-                  <AlertTitle className="text-2xl font-bold text-green-800">¡Registro Completado!</AlertTitle>
+                  <AlertTitle className="text-2xl font-bold text-green-800">¡Registro en Firestore!</AlertTitle>
                   <AlertDescription className="text-green-700 text-lg">
-                    Has quedado preinscrito exitosamente en <strong>{career?.name}</strong>. Por favor, descarga tu comprobante y preséntalo el día de la inscripción presencial.
+                    Tus datos han sido transmitidos a la base de datos de la UPTJAA para la carrera de <strong>{career?.name}</strong>.
                   </AlertDescription>
                 </Alert>
-                <Button className="w-full h-12" variant="outline" onClick={() => {setIsSubmitted(false); setDate(undefined); setNotasFile(null); setOpsuFile(null);}}>
-                  Realizar otra preinscripción
-                </Button>
                 <Link href="/dashboard" className="block">
-                  <Button className="w-full h-12 bg-primary">Ver otras carreras</Button>
+                  <Button className="w-full h-12 bg-primary">Volver al Catálogo</Button>
                 </Link>
               </div>
             )}

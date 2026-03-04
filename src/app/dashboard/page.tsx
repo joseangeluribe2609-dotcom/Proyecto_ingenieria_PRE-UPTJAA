@@ -53,7 +53,7 @@ function DashboardContent() {
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="flex flex-col items-center gap-4">
           <Loader2 className="h-12 w-12 animate-spin text-primary" />
-          <p className="text-primary font-bold animate-pulse">Cargando carreras...</p>
+          <p className="text-primary font-bold animate-pulse">Cargando catálogo oficial...</p>
         </div>
       </div>
     );
@@ -65,16 +65,15 @@ function DashboardContent() {
       
       <main className="flex-1 container mx-auto px-4 py-8">
         <header className="mb-12">
-          <h1 className="text-3xl font-bold text-primary mb-4">Catálogo de Carreras</h1>
+          <h1 className="text-3xl font-bold text-primary mb-4">Catálogo de Carreras (PNF)</h1>
           <p className="text-muted-foreground max-w-2xl mb-8">
-            Explora nuestra oferta académica y selecciona el programa que impulsará tu carrera profesional. 
-            Haz clic en "Ver detalles" para conocer más e iniciar tu preinscripción.
+            Explora nuestra oferta académica gestionada en tiempo real. Selecciona tu programa para iniciar la preinscripción digital.
           </p>
           
           <div className="relative max-w-md group">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground group-focus-within:text-accent transition-colors" />
             <Input 
-              placeholder="Buscar carrera..." 
+              placeholder="Buscar por nombre de carrera..." 
               className="pl-10 pr-10 h-12 rounded-xl border-2 focus-visible:ring-accent" 
               value={searchTerm}
               onChange={(e) => handleSearchChange(e.target.value)}
@@ -88,11 +87,6 @@ function DashboardContent() {
               </button>
             )}
           </div>
-          {searchTerm && (
-            <p className="mt-4 text-sm text-muted-foreground animate-in fade-in slide-in-from-left-2">
-              Mostrando resultados para: <span className="font-bold text-primary">"{searchTerm}"</span>
-            </p>
-          )}
         </header>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -108,11 +102,10 @@ function DashboardContent() {
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
-                    data-ai-hint={career.name}
                   />
                   <div className="absolute top-4 right-4">
                     <span className="bg-primary/90 text-white text-xs font-bold px-3 py-1 rounded-full backdrop-blur-sm shadow-lg">
-                      PNF Disponible
+                      Cupos Disponibles
                     </span>
                   </div>
                 </div>
@@ -125,13 +118,13 @@ function DashboardContent() {
                 <CardContent className="flex-1">
                   <div className="flex items-center gap-2 text-sm text-muted-foreground mb-4">
                     <CalendarDays className="h-4 w-4 text-accent" />
-                    <span className="font-medium">Inscripciones: {career.enrollmentDates}</span>
+                    <span className="font-medium">Jornada: {career.enrollmentDates}</span>
                   </div>
                 </CardContent>
                 <CardFooter className="pt-0">
                   <Link href={`/careers/${career.id}`} className="w-full">
                     <Button className="w-full bg-primary hover:bg-primary/90 flex items-center justify-between group/btn px-6 py-6 rounded-xl text-lg font-bold">
-                      Ver detalles
+                      Detalles y Registro
                       <ArrowRight className="h-5 w-5 transition-transform group-hover/btn:translate-x-2" />
                     </Button>
                   </Link>
@@ -146,10 +139,10 @@ function DashboardContent() {
             <div className="bg-secondary/30 inline-block p-6 rounded-full mb-4">
               <Search className="h-12 w-12 text-muted-foreground opacity-20" />
             </div>
-            <p className="text-xl font-bold text-primary mb-2">No se encontraron carreras</p>
-            <p className="text-muted-foreground mb-8">Intenta con otros términos o limpia la búsqueda.</p>
+            <p className="text-xl font-bold text-primary mb-2">No se encontraron resultados</p>
+            <p className="text-muted-foreground mb-8">Intenta buscar con otra palabra clave.</p>
             <Button onClick={clearSearch} variant="outline" className="border-accent text-accent hover:bg-accent hover:text-white rounded-xl px-8 h-12 font-bold">
-              Ver todas las carreras
+              Restablecer Catálogo
             </Button>
           </div>
         )}
@@ -160,11 +153,11 @@ function DashboardContent() {
           <div className="inline-flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-10 p-6 rounded-3xl bg-secondary/20 border border-accent/10">
             <div className="flex items-center gap-3">
               <Phone className="h-6 w-6 text-accent" />
-              <span className="text-lg text-primary font-medium">Control de Estudios: <strong className="font-black">0412-312-9614</strong></span>
+              <span className="text-lg text-primary font-medium">Atención al Estudiante: <strong className="font-black">0412-312-9614</strong></span>
             </div>
           </div>
           <p className="mt-8 text-sm text-muted-foreground/60">
-            &copy; {new Date().getFullYear()} Universidad Politécnica Territorial José Antonio Anzoátegui.
+            &copy; {new Date().getFullYear()} UPTJAA - Conectado a Firestore.
           </p>
         </div>
       </footer>
@@ -174,14 +167,7 @@ function DashboardContent() {
 
 export default function DashboardPage() {
   return (
-    <Suspense fallback={
-      <div className="min-h-screen flex items-center justify-center bg-background">
-        <div className="flex flex-col items-center gap-4">
-          <Loader2 className="h-12 w-12 animate-spin text-primary" />
-          <p className="text-primary font-bold animate-pulse">Cargando catálogo...</p>
-        </div>
-      </div>
-    }>
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-background"><Loader2 className="h-12 w-12 animate-spin text-primary" /></div>}>
       <DashboardContent />
     </Suspense>
   );

@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -49,6 +50,7 @@ export function Navbar() {
         <div className="flex items-center gap-4">
           {!isAdminPath ? (
             <>
+              {/* Al hacer clic en Catálogo, redirigimos a /dashboard sin parámetros de búsqueda */}
               <Link href="/dashboard">
                 <Button variant="ghost" className="hidden sm:flex items-center gap-2 font-bold text-lg">
                   <LayoutDashboard className="h-5 w-5" />
