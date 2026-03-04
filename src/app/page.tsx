@@ -151,7 +151,7 @@ export default function Home() {
                   </p>
                   <div className="flex items-center gap-3 text-2xl font-black text-[#284D99] bg-[#F8FAFC] p-6 rounded-2xl border border-gray-100">
                     <Phone className="h-8 w-8 text-[#4DCEE5]" />
-                    (0283) 241.11.22
+                    0412-312-9614
                   </div>
                 </div>
                 <Link href={googleMapsUrl} target="_blank">

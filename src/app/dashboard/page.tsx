@@ -101,7 +101,7 @@ export default function DashboardPage() {
         <div className="container mx-auto px-4 text-center">
           <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
             <Phone className="h-4 w-4 text-accent" />
-            <span>¿Necesitas ayuda con el proceso? Contacta a Control de Estudios: <strong>(0283) 241.11.22</strong></span>
+            <span>¿Necesitas ayuda con el proceso? Contacta a Control de Estudios: <strong>0412-312-9614</strong></span>
           </div>
         </div>
       </footer>
