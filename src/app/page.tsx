@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, ClipboardCheck, BookOpen } from "lucide-react";
+import { ArrowRight, ClipboardCheck, BookOpen, MapPin, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
@@ -10,6 +10,9 @@ export default function Home() {
 
   const fallbackLogo = "https://picsum.photos/seed/logo/200/200";
   const fallbackHero = "https://picsum.photos/seed/hero/1200/800";
+
+  // Enlace de Google Maps para la sede principal de la UPTJAA
+  const googleMapsUrl = "https://www.google.com/maps/search/UPTJAA+El+Tigre/@8.887143,-64.245456,15z";
 
   return (
     <div className="flex flex-col min-h-screen bg-[#F8FAFC]">
@@ -126,6 +129,41 @@ export default function Home() {
                   </div>
                 </div>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Location Section */}
+        <section className="py-32 bg-[#F1F5F9]">
+          <div className="container mx-auto px-6 max-w-5xl">
+            <div className="bg-white rounded-[3rem] overflow-hidden shadow-2xl border border-gray-100 flex flex-col md:flex-row">
+              <div className="p-12 md:w-1/2 flex flex-col justify-center space-y-8">
+                <div className="inline-flex items-center gap-2 text-[#4DCEE5] font-bold tracking-widest uppercase text-sm">
+                  <MapPin className="h-5 w-5" />
+                  Ubicación Central
+                </div>
+                <h2 className="text-4xl font-black text-[#284D99]">Visítanos en nuestra sede</h2>
+                <p className="text-lg text-[#284D99]/70 leading-relaxed">
+                  Sede Principal "Menca de Leoni".<br />
+                  Carretera Nacional El Tigre - Ciudad Bolívar,<br />
+                  Sector San José de Guanipa, El Tigre, Anzoátegui.
+                </p>
+                <Link href={googleMapsUrl} target="_blank">
+                  <Button className="bg-[#284D99] hover:bg-[#284D99]/90 text-white font-bold px-8 py-6 rounded-2xl flex items-center gap-3">
+                    Abrir en Google Maps
+                    <ExternalLink className="h-5 w-5" />
+                  </Button>
+                </Link>
+              </div>
+              <div className="md:w-1/2 h-80 md:h-auto bg-muted relative">
+                <iframe 
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3947.2341936411!2d-64.247644625211!3d8.887142991166744!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8dc596a77519199d%3A0xc62f790c8a52e50c!2sUniversidad%20Polit%C3%A9cnica%20Territorial%20Jos%C3%A9%20Antonio%20Anzo%C3%A1tegui!5e0!3m2!1ses!2sve!4v1716321234567!5m2!1ses!2sve" 
+                  className="absolute inset-0 w-full h-full border-0"
+                  allowFullScreen={true} 
+                  loading="lazy" 
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              </div>
             </div>
           </div>
         </section>
