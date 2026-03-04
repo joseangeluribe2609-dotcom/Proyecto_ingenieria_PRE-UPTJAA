@@ -1,4 +1,3 @@
-
 "use client";
 
 import { use, useState, useEffect } from "react";
@@ -345,8 +344,11 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
                              </div>
                            </AccordionTrigger>
                            <AccordionContent>
-                             <div className="pb-4">
-                               <Input type="file" accept="image/*" onChange={() => handleFileChange('opsu')} className="cursor-pointer" />
+                             <div className="pb-4 space-y-2">
+                               <p className="text-blue-600 font-black text-[10px] animate-pulse flex items-center gap-1 uppercase">
+                                 <Upload className="h-3 w-3" /> Haga clic aquí para adjuntar el documento
+                               </p>
+                               <Input type="file" accept="image/*" onChange={() => handleFileChange('opsu')} className="cursor-pointer border-blue-200 focus:border-blue-500" />
                              </div>
                            </AccordionContent>
                          </AccordionItem>
@@ -371,8 +373,11 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
                              </div>
                            </AccordionTrigger>
                            <AccordionContent>
-                             <div className="pb-4">
-                               <Input type="file" accept="image/*" onChange={() => handleFileChange('convenio')} className="cursor-pointer" />
+                             <div className="pb-4 space-y-2">
+                               <p className="text-blue-600 font-black text-[10px] animate-pulse flex items-center gap-1 uppercase">
+                                 <Upload className="h-3 w-3" /> Haga clic aquí para adjuntar el documento
+                               </p>
+                               <Input type="file" accept="image/*" onChange={() => handleFileChange('convenio')} className="cursor-pointer border-blue-200 focus:border-blue-500" />
                              </div>
                            </AccordionContent>
                          </AccordionItem>
@@ -385,8 +390,11 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
                              </div>
                            </AccordionTrigger>
                            <AccordionContent>
-                             <div className="pb-4">
-                               <Input type="file" accept="image/*" onChange={() => handleFileChange('equivalencia')} className="cursor-pointer" />
+                             <div className="pb-4 space-y-2">
+                               <p className="text-blue-600 font-black text-[10px] animate-pulse flex items-center gap-1 uppercase">
+                                 <Upload className="h-3 w-3" /> Haga clic aquí para adjuntar el documento
+                               </p>
+                               <Input type="file" accept="image/*" onChange={() => handleFileChange('equivalencia')} className="cursor-pointer border-blue-200 focus:border-blue-500" />
                              </div>
                            </AccordionContent>
                          </AccordionItem>
