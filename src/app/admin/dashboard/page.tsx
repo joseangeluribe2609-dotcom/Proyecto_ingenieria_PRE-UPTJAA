@@ -256,6 +256,7 @@ export default function AdminDashboard() {
                 </Button>
               </DialogTrigger>
               <DialogContent className="max-w-4xl p-0 overflow-hidden rounded-[2.5rem] border-none shadow-2xl">
+                <DialogTitle className="sr-only">Gestión Avanzada de Administradores y Fechas</DialogTitle>
                 <div className="flex h-[600px]">
                   <div className="w-1/3 bg-primary p-8 text-white flex flex-col gap-4">
                     <div className="flex items-center gap-3 text-accent mb-8">
@@ -816,5 +817,3 @@ export default function AdminDashboard() {
     </div>
   );
 }
-
-const cn = (...inputs: any[]) => inputs.filter(Boolean).join(" ");
