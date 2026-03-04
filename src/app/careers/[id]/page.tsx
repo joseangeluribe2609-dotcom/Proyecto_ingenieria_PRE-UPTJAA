@@ -344,11 +344,25 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
                              </div>
                            </AccordionTrigger>
                            <AccordionContent>
-                             <div className="pb-4 space-y-2">
-                               <p className="text-blue-600 font-black text-[10px] animate-pulse flex items-center gap-1 uppercase">
-                                 <Upload className="h-3 w-3" /> Haga clic aquí para adjuntar el documento
-                               </p>
-                               <Input type="file" accept="image/*" onChange={() => handleFileChange('opsu')} className="cursor-pointer border-blue-200 focus:border-blue-500" />
+                             <div className="pb-4">
+                               <Label 
+                                 htmlFor="opsu-upload" 
+                                 className="flex flex-col items-center justify-center w-full h-24 border-2 border-dashed border-blue-200 rounded-xl bg-blue-50/50 hover:bg-blue-50 transition-colors cursor-pointer group"
+                               >
+                                 <div className="flex flex-col items-center justify-center pt-2 pb-2">
+                                   <Upload className="w-6 h-6 mb-2 text-blue-500 animate-bounce" />
+                                   <p className="text-blue-600 font-black text-[10px] animate-pulse uppercase">
+                                     Haga clic aquí para adjuntar el documento
+                                   </p>
+                                 </div>
+                                 <Input 
+                                   id="opsu-upload" 
+                                   type="file" 
+                                   accept="image/*" 
+                                   onChange={() => handleFileChange('opsu')} 
+                                   className="hidden" 
+                                 />
+                               </Label>
                              </div>
                            </AccordionContent>
                          </AccordionItem>
@@ -373,11 +387,25 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
                              </div>
                            </AccordionTrigger>
                            <AccordionContent>
-                             <div className="pb-4 space-y-2">
-                               <p className="text-blue-600 font-black text-[10px] animate-pulse flex items-center gap-1 uppercase">
-                                 <Upload className="h-3 w-3" /> Haga clic aquí para adjuntar el documento
-                               </p>
-                               <Input type="file" accept="image/*" onChange={() => handleFileChange('convenio')} className="cursor-pointer border-blue-200 focus:border-blue-500" />
+                             <div className="pb-4">
+                               <Label 
+                                 htmlFor="convenio-upload" 
+                                 className="flex flex-col items-center justify-center w-full h-24 border-2 border-dashed border-blue-200 rounded-xl bg-blue-50/50 hover:bg-blue-50 transition-colors cursor-pointer group"
+                               >
+                                 <div className="flex flex-col items-center justify-center pt-2 pb-2">
+                                   <Upload className="w-6 h-6 mb-2 text-blue-500 animate-bounce" />
+                                   <p className="text-blue-600 font-black text-[10px] animate-pulse uppercase">
+                                     Haga clic aquí para adjuntar el documento
+                                   </p>
+                                 </div>
+                                 <Input 
+                                   id="convenio-upload" 
+                                   type="file" 
+                                   accept="image/*" 
+                                   onChange={() => handleFileChange('convenio')} 
+                                   className="hidden" 
+                                 />
+                               </Label>
                              </div>
                            </AccordionContent>
                          </AccordionItem>
@@ -390,11 +418,25 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
                              </div>
                            </AccordionTrigger>
                            <AccordionContent>
-                             <div className="pb-4 space-y-2">
-                               <p className="text-blue-600 font-black text-[10px] animate-pulse flex items-center gap-1 uppercase">
-                                 <Upload className="h-3 w-3" /> Haga clic aquí para adjuntar el documento
-                               </p>
-                               <Input type="file" accept="image/*" onChange={() => handleFileChange('equivalencia')} className="cursor-pointer border-blue-200 focus:border-blue-500" />
+                             <div className="pb-4">
+                               <Label 
+                                 htmlFor="equivalencia-upload" 
+                                 className="flex flex-col items-center justify-center w-full h-24 border-2 border-dashed border-blue-200 rounded-xl bg-blue-50/50 hover:bg-blue-50 transition-colors cursor-pointer group"
+                               >
+                                 <div className="flex flex-col items-center justify-center pt-2 pb-2">
+                                   <Upload className="w-6 h-6 mb-2 text-blue-500 animate-bounce" />
+                                   <p className="text-blue-600 font-black text-[10px] animate-pulse uppercase">
+                                     Haga clic aquí para adjuntar el documento
+                                   </p>
+                                 </div>
+                                 <Input 
+                                   id="equivalencia-upload" 
+                                   type="file" 
+                                   accept="image/*" 
+                                   onChange={() => handleFileChange('equivalencia')} 
+                                   className="hidden" 
+                                 />
+                               </Label>
                              </div>
                            </AccordionContent>
                          </AccordionItem>
