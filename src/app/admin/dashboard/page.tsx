@@ -13,17 +13,14 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { isUserAdmin } from "@/lib/auth-constants";
 import { useToast } from "@/hooks/use-toast";
 import { Separator } from "@/components/ui/separator";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { db } from "@/lib/firebase";
-import { collection, onSnapshot, doc, updateDoc, deleteDoc, query, orderBy } from "firebase/firestore";
+import { useFirestore, useCollection, useMemoFirebase, updateDocumentNonBlocking, deleteDocumentNonBlocking } from "@/firebase";
+import { collection, doc, query, orderBy } from "firebase/firestore";
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
 
@@ -32,16 +29,16 @@ const OFFICIAL_DOC_IMAGE = "https://i.postimg.cc/MHpM84JS/Opera-Instantanea-2025
 export default function AdminDashboard() {
   const router = useRouter();
   const { toast } = useToast();
+  const db = useFirestore();
   const [isAuthorized, setIsAuthorized] = useState<boolean | null>(null);
-  const [loading, setLoading] = useState(true);
   
-  const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const applicantsQuery = useMemoFirebase(() => query(collection(db, "applicants"), orderBy("createdAt", "desc")), [db]);
+  const { data: applicants, isLoading: loading } = useCollection(applicantsQuery);
+  
   const [isExpedienteOpen, setIsExpedienteOpen] = useState(false);
   const [isZoomOpen, setIsZoomOpen] = useState(false);
   const [zoomedDoc, setZoomedDoc] = useState<{url: string, title: string} | null>(null);
-  
   const [selectedApplicant, setSelectedApplicant] = useState<any>(null);
-  const [applicants, setApplicants] = useState<any[]>([]);
 
   useEffect(() => {
     const cedula = localStorage.getItem("userCedula");
@@ -50,45 +47,19 @@ export default function AdminDashboard() {
       setTimeout(() => router.push("/dashboard"), 3000);
     } else {
       setIsAuthorized(true);
-      const q = query(collection(db, "applicants"), orderBy("createdAt", "desc"));
-      const unsubscribe = onSnapshot(q, (querySnapshot) => {
-        const applicantsList = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-        setApplicants(applicantsList);
-        setLoading(false);
-      }, (error) => {
-        console.error("Error fetching applicants: ", error);
-        toast({ variant: "destructive", title: "Error de Carga", description: "No se pudieron cargar los datos de los aspirantes." });
-        setLoading(false);
-      });
-
-      return () => unsubscribe();
     }
-  }, [router, toast]);
+  }, [router]);
 
-  const handleAddAdmin = (e: React.FormEvent) => {
-    e.preventDefault();
-    toast({ title: "Función no implementada", description: "La creación de admins se hará en una futura versión." });
-    setIsDialogOpen(false);
-  };
-
-  const handleUpdateStatus = async (id: string, newStatus: string) => {
+  const handleUpdateStatus = (id: string, newStatus: string) => {
     const applicantRef = doc(db, "applicants", id);
-    try {
-      await updateDoc(applicantRef, { status: newStatus });
-      toast({ title: "Estado Actualizado", description: `El aspirante ha sido marcado como ${newStatus}.` });
-    } catch (error) {
-      toast({ variant: "destructive", title: "Error", description: "No se pudo actualizar el estado." });
-    }
+    updateDocumentNonBlocking(applicantRef, { status: newStatus });
+    toast({ title: "Estado Actualizado", description: `El aspirante ha sido marcado como ${newStatus}.` });
   };
 
-  const handleDeleteApplicant = async (id: string) => {
-    try {
-      await deleteDoc(doc(db, "applicants", id));
-      toast({ variant: "destructive", title: "Registro Eliminado", description: "El aspirante ha sido removido de la lista." });
-      setIsExpedienteOpen(false);
-    } catch (error) {
-      toast({ variant: "destructive", title: "Error", description: "No se pudo eliminar el registro." });
-    }
+  const handleDeleteApplicant = (id: string) => {
+    deleteDocumentNonBlocking(doc(db, "applicants", id));
+    toast({ variant: "destructive", title: "Registro Eliminado", description: "El aspirante ha sido removido de la lista." });
+    setIsExpedienteOpen(false);
   };
 
   const handleViewExpediente = (applicant: any) => {
@@ -125,211 +96,209 @@ export default function AdminDashboard() {
           </div>
         </header>
 
-        <div className="grid lg:grid-cols-1 gap-8">
-          <Card className="lg:col-span-2 border-none shadow-sm overflow-hidden">
-            <CardHeader className="flex flex-row items-center justify-between">
-              <div>
-                <CardTitle className="text-xl">Últimos Aspirantes</CardTitle>
-                <CardDescription>Lista actualizada en tiempo real ({applicants.length} solicitudes)</CardDescription>
-              </div>
-            </CardHeader>
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Nombre</TableHead>
-                  <TableHead>Carrera</TableHead>
-                  <TableHead>Fecha</TableHead>
-                  <TableHead>Estatus</TableHead>
-                  <TableHead className="text-right">Acción</TableHead>
+        <Card className="border-none shadow-sm overflow-hidden">
+          <CardHeader className="flex flex-row items-center justify-between">
+            <div>
+              <CardTitle className="text-xl">Últimos Aspirantes</CardTitle>
+              <CardDescription>Lista actualizada en tiempo real ({(applicants || []).length} solicitudes)</CardDescription>
+            </div>
+          </CardHeader>
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Nombre</TableHead>
+                <TableHead>Carrera</TableHead>
+                <TableHead>Fecha</TableHead>
+                <TableHead>Estatus</TableHead>
+                <TableHead className="text-right">Acción</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {(applicants || []).map((item) => (
+                <TableRow key={item.id}>
+                  <TableCell>
+                    <div>
+                      <div className="font-bold">{item.fullname}</div>
+                      <div className="text-xs text-muted-foreground">CI: {item["id-number"]}</div>
+                    </div>
+                  </TableCell>
+                  <TableCell>{item.careerName}</TableCell>
+                  <TableCell>{item.createdAt ? format(new Date(item.createdAt), 'dd/MM/yyyy') : 'N/A'}</TableCell>
+                  <TableCell>
+                    <Badge variant={item.status === "Completado" ? "default" : item.status === "Pendiente" ? "secondary" : "outline"}>
+                      {item.status}
+                    </Badge>
+                  </TableCell>
+                  <TableCell className="text-right">
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild><Button variant="ghost" size="icon"><MoreVertical className="h-4 w-4" /></Button></DropdownMenuTrigger>
+                      <DropdownMenuContent align="end">
+                        <DropdownMenuItem onClick={() => handleViewExpediente(item)}><Eye className="mr-2 h-4 w-4" />Ver expediente</DropdownMenuItem>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuItem onClick={() => handleUpdateStatus(item.id, "Pendiente")}><Clock className="mr-2 h-4 w-4 text-amber-500" />Marcar Pendiente</DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => handleUpdateStatus(item.id, "Completado")}><CheckCircle2 className="mr-2 h-4 w-4 text-green-500" />Marcar Completado</DropdownMenuItem>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuItem className="text-destructive" onClick={() => handleDeleteApplicant(item.id)}><Trash2 className="mr-2 h-4 w-4" />Eliminar registro</DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </TableCell>
                 </TableRow>
-              </TableHeader>
-              <TableBody>
-                {applicants.map((item) => (
-                  <TableRow key={item.id}>
-                    <TableCell>
-                      <div>
-                        <div className="font-bold">{item.fullname}</div>
-                        <div className="text-xs text-muted-foreground">CI: {item["id-number"]}</div>
-                      </div>
-                    </TableCell>
-                    <TableCell>{item.careerName}</TableCell>
-                    <TableCell>{item.createdAt ? format(item.createdAt.toDate(), 'dd/MM/yyyy') : 'N/A'}</TableCell>
-                    <TableCell>
-                      <Badge variant={item.status === "Completado" ? "default" : item.status === "Pendiente" ? "secondary" : "outline"}>
-                        {item.status}
-                      </Badge>
-                    </TableCell>
-                    <TableCell className="text-right">
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild><Button variant="ghost" size="icon"><MoreVertical className="h-4 w-4" /></Button></DropdownMenuTrigger>
-                        <DropdownMenuContent align="end">
-                          <DropdownMenuItem onClick={() => handleViewExpediente(item)}><Eye className="mr-2 h-4 w-4" />Ver expediente</DropdownMenuItem>
-                          <DropdownMenuSeparator />
-                          <DropdownMenuItem onClick={() => handleUpdateStatus(item.id, "Pendiente")}><Clock className="mr-2 h-4 w-4 text-amber-500" />Marcar Pendiente</DropdownMenuItem>
-                          <DropdownMenuItem onClick={() => handleUpdateStatus(item.id, "Completado")}><CheckCircle2 className="mr-2 h-4 w-4 text-green-500" />Marcar Completado</DropdownMenuItem>
-                          <DropdownMenuSeparator />
-                          <DropdownMenuItem className="text-destructive" onClick={() => handleDeleteApplicant(item.id)}><Trash2 className="mr-2 h-4 w-4" />Eliminar registro</DropdownMenuItem>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </Card>
+              ))}
+            </TableBody>
+          </Table>
+        </Card>
 
-          <Dialog open={isExpedienteOpen} onOpenChange={setIsExpedienteOpen}>
-            <DialogContent className="max-w-[700px] max-h-[90vh] p-0 overflow-hidden flex flex-col">
-              <DialogHeader className="p-6 pb-0">
-                 <div className="flex items-center gap-2 text-accent mb-2">
-                  <FileSearch className="h-6 w-6" />
-                  <span className="font-bold uppercase tracking-widest text-xs">Expediente Académico</span>
-                </div>
-                <DialogTitle className="text-3xl font-bold text-primary">{selectedApplicant?.fullname}</DialogTitle>
-                <DialogDescription>Detalles del registro de preinscripción - ID: #{selectedApplicant?.id}</DialogDescription>
-              </DialogHeader>
-              <ScrollArea className="flex-1 p-6">
-                {selectedApplicant && (
-                <div className="grid gap-6">
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="space-y-1">
-                      <Label className="text-muted-foreground text-xs uppercase font-bold">Cédula de Identidad</Label>
-                      <div className="flex items-center gap-2 font-medium">
-                        <IdCard className="h-4 w-4 text-accent" />
-                        {selectedApplicant?.['id-number']}
-                      </div>
-                    </div>
-                    <div className="space-y-1">
-                      <Label className="text-muted-foreground text-xs uppercase font-bold">Estado de Solicitud</Label>
-                      <div>
-                        <Badge variant={selectedApplicant?.status === "Completado" ? "default" : "secondary"}>
-                          {selectedApplicant?.status}
-                        </Badge>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="space-y-1">
-                    <Label className="text-muted-foreground text-xs uppercase font-bold">Carrera Solicitada (PNF)</Label>
-                    <div className="flex items-center gap-2 font-bold text-primary">
-                      <BookOpen className="h-4 w-4 text-accent" />
-                      {selectedApplicant?.careerName}
-                    </div>
-                  </div>
-
-                  <Separator />
-
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="space-y-1">
-                      <Label className="text-muted-foreground text-xs uppercase font-bold">Correo Electrónico</Label>
-                      <div className="flex items-center gap-2 text-sm">
-                        <Mail className="h-4 w-4 text-accent" />
-                        {selectedApplicant?.email}
-                      </div>
-                    </div>
-                    <div className="space-y-1">
-                      <Label className="text-muted-foreground text-xs uppercase font-bold">Teléfono de Contacto</Label>
-                      <div className="flex items-center gap-2 text-sm">
-                        <Phone className="h-4 w-4 text-accent" />
-                        {selectedApplicant?.phone}
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="space-y-1">
-                    <Label className="text-muted-foreground text-xs uppercase font-bold">Dirección de Habitación</Label>
-                    <div className="flex items-start gap-2 text-sm bg-secondary/30 p-3 rounded-lg border border-dashed border-accent/20">
-                      <MapPin className="h-4 w-4 text-accent mt-0.5 shrink-0" />
-                      {selectedApplicant?.address}
-                    </div>
-                  </div>
-
-                  <div className="space-y-4 pt-4">
-                    <Label className="text-primary font-bold flex items-center gap-2">
-                      <ImageIcon className="h-4 w-4 text-accent" />
-                      Documentos Adjuntos
-                    </Label>
-                    <div className="grid grid-cols-2 gap-4">
-                      <div className="space-y-2">
-                        <span className="text-xs text-muted-foreground font-medium uppercase">Certificado OPSU</span>
-                        <div className="relative aspect-[3/4] rounded-lg border overflow-hidden bg-muted group cursor-zoom-in">
-                          <Image 
-                            src={selectedApplicant?.docs?.opsu || OFFICIAL_DOC_IMAGE} 
-                            alt="Certificado OPSU" 
-                            fill 
-                            sizes="300px"
-                            className="object-cover group-hover:scale-110 transition-transform duration-300"
-                          />
-                          <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
-                            <Button 
-                              variant="secondary" 
-                              size="sm"
-                              className="gap-2"
-                              onClick={() => handleZoom(selectedApplicant?.docs?.opsu || OFFICIAL_DOC_IMAGE, "Certificado OPSU")}
-                            >
-                              <ZoomIn className="h-4 w-4" />
-                              Ver en Grande
-                            </Button>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="space-y-2">
-                        <span className="text-xs text-muted-foreground font-medium uppercase">Notas Certificadas</span>
-                        <div className="relative aspect-[3/4] rounded-lg border overflow-hidden bg-muted group cursor-zoom-in">
-                          <Image 
-                            src={selectedApplicant?.docs?.notas || OFFICIAL_DOC_IMAGE} 
-                            alt="Notas Certificadas" 
-                            fill 
-                            sizes="300px"
-                            className="object-cover group-hover:scale-110 transition-transform duration-300"
-                          />
-                          <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
-                            <Button 
-                              variant="secondary" 
-                              size="sm"
-                              className="gap-2"
-                              onClick={() => handleZoom(selectedApplicant?.docs?.notas || OFFICIAL_DOC_IMAGE, "Notas Certificadas")}
-                            >
-                              <ZoomIn className="h-4 w-4" />
-                              Ver en Grande
-                            </Button>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="space-y-1">
-                    <Label className="text-muted-foreground text-xs uppercase font-bold">Fecha de Registro</Label>
-                    <div className="flex items-center gap-2 text-xs">
-                      <Calendar className="h-4 w-4 text-accent" />
-                      Registrado el {selectedApplicant.createdAt ? format(selectedApplicant.createdAt.toDate(), 'PPP', { locale: es }) : 'N/A'}
-                    </div>
-                  </div>
-                </div>
-                )}
-              </ScrollArea>
-              <DialogFooter className="p-6 border-t bg-muted/20 sm:justify-between gap-4">
-                <div className="flex gap-2">
-                  <Button variant="outline" size="sm" onClick={() => handleUpdateStatus(selectedApplicant?.id, "Completado")}>Validar</Button>
-                  <Button variant="outline" size="sm" className="text-destructive border-destructive hover:bg-destructive hover:text-white" onClick={() => handleDeleteApplicant(selectedApplicant?.id)}>Rechazar</Button>
-                </div>
-                <Button className="bg-primary" onClick={() => setIsExpedienteOpen(false)}>Cerrar Expediente</Button>
-              </DialogFooter>
-            </DialogContent>
-          </Dialog>
-
-          <Dialog open={isZoomOpen} onOpenChange={setIsZoomOpen}>
-            <DialogContent className="w-screen h-screen p-0 border-none bg-black/95 shadow-none overflow-hidden flex items-center justify-center">
-              <DialogTitle className="sr-only">Visualización de {zoomedDoc?.title}</DialogTitle>
-              <div className="relative w-full h-full flex items-center justify-center">
-                {zoomedDoc && <div className="relative w-full h-full p-4 md:p-10"><Image src={zoomedDoc.url} alt={zoomedDoc.title} fill sizes="100vw" className="object-contain" priority/></div>}
-                <Button variant="ghost" size="icon" className="absolute top-6 right-6 text-white hover:bg-white/20 z-50 h-12 w-12" onClick={() => setIsZoomOpen(false)}><X className="h-10 w-10" /></Button>
-                <div className="absolute bottom-10 left-1/2 -translate-x-1/2 bg-black/40 backdrop-blur-md text-white px-6 py-3 rounded-full font-bold text-lg border border-white/10">{zoomedDoc?.title}</div>
+        <Dialog open={isExpedienteOpen} onOpenChange={setIsExpedienteOpen}>
+          <DialogContent className="max-w-[700px] max-h-[90vh] p-0 overflow-hidden flex flex-col">
+            <DialogHeader className="p-6 pb-0">
+               <div className="flex items-center gap-2 text-accent mb-2">
+                <FileSearch className="h-6 w-6" />
+                <span className="font-bold uppercase tracking-widest text-xs">Expediente Académico</span>
               </div>
-            </DialogContent>
-          </Dialog>
-        </div>
+              <DialogTitle className="text-3xl font-bold text-primary">{selectedApplicant?.fullname}</DialogTitle>
+              <DialogDescription>Detalles del registro de preinscripción - ID: #{selectedApplicant?.id}</DialogDescription>
+            </DialogHeader>
+            <ScrollArea className="flex-1 p-6">
+              {selectedApplicant && (
+              <div className="grid gap-6">
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-1">
+                    <Label className="text-muted-foreground text-xs uppercase font-bold">Cédula de Identidad</Label>
+                    <div className="flex items-center gap-2 font-medium">
+                      <IdCard className="h-4 w-4 text-accent" />
+                      {selectedApplicant?.['id-number']}
+                    </div>
+                  </div>
+                  <div className="space-y-1">
+                    <Label className="text-muted-foreground text-xs uppercase font-bold">Estado de Solicitud</Label>
+                    <div>
+                      <Badge variant={selectedApplicant?.status === "Completado" ? "default" : "secondary"}>
+                        {selectedApplicant?.status}
+                      </Badge>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-1">
+                  <Label className="text-muted-foreground text-xs uppercase font-bold">Carrera Solicitada (PNF)</Label>
+                  <div className="flex items-center gap-2 font-bold text-primary">
+                    <BookOpen className="h-4 w-4 text-accent" />
+                    {selectedApplicant?.careerName}
+                  </div>
+                </div>
+
+                <Separator />
+
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-1">
+                    <Label className="text-muted-foreground text-xs uppercase font-bold">Correo Electrónico</Label>
+                    <div className="flex items-center gap-2 text-sm">
+                      <Mail className="h-4 w-4 text-accent" />
+                      {selectedApplicant?.email}
+                    </div>
+                  </div>
+                  <div className="space-y-1">
+                    <Label className="text-muted-foreground text-xs uppercase font-bold">Teléfono de Contacto</Label>
+                    <div className="flex items-center gap-2 text-sm">
+                      <Phone className="h-4 w-4 text-accent" />
+                      {selectedApplicant?.phone}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-1">
+                  <Label className="text-muted-foreground text-xs uppercase font-bold">Dirección de Habitación</Label>
+                  <div className="flex items-start gap-2 text-sm bg-secondary/30 p-3 rounded-lg border border-dashed border-accent/20">
+                    <MapPin className="h-4 w-4 text-accent mt-0.5 shrink-0" />
+                    {selectedApplicant?.address}
+                  </div>
+                </div>
+
+                <div className="space-y-4 pt-4">
+                  <Label className="text-primary font-bold flex items-center gap-2">
+                    <ImageIcon className="h-4 w-4 text-accent" />
+                    Documentos Adjuntos
+                  </Label>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <span className="text-xs text-muted-foreground font-medium uppercase">Certificado OPSU</span>
+                      <div className="relative aspect-[3/4] rounded-lg border overflow-hidden bg-muted group cursor-zoom-in">
+                        <Image 
+                          src={selectedApplicant?.docs?.opsu || OFFICIAL_DOC_IMAGE} 
+                          alt="Certificado OPSU" 
+                          fill 
+                          sizes="300px"
+                          className="object-cover group-hover:scale-110 transition-transform duration-300"
+                        />
+                        <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+                          <Button 
+                            variant="secondary" 
+                            size="sm"
+                            className="gap-2"
+                            onClick={() => handleZoom(selectedApplicant?.docs?.opsu || OFFICIAL_DOC_IMAGE, "Certificado OPSU")}
+                          >
+                            <ZoomIn className="h-4 w-4" />
+                            Ver en Grande
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="space-y-2">
+                      <span className="text-xs text-muted-foreground font-medium uppercase">Notas Certificadas</span>
+                      <div className="relative aspect-[3/4] rounded-lg border overflow-hidden bg-muted group cursor-zoom-in">
+                        <Image 
+                          src={selectedApplicant?.docs?.notas || OFFICIAL_DOC_IMAGE} 
+                          alt="Notas Certificadas" 
+                          fill 
+                          sizes="300px"
+                          className="object-cover group-hover:scale-110 transition-transform duration-300"
+                        />
+                        <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+                          <Button 
+                            variant="secondary" 
+                            size="sm"
+                            className="gap-2"
+                            onClick={() => handleZoom(selectedApplicant?.docs?.notas || OFFICIAL_DOC_IMAGE, "Notas Certificadas")}
+                          >
+                            <ZoomIn className="h-4 w-4" />
+                            Ver en Grande
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-1">
+                  <Label className="text-muted-foreground text-xs uppercase font-bold">Fecha de Registro</Label>
+                  <div className="flex items-center gap-2 text-xs">
+                    <Calendar className="h-4 w-4 text-accent" />
+                    Registrado el {selectedApplicant.createdAt ? format(new Date(selectedApplicant.createdAt), 'PPP', { locale: es }) : 'N/A'}
+                  </div>
+                </div>
+              </div>
+              )}
+            </ScrollArea>
+            <DialogFooter className="p-6 border-t bg-muted/20 sm:justify-between gap-4">
+              <div className="flex gap-2">
+                <Button variant="outline" size="sm" onClick={() => handleUpdateStatus(selectedApplicant?.id, "Completado")}>Validar</Button>
+                <Button variant="outline" size="sm" className="text-destructive border-destructive hover:bg-destructive hover:text-white" onClick={() => handleDeleteApplicant(selectedApplicant?.id)}>Rechazar</Button>
+              </div>
+              <Button className="bg-primary" onClick={() => setIsExpedienteOpen(false)}>Cerrar Expediente</Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+
+        <Dialog open={isZoomOpen} onOpenChange={setIsZoomOpen}>
+          <DialogContent className="w-screen h-screen p-0 border-none bg-black/95 shadow-none overflow-hidden flex items-center justify-center">
+            <DialogTitle className="sr-only">Visualización de {zoomedDoc?.title}</DialogTitle>
+            <div className="relative w-full h-full flex items-center justify-center">
+              {zoomedDoc && <div className="relative w-full h-full p-4 md:p-10"><Image src={zoomedDoc.url} alt={zoomedDoc.title} fill sizes="100vw" className="object-contain" priority/></div>}
+              <Button variant="ghost" size="icon" className="absolute top-6 right-6 text-white hover:bg-white/20 z-50 h-12 w-12" onClick={() => setIsZoomOpen(false)}><X className="h-10 w-10" /></Button>
+              <div className="absolute bottom-10 left-1/2 -translate-x-1/2 bg-black/40 backdrop-blur-md text-white px-6 py-3 rounded-full font-bold text-lg border border-white/10">{zoomedDoc?.title}</div>
+            </div>
+          </DialogContent>
+        </Dialog>
       </main>
     </div>
   );

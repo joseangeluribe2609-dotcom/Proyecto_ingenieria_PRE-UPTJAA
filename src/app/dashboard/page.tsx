@@ -7,42 +7,26 @@ import { Navbar } from "@/components/navbar";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Search, CalendarDays, ArrowRight, Phone, X } from "lucide-react";
+import { Search, CalendarDays, ArrowRight, Phone, X, Loader2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { useState, useEffect, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
-import { db } from "@/lib/firebase"; // Importar la configuración de Firebase
-import { collection, getDocs } from "firebase/firestore"; // Importar funciones de Firestore
+import { useCollection, useFirestore, useMemoFirebase } from "@/firebase";
+import { collection } from "firebase/firestore";
 
 function DashboardContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
-  const query = searchParams.get("q") || "";
-  const [searchTerm, setSearchTerm] = useState(query);
-  const [careers, setCareers] = useState<any[]>([]); // Estado para las carreras de Firestore
-  const [loading, setLoading] = useState(true);
+  const db = useFirestore();
+  const queryParam = searchParams.get("q") || "";
+  const [searchTerm, setSearchTerm] = useState(queryParam);
+
+  const careersRef = useMemoFirebase(() => collection(db, "careers"), [db]);
+  const { data: careers, isLoading } = useCollection(careersRef);
 
   useEffect(() => {
-    const fetchCareers = async () => {
-      try {
-        const careersCollection = collection(db, 'careers');
-        const careerSnapshot = await getDocs(careersCollection);
-        const careersList = careerSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-        setCareers(careersList);
-      } catch (error) {
-        console.error("Error fetching careers: ", error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchCareers();
-  }, []);
-
-  // Sincronizar el estado local con la URL cuando esta cambie (ej. al pulsar Catálogo en la Navbar)
-  useEffect(() => {
-    setSearchTerm(query);
-  }, [query]);
+    setSearchTerm(queryParam);
+  }, [queryParam]);
 
   const handleSearchChange = (term: string) => {
     setSearchTerm(term);
@@ -52,7 +36,6 @@ function DashboardContent() {
     } else {
       params.delete("q");
     }
-    // Usamos replace para no llenar el historial de navegación con cada tecla pulsada
     router.replace(`/dashboard?${params.toString()}`);
   };
 
@@ -61,15 +44,15 @@ function DashboardContent() {
     router.push("/dashboard");
   };
 
-  const filteredCareers = careers.filter(career => 
+  const filteredCareers = (careers || []).filter(career => 
     career.name.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
-  if (loading) {
+  if (isLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="flex flex-col items-center gap-4">
-          <div className="h-12 w-12 border-4 border-accent border-t-transparent rounded-full animate-spin" />
+          <Loader2 className="h-12 w-12 animate-spin text-primary" />
           <p className="text-primary font-bold animate-pulse">Cargando carreras...</p>
         </div>
       </div>
@@ -158,7 +141,7 @@ function DashboardContent() {
           })}
         </div>
 
-        {filteredCareers.length === 0 && !loading && (
+        {filteredCareers.length === 0 && !isLoading && (
           <div className="text-center py-20 animate-in zoom-in-95 duration-500">
             <div className="bg-secondary/30 inline-block p-6 rounded-full mb-4">
               <Search className="h-12 w-12 text-muted-foreground opacity-20" />
@@ -194,7 +177,7 @@ export default function DashboardPage() {
     <Suspense fallback={
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="flex flex-col items-center gap-4">
-          <div className="h-12 w-12 border-4 border-accent border-t-transparent rounded-full animate-spin" />
+          <Loader2 className="h-12 w-12 animate-spin text-primary" />
           <p className="text-primary font-bold animate-pulse">Cargando catálogo...</p>
         </div>
       </div>
