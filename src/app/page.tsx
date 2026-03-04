@@ -11,8 +11,8 @@ export default function Home() {
   const fallbackLogo = "https://picsum.photos/seed/logo/200/200";
   const fallbackHero = "https://picsum.photos/seed/hero/1200/800";
 
-  // Enlace de Google Maps para la sede principal de la UPTJAA
-  const googleMapsUrl = "https://www.google.com/maps/search/UPTJAA+El+Tigre/@8.887143,-64.245456,15z";
+  // Enlace de Google Maps actualizado para la sede principal de la UPTJAA
+  const googleMapsUrl = "https://maps.app.goo.gl/56taN4J6jASe6Y8o9";
 
   return (
     <div className="flex flex-col min-h-screen bg-[#F8FAFC]">
