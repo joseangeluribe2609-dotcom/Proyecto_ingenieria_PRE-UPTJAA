@@ -104,11 +104,11 @@
         },
         "studentId": {
           "type": "string",
-          "description": "Reference to the Student who submitted this pre-registration. (Relationship: Student 1:N PreRegistration)"
+          "description": "Reference to the Student who submitted this pre-registration."
         },
         "careerId": {
           "type": "string",
-          "description": "Reference to the Career for which the student is pre-registering. (Relationship: Career 1:N PreRegistration)"
+          "description": "Reference to the Career for which the student is pre-registering."
         },
         "careerName": {
           "type": "string",
@@ -116,23 +116,23 @@
         },
         "applicationFirstName": {
           "type": "string",
-          "description": "The first name provided by the student in the pre-registration form."
+          "description": "The first name provided by the student."
         },
         "applicationLastName": {
           "type": "string",
-          "description": "The full last name provided by the student in the pre-registration form."
+          "description": "The full last name provided by the student."
         },
         "applicationCedulaNumber": {
           "type": "string",
-          "description": "The national identification number (cédula) provided in the pre-registration form."
+          "description": "The national identification number (cédula) provided."
         },
         "applicationPhoneNumber": {
           "type": "string",
-          "description": "The contact phone number provided in the pre-registration form."
+          "description": "The contact phone number provided."
         },
         "applicationGender": {
           "type": "string",
-          "description": "The gender of the applicant (e.g., 'Masculino', 'Femenino')."
+          "description": "The gender of the applicant."
         },
         "applicationAddress": {
           "type": "string",
@@ -145,21 +145,31 @@
         },
         "opsuCertificateUrl": {
           "type": "string",
-          "description": "URL to the OPSU certificate document uploaded by the student.",
+          "description": "URL to the OPSU certificate document.",
+          "format": "uri"
+        },
+        "convenioCertificateUrl": {
+          "type": "string",
+          "description": "URL to the Convenio certificate document.",
+          "format": "uri"
+        },
+        "equivalenciaCertificateUrl": {
+          "type": "string",
+          "description": "URL to the Equivalencia certificate document.",
           "format": "uri"
         },
         "submissionDateTime": {
           "type": "string",
-          "description": "The date and time when the pre-registration form was submitted.",
+          "description": "The date and time of submission.",
           "format": "date-time"
         },
         "status": {
           "type": "string",
-          "description": "The current status of the pre-registration application (e.g., 'Pendiente', 'Aprobado', 'Rechazado')."
+          "description": "The current status of the application."
         },
         "notes": {
           "type": "string",
-          "description": "Internal notes from the admissions staff regarding this application."
+          "description": "Internal notes from the admissions staff."
         }
       },
       "required": [
@@ -172,7 +182,6 @@
         "applicationPhoneNumber",
         "applicationGender",
         "applicationAddress",
-        "opsuCertificateUrl",
         "submissionDateTime",
         "status"
       ]
@@ -193,11 +202,11 @@
           "schema": {
             "$ref": "#/backend/entities/Student"
           },
-          "description": "Stores individual student profiles. The `studentId` parameter MUST match the authenticated user's `request.auth.uid`. Students can read and update their own profile. Admins can read all student profiles. Includes `email` for identification.",
+          "description": "Stores individual student profiles.",
           "params": [
             {
               "name": "studentId",
-              "description": "The unique identifier of the student, which must match the Firebase Authentication UID of the logged-in user."
+              "description": "The unique identifier of the student."
             }
           ]
         }
@@ -209,11 +218,11 @@
           "schema": {
             "$ref": "#/backend/entities/Career"
           },
-          "description": "Contains details for each academic career offered by UPTJAA. This data is publicly readable by all users. Only administrators have write (create, update, delete) access.",
+          "description": "Contains details for each academic career.",
           "params": [
             {
               "name": "careerId",
-              "description": "The unique identifier for a specific academic career."
+              "description": "The unique identifier for a career."
             }
           ]
         }
@@ -225,11 +234,11 @@
           "schema": {
             "$ref": "#/backend/entities/PreRegistration"
           },
-          "description": "Stores individual pre-registration applications submitted by students. Each document includes a denormalized 'studentId' field for authorization independence, allowing students to securely access only their own applications without hierarchical lookups. Admissions staff (admins) can read all applications and update 'status' and 'notes' fields.",
+          "description": "Stores pre-registration applications.",
           "params": [
             {
               "name": "preRegistrationId",
-              "description": "The unique identifier for a specific pre-registration application."
+              "description": "The unique identifier for an application."
             }
           ]
         }
@@ -241,16 +250,15 @@
           "schema": {
             "$ref": "#/backend/entities/Student"
           },
-          "description": "A lightweight collection used for Database-Backed Access Control (DBAC). The mere existence of a document at this path for a given UID signifies that the user is an administrator. This is used to grant elevated privileges for managing careers and pre-registrations. It doesn't store a full 'Student' entity, but the UID corresponds to a student.",
+          "description": "DBAC for administrators.",
           "params": [
             {
               "name": "adminUid",
-              "description": "The unique identifier of a user who has been granted administrator privileges. This UID must match the Firebase Authentication UID."
+              "description": "The UID of the administrator."
             }
           ]
         }
       }
-    ],
-    "reasoning": "The recommended Firestore structure prioritizes Authorization Independence and Structural Segregation to ensure clear, robust, and debuggable security rules. Each major entity type is housed in its own top-level collection, simplifying access patterns. Authorization for user-specific data (Students, PreRegistrations) leverages the `request.auth.uid` directly, either via the document path or by denormalizing `ownerId`/`studentId` fields within the document itself. This eliminates the need for expensive and complex `get()` calls in security rules, enabling atomic operations and improving performance.\n\nSpecifically, for **Authorization Independence**:\n1.  **`/students/{studentId}`**: The `studentId` in the path directly corresponds to `request.auth.uid`, making ownership checks simple and atomic. No `get()` is needed.\n2.  **`/careers/{careerId}`**: This collection is primarily public for reads. Write access is restricted to administrators, whose roles are determined by the existence of a document in `/roles_admin/{adminUid}`. This check is independent of the `Career` document itself.\n3.  **`/preRegistrations/{preRegistrationId}`**: Each `PreRegistration` document explicitly includes a `studentId` field. This denormalization allows a student to read/create/update *their own* pre-registrations using `request.auth.uid == resource.data.studentId` without needing to perform a `get()` on a parent `Student` document. This is critical for efficient, secure, and independent access.\n\nFor **Querying and Authorization Postures (QAPs - Rules are not Filters)**:\n1.  **`/careers`**: This collection is designed for public read access. Any authenticated or unauthenticated user can `list` or `get` career documents. Rules will allow this broadly, facilitating easy display of the catalog.\n2.  **`/students/{studentId}`**: Students can only `read` or `update` their *own* profile by querying `/students.where(__name__, '==', request.auth.uid)`. Admins can query all. The rules will enforce that `studentId` matches `request.auth.uid` for students.\n3.  **`/preRegistrations`**: \n    *   **Students**: Can perform `list` operations that explicitly filter by their `studentId`, such as `/preRegistrations.where('studentId', '==', request.auth.uid)`. The security rules will permit this query because the `where` clause aligns directly with the `resource.data.studentId == request.auth.uid` authorization check, ensuring only their own applications are returned.\n    *   **Admissions Staff (Admins)**: Can perform `list` operations on the entire `/preRegistrations` collection, allowing them to view all applications. This is enabled by checking their admin role via `/roles_admin/{adminUid}`.\n\nThis design ensures that `list` queries are either globally permissible (e.g., `careers`) or are constrained by explicit client-side filters that directly map to server-side authorization rules (e.g., student's own pre-registrations), thus adhering to the QAP principle."
+    ]
   }
 }
