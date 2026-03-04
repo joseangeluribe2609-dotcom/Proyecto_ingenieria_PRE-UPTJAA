@@ -25,6 +25,13 @@ import { format, isToday } from 'date-fns';
 import { es } from 'date-fns/locale';
 import { Calendar as CalendarUI } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { 
+  Select, 
+  SelectContent, 
+  SelectItem, 
+  SelectTrigger, 
+  SelectValue 
+} from "@/components/ui/select";
 
 export default function AdminDashboard() {
   const router = useRouter();
@@ -51,7 +58,7 @@ export default function AdminDashboard() {
   // Admin+ States
   const [isAdminPlusOpen, setIsAdminPlusOpen] = useState(false);
   const [adminPlusTab, setAdminPlusTab] = useState<"new" | "list" | "dates">("new");
-  const [newAdmin, setNewAdmin] = useState({ name: "", cedula: "", email: "", password: "" });
+  const [newAdmin, setNewAdmin] = useState({ name: "", cedula: "", email: "", password: "", nationality: "V" });
   const [enrollmentRange, setEnrollmentRange] = useState<{ from: Date | undefined; to: Date | undefined }>({
     from: undefined,
     to: undefined
@@ -109,7 +116,7 @@ export default function AdminDashboard() {
 
   const handleDeleteRegistration = (id: string) => {
     deleteDocumentNonBlocking(doc(db, "preRegistrations", id));
-    toast({ variant: "destructive", title: "Registro Eliminado", description: "La solicitud ha sido removida de la lista." });
+    toast({ variant: "destructive", title: "Registro Eliminar", description: "La solicitud ha sido removida de la lista." });
     setIsExpedienteOpen(false);
   };
 
@@ -123,7 +130,7 @@ export default function AdminDashboard() {
       createdAt: new Date().toISOString()
     }, { merge: true });
     toast({ title: "Admin Registrado", description: `${newAdmin.name} ahora tiene acceso al panel.` });
-    setNewAdmin({ name: "", cedula: "", email: "", password: "" });
+    setNewAdmin({ name: "", cedula: "", email: "", password: "", nationality: "V" });
   };
 
   const handleUpdateDates = () => {
@@ -220,14 +227,47 @@ export default function AdminDashboard() {
                                 onChange={e => setNewAdmin({...newAdmin, name: e.target.value})}
                               />
                             </div>
+                            <div className="grid grid-cols-1 gap-4">
+                              <div className="space-y-2">
+                                <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">Número de Cédula</Label>
+                                <div className="flex gap-2">
+                                  <Select value={newAdmin.nationality} onValueChange={val => setNewAdmin({...newAdmin, nationality: val})}>
+                                    <SelectTrigger className="w-[80px] h-12 rounded-xl">
+                                      <SelectValue placeholder="V/E" />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                      <SelectItem value="V">V</SelectItem>
+                                      <SelectItem value="E">E</SelectItem>
+                                    </SelectContent>
+                                  </Select>
+                                  <div className="relative flex-1">
+                                    <Input 
+                                      placeholder="27123456" 
+                                      className="h-12 rounded-xl pl-10"
+                                      inputMode="numeric"
+                                      pattern="[0-9]*"
+                                      maxLength={10}
+                                      value={newAdmin.cedula}
+                                      onChange={e => setNewAdmin({...newAdmin, cedula: e.target.value})}
+                                      onKeyPress={(e) => {
+                                        if (!/[0-9]/.test(e.key)) {
+                                          e.preventDefault();
+                                        }
+                                      }}
+                                    />
+                                    <IdCard className="absolute left-3 top-3.5 h-5 w-5 text-muted-foreground" />
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
                             <div className="grid grid-cols-2 gap-4">
                               <div className="space-y-2">
-                                <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">Cédula</Label>
+                                <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">Correo Institucional</Label>
                                 <Input 
-                                  placeholder="27123456" 
+                                  placeholder="admin@uptjaa.edu.ve" 
                                   className="h-12 rounded-xl"
-                                  value={newAdmin.cedula}
-                                  onChange={e => setNewAdmin({...newAdmin, cedula: e.target.value})}
+                                  value={newAdmin.email}
+                                  onChange={e => setNewAdmin({...newAdmin, email: e.target.value})}
                                 />
                               </div>
                               <div className="space-y-2">
@@ -240,15 +280,6 @@ export default function AdminDashboard() {
                                   onChange={e => setNewAdmin({...newAdmin, password: e.target.value})}
                                 />
                               </div>
-                            </div>
-                            <div className="space-y-2">
-                              <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">Correo Institucional</Label>
-                              <Input 
-                                placeholder="admin@uptjaa.edu.ve" 
-                                className="h-12 rounded-xl"
-                                value={newAdmin.email}
-                                onChange={e => setNewAdmin({...newAdmin, email: e.target.value})}
-                              />
                             </div>
                           </div>
                           <Button type="submit" className="w-full h-14 rounded-2xl font-black text-lg bg-accent text-white shadow-xl">
@@ -273,7 +304,7 @@ export default function AdminDashboard() {
                                   </div>
                                   <div>
                                     <p className="font-black text-primary">{admin.name}</p>
-                                    <p className="text-xs font-bold text-muted-foreground">V-{admin.cedula || admin.id}</p>
+                                    <p className="text-xs font-bold text-muted-foreground">{admin.nationality}-{admin.cedula || admin.id}</p>
                                   </div>
                                 </div>
                                 <Popover>
