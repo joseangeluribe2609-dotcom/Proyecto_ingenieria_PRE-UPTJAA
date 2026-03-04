@@ -13,6 +13,7 @@ export default function Home() {
 
   // Enlace de Google Maps actualizado para la sede principal de la UPTJAA
   const googleMapsUrl = "https://maps.app.goo.gl/56taN4J6jASe6Y8o9";
+  const facebookUrl = "https://www.facebook.com/people/UPT-Jos%C3%A9-Antonio-Anzo%C3%A1tegui-Uptjaa/100064183145081/#";
 
   return (
     <div className="flex flex-col min-h-screen bg-[#F8FAFC]">
@@ -163,7 +164,7 @@ export default function Home() {
                       @uptjaa.oficial
                     </Link>
                     <Link 
-                      href="https://www.facebook.com/UPTJAA.OFICIAL/" 
+                      href={facebookUrl} 
                       target="_blank"
                       className="flex items-center gap-3 text-2xl font-black text-[#284D99] bg-[#F8FAFC] p-6 rounded-2xl border border-gray-100 hover:bg-gray-50 transition-all hover:shadow-sm"
                     >
