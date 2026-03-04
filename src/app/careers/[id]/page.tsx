@@ -161,7 +161,7 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
   if (pageLoading) return <div className="min-h-screen flex items-center justify-center"><Loader2 className="h-12 w-12 animate-spin text-primary" /></div>;
   if (!career) return <div className="min-h-screen flex items-center justify-center"><Alert variant="destructive"><AlertTitle>Error</AlertTitle><AlertDescription>Carrera no encontrada.</AlertDescription></Alert></div>;
 
-  const careerImg = PlaceHolderImages.find(img => img.id === career.imageKey);
+  const careerImg = PlaceHolderImages.find(img => img.id === "informatica"); // Fallback a imagen de ejemplo
 
   return (
     <div className="min-h-screen bg-background">
@@ -261,7 +261,7 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
                               </SelectContent>
                             </Select>
                             <div className="relative flex-1">
-                              <Input name="cedula" id="cedula" placeholder="27123456" required className="pl-9 h-11" maxLength={10} pattern="[0-9]*" />
+                              <Input name="cedula" id="cedula" placeholder="27123456" required className="pl-9 h-11" maxLength={14} pattern="[0-9]*" />
                               <IdCard className="absolute left-3 top-3.5 h-4 w-4 text-muted-foreground" />
                             </div>
                           </div>
@@ -336,7 +336,7 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
                                    </TooltipTrigger>
                                    <TooltipContent className="max-w-[300px] p-4">
                                      <p className="text-xs leading-relaxed">
-                                       <strong>Asignación por la OPSU:</strong> Significa que obtuviste un cupo universitario a través del Sistema Nacional de Ingreso (SNI) en una universidad pública. El documento principal es la Planilla o Certificado de Asignación.
+                                       <strong>Asignado por la OPSU:</strong> Ser asignado por la OPSU significa que obtuviste un cupo universitario a través del Sistema Nacional de Ingreso (SNI) en una universidad pública. El documento principal es la Planilla o Certificado de Asignación.
                                      </p>
                                    </TooltipContent>
                                  </Tooltip>
@@ -354,7 +354,19 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
                          <AccordionItem value="convenio" className="border-none bg-muted/20 px-4 rounded-xl mb-2">
                            <AccordionTrigger className="hover:no-underline py-3">
                              <div className="flex items-center gap-2 text-left">
-                               <span className="text-xs font-bold uppercase text-muted-foreground">Asignado por Convenio</span>
+                               <div className="flex items-center gap-1">
+                                 <span className="text-xs font-bold uppercase text-muted-foreground">Asignado por Convenio</span>
+                                 <Tooltip>
+                                   <TooltipTrigger asChild>
+                                     <Info className="h-3 w-3 text-accent cursor-help" />
+                                   </TooltipTrigger>
+                                   <TooltipContent className="max-w-[300px] p-4">
+                                     <p className="text-xs leading-relaxed">
+                                       <strong>Asignado por Convenio:</strong> Ingresar mediante programas especiales, convenios gremiales, alto rendimiento o condiciones socioeconómicas específicas, en lugar del proceso general de la OPSU.
+                                     </p>
+                                   </TooltipContent>
+                                 </Tooltip>
+                               </div>
                                {docs.convenio && <CheckCircle2 className="h-4 w-4 text-green-500" />}
                              </div>
                            </AccordionTrigger>
