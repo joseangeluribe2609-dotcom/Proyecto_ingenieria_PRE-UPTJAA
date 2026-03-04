@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState, useMemo } from "react";
@@ -122,7 +121,7 @@ export default function AdminDashboard() {
             <p className="text-[#284D99]/60 font-medium text-lg">Control de nuevos ingresos - Periodo 2024-II</p>
           </div>
           <div className="flex gap-3">
-            <Button variant="outline" className="bg-white border-none shadow-md font-bold h-12 px-6 rounded-xl hover:bg-gray-50 transition-all">
+            <Button variant="outline" className="bg-white border-none shadow-md font-bold h-12 px-6 rounded-xl hover:bg-gray-50 transition-all text-[#284D99] hover:text-[#284D99]">
               Descargar Reporte
             </Button>
           </div>
