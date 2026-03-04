@@ -1,3 +1,4 @@
+
 {
   "entities": {
     "Student": {
@@ -109,6 +110,10 @@
           "type": "string",
           "description": "Reference to the Career for which the student is pre-registering. (Relationship: Career 1:N PreRegistration)"
         },
+        "careerName": {
+          "type": "string",
+          "description": "Denormalized name of the career for easier display."
+        },
         "applicationFirstName": {
           "type": "string",
           "description": "The first name provided by the student in the pre-registration form."
@@ -124,6 +129,19 @@
         "applicationPhoneNumber": {
           "type": "string",
           "description": "The contact phone number provided in the pre-registration form."
+        },
+        "applicationGender": {
+          "type": "string",
+          "description": "The gender of the applicant (e.g., 'Masculino', 'Femenino')."
+        },
+        "applicationAddress": {
+          "type": "string",
+          "description": "The physical address of the applicant."
+        },
+        "applicationBirthDate": {
+          "type": "string",
+          "description": "The date of birth of the applicant.",
+          "format": "date-time"
         },
         "opsuCertificateUrl": {
           "type": "string",
@@ -152,6 +170,8 @@
         "applicationLastName",
         "applicationCedulaNumber",
         "applicationPhoneNumber",
+        "applicationGender",
+        "applicationAddress",
         "opsuCertificateUrl",
         "submissionDateTime",
         "status"

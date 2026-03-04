@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { Navbar } from "@/components/navbar";
 import {
-  Users, FileText, Calendar, TrendingUp, MoreVertical, ArrowRight, ShieldAlert, UserPlus, Download, IdCard, Mail, Phone, MapPin, User, Eye, Clock, CheckCircle2, Trash2, FileSearch, BookOpen, Image as ImageIcon, ZoomIn, X, Loader2, Database
+  Users, FileText, Calendar, TrendingUp, MoreVertical, ArrowRight, ShieldAlert, UserPlus, Download, IdCard, Mail, Phone, MapPin, User, Eye, Clock, CheckCircle2, Trash2, FileSearch, BookOpen, Image as ImageIcon, ZoomIn, X, Loader2, Database, UserCheck
 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -66,14 +66,6 @@ const CAREERS_TO_SEED = [
     longDescription: 'El PNF en Educación Inicial forma profesionales comprometidos con el desarrollo integral de los niños y niñas de 0 a 6 años. Aprenderás estrategias pedagógicas innovadoras, psicología infantil y gestión de centros educativos iniciales para forjar las bases del futuro.',
     enrollmentDates: 'Del 10 al 20 de Septiembre, 2024',
     imageKey: 'educacion-inicial'
-  },
-  {
-    id: 'administracion-empresas',
-    name: 'Administración de Empresas',
-    description: 'Gestión estratégica y liderazgo aplicado a organizaciones de alto nivel.',
-    longDescription: 'Esta carrera prepara líderes capaces de dirigir organizaciones en entornos competitivos. Te especializarás en toma de decisiones estratégicas, gestión de operaciones modernas, finanzas corporativas y liderazgo empresarial con una visión global y eficiente.',
-    enrollmentDates: 'Del 12 al 22 de Septiembre, 2024',
-    imageKey: 'administracion-empresas'
   }
 ];
 
@@ -260,11 +252,10 @@ export default function AdminDashboard() {
                     </div>
                   </div>
                   <div className="space-y-1">
-                    <Label className="text-muted-foreground text-xs uppercase font-bold">Estado de Solicitud</Label>
-                    <div>
-                      <Badge variant={selectedRegistration?.status === "Aprobado" ? "default" : "secondary"}>
-                        {selectedRegistration?.status}
-                      </Badge>
+                    <Label className="text-muted-foreground text-xs uppercase font-bold">Sexo</Label>
+                    <div className="flex items-center gap-2 font-medium">
+                      <UserCheck className="h-4 w-4 text-accent" />
+                      {selectedRegistration?.applicationGender || "No especificado"}
                     </div>
                   </div>
                 </div>
@@ -286,6 +277,21 @@ export default function AdminDashboard() {
                       <Phone className="h-4 w-4 text-accent" />
                       {selectedRegistration?.applicationPhoneNumber}
                     </div>
+                  </div>
+                  <div className="space-y-1">
+                    <Label className="text-muted-foreground text-xs uppercase font-bold">Fecha de Nacimiento</Label>
+                    <div className="flex items-center gap-2 text-sm">
+                      <Calendar className="h-4 w-4 text-accent" />
+                      {selectedRegistration?.applicationBirthDate ? format(new Date(selectedRegistration.applicationBirthDate), 'dd/MM/yyyy') : 'No especificada'}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-1">
+                  <Label className="text-muted-foreground text-xs uppercase font-bold">Dirección de Habitación</Label>
+                  <div className="flex items-start gap-2 text-sm bg-muted/30 p-3 rounded-lg border border-dashed">
+                    <MapPin className="h-4 w-4 text-accent mt-0.5" />
+                    <p className="flex-1 italic">{selectedRegistration?.applicationAddress || "No proporcionada"}</p>
                   </div>
                 </div>
 

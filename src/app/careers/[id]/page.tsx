@@ -92,6 +92,9 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
         applicationLastName: formData.get("lastname") as string,
         applicationCedulaNumber: formData.get("cedula") as string,
         applicationPhoneNumber: formData.get("phone") as string,
+        applicationGender: formData.get("gender") as string,
+        applicationAddress: formData.get("address") as string,
+        applicationBirthDate: date.toISOString(),
         opsuCertificateUrl: "https://i.postimg.cc/MHpM84JS/Opera-Instantanea-2025-05-29-155822-es-scribd-com.png",
         submissionDateTime: new Date().toISOString(),
         status: "Pendiente",
@@ -175,11 +178,25 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
                       </div>
                     </div>
 
-                    <div className="space-y-2">
-                      <Label htmlFor="cedula">Cédula</Label>
-                      <div className="relative">
-                        <Input name="cedula" id="cedula" placeholder="27123456" required className="pl-9" maxLength={14} pattern="[0-9]*" />
-                        <IdCard className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="space-y-2">
+                        <Label htmlFor="cedula">Cédula</Label>
+                        <div className="relative">
+                          <Input name="cedula" id="cedula" placeholder="27123456" required className="pl-9" maxLength={14} pattern="[0-9]*" />
+                          <IdCard className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
+                        </div>
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="gender">Sexo</Label>
+                        <Select name="gender" required>
+                          <SelectTrigger>
+                            <SelectValue placeholder="Seleccionar" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="Masculino">Masculino</SelectItem>
+                            <SelectItem value="Femenino">Femenino</SelectItem>
+                          </SelectContent>
+                        </Select>
                       </div>
                     </div>
 
@@ -211,8 +228,13 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
                     </div>
 
                     <div className="space-y-2">
-                      <Label htmlFor="phone">Teléfono</Label>
+                      <Label htmlFor="phone">Teléfono de Contacto</Label>
                       <Input name="phone" id="phone" required placeholder="04120000000" />
+                    </div>
+
+                    <div className="space-y-2">
+                      <Label htmlFor="address">Dirección de Habitación</Label>
+                      <Textarea name="address" id="address" required placeholder="Ej: Av. Principal, Sector Guanipa, Casa #12" className="min-h-[100px]" />
                     </div>
                   </form>
                 </CardContent>
@@ -228,7 +250,7 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
                   <CheckCircle2 className="h-12 w-12 text-green-600 mb-4" />
                   <AlertTitle className="text-xl font-bold text-green-800">¡Registro Completado!</AlertTitle>
                   <AlertDescription className="text-green-700">
-                    Tus datos han sido guardados. Un administrador revisará tu expediente pronto.
+                    Tus datos han sido guardados exitosamente. Un administrador revisará tu expediente pronto.
                   </AlertDescription>
                 </Alert>
                 <Link href="/dashboard" className="block">
