@@ -17,6 +17,12 @@ import {
   SelectTrigger, 
   SelectValue 
 } from "@/components/ui/select";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
 import { 
   ArrowLeft, 
@@ -64,7 +70,7 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
   const [date, setDate] = useState<Date | undefined>(undefined);
   const [isCalendarOpen, setIsCalendarOpen] = useState(false);
 
-  // Simulación de carga de archivos (en un prototipo real usaríamos Firebase Storage)
+  // Simulación de carga de archivos
   const [docs, setDocs] = useState({
     opsu: false,
     convenio: false,
@@ -133,7 +139,6 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
   };
 
   const handleFileChange = (field: keyof typeof docs) => {
-    // Simula que se cargó un archivo
     setDocs(prev => ({ ...prev, [field]: true }));
     toast({
       title: "Documento Preparado",
@@ -307,31 +312,49 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
                          Documentos de Asignación (Imágenes)
                        </h3>
                        
-                       <div className="space-y-4">
-                         <div className="space-y-2">
-                            <Label className="text-xs font-bold uppercase text-muted-foreground">Asignado por la OPSU:</Label>
-                            <div className="flex gap-2">
-                              <Input type="file" accept="image/*" onChange={() => handleFileChange('opsu')} className="flex-1 cursor-pointer" />
-                              {docs.opsu && <CheckCircle2 className="h-6 w-6 text-green-500 mt-2" />}
-                            </div>
-                         </div>
+                       <Accordion type="single" collapsible className="w-full">
+                         <AccordionItem value="opsu" className="border-none bg-muted/20 px-4 rounded-xl mb-2">
+                           <AccordionTrigger className="hover:no-underline py-3">
+                             <div className="flex items-center gap-2">
+                               <span className="text-xs font-bold uppercase text-muted-foreground">Asignado por la OPSU</span>
+                               {docs.opsu && <CheckCircle2 className="h-4 w-4 text-green-500" />}
+                             </div>
+                           </AccordionTrigger>
+                           <AccordionContent>
+                             <div className="pb-4">
+                               <Input type="file" accept="image/*" onChange={() => handleFileChange('opsu')} className="cursor-pointer" />
+                             </div>
+                           </AccordionContent>
+                         </AccordionItem>
 
-                         <div className="space-y-2">
-                            <Label className="text-xs font-bold uppercase text-muted-foreground">Asignado por Convenio:</Label>
-                            <div className="flex gap-2">
-                              <Input type="file" accept="image/*" onChange={() => handleFileChange('convenio')} className="flex-1 cursor-pointer" />
-                              {docs.convenio && <CheckCircle2 className="h-6 w-6 text-green-500 mt-2" />}
-                            </div>
-                         </div>
+                         <AccordionItem value="convenio" className="border-none bg-muted/20 px-4 rounded-xl mb-2">
+                           <AccordionTrigger className="hover:no-underline py-3">
+                             <div className="flex items-center gap-2">
+                               <span className="text-xs font-bold uppercase text-muted-foreground">Asignado por Convenio</span>
+                               {docs.convenio && <CheckCircle2 className="h-4 w-4 text-green-500" />}
+                             </div>
+                           </AccordionTrigger>
+                           <AccordionContent>
+                             <div className="pb-4">
+                               <Input type="file" accept="image/*" onChange={() => handleFileChange('convenio')} className="cursor-pointer" />
+                             </div>
+                           </AccordionContent>
+                         </AccordionItem>
 
-                         <div className="space-y-2">
-                            <Label className="text-xs font-bold uppercase text-muted-foreground">Asignado por Equivalencia:</Label>
-                            <div className="flex gap-2">
-                              <Input type="file" accept="image/*" onChange={() => handleFileChange('equivalencia')} className="flex-1 cursor-pointer" />
-                              {docs.equivalencia && <CheckCircle2 className="h-6 w-6 text-green-500 mt-2" />}
-                            </div>
-                         </div>
-                       </div>
+                         <AccordionItem value="equivalencia" className="border-none bg-muted/20 px-4 rounded-xl">
+                           <AccordionTrigger className="hover:no-underline py-3">
+                             <div className="flex items-center gap-2">
+                               <span className="text-xs font-bold uppercase text-muted-foreground">Asignado por Equivalencia</span>
+                               {docs.equivalencia && <CheckCircle2 className="h-4 w-4 text-green-500" />}
+                             </div>
+                           </AccordionTrigger>
+                           <AccordionContent>
+                             <div className="pb-4">
+                               <Input type="file" accept="image/*" onChange={() => handleFileChange('equivalencia')} className="cursor-pointer" />
+                             </div>
+                           </AccordionContent>
+                         </AccordionItem>
+                       </Accordion>
                     </div>
                   </form>
                 </CardContent>
