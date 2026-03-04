@@ -1,3 +1,6 @@
+'use client';
+
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ClipboardCheck, BookOpen, MapPin, ExternalLink, Phone, Instagram, Facebook, Sparkles } from "lucide-react";
@@ -5,6 +8,12 @@ import { Button } from "@/components/ui/button";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 export default function Home() {
+  const [currentYear, setCurrentYear] = useState<number | null>(null);
+
+  useEffect(() => {
+    setCurrentYear(new Date().getFullYear());
+  }, []);
+
   const heroImage = PlaceHolderImages.find(img => img.id === "university-hero");
   const logoImage = PlaceHolderImages.find(img => img.id === "university-logo");
 
@@ -60,7 +69,9 @@ export default function Home() {
           <div className="flex flex-col space-y-10 text-center lg:text-left animate-in fade-in slide-in-from-left-10 duration-1000 delay-200">
             <div className="inline-flex items-center gap-3 px-6 py-2 rounded-full bg-white border border-blue-100 shadow-sm self-center lg:self-start mb-2">
               <Sparkles className="h-5 w-5 text-[#4DCEE5] animate-bounce" />
-              <span className="text-[#284D99] font-bold text-sm tracking-widest uppercase">Admisiones 2024 Abiertas</span>
+              <span className="text-[#284D99] font-bold text-sm tracking-widest uppercase">
+                Admisiones {currentYear || '...'} Abiertas
+              </span>
             </div>
 
             <h1 className="text-6xl md:text-9xl font-headline font-black text-[#284D99] leading-[1.05] tracking-tight">
@@ -232,7 +243,7 @@ export default function Home() {
             <span className="text-2xl font-black text-[#284D99]">UPTJAA</span>
           </div>
           <p className="text-xl font-bold text-[#284D99]/40 text-center max-w-2xl leading-relaxed">
-            &copy; 2024 Universidad Politécnica Territorial José Antonio Anzoátegui.<br />
+            &copy; {currentYear || '2025'} Universidad Politécnica Territorial José Antonio Anzoátegui.<br />
             Comprometidos con la educación tecnológica soberana de Venezuela.
           </p>
         </div>
