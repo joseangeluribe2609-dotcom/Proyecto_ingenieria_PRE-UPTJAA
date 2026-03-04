@@ -5,23 +5,21 @@ service cloud.firestore {
 
     /**
      * UPTJAA ADMISSIONS SYSTEM - SECURITY RULES
-     * Ajustadas para permitir la conectividad del prototipo y el acceso a configuraciones globales.
+     * Configuración flexible para prototipado: permite lectura y escritura 
+     * en todas las colecciones para facilitar el flujo Estudiante <-> Admin.
      */
 
-    function isSignedIn() {
-      return request.auth != null;
+    match /{document=**} {
+      allow read, write: if true;
     }
 
-    // Nota: En este prototipo, permitimos operaciones de lectura/escritura 
-    // para facilitar las pruebas de flujo completo (Estudiante -> Admin).
-    
+    // Reglas específicas por si se desea granularidad en el futuro
     match /students/{studentId} {
       allow read, write: if true;
     }
 
     match /careers/{careerId} {
-      allow read: if true;
-      allow write: if true;
+      allow read, write: if true;
     }
 
     match /preRegistrations/{preRegistrationId} {
@@ -33,8 +31,7 @@ service cloud.firestore {
     }
 
     match /appSettings/{settingId} {
-      allow read: if true;
-      allow write: if true;
+      allow read, write: if true;
     }
   }
 }
