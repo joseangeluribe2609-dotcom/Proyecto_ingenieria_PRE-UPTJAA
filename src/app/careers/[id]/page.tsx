@@ -42,13 +42,14 @@ import { Calendar } from "@/components/ui/calendar";
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
 import { cn } from "@/lib/utils";
-import { useFirestore, useDoc, useMemoFirebase, addDocumentNonBlocking } from "@/firebase";
+import { useFirestore, useDoc, useMemoFirebase, addDocumentNonBlocking, useUser } from "@/firebase";
 import { doc, collection } from "firebase/firestore";
 
 export default function CareerDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const { toast } = useToast();
   const db = useFirestore();
+  const { user } = useUser();
   
   const careerRef = useMemoFirebase(() => doc(db, "careers", id), [db, id]);
   const { data: career, isLoading: pageLoading } = useDoc(careerRef);
@@ -58,24 +59,19 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
   const [date, setDate] = useState<Date | undefined>(undefined);
   const [isCalendarOpen, setIsCalendarOpen] = useState(false);
 
-  const [notasFile, setNotasFile] = useState<File | null>(null);
-  const [opsuFile, setOpsuFile] = useState<File | null>(null);
-
   const currentYear = new Date().getFullYear();
-  const minAllowedYear = currentYear - 16; // Límite de 16 años de edad
-
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>, setFile: (file: File | null) => void) => {
-    if (e.target.files && e.target.files[0]) {
-      setFile(e.target.files[0]);
-    }
-  };
+  const minAllowedYear = currentYear - 16; 
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!user) {
+        toast({ variant: "destructive", title: "Error", description: "Debes estar autenticado para preinscribirte." });
+        return;
+    }
+
     const form = e.target as HTMLFormElement;
     const formData = new FormData(form);
-    const formValues = Object.fromEntries(formData.entries());
-
+    
     if (!date) {
       toast({ variant: "destructive", title: "Dato Requerido", description: "Por favor, selecciona tu fecha de nacimiento en el almanaque." });
       return;
@@ -84,29 +80,32 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
     setLoading(true);
 
     try {
-      const applicantsRef = collection(db, "applicants");
+      const registrationsRef = collection(db, "preRegistrations");
+      const registrationId = Math.random().toString(36).substr(2, 9);
       
-      addDocumentNonBlocking(applicantsRef, {
-        ...formValues,
-        birthdate: date.toISOString(),
+      addDocumentNonBlocking(registrationsRef, {
+        id: registrationId,
+        studentId: user.uid,
         careerId: id,
         careerName: career?.name,
+        applicationFirstName: formData.get("firstname") as string,
+        applicationLastName: formData.get("lastname") as string,
+        applicationCedulaNumber: formData.get("cedula") as string,
+        applicationPhoneNumber: formData.get("phone") as string,
+        opsuCertificateUrl: "https://i.postimg.cc/MHpM84JS/Opera-Instantanea-2025-05-29-155822-es-scribd-com.png",
+        submissionDateTime: new Date().toISOString(),
         status: "Pendiente",
-        createdAt: new Date().toISOString(),
-        docs: {
-          notas: "https://i.postimg.cc/MHpM84JS/Opera-Instantanea-2025-05-29-155822-es-scribd-com.png",
-          opsu: "https://i.postimg.cc/MHpM84JS/Opera-Instantanea-2025-05-29-155822-es-scribd-com.png",
-        },
+        notes: ""
       });
 
       setIsSubmitted(true);
       toast({
-        title: "Registro en Base de Datos Exitoso",
-        description: "Tu solicitud ha sido guardada en Firestore correctamente.",
+        title: "Registro Exitoso",
+        description: "Tu solicitud ha sido guardada en la base de datos oficial.",
       });
     } catch (error) {
       console.error("Error submitting application: ", error);
-      toast({ variant: "destructive", title: "Error de Conexión", description: "No se pudo conectar con la base de datos. Intenta de nuevo." });
+      toast({ variant: "destructive", title: "Error de Conexión", description: "No se pudo conectar con la base de datos." });
     } finally {
       setLoading(false);
     }
@@ -152,20 +151,6 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
                 {career.longDescription || career.description}
               </p>
             </section>
-
-            <section className="bg-secondary p-8 rounded-2xl border border-accent/20 space-y-4">
-              <h2 className="text-2xl font-bold text-primary flex items-center gap-2">
-                <CalendarIcon className="h-6 w-6 text-accent" />
-                Fechas de Control de Estudios
-              </h2>
-              <p className="text-primary/80">
-                Debes presentarte en la sede principal del Tigre en las siguientes fechas una vez completado este formulario:
-              </p>
-              <div className="flex items-center gap-3 bg-white p-4 rounded-xl font-bold text-primary shadow-sm inline-block">
-                <AlertCircle className="h-5 w-5 text-accent" />
-                {career.enrollmentDates}
-              </div>
-            </section>
           </div>
 
           <div className="lg:col-span-1">
@@ -174,110 +159,80 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
                 <CardHeader className="bg-primary text-white rounded-t-xl">
                   <CardTitle className="text-xl">Preinscripción Digital</CardTitle>
                   <CardDescription className="text-white/80">
-                    Datos sincronizados con la base de datos oficial.
+                    Completa tus datos para reservar cupo en {career.name}.
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="pt-6 space-y-6">
                   <form id="enrollment-form" onSubmit={handleSubmit} className="space-y-4">
-                    <div className="space-y-4">
+                    <div className="grid grid-cols-2 gap-4">
                       <div className="space-y-2">
-                        <Label htmlFor="fullname">Nombre Completo</Label>
-                        <Input name="fullname" id="fullname" placeholder="Juan Pérez" required />
+                        <Label htmlFor="firstname">Nombre</Label>
+                        <Input name="firstname" id="firstname" required />
                       </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="lastname">Apellido</Label>
+                        <Input name="lastname" id="lastname" required />
+                      </div>
+                    </div>
 
-                      <div className="grid grid-cols-2 gap-4">
-                        <div className="space-y-2">
-                          <Label htmlFor="id-number">Cédula</Label>
-                          <div className="relative">
-                            <Input 
-                              name="id-number" 
-                              id="id-number" 
-                              placeholder="27123456" 
-                              required 
-                              className="pl-9" 
-                              maxLength={14} 
-                              pattern="[0-9]*"
-                              onKeyPress={(e) => { if (!/[0-9]/.test(e.key)) e.preventDefault(); }}
-                            />
-                            <IdCard className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
+                    <div className="space-y-2">
+                      <Label htmlFor="cedula">Cédula</Label>
+                      <div className="relative">
+                        <Input name="cedula" id="cedula" placeholder="27123456" required className="pl-9" maxLength={14} pattern="[0-9]*" />
+                        <IdCard className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      <Label>Fecha de Nacimiento</Label>
+                      <Popover open={isCalendarOpen} onOpenChange={setIsCalendarOpen}>
+                        <PopoverTrigger asChild>
+                          <Button variant="outline" className={cn("w-full justify-start text-left font-normal", !date && "text-muted-foreground")}>
+                            <CalendarIcon className="mr-2 h-4 w-4" />
+                            {date ? format(date, "PPP", { locale: es }) : <span>Seleccionar fecha</span>}
+                          </Button>
+                        </PopoverTrigger>
+                        <PopoverContent className="w-auto p-0 flex flex-col" align="start">
+                          <Calendar 
+                            mode="single" 
+                            selected={date} 
+                            onSelect={setDate} 
+                            initialFocus 
+                            locale={es} 
+                            captionLayout="dropdown" 
+                            fromYear={1950} 
+                            toYear={minAllowedYear}
+                          />
+                          <div className="p-2 border-t flex justify-end bg-muted/20">
+                            <Button type="button" size="sm" className="bg-primary text-white font-bold" onClick={() => setIsCalendarOpen(false)}>OK</Button>
                           </div>
-                        </div>
-                        <div className="space-y-2">
-                          <Label htmlFor="sex">Sexo</Label>
-                          <Select name="sex" required>
-                            <SelectTrigger id="sex"><SelectValue placeholder="Elegir" /></SelectTrigger>
-                            <SelectContent><SelectItem value="masculino">Masculino</SelectItem><SelectItem value="femenino">Femenino</SelectItem></SelectContent>
-                          </Select>
-                        </div>
-                      </div>
+                        </PopoverContent>
+                      </Popover>
+                    </div>
 
-                      <div className="space-y-2">
-                        <Label>Fecha de Nacimiento (Mín. 16 años)</Label>
-                        <Popover open={isCalendarOpen} onOpenChange={setIsCalendarOpen}>
-                          <PopoverTrigger asChild>
-                            <Button
-                              variant={"outline"}
-                              className={cn("w-full justify-start text-left font-normal h-12", !date && "text-muted-foreground")}
-                            >
-                              <CalendarIcon className="mr-2 h-4 w-4" />
-                              {date ? format(date, "PPP", { locale: es }) : <span>Abrir Almanaque</span>}
-                            </Button>
-                          </PopoverTrigger>
-                          <PopoverContent className="w-auto p-0 flex flex-col" align="start">
-                            <Calendar 
-                              mode="single" 
-                              selected={date} 
-                              onSelect={setDate} 
-                              initialFocus 
-                              locale={es} 
-                              captionLayout="dropdown" 
-                              fromYear={1950} 
-                              toYear={minAllowedYear}
-                            />
-                            <div className="p-2 border-t flex justify-end bg-muted/20">
-                              <Button type="button" size="sm" className="bg-primary text-white font-bold px-6" onClick={() => setIsCalendarOpen(false)}>OK</Button>
-                            </div>
-                          </PopoverContent>
-                        </Popover>
-                      </div>
-
-                      <div className="space-y-2">
-                        <Label htmlFor="email">Correo</Label>
-                        <div className="relative">
-                          <Input name="email" id="email" type="email" required className="pl-9" />
-                          <Mail className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
-                        </div>
-                      </div>
-
-                      <div className="space-y-2">
-                        <Label htmlFor="phone">Teléfono</Label>
-                        <Input name="phone" id="phone" required placeholder="0412..." />
-                      </div>
-
-                      <div className="space-y-2">
-                        <Label htmlFor="address">Dirección Corta</Label>
-                        <Textarea name="address" id="address" required />
-                      </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="phone">Teléfono</Label>
+                      <Input name="phone" id="phone" required placeholder="04120000000" />
                     </div>
                   </form>
                 </CardContent>
                 <CardFooter>
-                  <Button form="enrollment-form" type="submit" className="w-full h-12 bg-accent hover:bg-accent/90 text-primary font-bold text-lg" disabled={loading}>
-                    {loading ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Guardando...</> : "Completar Preinscripción"}
+                  <Button form="enrollment-form" type="submit" className="w-full bg-accent hover:bg-accent/90 text-primary font-bold" disabled={loading}>
+                    {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : "Enviar Preinscripción"}
                   </Button>
                 </CardFooter>
               </Card>
             ) : (
               <div className="sticky top-24 space-y-6">
-                <Alert className="bg-green-50 border-green-200 py-8">
+                <Alert className="bg-green-50 border-green-200">
                   <CheckCircle2 className="h-12 w-12 text-green-600 mb-4" />
-                  <AlertTitle className="text-2xl font-bold text-green-800">¡Registro en Firestore!</AlertTitle>
-                  <AlertDescription className="text-green-700 text-lg">
-                    Tus datos han sido transmitidos a la base de datos de la UPTJAA para la carrera de <strong>{career?.name}</strong>.
+                  <AlertTitle className="text-xl font-bold text-green-800">¡Registro Completado!</AlertTitle>
+                  <AlertDescription className="text-green-700">
+                    Tus datos han sido guardados. Un administrador revisará tu expediente pronto.
                   </AlertDescription>
                 </Alert>
                 <Link href="/dashboard" className="block">
-                  <Button className="w-full h-12 bg-primary">Volver al Catálogo</Button>
+                  <Button className="w-full bg-primary">Volver al Catálogo</Button>
                 </Link>
               </div>
             )}

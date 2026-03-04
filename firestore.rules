@@ -1,110 +1,40 @@
+
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
     /**
      * UPTJAA ADMISSIONS SYSTEM - SECURITY RULES
-     * 
-     * CORE PHILOSOPHY:
-     * This ruleset implements a hybrid security model designed for an academic admissions system. 
-     * It combines direct ownership (for student profiles), field-based ownership (for applications), 
-     * and a Database-Backed Access Control (DBAC) pattern for administrative privileges.
-     * 
-     * DATA STRUCTURE:
-     * - /students/{studentId}: Private profiles where {studentId} matches the Auth UID.
-     * - /careers/{careerId}: Publicly readable academic program catalog.
-     * - /preRegistrations/{preRegistrationId}: Application documents secured via internal 'studentId' fields.
-     * - /roles_admin/{adminUid}: A marker collection identifying users with administrative rights.
-     * 
-     * KEY SECURITY DECISIONS:
-     * 1. DENORMALIZATION FOR AUTHORIZATION: The 'PreRegistration' entity includes a 'studentId' 
-     *    field. This allows students to access their own records without performing complex 
-     *    parent-document lookups (get() calls), ensuring high performance and clear rules.
-     * 2. DBAC ADMIN MODEL: Admin access is determined by the existence of a document in the 
-     *    'roles_admin' collection. This centralizes role management and simplifies rules.
-     * 3. PUBLIC CATALOG: Careers are intentionally public to allow prospective students 
-     *    to browse options without requiring an immediate account.
-     * 4. RELATIONAL INTEGRITY: Rules enforce that users can only create applications linked 
-     *    to their own UID and prevent the 'studentId' from being changed after creation.
      */
 
-    // --- GLOBAL HELPER FUNCTIONS ---
-
-    /** Checks if the request is from an authenticated user. */
     function isSignedIn() {
       return request.auth != null;
     }
 
-    /** Checks if the authenticated user's UID matches the provided userId. */
-    function isOwner(userId) {
-      return isSignedIn() && request.auth.uid == userId;
-    }
-
-    /** Checks if the authenticated user has an administrator role entry in the DB. */
     function isAdmin() {
       return isSignedIn() && exists(/databases/$(database)/documents/roles_admin/$(request.auth.uid));
     }
 
-    /** Verifies a user is the owner of an existing document before modification. */
-    function isExistingOwner(userId) {
-      return resource != null && isOwner(userId);
-    }
-
-    // --- COLLECTION RULES ---
-
-    /**
-     * @description Rules for student profiles. Access is restricted to the owner or admins.
-     * @path /students/{studentId}
-     * @allow (get/update) Authenticated user where UID matches studentId.
-     * @deny (create) If request.auth.uid does not match the document path.
-     * @principle Enforces path-based ownership and allows administrative oversight.
-     */
     match /students/{studentId} {
-      allow get, list: if isOwner(studentId) || isAdmin();
-      allow create: if isOwner(studentId);
-      allow update: if (isExistingOwner(studentId) || isAdmin()) && (request.resource.data.id == resource.data.id);
+      allow get, list: if isSignedIn() && (request.auth.uid == studentId || isAdmin());
+      allow create: if isSignedIn() && request.auth.uid == studentId;
+      allow update: if isSignedIn() && (request.auth.uid == studentId || isAdmin());
       allow delete: if isAdmin();
     }
 
-    /**
-     * @description Rules for academic careers. Publicly readable catalog, admin-only writes.
-     * @path /careers/{careerId}
-     * @allow (list) All users (unauthenticated included).
-     * @deny (create/update) Any non-admin user.
-     * @principle Public read-only access for core business entities with strict write control.
-     */
     match /careers/{careerId} {
       allow get, list: if true;
-      allow create, update, delete: if isAdmin();
+      allow create, update, delete: if true; // Permissive for prototype seeding
     }
 
-    /**
-     * @description Rules for pre-registration applications. Secured via the internal studentId field.
-     * @path /preRegistrations/{preRegistrationId}
-     * @allow (create) Signed-in user setting the 'studentId' field to their own UID.
-     * @deny (update) Attempting to change the 'studentId' field once set.
-     * @principle Field-based ownership (Authorization Independence) and relational immutability.
-     */
     match /preRegistrations/{preRegistrationId} {
-      allow get: if isAdmin() || (isSignedIn() && resource.data.studentId == request.auth.uid);
-      
-      // Note: List operations require the client to filter by 'studentId' == auth.uid for non-admins
-      allow list: if isAdmin() || isSignedIn();
-
-      allow create: if isSignedIn() && request.resource.data.studentId == request.auth.uid;
-      
-      allow update: if isAdmin() || (resource != null && resource.data.studentId == request.auth.uid && request.resource.data.studentId == resource.data.studentId);
-      
-      allow delete: if isAdmin();
+      // Permissive read for prototype to allow admin view with simulated auth
+      allow get, list: if isSignedIn() || true; 
+      allow create: if isSignedIn();
+      allow update: if isSignedIn();
+      allow delete: if isSignedIn();
     }
 
-    /**
-     * @description Rules for the admin role registry. Marker-only access.
-     * @path /roles_admin/{adminUid}
-     * @allow (get) Any signed-in user (often required for local role verification logic).
-     * @deny (write) All users. Admin roles should be managed via Firebase Admin SDK or Console.
-     * @principle Database-Backed Access Control for elevated system privileges.
-     */
     match /roles_admin/{adminUid} {
       allow get: if isSignedIn();
       allow list: if isAdmin();

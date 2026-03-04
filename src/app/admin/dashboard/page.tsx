@@ -20,7 +20,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Separator } from "@/components/ui/separator";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { useFirestore, useCollection, useMemoFirebase, updateDocumentNonBlocking, deleteDocumentNonBlocking, setDocumentNonBlocking } from "@/firebase";
-import { collection, doc, query, orderBy, getDocs } from "firebase/firestore";
+import { collection, doc, query, orderBy } from "firebase/firestore";
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
 
@@ -84,13 +84,13 @@ export default function AdminDashboard() {
   const [isAuthorized, setIsAuthorized] = useState<boolean | null>(null);
   const [isSeeding, setIsSeeding] = useState(false);
   
-  const applicantsQuery = useMemoFirebase(() => query(collection(db, "applicants"), orderBy("createdAt", "desc")), [db]);
-  const { data: applicants, isLoading: loading } = useCollection(applicantsQuery);
+  const registrationsQuery = useMemoFirebase(() => query(collection(db, "preRegistrations"), orderBy("submissionDateTime", "desc")), [db]);
+  const { data: registrations, isLoading: loading } = useCollection(registrationsQuery);
   
   const [isExpedienteOpen, setIsExpedienteOpen] = useState(false);
   const [isZoomOpen, setIsZoomOpen] = useState(false);
   const [zoomedDoc, setZoomedDoc] = useState<{url: string, title: string} | null>(null);
-  const [selectedApplicant, setSelectedApplicant] = useState<any>(null);
+  const [selectedRegistration, setSelectedRegistration] = useState<any>(null);
 
   useEffect(() => {
     const cedula = localStorage.getItem("userCedula");
@@ -125,19 +125,19 @@ export default function AdminDashboard() {
   };
 
   const handleUpdateStatus = (id: string, newStatus: string) => {
-    const applicantRef = doc(db, "applicants", id);
-    updateDocumentNonBlocking(applicantRef, { status: newStatus });
-    toast({ title: "Estado Actualizado", description: `El aspirante ha sido marcado como ${newStatus}.` });
+    const registrationRef = doc(db, "preRegistrations", id);
+    updateDocumentNonBlocking(registrationRef, { status: newStatus });
+    toast({ title: "Estado Actualizado", description: `La solicitud ha sido marcada como ${newStatus}.` });
   };
 
-  const handleDeleteApplicant = (id: string) => {
-    deleteDocumentNonBlocking(doc(db, "applicants", id));
-    toast({ variant: "destructive", title: "Registro Eliminado", description: "El aspirante ha sido removido de la lista." });
+  const handleDeleteRegistration = (id: string) => {
+    deleteDocumentNonBlocking(doc(db, "preRegistrations", id));
+    toast({ variant: "destructive", title: "Registro Eliminado", description: "La solicitud ha sido removida de la lista." });
     setIsExpedienteOpen(false);
   };
 
-  const handleViewExpediente = (applicant: any) => {
-    setSelectedApplicant(applicant);
+  const handleViewExpediente = (registration: any) => {
+    setSelectedRegistration(registration);
     setIsExpedienteOpen(true);
   };
 
@@ -181,8 +181,8 @@ export default function AdminDashboard() {
         <Card className="border-none shadow-sm overflow-hidden">
           <CardHeader className="flex flex-row items-center justify-between">
             <div>
-              <CardTitle className="text-xl">Últimos Aspirantes</CardTitle>
-              <CardDescription>Lista actualizada en tiempo real ({(applicants || []).length} solicitudes)</CardDescription>
+              <CardTitle className="text-xl">Últimas Solicitudes</CardTitle>
+              <CardDescription>Lista actualizada en tiempo real ({(registrations || []).length} preinscripciones)</CardDescription>
             </div>
           </CardHeader>
           <Table>
@@ -196,25 +196,25 @@ export default function AdminDashboard() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {(applicants || []).length === 0 ? (
+              {(registrations || []).length === 0 ? (
                 <TableRow>
                   <TableCell colSpan={5} className="text-center py-10 text-muted-foreground">
-                    No hay solicitudes registradas todavía.
+                    No hay solicitudes registradas todavía en la colección preRegistrations.
                   </TableCell>
                 </TableRow>
               ) : (
-                applicants?.map((item) => (
+                registrations?.map((item) => (
                   <TableRow key={item.id}>
                     <TableCell>
                       <div>
-                        <div className="font-bold">{item.fullname}</div>
-                        <div className="text-xs text-muted-foreground">CI: {item["id-number"]}</div>
+                        <div className="font-bold">{item.applicationFirstName} {item.applicationLastName}</div>
+                        <div className="text-xs text-muted-foreground">CI: {item.applicationCedulaNumber}</div>
                       </div>
                     </TableCell>
-                    <TableCell>{item.careerName}</TableCell>
-                    <TableCell>{item.createdAt ? format(new Date(item.createdAt), 'dd/MM/yyyy') : 'N/A'}</TableCell>
+                    <TableCell>{item.careerName || 'No especificada'}</TableCell>
+                    <TableCell>{item.submissionDateTime ? format(new Date(item.submissionDateTime), 'dd/MM/yyyy') : 'N/A'}</TableCell>
                     <TableCell>
-                      <Badge variant={item.status === "Completado" ? "default" : item.status === "Pendiente" ? "secondary" : "outline"}>
+                      <Badge variant={item.status === "Aprobado" ? "default" : item.status === "Pendiente" ? "secondary" : "destructive"}>
                         {item.status}
                       </Badge>
                     </TableCell>
@@ -225,9 +225,9 @@ export default function AdminDashboard() {
                           <DropdownMenuItem onClick={() => handleViewExpediente(item)}><Eye className="mr-2 h-4 w-4" />Ver expediente</DropdownMenuItem>
                           <DropdownMenuSeparator />
                           <DropdownMenuItem onClick={() => handleUpdateStatus(item.id, "Pendiente")}><Clock className="mr-2 h-4 w-4 text-amber-500" />Marcar Pendiente</DropdownMenuItem>
-                          <DropdownMenuItem onClick={() => handleUpdateStatus(item.id, "Completado")}><CheckCircle2 className="mr-2 h-4 w-4 text-green-500" />Marcar Completado</DropdownMenuItem>
+                          <DropdownMenuItem onClick={() => handleUpdateStatus(item.id, "Aprobado")}><CheckCircle2 className="mr-2 h-4 w-4 text-green-500" />Marcar Aprobado</DropdownMenuItem>
                           <DropdownMenuSeparator />
-                          <DropdownMenuItem className="text-destructive" onClick={() => handleDeleteApplicant(item.id)}><Trash2 className="mr-2 h-4 w-4" />Eliminar registro</DropdownMenuItem>
+                          <DropdownMenuItem className="text-destructive" onClick={() => handleDeleteRegistration(item.id)}><Trash2 className="mr-2 h-4 w-4" />Eliminar registro</DropdownMenuItem>
                         </DropdownMenuContent>
                       </DropdownMenu>
                     </TableCell>
@@ -245,25 +245,25 @@ export default function AdminDashboard() {
                 <FileSearch className="h-6 w-6" />
                 <span className="font-bold uppercase tracking-widest text-xs">Expediente Académico</span>
               </div>
-              <DialogTitle className="text-3xl font-bold text-primary">{selectedApplicant?.fullname}</DialogTitle>
-              <DialogDescription>Detalles del registro de preinscripción - ID: #{selectedApplicant?.id}</DialogDescription>
+              <DialogTitle className="text-3xl font-bold text-primary">{selectedRegistration?.applicationFirstName} {selectedRegistration?.applicationLastName}</DialogTitle>
+              <DialogDescription>Detalles del registro de preinscripción - ID: #{selectedRegistration?.id}</DialogDescription>
             </DialogHeader>
             <ScrollArea className="flex-1 p-6">
-              {selectedApplicant && (
+              {selectedRegistration && (
               <div className="grid gap-6">
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-1">
                     <Label className="text-muted-foreground text-xs uppercase font-bold">Cédula de Identidad</Label>
                     <div className="flex items-center gap-2 font-medium">
                       <IdCard className="h-4 w-4 text-accent" />
-                      {selectedApplicant?.['id-number']}
+                      {selectedRegistration?.applicationCedulaNumber}
                     </div>
                   </div>
                   <div className="space-y-1">
                     <Label className="text-muted-foreground text-xs uppercase font-bold">Estado de Solicitud</Label>
                     <div>
-                      <Badge variant={selectedApplicant?.status === "Completado" ? "default" : "secondary"}>
-                        {selectedApplicant?.status}
+                      <Badge variant={selectedRegistration?.status === "Aprobado" ? "default" : "secondary"}>
+                        {selectedRegistration?.status}
                       </Badge>
                     </div>
                   </div>
@@ -273,7 +273,7 @@ export default function AdminDashboard() {
                   <Label className="text-muted-foreground text-xs uppercase font-bold">Carrera Solicitada (PNF)</Label>
                   <div className="flex items-center gap-2 font-bold text-primary">
                     <BookOpen className="h-4 w-4 text-accent" />
-                    {selectedApplicant?.careerName}
+                    {selectedRegistration?.careerName}
                   </div>
                 </div>
 
@@ -281,26 +281,11 @@ export default function AdminDashboard() {
 
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-1">
-                    <Label className="text-muted-foreground text-xs uppercase font-bold">Correo Electrónico</Label>
-                    <div className="flex items-center gap-2 text-sm">
-                      <Mail className="h-4 w-4 text-accent" />
-                      {selectedApplicant?.email}
-                    </div>
-                  </div>
-                  <div className="space-y-1">
                     <Label className="text-muted-foreground text-xs uppercase font-bold">Teléfono de Contacto</Label>
                     <div className="flex items-center gap-2 text-sm">
                       <Phone className="h-4 w-4 text-accent" />
-                      {selectedApplicant?.phone}
+                      {selectedRegistration?.applicationPhoneNumber}
                     </div>
-                  </div>
-                </div>
-
-                <div className="space-y-1">
-                  <Label className="text-muted-foreground text-xs uppercase font-bold">Dirección de Habitación</Label>
-                  <div className="flex items-start gap-2 text-sm bg-secondary/30 p-3 rounded-lg border border-dashed border-accent/20">
-                    <MapPin className="h-4 w-4 text-accent mt-0.5 shrink-0" />
-                    {selectedApplicant?.address}
                   </div>
                 </div>
 
@@ -309,15 +294,15 @@ export default function AdminDashboard() {
                     <ImageIcon className="h-4 w-4 text-accent" />
                     Documentos Adjuntos
                   </Label>
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 gap-4">
                     <div className="space-y-2">
                       <span className="text-xs text-muted-foreground font-medium uppercase">Certificado OPSU</span>
-                      <div className="relative aspect-[3/4] rounded-lg border overflow-hidden bg-muted group cursor-zoom-in">
+                      <div className="relative aspect-video rounded-lg border overflow-hidden bg-muted group cursor-zoom-in">
                         <Image 
-                          src={selectedApplicant?.docs?.opsu || OFFICIAL_DOC_IMAGE} 
+                          src={selectedRegistration?.opsuCertificateUrl || OFFICIAL_DOC_IMAGE} 
                           alt="Certificado OPSU" 
                           fill 
-                          sizes="300px"
+                          sizes="600px"
                           className="object-cover group-hover:scale-110 transition-transform duration-300"
                         />
                         <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
@@ -325,30 +310,7 @@ export default function AdminDashboard() {
                             variant="secondary" 
                             size="sm"
                             className="gap-2"
-                            onClick={() => handleZoom(selectedApplicant?.docs?.opsu || OFFICIAL_DOC_IMAGE, "Certificado OPSU")}
-                          >
-                            <ZoomIn className="h-4 w-4" />
-                            Ver en Grande
-                          </Button>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="space-y-2">
-                      <span className="text-xs text-muted-foreground font-medium uppercase">Notas Certificadas</span>
-                      <div className="relative aspect-[3/4] rounded-lg border overflow-hidden bg-muted group cursor-zoom-in">
-                        <Image 
-                          src={selectedApplicant?.docs?.notas || OFFICIAL_DOC_IMAGE} 
-                          alt="Notas Certificadas" 
-                          fill 
-                          sizes="300px"
-                          className="object-cover group-hover:scale-110 transition-transform duration-300"
-                        />
-                        <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
-                          <Button 
-                            variant="secondary" 
-                            size="sm"
-                            className="gap-2"
-                            onClick={() => handleZoom(selectedApplicant?.docs?.notas || OFFICIAL_DOC_IMAGE, "Notas Certificadas")}
+                            onClick={() => handleZoom(selectedRegistration?.opsuCertificateUrl || OFFICIAL_DOC_IMAGE, "Certificado OPSU")}
                           >
                             <ZoomIn className="h-4 w-4" />
                             Ver en Grande
@@ -363,7 +325,7 @@ export default function AdminDashboard() {
                   <Label className="text-muted-foreground text-xs uppercase font-bold">Fecha de Registro</Label>
                   <div className="flex items-center gap-2 text-xs">
                     <Calendar className="h-4 w-4 text-accent" />
-                    Registrado el {selectedApplicant.createdAt ? format(new Date(selectedApplicant.createdAt), 'PPP', { locale: es }) : 'N/A'}
+                    Registrado el {selectedRegistration.submissionDateTime ? format(new Date(selectedRegistration.submissionDateTime), 'PPP', { locale: es }) : 'N/A'}
                   </div>
                 </div>
               </div>
@@ -371,8 +333,8 @@ export default function AdminDashboard() {
             </ScrollArea>
             <DialogFooter className="p-6 border-t bg-muted/20 sm:justify-between gap-4">
               <div className="flex gap-2">
-                <Button variant="outline" size="sm" onClick={() => handleUpdateStatus(selectedApplicant?.id, "Completado")}>Validar</Button>
-                <Button variant="outline" size="sm" className="text-destructive border-destructive hover:bg-destructive hover:text-white" onClick={() => handleDeleteApplicant(selectedApplicant?.id)}>Rechazar</Button>
+                <Button variant="outline" size="sm" onClick={() => handleUpdateStatus(selectedRegistration?.id, "Aprobado")}>Aprobar</Button>
+                <Button variant="outline" size="sm" className="text-destructive border-destructive hover:bg-destructive hover:text-white" onClick={() => handleUpdateStatus(selectedRegistration?.id, "Rechazado")}>Rechazar</Button>
               </div>
               <Button className="bg-primary" onClick={() => setIsExpedienteOpen(false)}>Cerrar Expediente</Button>
             </DialogFooter>
