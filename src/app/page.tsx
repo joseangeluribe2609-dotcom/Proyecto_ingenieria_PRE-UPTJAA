@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, ClipboardCheck, BookOpen, MapPin, ExternalLink, Phone } from "lucide-react";
+import { ArrowRight, ClipboardCheck, BookOpen, MapPin, ExternalLink, Phone, Instagram } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
@@ -54,7 +54,7 @@ export default function Home() {
             </h1>
 
             <p className="text-2xl text-[#284D99]/70 max-w-lg mx-auto md:mx-0 leading-relaxed">
-              Bienvenido al portal de preinscripción de la Universidad Politécnica José Antonio Anzoátegui. Inicia tu camino profesional hoy mismo.
+              Bienvenido al portal de preinscripción de la Universidad Politécnica Territorial José Antonio Anzoátegui. Inicia tu camino profesional hoy mismo.
             </p>
 
             <div className="flex flex-col gap-6 pt-6 w-full max-w-[400px] mx-auto md:mx-0">
@@ -149,13 +149,23 @@ export default function Home() {
                     Carretera Nacional El Tigre - Ciudad Bolívar,<br />
                     Sector San José de Guanipa, El Tigre, Anzoátegui.
                   </p>
-                  <div className="flex items-center gap-3 text-2xl font-black text-[#284D99] bg-[#F8FAFC] p-6 rounded-2xl border border-gray-100">
-                    <Phone className="h-8 w-8 text-[#4DCEE5]" />
-                    0412-312-9614
+                  <div className="space-y-4">
+                    <div className="flex items-center gap-3 text-2xl font-black text-[#284D99] bg-[#F8FAFC] p-6 rounded-2xl border border-gray-100">
+                      <Phone className="h-8 w-8 text-[#4DCEE5]" />
+                      0412-312-9614
+                    </div>
+                    <Link 
+                      href="https://www.instagram.com/uptjaa.oficial/" 
+                      target="_blank"
+                      className="flex items-center gap-3 text-2xl font-black text-[#284D99] bg-[#F8FAFC] p-6 rounded-2xl border border-gray-100 hover:bg-gray-50 transition-all hover:shadow-sm"
+                    >
+                      <Instagram className="h-8 w-8 text-[#E4405F]" />
+                      @uptjaa.oficial
+                    </Link>
                   </div>
                 </div>
                 <Link href={googleMapsUrl} target="_blank">
-                  <Button className="bg-[#284D99] hover:bg-[#284D99]/90 text-white font-bold px-8 py-6 rounded-2xl flex items-center gap-3">
+                  <Button className="bg-[#284D99] hover:bg-[#284D99]/90 text-white font-bold px-8 py-6 rounded-2xl flex items-center gap-3 w-full md:w-auto justify-center">
                     Abrir en Google Maps
                     <ExternalLink className="h-5 w-5" />
                   </Button>
