@@ -1,3 +1,4 @@
+
 "use client";
 
 import { use, useState, useEffect } from "react";
@@ -116,6 +117,10 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
       const cedulaNumber = formData.get("cedula") as string;
       const fullCedula = `${nationality}-${cedulaNumber}`;
 
+      const phonePrefix = formData.get("phonePrefix") as string;
+      const phoneNumber = formData.get("phone") as string;
+      const fullPhone = `${phonePrefix}${phoneNumber}`;
+
       addDocumentNonBlocking(registrationsRef, {
         id: registrationId,
         studentId: user.uid,
@@ -124,7 +129,7 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
         applicationFirstName: formData.get("firstname") as string,
         applicationLastName: formData.get("lastname") as string,
         applicationCedulaNumber: fullCedula,
-        applicationPhoneNumber: formData.get("phone") as string,
+        applicationPhoneNumber: fullPhone,
         applicationGender: formData.get("gender") as string,
         applicationAddress: formData.get("address") as string,
         applicationBirthDate: date.toISOString(),
@@ -260,7 +265,7 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
                               </SelectContent>
                             </Select>
                             <div className="relative flex-1">
-                              <Input name="cedula" id="cedula" placeholder="27123456" required className="pl-9 h-11" maxLength={14} pattern="[0-9]*" />
+                              <Input name="cedula" id="cedula" placeholder="27123456" required className="pl-9 h-11" maxLength={10} pattern="[0-9]*" />
                               <IdCard className="absolute left-3 top-3.5 h-4 w-4 text-muted-foreground" />
                             </div>
                           </div>
@@ -308,21 +313,37 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
 
                       <div className="space-y-2">
                         <Label htmlFor="phone">Teléfono de Contacto</Label>
-                        <Input 
-                          name="phone" 
-                          id="phone" 
-                          required 
-                          placeholder="04120000000" 
-                          className="h-11" 
-                          maxLength={11} 
-                          pattern="[0-9]*"
-                          inputMode="tel"
-                          onKeyPress={(e) => {
-                            if (!/[0-9]/.test(e.key)) {
-                              e.preventDefault();
-                            }
-                          }}
-                        />
+                        <div className="flex gap-2">
+                          <Select name="phonePrefix" defaultValue="0412">
+                            <SelectTrigger className="w-[100px] h-11">
+                              <SelectValue placeholder="0412" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="0414">0414</SelectItem>
+                              <SelectItem value="0424">0424</SelectItem>
+                              <SelectItem value="0416">0416</SelectItem>
+                              <SelectItem value="0426">0426</SelectItem>
+                              <SelectItem value="0412">0412</SelectItem>
+                            </SelectContent>
+                          </Select>
+                          <div className="relative flex-1">
+                            <Input 
+                              name="phone" 
+                              id="phone" 
+                              required 
+                              placeholder="1234567" 
+                              className="h-11" 
+                              maxLength={7} 
+                              pattern="[0-9]*"
+                              inputMode="tel"
+                              onKeyPress={(e) => {
+                                if (!/[0-9]/.test(e.key)) {
+                                  e.preventDefault();
+                                }
+                              }}
+                            />
+                          </div>
+                        </div>
                       </div>
 
                       <div className="space-y-2">
