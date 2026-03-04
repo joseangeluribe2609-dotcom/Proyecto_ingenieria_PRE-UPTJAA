@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { Navbar } from "@/components/navbar";
 import {
-  Users, FileText, Calendar, TrendingUp, MoreVertical, ArrowRight, ShieldAlert, UserPlus, Download, IdCard, Mail, Phone, MapPin, User, Eye, Clock, CheckCircle2, Trash2, FileSearch, BookOpen, Image as ImageIcon, ZoomIn, X, Loader2, Database, UserCheck, Paperclip, Settings2, CalendarDays, Key, Plus
+  Users, FileText, Calendar, TrendingUp, MoreVertical, ArrowRight, ShieldAlert, UserPlus, Download, IdCard, Mail, Phone, MapPin, User, Eye, Clock, CheckCircle2, Trash2, FileSearch, BookOpen, Image as ImageIcon, ZoomIn, X, Loader2, Database, UserCheck, Paperclip, Settings2, CalendarDays, Key, Plus, PieChart
 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -94,18 +94,27 @@ export default function AdminDashboard() {
 
   const careerDistribution = useMemo(() => {
     if (!registrations || registrations.length === 0) return [];
-    const counts: Record<string, number> = {};
+    const counts: Record<string, { total: number, opsu: number, convenio: number, equivalencia: number }> = {};
+    
     registrations.forEach(r => {
       const name = r.careerName || "Desconocida";
-      counts[name] = (counts[name] || 0) + 1;
+      if (!counts[name]) {
+        counts[name] = { total: 0, opsu: 0, convenio: 0, equivalencia: 0 };
+      }
+      counts[name].total += 1;
+      if (r.opsuCertificateUrl) counts[name].opsu += 1;
+      if (r.convenioCertificateUrl) counts[name].convenio += 1;
+      if (r.equivalenciaCertificateUrl) counts[name].equivalencia += 1;
     });
+
     return Object.entries(counts)
-      .map(([name, count]) => ({
+      .map(([name, data]) => ({
         name,
-        count: `${count} solicitudes`,
-        val: stats.total > 0 ? (count / stats.total) * 100 : 0
+        count: `${data.total} solicitudes`,
+        val: stats.total > 0 ? (data.total / stats.total) * 100 : 0,
+        breakdown: data
       }))
-      .sort((a, b) => (parseFloat(b.count) - parseFloat(a.count)));
+      .sort((a, b) => b.breakdown.total - a.breakdown.total);
   }, [registrations, stats.total]);
 
   const handleUpdateStatus = (id: string, newStatus: string) => {
@@ -480,10 +489,57 @@ export default function AdminDashboard() {
               <div className="space-y-8">
                 {careerDistribution.length > 0 ? careerDistribution.map((career, i) => (
                   <div key={i} className="space-y-3">
-                    <div className="flex justify-between items-end">
-                      <span className="font-bold text-primary">{career.name}</span>
-                      <span className="text-xs font-bold text-muted-foreground">{career.count}</span>
-                    </div>
+                    <Popover>
+                      <PopoverTrigger asChild>
+                        <div className="flex justify-between items-end cursor-pointer group/item">
+                          <span className="font-bold text-primary group-hover/item:text-accent transition-colors">{career.name}</span>
+                          <div className="flex items-center gap-2">
+                            <span className="text-xs font-bold text-muted-foreground">{career.count}</span>
+                            <PieChart className="h-3 w-3 text-muted-foreground/40 group-hover/item:text-accent transition-colors" />
+                          </div>
+                        </div>
+                      </PopoverTrigger>
+                      <PopoverContent className="w-80 rounded-[2.5rem] p-8 shadow-2xl border-none">
+                        <div className="space-y-6">
+                          <div>
+                            <h4 className="font-black text-primary text-xl tracking-tighter mb-1">{career.name}</h4>
+                            <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Desglose de Modalidad de Ingreso</p>
+                          </div>
+                          <div className="grid gap-4">
+                            <div className="flex justify-between items-center p-4 bg-blue-50 rounded-2xl">
+                              <div className="flex flex-col">
+                                <span className="text-[10px] font-black uppercase text-blue-600 tracking-widest">Asignados OPSU</span>
+                                <span className="text-2xl font-black text-primary">{career.breakdown.opsu}</span>
+                              </div>
+                              <div className="h-10 w-10 rounded-xl bg-blue-100 flex items-center justify-center text-blue-600">
+                                <FileCheck className="h-5 w-5" />
+                              </div>
+                            </div>
+                            <div className="flex justify-between items-center p-4 bg-accent/5 rounded-2xl">
+                              <div className="flex flex-col">
+                                <span className="text-[10px] font-black uppercase text-accent tracking-widest">Por Convenio</span>
+                                <span className="text-2xl font-black text-primary">{career.breakdown.convenio}</span>
+                              </div>
+                              <div className="h-10 w-10 rounded-xl bg-accent/10 flex items-center justify-center text-accent">
+                                <Users className="h-5 w-5" />
+                              </div>
+                            </div>
+                            <div className="flex justify-between items-center p-4 bg-gray-50 rounded-2xl">
+                              <div className="flex flex-col">
+                                <span className="text-[10px] font-black uppercase text-gray-500 tracking-widest">Equivalencia / TSU</span>
+                                <span className="text-2xl font-black text-primary">{career.breakdown.equivalencia}</span>
+                              </div>
+                              <div className="h-10 w-10 rounded-xl bg-gray-200 flex items-center justify-center text-gray-600">
+                                <Database className="h-5 w-5" />
+                              </div>
+                            </div>
+                          </div>
+                          <div className="pt-2 border-t text-center">
+                            <p className="text-[10px] font-bold text-muted-foreground">Total de Expedientes: {career.breakdown.total}</p>
+                          </div>
+                        </div>
+                      </PopoverContent>
+                    </Popover>
                     <div className="h-2 w-full bg-gray-100 rounded-full overflow-hidden">
                       <div className={`h-full bg-[#4DCEE5] rounded-full transition-all duration-1000`} style={{ width: `${career.val}%` }} />
                     </div>
