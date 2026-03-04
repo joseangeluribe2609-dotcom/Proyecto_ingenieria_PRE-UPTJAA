@@ -313,7 +313,7 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
 
                       <div className="space-y-2">
                         <Label htmlFor="address">Dirección de Habitación</Label>
-                        <Textarea name="address" id="address" required placeholder="Ej: Av. Principal, Sector Guanipa..." className="min-h-[80px]" />
+                        <Textarea name="address" id="address" required placeholder="Ej: Av. Principal, Sector..." className="min-h-[80px]" />
                       </div>
                     </div>
 
