@@ -90,8 +90,20 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
     const form = e.target as HTMLFormElement;
     const formData = new FormData(form);
     
+    // Validación de fecha de nacimiento
     if (!date) {
       toast({ variant: "destructive", title: "Dato Requerido", description: "Por favor, selecciona tu fecha de nacimiento." });
+      return;
+    }
+
+    // Validación de documentos (Al menos uno es requerido)
+    const hasAtLeastOneDoc = docs.opsu || docs.convenio || docs.equivalencia;
+    if (!hasAtLeastOneDoc) {
+      toast({ 
+        variant: "destructive", 
+        title: "Documento Faltante", 
+        description: "Debe adjuntar al menos uno de los tres documentos de asignación para completar la inscripción." 
+      });
       return;
     }
 
@@ -141,8 +153,8 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
   const handleFileChange = (field: keyof typeof docs) => {
     setDocs(prev => ({ ...prev, [field]: true }));
     toast({
-      title: "Documento Preparado",
-      description: "La imagen ha sido seleccionada correctamente.",
+      title: "Documento Seleccionado",
+      description: "La imagen ha sido cargada al formulario.",
     });
   };
 
@@ -194,7 +206,7 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
                 <CardHeader className="bg-primary text-white p-8">
                   <CardTitle className="text-2xl font-black uppercase tracking-tight">Preinscripción</CardTitle>
                   <CardDescription className="text-white/80 font-medium">
-                    Ingresa tus datos y adjunta los documentos requeridos.
+                    Completa tus datos. Es obligatorio adjuntar al menos una imagen de asignación.
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="p-8 space-y-8">
@@ -309,13 +321,13 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
                     <div className="space-y-4">
                        <h3 className="font-bold text-primary text-sm uppercase tracking-widest border-b pb-2 flex items-center gap-2">
                          <ImageIcon className="h-4 w-4 text-accent" />
-                         Documentos de Asignación (Imágenes)
+                         Documentos de Asignación (Mínimo uno)
                        </h3>
                        
                        <Accordion type="single" collapsible className="w-full">
                          <AccordionItem value="opsu" className="border-none bg-muted/20 px-4 rounded-xl mb-2">
                            <AccordionTrigger className="hover:no-underline py-3">
-                             <div className="flex items-center gap-2">
+                             <div className="flex items-center gap-2 text-left">
                                <span className="text-xs font-bold uppercase text-muted-foreground">Asignado por la OPSU</span>
                                {docs.opsu && <CheckCircle2 className="h-4 w-4 text-green-500" />}
                              </div>
@@ -329,7 +341,7 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
 
                          <AccordionItem value="convenio" className="border-none bg-muted/20 px-4 rounded-xl mb-2">
                            <AccordionTrigger className="hover:no-underline py-3">
-                             <div className="flex items-center gap-2">
+                             <div className="flex items-center gap-2 text-left">
                                <span className="text-xs font-bold uppercase text-muted-foreground">Asignado por Convenio</span>
                                {docs.convenio && <CheckCircle2 className="h-4 w-4 text-green-500" />}
                              </div>
@@ -343,7 +355,7 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
 
                          <AccordionItem value="equivalencia" className="border-none bg-muted/20 px-4 rounded-xl">
                            <AccordionTrigger className="hover:no-underline py-3">
-                             <div className="flex items-center gap-2">
+                             <div className="flex items-center gap-2 text-left">
                                <span className="text-xs font-bold uppercase text-muted-foreground">Asignado por Equivalencia</span>
                                {docs.equivalencia && <CheckCircle2 className="h-4 w-4 text-green-500" />}
                              </div>
