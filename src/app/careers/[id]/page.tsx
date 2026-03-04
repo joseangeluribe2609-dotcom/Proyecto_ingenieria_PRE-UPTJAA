@@ -51,9 +51,9 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
   const [date, setDate] = useState<Date | undefined>(undefined);
   const [isCalendarOpen, setIsCalendarOpen] = useState(false);
 
-  // Cálculo del año máximo permitido (18 años atrás del año actual)
+  // Cálculo del año máximo permitido (ajustado a 15 años para incluir 2009 y 2010)
   const currentYear = new Date().getFullYear();
-  const maxAllowedYear = currentYear - 18;
+  const maxAllowedYear = currentYear - 15;
 
   if (!career) return <div>Carrera no encontrada</div>;
 
@@ -85,7 +85,7 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
       toast({
         variant: "destructive",
         title: "Edad No Permitida",
-        description: `Debes tener al menos 18 años para preinscribirte. El año máximo permitido es ${maxAllowedYear}.`,
+        description: `Debes tener al menos 15 años para preinscribirte. El año máximo permitido es ${maxAllowedYear}.`,
       });
       return;
     }
@@ -251,7 +251,7 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
                               fromYear={1950}
                               toYear={maxAllowedYear}
                               disabled={(date) =>
-                                date > subYears(new Date(), 18) || date < new Date("1900-01-01")
+                                date > subYears(new Date(), 15) || date < new Date("1900-01-01")
                               }
                             />
                             <div className="p-2 border-t flex justify-end bg-muted/20">
