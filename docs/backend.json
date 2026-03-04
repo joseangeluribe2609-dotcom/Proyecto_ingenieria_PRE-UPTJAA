@@ -29,7 +29,7 @@
         },
         "email": {
           "type": "string",
-          "description": "The email address of the student, used for account identification (assuming external authentication).",
+          "description": "The email address of the student.",
           "format": "email"
         },
         "registrationDateTime": {
@@ -60,27 +60,22 @@
         },
         "name": {
           "type": "string",
-          "description": "The official name of the academic career (e.g., 'Informática', 'Contaduría')."
+          "description": "The official name of the academic career."
         },
         "description": {
           "type": "string",
-          "description": "A detailed description of the career program, its objectives, and curriculum. Can be AI-generated."
+          "description": "A detailed description of the career program."
         },
         "inPersonEnrollmentDates": {
           "type": "array",
-          "description": "A list of specific dates and times when in-person enrollments for this career are scheduled.",
+          "description": "A list of specific dates for in-person enrollments.",
           "items": {
             "type": "string"
           }
         },
         "createdAt": {
           "type": "string",
-          "description": "The date and time when this career record was created in the system.",
-          "format": "date-time"
-        },
-        "updatedAt": {
-          "type": "string",
-          "description": "The date and time when this career record was last updated.",
+          "description": "The date and time when this career record was created.",
           "format": "date-time"
         }
       },
@@ -88,7 +83,6 @@
         "id",
         "name",
         "description",
-        "inPersonEnrollmentDates",
         "createdAt"
       ]
     },
@@ -96,7 +90,7 @@
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "PreRegistration",
       "type": "object",
-      "description": "Stores the details of a student's pre-enrollment application for a specific career.",
+      "description": "Stores the details of a student's pre-enrollment application.",
       "properties": {
         "id": {
           "type": "string",
@@ -104,87 +98,42 @@
         },
         "studentId": {
           "type": "string",
-          "description": "Reference to the Student who submitted this pre-registration."
+          "description": "Reference to the Student."
         },
         "careerId": {
           "type": "string",
-          "description": "Reference to the Career for which the student is pre-registering."
+          "description": "Reference to the Career."
         },
         "careerName": {
           "type": "string",
-          "description": "Denormalized name of the career for easier display."
-        },
-        "applicationFirstName": {
-          "type": "string",
-          "description": "The first name provided by the student."
-        },
-        "applicationLastName": {
-          "type": "string",
-          "description": "The full last name provided by the student."
-        },
-        "applicationCedulaNumber": {
-          "type": "string",
-          "description": "The national identification number (cédula) provided."
-        },
-        "applicationPhoneNumber": {
-          "type": "string",
-          "description": "The contact phone number provided."
-        },
-        "applicationGender": {
-          "type": "string",
-          "description": "The gender of the applicant."
-        },
-        "applicationAddress": {
-          "type": "string",
-          "description": "The physical address of the applicant."
-        },
-        "applicationBirthDate": {
-          "type": "string",
-          "description": "The date of birth of the applicant.",
-          "format": "date-time"
-        },
-        "opsuCertificateUrl": {
-          "type": "string",
-          "description": "URL to the OPSU certificate document.",
-          "format": "uri"
-        },
-        "convenioCertificateUrl": {
-          "type": "string",
-          "description": "URL to the Convenio certificate document.",
-          "format": "uri"
-        },
-        "equivalenciaCertificateUrl": {
-          "type": "string",
-          "description": "URL to the Equivalencia certificate document.",
-          "format": "uri"
-        },
-        "submissionDateTime": {
-          "type": "string",
-          "description": "The date and time of submission.",
-          "format": "date-time"
+          "description": "Denormalized name of the career."
         },
         "status": {
           "type": "string",
-          "description": "The current status of the application."
+          "description": "The current status (Pendiente, Aprobado, Rechazado)."
         },
-        "notes": {
+        "submissionDateTime": {
           "type": "string",
-          "description": "Internal notes from the admissions staff."
+          "format": "date-time"
         }
       },
       "required": [
         "id",
         "studentId",
         "careerId",
-        "applicationFirstName",
-        "applicationLastName",
-        "applicationCedulaNumber",
-        "applicationPhoneNumber",
-        "applicationGender",
-        "applicationAddress",
-        "submissionDateTime",
-        "status"
+        "status",
+        "submissionDateTime"
       ]
+    },
+    "AppSetting": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "AppSetting",
+      "type": "object",
+      "description": "Global application settings like enrollment periods.",
+      "properties": {
+        "startDate": { "type": "string", "format": "date-time" },
+        "endDate": { "type": "string", "format": "date-time" }
+      }
     }
   },
   "auth": {
@@ -199,64 +148,40 @@
         "path": "/students/{studentId}",
         "definition": {
           "entityName": "Student",
-          "schema": {
-            "$ref": "#/backend/entities/Student"
-          },
-          "description": "Stores individual student profiles.",
-          "params": [
-            {
-              "name": "studentId",
-              "description": "The unique identifier of the student."
-            }
-          ]
+          "schema": { "$ref": "#/backend/entities/Student" },
+          "description": "Student profiles."
         }
       },
       {
         "path": "/careers/{careerId}",
         "definition": {
           "entityName": "Career",
-          "schema": {
-            "$ref": "#/backend/entities/Career"
-          },
-          "description": "Contains details for each academic career.",
-          "params": [
-            {
-              "name": "careerId",
-              "description": "The unique identifier for a career."
-            }
-          ]
+          "schema": { "$ref": "#/backend/entities/Career" },
+          "description": "Career details."
         }
       },
       {
         "path": "/preRegistrations/{preRegistrationId}",
         "definition": {
           "entityName": "PreRegistration",
-          "schema": {
-            "$ref": "#/backend/entities/PreRegistration"
-          },
-          "description": "Stores pre-registration applications.",
-          "params": [
-            {
-              "name": "preRegistrationId",
-              "description": "The unique identifier for an application."
-            }
-          ]
+          "schema": { "$ref": "#/backend/entities/PreRegistration" },
+          "description": "Pre-registration applications."
         }
       },
       {
         "path": "/roles_admin/{adminUid}",
         "definition": {
           "entityName": "AdminRole",
-          "schema": {
-            "$ref": "#/backend/entities/Student"
-          },
-          "description": "DBAC for administrators.",
-          "params": [
-            {
-              "name": "adminUid",
-              "description": "The UID of the administrator."
-            }
-          ]
+          "schema": { "$ref": "#/backend/entities/Student" },
+          "description": "Administrator roles."
+        }
+      },
+      {
+        "path": "/appSettings/{settingId}",
+        "definition": {
+          "entityName": "AppSetting",
+          "schema": { "$ref": "#/backend/entities/AppSetting" },
+          "description": "Global settings like enrollment dates."
         }
       }
     ]
