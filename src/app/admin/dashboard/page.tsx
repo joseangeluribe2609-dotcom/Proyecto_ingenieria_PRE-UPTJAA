@@ -277,8 +277,8 @@ export default function AdminDashboard() {
                     </div>
                     {[
                       { id: 'new', label: 'Nuevo Admin', icon: UserPlus },
-                      { id: 'list', label: 'Admins Registrados', icon: Users },
-                      { id: 'dates', label: 'Fechas de Proceso', icon: CalendarDays }
+                      { id: 'list', label: 'Equipo de Gestión', icon: Users },
+                      { id: 'dates', label: 'Cronograma', icon: CalendarDays }
                     ].map(tab => (
                       <Button 
                         key={tab.id}
@@ -293,7 +293,7 @@ export default function AdminDashboard() {
                   </div>
                   <div className="flex-1 bg-white p-10 overflow-auto">
                     {adminPlusTab === 'new' && (
-                      <div className="space-y-8 animate-in fade-in slide-in-from-right-4">
+                      <div className="space-y-8 animate-in fade-in slide-in-from-right-4 max-w-lg mx-auto">
                         <div>
                           <h3 className="text-3xl font-black text-primary tracking-tighter mb-2">Registrar Administrador</h3>
                           <p className="text-muted-foreground font-medium">Otorga permisos mediante el UID de Firebase.</p>
@@ -347,41 +347,44 @@ export default function AdminDashboard() {
                     )}
                     {adminPlusTab === 'list' && (
                       <div className="space-y-8 animate-in fade-in slide-in-from-right-4">
-                        <div>
+                        <div className="text-center">
                           <h3 className="text-3xl font-black text-primary tracking-tighter mb-2">Equipo de Gestión</h3>
                           <p className="text-muted-foreground font-medium">Lista oficial de administradores en Firestore.</p>
                         </div>
-                        <ScrollArea className="h-[400px] border rounded-3xl p-4">
-                          <div className="space-y-4">
+                        <ScrollArea className="h-[400px] rounded-3xl p-2 md:p-4 border bg-gray-50/30">
+                          <div className="space-y-4 max-w-2xl mx-auto">
                             {admins?.map((admin) => (
-                              <div key={admin.id} className="p-6 bg-gray-50 rounded-2xl border flex justify-between items-center group">
-                                <div className="flex items-center gap-4">
-                                  <div className="h-12 w-12 rounded-xl bg-blue-100 flex items-center justify-center text-primary font-black">
+                              <div key={admin.id} className="p-4 md:p-6 bg-white rounded-2xl border flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 group shadow-sm overflow-hidden">
+                                <div className="flex items-center gap-4 min-w-0">
+                                  <div className="h-10 w-10 md:h-12 md:w-12 rounded-xl bg-blue-100 flex-shrink-0 flex items-center justify-center text-primary font-black">
                                     {admin.name?.charAt(0)}
                                   </div>
-                                  <div>
-                                    <p className="font-black text-primary">{admin.name}</p>
-                                    <p className="text-xs font-bold text-muted-foreground">UID: {admin.id}</p>
+                                  <div className="min-w-0">
+                                    <p className="font-black text-primary truncate">{admin.name}</p>
+                                    <p className="text-[10px] md:text-xs font-bold text-muted-foreground truncate">UID: {admin.id}</p>
                                   </div>
                                 </div>
-                                <div className="text-right">
-                                   <p className="text-xs font-black text-primary/60 uppercase">{admin.email}</p>
+                                <div className="sm:text-right border-t sm:border-none pt-2 sm:pt-0">
+                                   <p className="text-[10px] md:text-xs font-black text-primary/60 uppercase truncate">{admin.email}</p>
                                 </div>
                               </div>
                             ))}
+                            {(!admins || admins.length === 0) && (
+                              <p className="text-center py-20 text-muted-foreground italic font-medium">No hay administradores registrados.</p>
+                            )}
                           </div>
                         </ScrollArea>
                       </div>
                     )}
                     {adminPlusTab === 'dates' && (
                       <div className="space-y-8 animate-in fade-in slide-in-from-right-4">
-                        <div>
+                        <div className="text-center">
                           <h3 className="text-3xl font-black text-primary tracking-tighter mb-2">Cronograma de Ingreso</h3>
                           <p className="text-muted-foreground font-medium">Define las fechas de preinscripción digital.</p>
                         </div>
-                        <div className="p-8 bg-blue-50/50 rounded-[2.5rem] border-2 border-dashed border-blue-200">
+                        <div className="p-4 md:p-8 bg-blue-50/50 rounded-[2.5rem] border-2 border-dashed border-blue-200 max-w-md mx-auto">
                           <div className="flex flex-col items-center gap-6">
-                            <div className="bg-white p-6 rounded-[2rem] shadow-2xl border border-blue-100">
+                            <div className="bg-white p-4 md:p-6 rounded-[2rem] shadow-2xl border border-blue-100 w-full flex justify-center">
                               <CalendarUI
                                 mode="range"
                                 selected={{ from: enrollmentRange.from, to: enrollmentRange.to }}
