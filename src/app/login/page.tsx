@@ -42,7 +42,6 @@ export default function LoginPage() {
     setLoading(true);
     
     try {
-      // 1. Buscar el correo electrónico asociado a la cédula en Firestore
       const fullCedula = `${nationality}-${cedula}`;
       const studentsRef = collection(db, "students");
       const q = query(studentsRef, where("cedulaNumber", "==", fullCedula));
@@ -51,29 +50,27 @@ export default function LoginPage() {
       if (querySnapshot.empty) {
         toast({
           variant: "destructive",
-          title: "Expediente no encontrado",
-          description: "La cédula ingresada no está registrada. Por favor, crea tu expediente en la página de registro.",
+          title: "Acceso Denegado",
+          description: "La cédula ingresada no está registrada. Por favor, crea tu expediente.",
         });
         setLoading(false);
         return;
       }
 
-      // 2. Obtener el correo del primer documento encontrado
       const studentData = querySnapshot.docs[0].data();
       const email = studentData.email;
 
-      // 3. Iniciar sesión con el correo obtenido y la contraseña proporcionada
-      // Firebase requiere mínimo 6 caracteres. Si el usuario pone menos, fallará.
+      // Intentar iniciar sesión con el correo vinculado a la cédula
       const userCredential = await signInWithEmailAndPassword(auth, email, password);
       const user = userCredential.user;
 
-      // 4. Verificar si es administrador para redirigir correctamente
+      // Verificar si es administrador en Firestore
       const adminDocRef = doc(db, "roles_admin", user.uid);
       const adminDoc = await getDoc(adminDocRef);
 
       toast({
         title: "Acceso Exitoso",
-        description: adminDoc.exists() ? "Bienvenido al Panel Administrativo UPTJAA." : "Bienvenido al portal de estudiantes.",
+        description: adminDoc.exists() ? "Bienvenido al Panel Administrativo." : "Bienvenido al portal de estudiantes.",
       });
       
       if (adminDoc.exists()) {
@@ -85,10 +82,8 @@ export default function LoginPage() {
       console.error("Login error:", error);
       let message = "Cédula o contraseña incorrecta.";
       
-      if (error.code === 'auth/wrong-password') message = "La contraseña ingresada es incorrecta.";
-      if (error.code === 'auth/invalid-credential') message = "Credenciales inválidas. Verifica tus datos.";
-      if (error.code === 'auth/user-not-found') message = "No existe un usuario con estas credenciales.";
-      if (error.code === 'auth/network-request-failed') message = "Error de conexión. Revisa tu internet.";
+      if (error.code === 'auth/wrong-password') message = "La contraseña es incorrecta (Recuerda que debe tener al menos 6 caracteres).";
+      if (error.code === 'auth/invalid-credential') message = "Los datos no coinciden con nuestros registros.";
       
       toast({
         variant: "destructive",
@@ -121,7 +116,7 @@ export default function LoginPage() {
           </div>
           <CardTitle className="text-3xl font-black text-primary tracking-tight uppercase">ACCESO AL PORTAL</CardTitle>
           <CardDescription className="text-base font-medium">
-            Ingresa tu cédula y contraseña oficial
+            Ingresa tu cédula y clave registrada
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -141,12 +136,9 @@ export default function LoginPage() {
                 <div className="relative flex-1">
                   <Input 
                     id="cedula" 
-                    placeholder="27123456" 
+                    placeholder="31964109" 
                     required 
                     className="pl-10 h-12 rounded-xl" 
-                    inputMode="numeric"
-                    pattern="[0-9]*"
-                    maxLength={10}
                     value={cedula}
                     onChange={(e) => setCedula(e.target.value)}
                   />
@@ -156,12 +148,13 @@ export default function LoginPage() {
             </div>
             
             <div className="space-y-2">
-              <Label htmlFor="password">Contraseña</Label>
+              <Label htmlFor="password">Contraseña (Mínimo 6 caracteres)</Label>
               <div className="relative">
                 <Input 
                   id="password" 
                   type={showPassword ? "text" : "password"} 
                   required 
+                  placeholder="Ej: 262600"
                   className="pl-10 pr-10 h-12 rounded-xl"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -184,9 +177,9 @@ export default function LoginPage() {
         </CardContent>
         <CardFooter className="flex flex-col gap-4 text-center">
           <p className="text-sm font-medium text-muted-foreground">
-            ¿No tienes cuenta?{" "}
+            ¿Aún no tienes cuenta?{" "}
             <Link href="/register" className="text-accent font-black hover:underline uppercase tracking-tighter">
-              Crea tu expediente aquí
+              Regístrate aquí
             </Link>
           </p>
         </CardFooter>

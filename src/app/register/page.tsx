@@ -59,12 +59,11 @@ export default function RegisterPage() {
       return;
     }
 
-    // Firebase requiere mínimo 6 caracteres. Informamos al usuario.
     if (formData.password.length < 6) {
       toast({
         variant: "destructive",
-        title: "Seguridad Requerida",
-        description: "Por seguridad de Firebase, la contraseña debe tener al menos 6 caracteres (ej: 319640).",
+        title: "Contraseña muy corta",
+        description: "Firebase requiere mínimo 6 caracteres. Por favor usa '262600' si deseas usar tu clave base.",
       });
       return;
     }
@@ -90,7 +89,7 @@ export default function RegisterPage() {
         registrationDateTime: new Date().toISOString()
       }, { merge: true });
 
-      // 3. Si es una cédula administrativa (V-31964109), otorgar rol de admin automáticamente
+      // 3. Verificar si es el administrador principal o secundario
       if (ADMIN_CEDULAS.includes(formData.cedula)) {
         const adminRef = doc(db, "roles_admin", user.uid);
         setDocumentNonBlocking(adminRef, {
@@ -104,7 +103,7 @@ export default function RegisterPage() {
         
         toast({
           title: "¡Bienvenido, Administrador!",
-          description: "Tu cuenta oficial ha sido creada con privilegios de gestión.",
+          description: "Tu cuenta de gestión ha sido activada exitosamente.",
         });
         router.push("/admin/dashboard");
       } else {
@@ -119,7 +118,7 @@ export default function RegisterPage() {
       let message = "No se pudo completar el registro.";
       if (error.code === 'auth/email-already-in-use') message = "Este correo electrónico ya está en uso.";
       if (error.code === 'auth/invalid-email') message = "El formato del correo es inválido.";
-      if (error.code === 'auth/weak-password') message = "La contraseña debe tener al menos 6 caracteres.";
+      if (error.code === 'auth/weak-password') message = "La contraseña debe tener al menos 6 caracteres por seguridad de Firebase.";
       
       toast({
         variant: "destructive",
@@ -157,25 +156,13 @@ export default function RegisterPage() {
           </div>
           <CardTitle className="text-4xl font-black text-primary tracking-tighter uppercase">CREAR EXPEDIENTE DIGITAL</CardTitle>
           <CardDescription className="text-lg font-medium">
-            Completa tus datos reales para el registro oficial en la base de datos
+            Ingresa tus datos reales. Los administradores serán detectados por su cédula.
           </CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleRegister} className="grid sm:grid-cols-2 gap-6">
             <div className="space-y-2">
-              <div className="flex items-center gap-2">
-                <Label htmlFor="name">Nombre</Label>
-                <TooltipProvider>
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <Info className="h-4 w-4 text-accent cursor-help" />
-                    </TooltipTrigger>
-                    <TooltipContent>
-                      <p>Escribe tu primer nombre tal como aparece en tu cédula</p>
-                    </TooltipContent>
-                  </Tooltip>
-                </TooltipProvider>
-              </div>
+              <Label htmlFor="name">Nombre</Label>
               <div className="relative">
                 <Input 
                   id="name" 
@@ -189,19 +176,7 @@ export default function RegisterPage() {
               </div>
             </div>
             <div className="space-y-2">
-              <div className="flex items-center gap-2">
-                <Label htmlFor="lastname">Apellido</Label>
-                <TooltipProvider>
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <Info className="h-4 w-4 text-accent cursor-help" />
-                    </TooltipTrigger>
-                    <TooltipContent>
-                      <p>Escribe tu primer apellido tal como aparece en tu cédula</p>
-                    </TooltipContent>
-                  </Tooltip>
-                </TooltipProvider>
-              </div>
+              <Label htmlFor="lastname">Apellido</Label>
               <div className="relative">
                 <Input 
                   id="lastname" 
@@ -223,8 +198,6 @@ export default function RegisterPage() {
                   required 
                   className="pl-10 h-12 rounded-xl" 
                   inputMode="tel"
-                  pattern="[0-9]*"
-                  maxLength={11}
                   value={formData.phone}
                   onChange={handleInputChange}
                 />
@@ -246,12 +219,9 @@ export default function RegisterPage() {
                 <div className="relative flex-1">
                   <Input 
                     id="cedula" 
-                    placeholder="27123456" 
+                    placeholder="31964109" 
                     required 
                     className="pl-10 h-12 rounded-xl" 
-                    inputMode="numeric"
-                    pattern="[0-9]*"
-                    maxLength={10}
                     value={formData.cedula}
                     onChange={handleInputChange}
                   />
@@ -260,12 +230,12 @@ export default function RegisterPage() {
               </div>
             </div>
             <div className="space-y-2 sm:col-span-2">
-              <Label htmlFor="email">Correo Institucional / Personal</Label>
+              <Label htmlFor="email">Correo Electrónico (Para recuperar clave)</Label>
               <div className="relative">
                 <Input 
                   id="email" 
                   type="email" 
-                  placeholder="estudiante@correo.com" 
+                  placeholder="admin@uptjaa.edu.ve" 
                   required 
                   className="pl-10 h-12 rounded-xl"
                   value={formData.email}
@@ -275,12 +245,25 @@ export default function RegisterPage() {
               </div>
             </div>
             <div className="space-y-2 sm:col-span-2">
-              <Label htmlFor="password">Crear Contraseña (Min. 6 caracteres)</Label>
+              <div className="flex items-center gap-2">
+                <Label htmlFor="password">Crear Contraseña (Mínimo 6 caracteres)</Label>
+                <TooltipProvider>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Info className="h-4 w-4 text-accent cursor-help" />
+                    </TooltipTrigger>
+                    <TooltipContent>
+                      <p>Para la clave 2626, por favor usa 262600</p>
+                    </TooltipContent>
+                  </Tooltip>
+                </TooltipProvider>
+              </div>
               <div className="relative">
                 <Input 
                   id="password" 
                   type={showPassword ? "text" : "password"} 
                   required 
+                  placeholder="Ej: 262600"
                   className="pl-10 pr-10 h-12 rounded-xl"
                   value={formData.password}
                   onChange={handleInputChange}
@@ -323,7 +306,7 @@ export default function RegisterPage() {
         </CardContent>
         <CardFooter className="flex justify-center pb-8">
           <p className="text-sm font-bold text-muted-foreground">
-            ¿Ya tienes un expediente?{" "}
+            ¿Ya tienes cuenta?{" "}
             <Link href="/login" className="text-accent hover:underline uppercase tracking-tighter">
               Inicia Sesión aquí
             </Link>
