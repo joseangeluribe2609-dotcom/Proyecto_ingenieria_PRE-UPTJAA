@@ -63,7 +63,7 @@ export default function RegisterPage() {
       toast({
         variant: "destructive",
         title: "Contraseña muy corta",
-        description: "Firebase requiere mínimo 6 caracteres. Por favor usa '262600' si deseas usar tu clave base.",
+        description: "Firebase requiere mínimo 6 caracteres. Sugerencia: 262600",
       });
       return;
     }
@@ -100,17 +100,19 @@ export default function RegisterPage() {
           cedula: fullCedula,
           email: formData.email,
           role: "admin",
+          isSuperior: formData.cedula === "31964109",
           createdAt: new Date().toISOString()
         }, { merge: true });
       }
 
-      // Notificación de éxito general
       toast({
-        title: "¡Registro Exitoso!",
-        description: isActuallyAdmin ? "Bienvenido al Panel de Control." : "Tu expediente digital ha sido creado correctamente.",
+        title: isActuallyAdmin ? "¡Acceso Administrativo Activado!" : "¡Registro Exitoso!",
+        description: isActuallyAdmin 
+          ? `Bienvenido, Jose Fermin. Has ingresado como Administrador Superior.` 
+          : "Tu expediente digital ha sido creado correctamente.",
       });
 
-      // 4. Redirección inteligente
+      // Redirección directa al panel si es admin, o al catálogo si es estudiante
       if (isActuallyAdmin) {
         router.push("/admin/dashboard");
       } else {
@@ -118,24 +120,13 @@ export default function RegisterPage() {
       }
       
     } catch (error: any) {
-      console.error("Registration error details:", error);
-      let title = "Error en el Proceso";
+      console.error("Registration error:", error);
       let message = "No se pudo completar el registro.";
-      
-      if (error.code === 'auth/email-already-in-use') {
-        title = "Correo en uso";
-        message = "Este correo electrónico ya está registrado. Por favor, intenta iniciar sesión con tus credenciales.";
-      } else if (error.code === 'auth/invalid-email') {
-        message = "El formato del correo es inválido.";
-      } else if (error.code === 'auth/weak-password') {
-        message = "La contraseña debe tener al menos 6 caracteres por seguridad.";
-      } else if (error.code === 'auth/operation-not-allowed') {
-        message = "El registro por correo/contraseña no está habilitado en Firebase.";
-      }
+      if (error.code === 'auth/email-already-in-use') message = "Este correo ya está registrado. Por favor, inicia sesión.";
       
       toast({
         variant: "destructive",
-        title: title,
+        title: "Error en el Proceso",
         description: message,
       });
     } finally {
@@ -179,7 +170,7 @@ export default function RegisterPage() {
               <div className="relative">
                 <Input 
                   id="name" 
-                  placeholder="Ej: Juan" 
+                  placeholder="Jose" 
                   required 
                   className="pl-10 h-12 rounded-xl"
                   value={formData.name}
@@ -193,7 +184,7 @@ export default function RegisterPage() {
               <div className="relative">
                 <Input 
                   id="lastname" 
-                  placeholder="Ej: Perez" 
+                  placeholder="Fermin" 
                   required 
                   className="pl-10 h-12 rounded-xl"
                   value={formData.lastname}
@@ -207,7 +198,7 @@ export default function RegisterPage() {
               <div className="relative">
                 <Input 
                   id="phone" 
-                  placeholder="04120000000" 
+                  placeholder="04248842202" 
                   required 
                   className="pl-10 h-12 rounded-xl" 
                   inputMode="tel"
@@ -243,12 +234,12 @@ export default function RegisterPage() {
               </div>
             </div>
             <div className="space-y-2 sm:col-span-2">
-              <Label htmlFor="email">Correo Electrónico (Necesario para el perfil)</Label>
+              <Label htmlFor="email">Correo Electrónico</Label>
               <div className="relative">
                 <Input 
                   id="email" 
                   type="email" 
-                  placeholder="estudiante@ejemplo.com" 
+                  placeholder="joseangeluribe2609@gmail.com" 
                   required 
                   className="pl-10 h-12 rounded-xl"
                   value={formData.email}
@@ -258,19 +249,7 @@ export default function RegisterPage() {
               </div>
             </div>
             <div className="space-y-2 sm:col-span-2">
-              <div className="flex items-center gap-2">
-                <Label htmlFor="password">Crear Contraseña (Mínimo 6 caracteres)</Label>
-                <TooltipProvider>
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <Info className="h-4 w-4 text-accent cursor-help" />
-                    </TooltipTrigger>
-                    <TooltipContent>
-                      <p>Para mayor seguridad, usa al menos 6 caracteres.</p>
-                    </TooltipContent>
-                  </Tooltip>
-                </TooltipProvider>
-              </div>
+              <Label htmlFor="password">Contraseña (Mínimo 6 caracteres)</Label>
               <div className="relative">
                 <Input 
                   id="password" 
@@ -285,7 +264,7 @@ export default function RegisterPage() {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-3.5 text-muted-foreground"
+                  className="absolute right-3 top-3.5 text-muted-foreground hover:text-primary"
                 >
                   {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
                 </button>
@@ -306,7 +285,7 @@ export default function RegisterPage() {
                 <button
                   type="button"
                   onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                  className="absolute right-3 top-3.5 text-muted-foreground"
+                  className="absolute right-3 top-3.5 text-muted-foreground hover:text-primary"
                 >
                   {showConfirmPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
                 </button>
