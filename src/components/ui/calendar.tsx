@@ -20,11 +20,6 @@ function Calendar({
     <DayPicker
       showOutsideDays={showOutsideDays}
       className={cn("p-3", className)}
-      formatters={{
-        formatCaption: (date, options) => {
-          return format(date, "MMMM-yyyy", { locale: options?.locale }).toLowerCase();
-        }
-      }}
       classNames={{
         months: "flex flex-col sm:flex-row space-y-4 sm:space-x-4 sm:space-y-0",
         month: "space-y-4",
@@ -59,11 +54,11 @@ function Calendar({
         range_middle:
           "aria-selected:bg-accent aria-selected:text-accent-foreground",
         hidden: "invisible",
-        dropdowns: "flex items-center gap-1 px-8",
+        dropdowns: "flex items-center gap-1 px-8 z-20",
         dropdown: "relative inline-flex items-center",
         dropdown_root: "flex items-center",
-        month_dropdown: "font-black text-primary uppercase text-xs tracking-tighter bg-white border border-input rounded-md px-2 py-1 cursor-pointer focus:ring-0 focus:outline-none hover:text-accent transition-colors",
-        year_dropdown: "font-black text-primary text-xs tracking-tighter bg-white border border-input rounded-md px-2 py-1 cursor-pointer focus:ring-0 focus:outline-none hover:text-accent transition-colors",
+        month_dropdown: "font-black text-primary uppercase text-xs tracking-tighter bg-white border-2 border-primary/10 rounded-lg px-2 py-1.5 cursor-pointer focus:ring-2 focus:ring-accent focus:outline-none hover:border-accent transition-all",
+        year_dropdown: "font-black text-primary text-xs tracking-tighter bg-white border-2 border-primary/10 rounded-lg px-2 py-1.5 cursor-pointer focus:ring-2 focus:ring-accent focus:outline-none hover:border-accent transition-all",
         ...classNames,
       }}
       components={{

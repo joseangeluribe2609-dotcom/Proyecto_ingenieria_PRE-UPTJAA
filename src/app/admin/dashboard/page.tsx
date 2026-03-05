@@ -564,7 +564,7 @@ export default function AdminDashboard() {
                               onSelect={(range) => setEnrollmentRange({ from: range?.from, to: range?.to })}
                               locale={es}
                               className="rounded-xl"
-                              captionLayout="dropdown-buttons"
+                              captionLayout="dropdown"
                               startMonth={new Date(2024, 0)}
                               endMonth={new Date(2030, 11)}
                             />
@@ -710,7 +710,7 @@ export default function AdminDashboard() {
         </div>
 
         <Dialog open={isExpedienteOpen} onOpenChange={setIsExpedienteOpen}>
-          <DialogContent className="max-w-[850px] h-[90vh] p-0 overflow-hidden flex flex-col rounded-[3rem] border-none shadow-2xl">
+          <DialogContent className="max-w-[850px] h-[90vh] p-0 overflow-y-auto flex flex-col rounded-[3rem] border-none shadow-2xl">
             <DialogHeader className="p-10 bg-primary text-white relative shrink-0">
               <div className="flex items-center gap-3 text-accent mb-4">
                 <FileSearch className="h-6 w-6" />
@@ -719,7 +719,7 @@ export default function AdminDashboard() {
               <DialogTitle className="text-5xl font-black tracking-tighter mb-2">{selectedRegistration?.applicationFirstName} {selectedRegistration?.applicationLastName}</DialogTitle>
               <DialogDescription className="text-white/70 font-bold text-lg">ID Solicitud: #{selectedRegistration?.id}</DialogDescription>
             </DialogHeader>
-            <div className="flex-1 overflow-y-auto p-10 bg-white">
+            <div className="flex-1 p-10 bg-white">
               {selectedRegistration && (
               <div className="grid gap-8 pb-10">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -866,7 +866,7 @@ export default function AdminDashboard() {
                             onMonthChange={setAppointmentMonth}
                             locale={es}
                             className="rounded-xl scale-90"
-                            captionLayout="dropdown-buttons"
+                            captionLayout="dropdown"
                             startMonth={new Date(2024, 0)}
                             endMonth={new Date(2030, 11)}
                           />

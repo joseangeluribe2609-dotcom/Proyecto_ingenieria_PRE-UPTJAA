@@ -1,4 +1,3 @@
-
 "use client";
 
 import { use, useState, useEffect } from "react";
@@ -342,8 +341,8 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
                               initialFocus 
                               locale={es} 
                               captionLayout="dropdown" 
-                              fromYear={1950} 
-                              toYear={minAllowedYear}
+                              startMonth={new Date(1950, 0)} 
+                              endMonth={new Date(minAllowedYear, 11)}
                             />
                             <div className="p-2 border-t flex justify-end bg-muted/20">
                               <Button type="button" size="sm" className="bg-primary text-white font-bold" onClick={() => setIsCalendarOpen(false)}>OK</Button>
