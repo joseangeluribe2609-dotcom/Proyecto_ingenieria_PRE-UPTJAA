@@ -680,7 +680,7 @@ export default function AdminDashboard() {
         </div>
 
         <Dialog open={isExpedienteOpen} onOpenChange={setIsExpedienteOpen}>
-          <DialogContent className="max-w-[850px] max-h-[90vh] p-0 overflow-hidden flex flex-col rounded-[3rem] border-none shadow-2xl">
+          <DialogContent className="max-w-[850px] h-[90vh] p-0 overflow-hidden flex flex-col rounded-[3rem] border-none shadow-2xl">
             <DialogHeader className="p-10 bg-primary text-white relative shrink-0">
               <div className="flex items-center gap-3 text-accent mb-4">
                 <FileSearch className="h-6 w-6" />
@@ -689,10 +689,9 @@ export default function AdminDashboard() {
               <DialogTitle className="text-5xl font-black tracking-tighter mb-2">{selectedRegistration?.applicationFirstName} {selectedRegistration?.applicationLastName}</DialogTitle>
               <DialogDescription className="text-white/70 font-bold text-lg">ID Solicitud: #{selectedRegistration?.id}</DialogDescription>
             </DialogHeader>
-            <ScrollArea className="flex-1 p-10 bg-white">
+            <div className="flex-1 overflow-y-auto p-10 bg-white">
               {selectedRegistration && (
               <div className="grid gap-8 pb-10">
-                {/* Cabecera de Estatus y Carrera */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="p-8 bg-primary rounded-[2.5rem] text-white col-span-1">
                     <Label className="text-accent text-[10px] uppercase font-black tracking-widest mb-3 block">PNF Seleccionado</Label>
@@ -707,7 +706,6 @@ export default function AdminDashboard() {
                   </div>
                 </div>
 
-                {/* BARRA DE DATOS DE PREINSCRIPCIÓN (COLAPSABLE) */}
                 <Collapsible className="w-full">
                   <CollapsibleTrigger asChild>
                     <div className="w-full h-20 bg-primary/5 rounded-[2rem] border-2 border-primary/20 flex items-center justify-between px-10 cursor-pointer hover:bg-primary/10 transition-all group">
@@ -719,7 +717,6 @@ export default function AdminDashboard() {
                     </div>
                   </CollapsibleTrigger>
                   <CollapsibleContent className="pt-10 space-y-12 animate-in fade-in slide-in-from-top-4">
-                    {/* Sección: Datos Personales */}
                     <div className="space-y-6">
                       <div className="flex items-center gap-3 text-primary">
                         <User className="h-6 w-6 text-accent" />
@@ -748,7 +745,6 @@ export default function AdminDashboard() {
                       </div>
                     </div>
 
-                    {/* Sección: Información de Contacto */}
                     <div className="space-y-6">
                       <div className="flex items-center gap-3 text-primary">
                         <Phone className="h-6 w-6 text-accent" />
@@ -772,7 +768,6 @@ export default function AdminDashboard() {
                       </div>
                     </div>
 
-                    {/* Sección: Documentación Digital */}
                     <div className="space-y-6">
                       <div className="flex items-center gap-3 text-primary">
                         <ImageIcon className="h-6 w-6 text-accent" />
@@ -800,7 +795,6 @@ export default function AdminDashboard() {
                   </CollapsibleContent>
                 </Collapsible>
 
-                {/* Sección de Gestión Administrativa */}
                 <div className="p-8 bg-gray-50 rounded-[3rem] border-2 border-dashed space-y-8">
                   <div className="flex items-center gap-3 text-primary">
                     <MessageSquare className="h-6 w-6 text-accent" />
@@ -836,7 +830,7 @@ export default function AdminDashboard() {
                 </div>
               </div>
               )}
-            </ScrollArea>
+            </div>
             <DialogFooter className="p-10 border-t bg-[#F8FAFC] flex gap-4 justify-end shrink-0">
               <Button className="bg-blue-600 hover:bg-blue-700 font-black h-14 px-10 rounded-2xl shadow-xl" onClick={() => handleUpdateStatus(selectedRegistration?.id, "Aprobado")}>
                 Aprobar Solicitud
