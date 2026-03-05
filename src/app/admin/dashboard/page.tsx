@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { Navbar } from "@/components/navbar";
 import {
-  Users, FileText, Calendar, TrendingUp, MoreVertical, ArrowRight, ShieldAlert, UserPlus, IdCard, Eye, Clock, CheckCircle2, Trash2, FileSearch, BookOpen, ZoomIn, X, Loader2, Database, UserCheck, Paperclip, Settings2, CalendarDays, Key, PieChart as PieChartIcon, MessageSquare, ChevronDown, Mail, Phone, Lock
+  Users, FileText, Calendar, TrendingUp, MoreVertical, ArrowRight, ShieldAlert, UserPlus, IdCard, Eye, Clock, CheckCircle2, Trash2, FileSearch, BookOpen, ZoomIn, X, Loader2, Database, UserCheck, Paperclip, Settings2, CalendarDays, Key, PieChart as PieChartIcon, MessageSquare, ChevronDown, Mail, Phone, Lock, Sparkles
 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -147,7 +147,7 @@ export default function AdminDashboard() {
   const stats = useMemo(() => {
     if (!registrations || registrations.length === 0) return { total: 0, hoy: 0, citas: 0, tasa: 0 };
     const total = registrations.length;
-    const hoy = registrations.filter(r => r.submissionDateTime && isToday(new Date(r.submissionDateTime))).length;
+    const hoy = registrations.filter(r => r.submissionDateTime && r.submissionDateTime !== "" && isToday(new Date(r.submissionDateTime))).length;
     const aprobados = registrations.filter(r => r.status === 'Aprobado').length;
     const tasa = total > 0 ? Math.round((aprobados / total) * 100) : 0;
     return { total, hoy, citas: 0, tasa };
@@ -182,6 +182,16 @@ export default function AdminDashboard() {
       }))
       .sort((a, b) => b.breakdown.total - a.breakdown.total);
   }, [registrations, stats.total]);
+
+  const generateRandomUid = () => {
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+    let result = '';
+    for (let i = 0; i < 28; i++) {
+      result += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    setNewAdmin(prev => ({ ...prev, uid: result }));
+    toast({ title: "ID Generado", description: "Se ha creado un identificador único automáticamente." });
+  };
 
   const handleUpdateStatus = (id: string, newStatus: string) => {
     const registrationRef = doc(db, "preRegistrations", id);
@@ -332,7 +342,18 @@ export default function AdminDashboard() {
                         <form onSubmit={handleAddAdmin} className="space-y-6 pb-10">
                           <div className="grid gap-4">
                             <div className="space-y-2">
-                              <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">UID del Usuario (Firebase)</Label>
+                              <div className="flex items-center justify-between">
+                                <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">UID del Usuario (Firebase)</Label>
+                                <Button 
+                                  type="button" 
+                                  variant="ghost" 
+                                  size="sm" 
+                                  onClick={generateRandomUid}
+                                  className="h-6 px-2 text-[10px] font-black uppercase text-accent hover:bg-accent/10 rounded-md flex items-center gap-1"
+                                >
+                                  <Sparkles className="h-3 w-3" /> Generar
+                                </Button>
+                              </div>
                               <Input 
                                 placeholder="Copia el UID desde la consola de Auth" 
                                 className="h-12 rounded-xl" 
