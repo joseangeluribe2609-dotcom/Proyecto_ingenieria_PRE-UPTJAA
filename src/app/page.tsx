@@ -43,7 +43,7 @@ export default function Home() {
             />
           </div>
           <div className="flex flex-col">
-            <span className="font-headline font-black text-lg md:text-xl tracking-tighter text-[#284D99] drop-shadow-sm">
+            <span className="font-headline font-black text-base md:text-lg tracking-tighter text-[#284D99] drop-shadow-sm">
               PRE-<span className="text-[#4DCEE5] animate-pulse">UPTJAA</span>
             </span>
             <div className="h-0.5 w-0 group-hover:w-full bg-[#4DCEE5] transition-all duration-500 rounded-full" />
@@ -63,40 +63,40 @@ export default function Home() {
       </header>
 
       <main className="flex-1 relative z-10">
-        <section className="container mx-auto px-4 md:px-6 py-6 md:py-10 grid lg:grid-cols-2 gap-8 md:gap-12 items-center">
-          <div className="flex flex-col space-y-3 md:space-y-4 text-center lg:text-left animate-in fade-in slide-in-from-left-10 duration-1000 delay-200">
+        <section className="container mx-auto px-4 md:px-6 py-4 md:py-8 grid lg:grid-cols-2 gap-6 md:gap-10 items-center">
+          <div className="flex flex-col space-y-2 md:space-y-3 text-center lg:text-left animate-in fade-in slide-in-from-left-10 duration-1000 delay-200">
             <div className="inline-flex items-center gap-2 px-2 py-1 rounded-full bg-white border border-blue-100 shadow-sm self-center lg:self-start mb-1">
               <span className="text-[#284D99] font-bold text-[8px] md:text-[9px] tracking-widest uppercase">
-                Admisiones {currentYear || '...'} Abiertas
+                Admisiones {currentYear || '2026'} Abiertas
               </span>
             </div>
 
-            <h1 className="text-xl sm:text-2xl md:text-3xl font-headline font-black text-[#284D99] leading-tight md:leading-[1.1] tracking-tight">
+            <h1 className="text-lg sm:text-xl md:text-2xl font-headline font-black text-[#284D99] leading-tight md:leading-[1.1] tracking-tight">
               Forjando el futuro
             </h1>
 
-            <p className="text-[10px] md:text-xs text-[#284D99]/60 max-w-sm mx-auto lg:mx-0 leading-relaxed font-medium">
+            <p className="text-[10px] md:text-[11px] text-[#284D99]/60 max-w-sm mx-auto lg:mx-0 leading-relaxed font-medium">
               Tu camino profesional comienza en la <span className="text-[#284D99] font-bold">UPTJAA</span>. Inicia tu preinscripción digital de forma rápida y segura.
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-3 md:gap-4 pt-2 md:pt-4 w-full max-w-[320px] mx-auto lg:mx-0">
+            <div className="flex flex-col sm:flex-row gap-3 md:gap-4 pt-1 md:pt-2 w-full max-w-[300px] mx-auto lg:mx-0">
               <Link href="/register" className="flex-1 group">
-                <Button size="lg" className="w-full h-10 md:h-12 text-xs md:text-sm font-black flex justify-between items-center rounded-xl bg-gradient-to-br from-[#284D99] to-[#1e3a8a] hover:shadow-2xl hover:shadow-[#284D99]/40 px-4 md:px-6 transition-all group-hover:-translate-y-1 group-hover:scale-[1.01]">
+                <Button size="sm" className="w-full h-9 md:h-10 text-[11px] md:text-xs font-black flex justify-between items-center rounded-xl bg-gradient-to-br from-[#284D99] to-[#1e3a8a] hover:shadow-2xl hover:shadow-[#284D99]/40 px-4 md:px-6 transition-all group-hover:-translate-y-1 group-hover:scale-[1.01]">
                   Comenzar
                   <ArrowRight className="h-4 w-4 md:h-5 md:w-5 transition-transform group-hover:translate-x-2" />
                 </Button>
               </Link>
               <Link href="/login" className="flex-1">
-                <Button size="lg" variant="outline" className="w-full h-10 md:h-12 text-xs md:text-sm font-bold rounded-xl border-2 border-white bg-white/50 backdrop-blur-md text-[#284D99] hover:bg-white hover:border-[#4DCEE5]/20 shadow-xl transition-all hover:-translate-y-1 hover:text-[#284D99]">
+                <Button size="sm" variant="outline" className="w-full h-9 md:h-10 text-[11px] md:text-xs font-bold rounded-xl border-2 border-white bg-white/50 backdrop-blur-md text-[#284D99] hover:bg-white hover:border-[#4DCEE5]/20 shadow-xl transition-all hover:-translate-y-1 hover:text-[#284D99]">
                   Ver Mi Estatus
                 </Button>
               </Link>
             </div>
           </div>
 
-          <div className="relative flex flex-col justify-center items-center animate-in fade-in zoom-in-95 duration-1000 delay-500 mt-4 lg:mt-0 gap-6">
-            <div className="relative w-full max-w-[450px] aspect-[4/3] rounded-[1.5rem] md:rounded-[2rem] overflow-hidden shadow-[0_10px_30px_-5px_rgba(40,77,153,0.15)] bg-white p-1 border border-white group">
-              <div className="relative w-full h-full rounded-[1.2rem] md:rounded-[1.8rem] overflow-hidden">
+          <div className="relative flex flex-col justify-center items-center animate-in fade-in zoom-in-95 duration-1000 delay-500 mt-4 lg:mt-0 gap-4">
+            <div className="relative w-full max-w-[400px] aspect-[4/3] rounded-[1.2rem] md:rounded-[1.5rem] overflow-hidden shadow-[0_8px_20px_-5px_rgba(40,77,153,0.15)] bg-white p-1 border border-white group">
+              <div className="relative w-full h-full rounded-[1rem] md:rounded-[1.3rem] overflow-hidden">
                 <Image 
                   src={heroImage?.imageUrl || fallbackHero}
                   alt="Sede UPTJAA"
@@ -109,36 +109,38 @@ export default function Home() {
               </div>
             </div>
             
-            <Link href={googleMapsUrl} target="_blank" className="inline-flex items-center gap-2 text-red-600 hover:text-red-700 font-black text-sm transition-all hover:scale-105 group">
-              Visita nuestra sede
-              <MapPin className="h-5 w-5 text-red-600 group-hover:animate-bounce" />
-            </Link>
+            <div className="pt-2">
+              <Link href={googleMapsUrl} target="_blank" className="inline-flex items-center gap-2 text-[#284D99] hover:text-[#4DCEE5] font-black text-xs transition-all hover:scale-105 group">
+                Visita nuestra sede
+                <MapPin className="h-4 w-4 text-[#284D99] group-hover:animate-bounce" />
+              </Link>
+            </div>
           </div>
         </section>
 
-        <section className="py-8 md:py-12 relative">
+        <section className="py-6 md:py-10 relative">
           <div className="container mx-auto px-4 md:px-6">
-            <div className="text-center mb-6 md:mb-10 space-y-1 animate-in fade-in slide-in-from-bottom-10 duration-1000">
-              <h2 className="text-lg sm:text-2xl md:text-2xl font-black text-[#284D99] tracking-tight">Tu éxito es nuestro <span className="text-[#4DCEE5]">objetivo</span></h2>
-              <div className="w-10 md:w-16 h-1 bg-gradient-to-r from-[#4DCEE5] to-[#284D99] mx-auto rounded-full" />
+            <div className="text-center mb-4 md:mb-8 space-y-1 animate-in fade-in slide-in-from-bottom-10 duration-1000">
+              <h2 className="text-base sm:text-lg md:text-xl font-black text-[#284D99] tracking-tight">Tu éxito es nuestro <span className="text-[#4DCEE5]">objetivo</span></h2>
+              <div className="w-8 md:w-12 h-1 bg-gradient-to-r from-[#4DCEE5] to-[#284D99] mx-auto rounded-full" />
             </div>
             
             <div className="grid md:grid-cols-3 gap-4 md:gap-6 max-w-4xl mx-auto">
               {[
                 {
-                  icon: <ClipboardCheck className="h-5 w-5 md:h-6 md:w-6 text-white" />,
+                  icon: <ClipboardCheck className="h-4 w-4 md:h-5 md:w-5 text-white" />,
                   title: "Digital y Veloz",
                   desc: "Sin colas innecesarias. Carga tus documentos y gestiona todo desde tu cuenta personal.",
                   color: "bg-gradient-to-br from-[#284D99] to-[#3b82f6]"
                 },
                 {
-                  icon: <BookOpen className="h-5 w-5 md:h-6 md:w-6 text-white" />,
+                  icon: <BookOpen className="h-4 w-4 md:h-5 md:w-5 text-white" />,
                   title: "PNFs Modernos",
                   desc: "Carreras actualizadas que responden a la realidad tecnológica e industrial de Venezuela.",
                   color: "bg-gradient-to-br from-[#4DCEE5] to-[#284D99]"
                 },
                 {
-                  icon: <MapPin className="h-5 w-5 md:h-6 md:w-6 text-white" />,
+                  icon: <MapPin className="h-4 w-4 md:h-5 md:w-5 text-white" />,
                   title: "Valores Sólidos",
                   desc: "Formamos ciudadanos con consciencia social, pensamiento crítico y ética profesional.",
                   color: "bg-gradient-to-br from-[#1e3a8a] to-[#4DCEE5]"
@@ -146,15 +148,15 @@ export default function Home() {
               ].map((benefit, idx) => (
                 <div 
                   key={idx} 
-                  className="group relative rounded-[1.2rem] md:rounded-[1.5rem] bg-white border border-gray-100 shadow-sm transition-all duration-700 hover:-translate-y-1 hover:shadow-md animate-in fade-in slide-in-from-bottom-12 duration-1000" 
+                  className="group relative rounded-[1rem] md:rounded-[1.2rem] bg-white border border-gray-100 shadow-sm transition-all duration-700 hover:-translate-y-1 hover:shadow-md animate-in fade-in slide-in-from-bottom-12 duration-1000" 
                   style={{ animationDelay: `${idx * 150}ms` }}
                 >
-                  <div className="p-4 md:p-6 h-full rounded-[1.1rem] md:rounded-[1.4rem] bg-white flex flex-col items-center text-center space-y-3">
-                    <div className={`p-2.5 rounded-lg ${benefit.color} shadow-sm group-hover:scale-110 transition-all duration-500`}>
+                  <div className="p-4 md:p-5 h-full rounded-[0.9rem] md:rounded-[1.1rem] bg-white flex flex-col items-center text-center space-y-2">
+                    <div className={`p-2 rounded-lg ${benefit.color} shadow-sm group-hover:scale-110 transition-all duration-500`}>
                       {benefit.icon}
                     </div>
                     <div className="space-y-1">
-                      <h3 className="text-xs md:text-sm font-black text-[#284D99] group-hover:text-[#4DCEE5] transition-colors">{benefit.title}</h3>
+                      <h3 className="text-[11px] md:text-xs font-black text-[#284D99] group-hover:text-[#4DCEE5] transition-colors">{benefit.title}</h3>
                       <p className="text-[9px] md:text-[10px] text-[#284D99]/60 leading-relaxed font-medium">{benefit.desc}</p>
                     </div>
                   </div>
@@ -166,19 +168,18 @@ export default function Home() {
 
         <section className="py-8 md:py-12 bg-gradient-to-b from-[#F1F5F9] to-white relative overflow-hidden">
           <div className="container mx-auto px-4 md:px-6 max-w-6xl relative z-10">
-            <div className="bg-white rounded-[1.5rem] md:rounded-[2rem] overflow-hidden shadow-md border border-white flex flex-col lg:flex-row animate-in fade-in duration-1000">
-              <div className="p-6 md:p-10 lg:w-1/2 flex flex-col justify-center space-y-3 md:space-y-4">
-                <div className="inline-flex items-center gap-2 text-[#4DCEE5] font-black tracking-widest uppercase text-[8px] md:text-[10px]">
+            <div className="bg-white rounded-[1.5rem] md:rounded-[2rem] overflow-hidden shadow-md border border-white flex flex-col animate-in fade-in duration-1000">
+              <div className="p-6 md:p-8 flex flex-col justify-center space-y-2 text-center">
+                <div className="inline-flex items-center justify-center gap-2 text-[#4DCEE5] font-black tracking-widest uppercase text-[9px] md:text-[10px]">
                   <MapPin className="h-3 w-3 md:h-4 md:w-4 animate-bounce" />
                   Ubicación Estratégica
                 </div>
-                <h2 className="text-lg md:text-2xl font-black text-[#284D99] leading-tight">Nuestra Sede</h2>
-                
-                <p className="text-[10px] md:text-xs text-[#284D99]/50 font-medium border-l-2 border-[#4DCEE5] pl-3 py-1 leading-relaxed">
+                <h2 className="text-base md:text-xl font-black text-[#284D99] leading-tight">Nuestra Sede</h2>
+                <p className="text-[9px] md:text-[11px] text-[#284D99]/50 font-medium max-w-2xl mx-auto leading-relaxed">
                   Sede Principal "Menca de Leoni". Carretera Nacional El Tigre - Ciudad Bolívar, Sector San José de Guanipa, El Tigre, Anzoátegui.
                 </p>
               </div>
-              <div className="lg:w-1/2 h-[180px] sm:h-[250px] lg:h-auto bg-muted relative group">
+              <div className="w-full h-[150px] sm:h-[180px] md:h-[220px] bg-muted relative group">
                 <iframe 
                   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3947.2341936411!2d-64.247644625211!3d8.887142991166744!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8dc596a77519199d%3A0xc62f790c8a52e50c!2sUniversidad%20Polit%C3%A9cnica%20Territorial%20Jos%C3%A9%20Antonio%20Anzo%C3%A1tegui!5e0!3m2!1ses!2sve!4v1716321234567!5m2!1ses!2sve" 
                   className="absolute inset-0 w-full h-full border-0 grayscale-[0.3] hover:grayscale-0 transition-all duration-1000"
@@ -189,48 +190,48 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="mt-8 flex flex-wrap justify-center items-center gap-3 md:gap-5">
-              <div className="flex items-center gap-2 md:gap-3 p-2 md:p-3 rounded-lg bg-white border border-blue-50 transition-all hover:shadow-sm hover:scale-[1.01] group min-w-[140px] md:min-w-[180px] shadow-sm">
+            <div className="mt-6 flex flex-wrap justify-center items-center gap-3 md:gap-4">
+              <div className="flex items-center gap-2 p-2 rounded-lg bg-white border border-blue-50 transition-all hover:shadow-sm hover:scale-[1.01] group shadow-sm min-w-[140px]">
                 <div className="p-1.5 rounded-md bg-blue-100/50 group-hover:bg-[#4DCEE5]/20 transition-colors">
-                  <Phone className="h-3 w-3 md:h-4 md:w-4 text-[#4DCEE5]" />
+                  <Phone className="h-3 w-3 text-[#4DCEE5]" />
                 </div>
-                <span className="font-black text-[10px] md:text-xs text-[#284D99]">0412-312-9614</span>
+                <span className="font-black text-[10px] text-[#284D99]">0412-312-9614</span>
               </div>
               <Link 
                 href="https://www.instagram.com/uptjaa.oficial/" 
                 target="_blank"
-                className="flex items-center gap-2 md:gap-3 p-2 md:p-3 rounded-lg bg-white border border-pink-50 hover:shadow-sm hover:scale-[1.01] transition-all group min-w-[140px] md:min-w-[180px] shadow-sm"
+                className="flex items-center gap-2 p-2 rounded-lg bg-white border border-pink-50 hover:shadow-sm hover:scale-[1.01] transition-all group shadow-sm min-w-[140px]"
               >
                 <div className="p-1.5 rounded-md bg-pink-100/50 group-hover:bg-pink-100 transition-colors">
-                  <Instagram className="h-3 w-3 md:h-4 md:w-4 text-[#E4405F]" />
+                  <Instagram className="h-3 w-3 text-[#E4405F]" />
                 </div>
-                <span className="font-black text-[10px] md:text-xs text-[#284D99]">@uptjaa.oficial</span>
+                <span className="font-black text-[10px] text-[#284D99]">@uptjaa.oficial</span>
               </Link>
               <Link 
                 href={facebookUrl} 
                 target="_blank"
-                className="flex items-center gap-2 md:gap-3 p-2 md:p-3 rounded-lg bg-white border border-blue-50 hover:shadow-sm hover:scale-[1.01] transition-all group min-w-[140px] md:min-w-[180px] shadow-sm"
+                className="flex items-center gap-2 p-2 rounded-lg bg-white border border-blue-50 hover:shadow-sm hover:scale-[1.01] transition-all group shadow-sm min-w-[140px]"
               >
                 <div className="p-1.5 rounded-md bg-blue-100/50 group-hover:bg-blue-100 transition-colors">
-                  <Facebook className="h-3 w-3 md:h-4 md:w-4 text-[#1877F2]" />
+                  <Facebook className="h-3 w-3 text-[#1877F2]" />
                 </div>
-                <span className="font-black text-[10px] md:text-xs text-[#284D99]">UPTJAA Oficial</span>
+                <span className="font-black text-[10px] text-[#284D99]">UPTJAA Oficial</span>
               </Link>
             </div>
           </div>
         </section>
       </main>
 
-      <footer className="py-6 md:py-8 bg-white relative z-10">
-        <div className="container mx-auto px-4 md:px-6 flex flex-col items-center space-y-3">
+      <footer className="py-4 md:py-6 bg-white relative z-10">
+        <div className="container mx-auto px-4 md:px-6 flex flex-col items-center space-y-2">
           <div className="flex items-center gap-2 opacity-40 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-500">
-            <div className="relative w-5 h-5 md:w-6 md:h-6">
+            <div className="relative w-4 h-4 md:w-5 md:h-5">
               <Image src={logoImage?.imageUrl || fallbackLogo} alt="Logo UPTJAA" fill className="object-contain" />
             </div>
-            <span className="text-xs md:text-sm font-black text-[#284D99]">UPTJAA</span>
+            <span className="text-[10px] md:text-xs font-black text-[#284D99]">UPTJAA</span>
           </div>
           <p className="text-[8px] md:text-[9px] font-bold text-[#284D99]/40 text-center max-w-md leading-relaxed">
-            &copy; {currentYear || '2025'} Universidad Politécnica Territorial José Antonio Anzoátegui.<br />
+            &copy; {currentYear || '2026'} Universidad Politécnica Territorial José Antonio Anzoátegui.<br />
             Comprometidos con la educación tecnológica soberana de Venezuela.
           </p>
         </div>
