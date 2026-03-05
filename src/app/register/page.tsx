@@ -63,7 +63,7 @@ export default function RegisterPage() {
       toast({
         variant: "destructive",
         title: "Contraseña muy corta",
-        description: "Firebase requiere mínimo 6 caracteres. Sugerencia: 262600",
+        description: "La contraseña debe tener al menos 6 caracteres.",
       });
       return;
     }
@@ -89,7 +89,7 @@ export default function RegisterPage() {
         registrationDateTime: new Date().toISOString()
       }, { merge: true });
 
-      // 3. Verificar si es una cédula de administrador para asignar el rol en la base de datos
+      // 3. Verificar si es una cédula de administrador para asignar el rol
       let isActuallyAdmin = false;
       if (ADMIN_CEDULAS.includes(formData.cedula)) {
         isActuallyAdmin = true;
@@ -106,13 +106,13 @@ export default function RegisterPage() {
       }
 
       toast({
-        title: isActuallyAdmin ? "¡Acceso Administrativo Activado!" : "¡Registro Exitoso!",
+        title: isActuallyAdmin ? "¡Acceso Administrativo Superior!" : "¡Expediente Creado!",
         description: isActuallyAdmin 
-          ? `Bienvenido, Jose Fermin. Has ingresado como Administrador Superior.` 
-          : "Tu expediente digital ha sido creado correctamente.",
+          ? "Bienvenido, Jose Fermin. Accediendo directamente al panel de control." 
+          : "Te has registrado correctamente en el sistema.",
       });
 
-      // Redirección directa al panel si es admin, o al catálogo si es estudiante
+      // Redirección inmediata según el rol
       if (isActuallyAdmin) {
         router.push("/admin/dashboard");
       } else {
@@ -121,12 +121,12 @@ export default function RegisterPage() {
       
     } catch (error: any) {
       console.error("Registration error:", error);
-      let message = "No se pudo completar el registro.";
-      if (error.code === 'auth/email-already-in-use') message = "Este correo ya está registrado. Por favor, inicia sesión.";
+      let message = "Hubo un problema al crear tu cuenta.";
+      if (error.code === 'auth/email-already-in-use') message = "Este correo ya está en uso. Por favor, intenta iniciar sesión.";
       
       toast({
         variant: "destructive",
-        title: "Error en el Proceso",
+        title: "Error en Registro",
         description: message,
       });
     } finally {
@@ -160,7 +160,7 @@ export default function RegisterPage() {
           </div>
           <CardTitle className="text-4xl font-black text-primary tracking-tighter uppercase">CREAR EXPEDIENTE DIGITAL</CardTitle>
           <CardDescription className="text-lg font-medium">
-            Ingresa tus datos reales para formalizar tu solicitud.
+            Completa tus datos para formalizar tu solicitud.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -170,7 +170,7 @@ export default function RegisterPage() {
               <div className="relative">
                 <Input 
                   id="name" 
-                  placeholder="Jose" 
+                  placeholder="Ej: Jose" 
                   required 
                   className="pl-10 h-12 rounded-xl"
                   value={formData.name}
@@ -184,7 +184,7 @@ export default function RegisterPage() {
               <div className="relative">
                 <Input 
                   id="lastname" 
-                  placeholder="Fermin" 
+                  placeholder="Ej: Fermin" 
                   required 
                   className="pl-10 h-12 rounded-xl"
                   value={formData.lastname}
@@ -194,11 +194,11 @@ export default function RegisterPage() {
               </div>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="phone">Teléfono de Contacto</Label>
+              <Label htmlFor="phone">Teléfono</Label>
               <div className="relative">
                 <Input 
                   id="phone" 
-                  placeholder="04248842202" 
+                  placeholder="Ej: 04248842202" 
                   required 
                   className="pl-10 h-12 rounded-xl" 
                   inputMode="tel"
@@ -209,7 +209,7 @@ export default function RegisterPage() {
               </div>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="cedula">Cédula de Identidad</Label>
+              <Label htmlFor="cedula">Cédula</Label>
               <div className="flex gap-2">
                 <Select value={nationality} onValueChange={setNationality}>
                   <SelectTrigger className="w-[80px] h-12 rounded-xl">
@@ -223,7 +223,7 @@ export default function RegisterPage() {
                 <div className="relative flex-1">
                   <Input 
                     id="cedula" 
-                    placeholder="31964109" 
+                    placeholder="Ej: 31964109" 
                     required 
                     className="pl-10 h-12 rounded-xl" 
                     value={formData.cedula}
@@ -255,7 +255,7 @@ export default function RegisterPage() {
                   id="password" 
                   type={showPassword ? "text" : "password"} 
                   required 
-                  placeholder="262600"
+                  placeholder="Clave: 262600"
                   className="pl-10 pr-10 h-12 rounded-xl"
                   value={formData.password}
                   onChange={handleInputChange}
@@ -271,7 +271,7 @@ export default function RegisterPage() {
               </div>
             </div>
             <div className="space-y-2 sm:col-span-2">
-              <Label htmlFor="confirmPassword">Repetir Contraseña</Label>
+              <Label htmlFor="confirmPassword">Confirmar Contraseña</Label>
               <div className="relative">
                 <Input 
                   id="confirmPassword" 
@@ -291,8 +291,8 @@ export default function RegisterPage() {
                 </button>
               </div>
             </div>
-            <Button type="submit" className="w-full bg-primary sm:col-span-2 mt-4 font-black h-16 text-xl rounded-2xl shadow-xl hover:scale-[1.01] transition-all" disabled={loading}>
-              {loading ? <Loader2 className="h-6 w-6 animate-spin mr-2" /> : "Finalizar Registro"}
+            <Button type="submit" className="w-full bg-primary sm:col-span-2 mt-4 font-black h-16 text-xl rounded-2xl shadow-xl transition-all" disabled={loading}>
+              {loading ? <Loader2 className="h-6 w-6 animate-spin mr-2" /> : "Registrar y Acceder al Panel"}
             </Button>
           </form>
         </CardContent>

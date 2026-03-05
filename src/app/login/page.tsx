@@ -50,8 +50,8 @@ export default function LoginPage() {
       if (querySnapshot.empty) {
         toast({
           variant: "destructive",
-          title: "Acceso Denegado",
-          description: "La cédula ingresada no está registrada. Por favor, crea tu expediente.",
+          title: "Cédula no registrada",
+          description: "Por favor, crea tu expediente en la sección de Registro primero.",
         });
         setLoading(false);
         return;
@@ -68,22 +68,25 @@ export default function LoginPage() {
       const adminDocRef = doc(db, "roles_admin", user.uid);
       const adminDoc = await getDoc(adminDocRef);
 
-      toast({
-        title: "Acceso Exitoso",
-        description: adminDoc.exists() ? "Bienvenido al Panel Administrativo." : "Bienvenido al portal de estudiantes.",
-      });
-      
       if (adminDoc.exists()) {
+        toast({
+          title: "Acceso Administrativo",
+          description: `Bienvenido de nuevo, ${adminDoc.data().name}. Accediendo al panel superior.`,
+        });
         router.push("/admin/dashboard");
       } else {
+        toast({
+          title: "Acceso Estudiantil",
+          description: "Bienvenido al portal de consulta de la UPTJAA.",
+        });
         router.push("/dashboard");
       }
     } catch (error: any) {
       console.error("Login error:", error);
       let message = "Cédula o contraseña incorrecta.";
       
-      if (error.code === 'auth/wrong-password') message = "La contraseña es incorrecta (Recuerda que debe tener al menos 6 caracteres).";
-      if (error.code === 'auth/invalid-credential') message = "Los datos no coinciden con nuestros registros.";
+      if (error.code === 'auth/wrong-password') message = "La contraseña es incorrecta para este usuario.";
+      if (error.code === 'auth/invalid-credential') message = "Los datos ingresados no coinciden con ningún registro activo.";
       
       toast({
         variant: "destructive",
@@ -136,7 +139,7 @@ export default function LoginPage() {
                 <div className="relative flex-1">
                   <Input 
                     id="cedula" 
-                    placeholder="31964109" 
+                    placeholder="Ej: 31964109" 
                     required 
                     className="pl-10 h-12 rounded-xl" 
                     value={cedula}
@@ -148,13 +151,13 @@ export default function LoginPage() {
             </div>
             
             <div className="space-y-2">
-              <Label htmlFor="password">Contraseña (Mínimo 6 caracteres)</Label>
+              <Label htmlFor="password">Contraseña</Label>
               <div className="relative">
                 <Input 
                   id="password" 
                   type={showPassword ? "text" : "password"} 
                   required 
-                  placeholder="Ej: 262600"
+                  placeholder="••••••••"
                   className="pl-10 pr-10 h-12 rounded-xl"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -171,7 +174,7 @@ export default function LoginPage() {
             </div>
 
             <Button type="submit" className="w-full bg-primary font-black text-lg h-14 rounded-xl shadow-lg shadow-primary/20" disabled={loading}>
-              {loading ? <Loader2 className="h-6 w-6 animate-spin mr-2" /> : "Entrar"}
+              {loading ? <Loader2 className="h-6 w-6 animate-spin mr-2" /> : "Entrar al Sistema"}
             </Button>
           </form>
         </CardContent>
