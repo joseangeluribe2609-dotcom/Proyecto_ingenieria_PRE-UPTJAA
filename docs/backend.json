@@ -48,7 +48,8 @@
         "appointmentDate": { "type": "string", "format": "date-time", "description": "In-person enrollment date" },
         "opsuCertificateUrl": { "type": "string" },
         "convenioCertificateUrl": { "type": "string" },
-        "equivalenciaCertificateUrl": { "type": "string" }
+        "equivalenciaCertificateUrl": { "type": "string" },
+        "notasCertificadasUrl": { "type": "string" }
       }
     },
     "AppSetting": {

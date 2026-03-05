@@ -1,3 +1,4 @@
+
 "use client";
 
 import { use, useState, useEffect } from "react";
@@ -76,7 +77,8 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
   const [docs, setDocs] = useState({
     opsu: false,
     convenio: false,
-    equivalencia: false
+    equivalencia: false,
+    notas: false
   });
 
   const currentYear = new Date().getFullYear();
@@ -101,12 +103,12 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
       return;
     }
 
-    const hasAtLeastOneDoc = docs.opsu || docs.convenio || docs.equivalencia;
+    const hasAtLeastOneDoc = docs.opsu || docs.convenio || docs.equivalencia || docs.notas;
     if (!hasAtLeastOneDoc) {
       toast({ 
         variant: "destructive", 
         title: "Documento Faltante", 
-        description: "Debe adjuntar al menos uno de los tres documentos de asignación para completar la inscripción." 
+        description: "Debe adjuntar al menos uno de los documentos de asignación para completar la inscripción." 
       });
       return;
     }
@@ -140,6 +142,7 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
         opsuCertificateUrl: docs.opsu ? OFFICIAL_DOC_IMAGE : "",
         convenioCertificateUrl: docs.convenio ? OFFICIAL_DOC_IMAGE : "",
         equivalenciaCertificateUrl: docs.equivalencia ? OFFICIAL_DOC_IMAGE : "",
+        notasCertificadasUrl: docs.notas ? OFFICIAL_DOC_IMAGE : "",
         submissionDateTime: new Date().toISOString(),
         status: "Pendiente",
         notes: ""
@@ -237,7 +240,7 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
                 <CardHeader className="bg-primary text-white p-8">
                   <CardTitle className="text-2xl font-black uppercase tracking-tight">Preinscripción</CardTitle>
                   <CardDescription className="text-white/80 font-medium">
-                    Completa tus datos. Es obligatorio adjuntar al menos una imagen de asignación.
+                    Completa tus datos para formalizar tu solicitud.
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="p-8 space-y-8">
@@ -472,7 +475,7 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
                            </AccordionContent>
                          </AccordionItem>
 
-                         <AccordionItem value="equivalencia" className="border-none bg-muted/20 px-4 rounded-xl">
+                         <AccordionItem value="equivalencia" className="border-none bg-muted/20 px-4 rounded-xl mb-2">
                            <AccordionTrigger className="hover:no-underline py-3">
                              <div className="flex items-center gap-2 text-left">
                                <div className="flex items-center gap-1">
@@ -508,6 +511,49 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
                                    type="file" 
                                    accept="image/*" 
                                    onChange={() => handleFileChange('equivalencia')} 
+                                   className="hidden" 
+                                 />
+                               </Label>
+                             </div>
+                           </AccordionContent>
+                         </AccordionItem>
+
+                         <AccordionItem value="notas" className="border-none bg-muted/20 px-4 rounded-xl">
+                           <AccordionTrigger className="hover:no-underline py-3">
+                             <div className="flex items-center gap-2 text-left">
+                               <div className="flex items-center gap-1">
+                                 <span className="text-xs font-bold uppercase text-muted-foreground">Notas Certificadas</span>
+                                 <Tooltip>
+                                   <TooltipTrigger asChild>
+                                     <Info className="h-3 w-3 text-accent cursor-help" />
+                                   </TooltipTrigger>
+                                   <TooltipContent className="max-w-[300px] p-4">
+                                     <p className="text-xs leading-relaxed">
+                                       <strong>Notas Certificadas:</strong> Documento oficial que detalla las calificaciones obtenidas durante el bachillerato. Es un requisito fundamental para verificar tu rendimiento académico previo.
+                                     </p>
+                                   </TooltipContent>
+                                 </Tooltip>
+                               </div>
+                               {docs.notas && <CheckCircle2 className="h-4 w-4 text-green-500" />}
+                             </div>
+                           </AccordionTrigger>
+                           <AccordionContent>
+                             <div className="pb-4">
+                               <Label 
+                                 htmlFor="notas-upload" 
+                                 className="flex flex-col items-center justify-center w-full h-24 border-2 border-dashed border-blue-200 rounded-xl bg-blue-50/50 hover:bg-blue-50 transition-colors cursor-pointer group"
+                               >
+                                 <div className="flex flex-col items-center justify-center pt-2 pb-2">
+                                   <Upload className="w-6 h-6 mb-2 text-blue-500 animate-bounce" />
+                                   <p className="text-blue-600 font-black text-[10px] animate-pulse uppercase">
+                                     Haga clic aquí para adjuntar el documento
+                                   </p>
+                                 </div>
+                                 <Input 
+                                   id="notas-upload" 
+                                   type="file" 
+                                   accept="image/*" 
+                                   onChange={() => handleFileChange('notas')} 
                                    className="hidden" 
                                  />
                                </Label>
