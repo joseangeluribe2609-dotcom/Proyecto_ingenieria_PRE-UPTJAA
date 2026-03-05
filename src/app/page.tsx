@@ -156,7 +156,7 @@ export default function Home() {
       </header>
 
       <main className="flex-1 relative z-10">
-        <section className="container mx-auto px-4 md:px-6 py-4 md:py-6 flex flex-col lg:flex-row items-center justify-center gap-4 md:gap-6">
+        <section className="container mx-auto px-4 md:px-6 py-4 md:py-6 flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-32">
           <div className="flex flex-col space-y-2 text-center lg:text-left animate-in fade-in slide-in-from-left-10 duration-1000 delay-200 lg:max-w-md">
             <div className="inline-flex items-center gap-2 px-2 py-1 rounded-full bg-white border border-blue-100 shadow-sm self-center lg:self-start mb-1">
               <span className="text-[#284D99] font-bold text-[7px] md:text-[8px] tracking-widest uppercase">
