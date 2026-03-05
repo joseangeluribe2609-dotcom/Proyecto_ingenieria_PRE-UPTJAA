@@ -832,7 +832,7 @@ export default function AdminDashboard() {
                     <h4 className="font-black uppercase text-sm tracking-widest">Gestión Administrativa</h4>
                   </div>
                   
-                  <div className="grid md:grid-cols-2 gap-8">
+                  <div className="grid md:grid-cols-1 gap-8">
                     <div className="space-y-2">
                       <Label className="font-black text-xs uppercase text-muted-foreground tracking-widest">Notas / Observaciones</Label>
                       <Textarea 
@@ -865,7 +865,7 @@ export default function AdminDashboard() {
                             month={appointmentMonth}
                             onMonthChange={setAppointmentMonth}
                             locale={es}
-                            className="rounded-xl scale-90"
+                            className="rounded-xl"
                             captionLayout="dropdown"
                             startMonth={new Date(2024, 0)}
                             endMonth={new Date(2030, 11)}
