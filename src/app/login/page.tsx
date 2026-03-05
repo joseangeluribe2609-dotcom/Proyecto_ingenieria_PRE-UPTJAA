@@ -22,6 +22,7 @@ import {
   SelectTrigger, 
   SelectValue 
 } from "@/components/ui/select";
+import { ADMIN_CEDULAS } from "@/lib/auth-constants";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -32,7 +33,7 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [nationality, setNationality] = useState("V");
-  const [cedula, setCedula] = useState("31964109");
+  const [cedula, setCedula] = useState("");
   const [password, setPassword] = useState("");
   
   const logoImage = PlaceHolderImages.find(img => img.id === "university-logo");
@@ -59,6 +60,7 @@ export default function LoginPage() {
 
       const studentData = querySnapshot.docs[0].data();
       const email = studentData.email;
+      const userName = `${studentData.firstName} ${studentData.lastName}`;
 
       const userCredential = await signInWithEmailAndPassword(auth, email, password);
       const user = userCredential.user;
@@ -66,16 +68,16 @@ export default function LoginPage() {
       const adminDocRef = doc(db, "roles_admin", user.uid);
       const adminDoc = await getDoc(adminDocRef);
 
-      if (adminDoc.exists() || cedula === "31964109") {
+      if (adminDoc.exists() || ADMIN_CEDULAS.includes(cedula)) {
         toast({
           title: "Acceso Administrativo",
-          description: `Bienvenido de nuevo, Jose Fermin. Accediendo al panel superior.`,
+          description: `Bienvenido de nuevo, ${userName}. Accediendo al panel de gestión.`,
         });
         router.push("/admin/dashboard");
       } else {
         toast({
           title: "Acceso Estudiantil",
-          description: "Bienvenido al portal de consulta de la UPTJAA.",
+          description: `Hola ${studentData.firstName}, bienvenido al portal de consulta.`,
         });
         router.push("/dashboard");
       }

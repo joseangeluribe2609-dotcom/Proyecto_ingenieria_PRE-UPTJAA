@@ -6,7 +6,7 @@
  */
 export const ADMIN_CEDULAS = [
   "31964109", // Jose Fermin - Administrador Superior
-  "27123456", // Administrador de Apoyo
+  "27123456", // Danni Lissett Fermin Lopres - Administrador
   "12345678", 
   "26262626"
 ];
