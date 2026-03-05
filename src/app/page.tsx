@@ -35,15 +35,15 @@ export default function Home() {
     {
       icon: <History className="h-5 w-5 text-white" />,
       title: "Un poco sobre nosotros",
-      desc: "La UPTJAA nace con la misión de transformar la educación técnica en Venezuela, impulsando el desarrollo soberano.",
+      desc: "La UPTJAA nace con la misión de transformar la educación técnica en Venezuela.",
       color: "bg-gradient-to-br from-[#284D99] to-[#3b82f6]",
       modalContent: (
-        <div className="space-y-4 text-base md:text-lg text-[#284D99]/70 leading-relaxed font-medium">
+        <div className="space-y-4 text-base text-[#284D99]/70 leading-relaxed font-medium">
           <p>
             La Universidad Politécnica Territorial José Antonio Anzoátegui (UPTJAA) es una institución pública de educación universitaria fundada originalmente el 6 de mayo de 1977 como el IUTET.
           </p>
           <p>
-            Tras su transformación oficial el 2 de mayo de 2014 bajo la Misión Alma Mater, se consolidó como un eje educativo estratégico con sede principal en El Tigre y núcleos operativos en Anaco, Barcelona y Pariaguán, enfocados en el desarrollo territorial y la formación técnica bajo el principio de "Aprender Haciendo".
+            Tras su transformación oficial el 2 de mayo de 2014 bajo la Misión Alma Mater, se consolidó como un eje educativo estratégico con sede principal en El Tigre (Carretera Nacional El Tigre-Bolívar) y núcleos operativos en Anaco, Barcelona y Pariaguán, enfocados en el desarrollo territorial y la formación técnica bajo el principio de "Aprender Haciendo".
           </p>
         </div>
       )
@@ -51,32 +51,24 @@ export default function Home() {
     {
       icon: <BookOpen className="h-5 w-5 text-white" />,
       title: "PNFs Disponibles",
-      desc: "Consulta la oferta académica actual y un resumen de nuestras carreras técnicas y licenciaturas.",
+      desc: "Consulta la oferta académica actual y un resumen de nuestras carreras.",
       color: "bg-gradient-to-br from-[#4DCEE5] to-[#284D99]",
       modalContent: (
         <div className="space-y-4">
-          <p className="text-xs font-black text-muted-foreground uppercase tracking-widest border-b pb-2">Programas Nacionales de Formación</p>
+          <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest border-b pb-2">Programas Nacionales de Formación</p>
           <div className="grid gap-3">
-            <div className="bg-blue-50/50 p-5 rounded-xl border border-blue-100">
-              <h4 className="font-black text-[#284D99] text-lg mb-1">Informática</h4>
-              <p className="text-sm text-[#284D99]/70 leading-relaxed">Desarrollo de software, gestión de redes, ciberseguridad y análisis de datos para la soberanía tecnológica.</p>
-            </div>
-            <div className="bg-blue-50/50 p-5 rounded-xl border border-blue-100">
-              <h4 className="font-black text-[#284D99] text-lg mb-1">Administración</h4>
-              <p className="text-sm text-[#284D99]/70 leading-relaxed">Gestión eficiente de recursos, planificación estratégica y liderazgo en organizaciones públicas y privadas.</p>
-            </div>
-            <div className="bg-blue-50/50 p-5 rounded-xl border border-blue-100">
-              <h4 className="font-black text-[#284D99] text-lg mb-1">Contaduría</h4>
-              <p className="text-sm text-[#284D99]/70 leading-relaxed">Registro, control y análisis financiero bajo estándares internacionales de transparencia y ética.</p>
-            </div>
-            <div className="bg-blue-50/50 p-5 rounded-xl border border-blue-100">
-              <h4 className="font-black text-[#284D99] text-lg mb-1">Turismo</h4>
-              <p className="text-sm text-[#284D99]/70 leading-relaxed">Gestión de servicios hoteleros y promoción del patrimonio cultural y natural con enfoque sustentable.</p>
-            </div>
-            <div className="bg-blue-50/50 p-5 rounded-xl border border-blue-100">
-              <h4 className="font-black text-[#284D99] text-lg mb-1">Educación Inicial</h4>
-              <p className="text-sm text-[#284D99]/70 leading-relaxed">Atención pedagógica integral para el desarrollo cognitivo y social de niños y niñas en sus primeros años.</p>
-            </div>
+            {[
+              { name: "Informática", desc: "Desarrollo de software, gestión de redes, ciberseguridad y análisis de datos." },
+              { name: "Administración", desc: "Gestión eficiente de recursos, planificación estratégica y liderazgo." },
+              { name: "Contaduría", desc: "Registro, control y análisis financiero bajo estándares internacionales." },
+              { name: "Turismo", desc: "Gestión de servicios hoteleros y promoción del patrimonio cultural." },
+              { name: "Educación Inicial", desc: "Atención pedagógica integral para el desarrollo de niños y niñas." }
+            ].map((pnf) => (
+              <div key={pnf.name} className="bg-blue-50/50 p-4 rounded-xl border border-blue-100">
+                <h4 className="font-black text-[#284D99] text-base mb-1">{pnf.name}</h4>
+                <p className="text-xs text-[#284D99]/70 leading-relaxed">{pnf.desc}</p>
+              </div>
+            ))}
           </div>
         </div>
       )
@@ -84,24 +76,24 @@ export default function Home() {
     {
       icon: <Users className="h-5 w-5 text-white" />,
       title: "Valores Sólidos",
-      desc: "Formamos ciudadanos con consciencia social, pensamiento crítico y ética profesional para el país.",
+      desc: "Formamos ciudadanos con consciencia social y ética profesional.",
       color: "bg-gradient-to-br from-[#1e3a8a] to-[#4DCEE5]",
       modalContent: (
         <div className="space-y-4">
-          <p className="text-xs font-black text-muted-foreground uppercase tracking-widest border-b pb-2">Valores Institucionales</p>
+          <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest border-b pb-2">Valores Institucionales</p>
           <div className="grid gap-3">
-            <div className="bg-blue-50/50 p-5 rounded-xl border border-blue-100">
-              <h4 className="font-black text-[#284D99] text-lg mb-1">Aprender Haciendo</h4>
-              <p className="text-sm text-[#284D99]/70 leading-relaxed">La teoría se aplica directamente a la práctica para solucionar problemas reales de la comunidad.</p>
-            </div>
-            <div className="bg-blue-50/50 p-5 rounded-xl border border-blue-100">
-              <h4 className="font-black text-[#284D99] text-lg mb-1">Compromiso Social</h4>
-              <p className="text-sm text-[#284D99]/70 leading-relaxed">Su objetivo es transformar y ayudar al desarrollo del estado Anzoátegui.</p>
-            </div>
-            <div className="bg-blue-50/50 p-5 rounded-xl border border-blue-100">
-              <h4 className="font-black text-[#284D99] text-lg mb-1">Soberanía e Identidad</h4>
-              <p className="text-sm text-[#284D99]/70 leading-relaxed">Fomentar el orgullo por lo nacional y la independencia tecnológica.</p>
-            </div>
+            {[
+              { name: "Aprender Haciendo", desc: "La teoría se aplica directamente a la práctica para solucionar problemas reales." },
+              { name: "Compromiso Social", desc: "Su objetivo es transformar y ayudar al desarrollo del estado Anzoátegui." },
+              { name: "Ética y Transparencia", desc: "Actuar con honestidad en los procesos académicos y administrativos." },
+              { name: "Soberanía e Identidad", desc: "Fomentar el orgullo por lo nacional y la independencia tecnológica." },
+              { name: "Integralidad", desc: "Ver al estudiante como un ciudadano con valores humanos y sentido de justicia." }
+            ].map((valor) => (
+              <div key={valor.name} className="bg-blue-50/50 p-4 rounded-xl border border-blue-100">
+                <h4 className="font-black text-[#284D99] text-base mb-1">{valor.name}</h4>
+                <p className="text-xs text-[#284D99]/70 leading-relaxed">{valor.desc}</p>
+              </div>
+            ))}
           </div>
         </div>
       )
@@ -134,12 +126,12 @@ export default function Home() {
           </div>
         </div>
         <div className="flex items-center gap-4 md:gap-8">
-          <Link href="/login" className="text-base md:text-lg font-bold text-[#284D99] hover:text-[#4DCEE5] transition-all duration-300 relative group hidden xs:block">
+          <Link href="/login" className="text-base font-bold text-[#284D99] hover:text-[#4DCEE5] transition-all duration-300 relative group">
             Iniciar Sesión
             <span className="absolute -bottom-1 left-0 w-0 h-1 bg-[#4DCEE5] transition-all group-hover:w-full" />
           </Link>
           <Link href="/register">
-            <Button className="bg-gradient-to-r from-[#284D99] to-[#1e3a8a] hover:from-[#1e3a8a] hover:to-[#284D99] rounded-xl px-6 md:px-8 py-2 text-base md:text-lg font-black shadow-xl shadow-blue-900/30 transition-all hover:scale-105 active:scale-95 border-none h-12 md:h-14">
+            <Button className="bg-gradient-to-r from-[#284D99] to-[#1e3a8a] hover:from-[#1e3a8a] hover:to-[#284D99] rounded-xl px-4 md:px-8 py-2 text-sm md:text-lg font-black shadow-xl shadow-blue-900/30 transition-all hover:scale-105 active:scale-95 border-none h-10 md:h-14">
               Registrarse
             </Button>
           </Link>
@@ -147,138 +139,119 @@ export default function Home() {
       </header>
 
       <main className="flex-1 relative z-10">
-        <section className="container mx-auto px-4 md:px-6 py-16 md:py-28 flex flex-col lg:flex-row items-center justify-center gap-16 lg:gap-40">
-          <div className="flex flex-col space-y-4 text-center lg:text-left animate-in fade-in slide-in-from-left-10 duration-1000 delay-200 lg:max-w-xl">
-            <div className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-white border border-blue-100 shadow-sm self-center lg:self-start mb-1">
-              <span className="text-[#284D99] font-black text-xs md:text-sm tracking-widest uppercase">
+        <section className="container mx-auto px-4 md:px-6 py-12 md:py-20 flex flex-col lg:flex-row items-center justify-center gap-10 md:gap-20">
+          <div className="flex flex-col space-y-4 text-center lg:text-left animate-in fade-in slide-in-from-left-10 duration-1000 delay-200 lg:max-w-md">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-blue-100 shadow-sm self-center lg:self-start mb-1">
+              <span className="text-[#284D99] font-black text-[10px] md:text-xs tracking-widest uppercase">
                 Admisiones {currentYear || '2026'} Abiertas
               </span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-headline font-black text-[#284D99] leading-tight tracking-tighter">
+            <h1 className="text-3xl md:text-4xl font-headline font-black text-[#284D99] leading-tight tracking-tighter">
               Forjando el futuro
             </h1>
 
-            <p className="text-base md:text-lg text-[#284D99]/60 max-w-xl mx-auto lg:mx-0 leading-relaxed font-semibold">
+            <p className="text-sm md:text-base text-[#284D99]/60 max-w-sm mx-auto lg:mx-0 leading-relaxed font-semibold">
               Tu camino profesional comienza en la <span className="text-[#284D99] font-black">UPTJAA</span>. Inicia tu preinscripción digital de forma rápida y segura.
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-4 pt-4 w-full max-w-lg mx-auto lg:mx-0">
+            <div className="flex flex-col sm:flex-row gap-3 pt-4 w-full max-w-sm mx-auto lg:mx-0">
               <Link href="/register" className="flex-1 group">
-                <Button size="lg" className="w-full h-14 md:h-16 text-base md:text-lg font-black flex justify-between items-center rounded-xl bg-gradient-to-br from-[#284D99] to-[#1e3a8a] hover:shadow-[0_15px_40px_-10px_rgba(40,77,153,0.3)] px-8 transition-all group-hover:-translate-y-1 group-hover:scale-[1.02]">
+                <Button size="lg" className="w-full h-12 md:h-14 text-sm md:text-base font-black flex justify-between items-center rounded-xl bg-gradient-to-br from-[#284D99] to-[#1e3a8a] hover:shadow-[0_10px_30px_-10px_rgba(40,77,153,0.3)] px-6 transition-all group-hover:-translate-y-1">
                   Comenzar
-                  <ArrowRight className="h-5 w-5 md:h-6 md:w-6 transition-transform group-hover:translate-x-2" />
+                  <ArrowRight className="h-4 w-4 md:h-5 md:w-5 transition-transform group-hover:translate-x-1" />
                 </Button>
               </Link>
               <Link href="/login" className="flex-1">
-                <Button size="lg" variant="outline" className="w-full h-14 md:h-16 text-base md:text-lg font-black rounded-xl border-2 border-white bg-white/50 backdrop-blur-xl text-[#284D99] hover:bg-white hover:border-[#4DCEE5]/30 shadow-lg transition-all hover:-translate-y-1 hover:text-[#284D99]">
+                <Button size="lg" variant="outline" className="w-full h-12 md:h-14 text-sm md:text-base font-black rounded-xl border-2 border-white bg-white/50 backdrop-blur-xl text-[#284D99] hover:bg-white shadow-lg transition-all hover:-translate-y-1">
                   Ver Mi Estatus
                 </Button>
               </Link>
             </div>
           </div>
 
-          <div className="relative flex-1 flex flex-col justify-center items-center animate-in fade-in zoom-in-95 duration-1000 delay-500 mt-8 lg:mt-0 gap-6 lg:max-w-[900px]">
-            <div className="relative w-full max-w-[900px] aspect-[16/10] rounded-[2.5rem] md:rounded-[3rem] overflow-hidden shadow-[0_20px_50px_-15px_rgba(40,77,153,0.25)] bg-white p-1.5 border-2 border-white group">
-              <div className="relative w-full h-full rounded-[2.3rem] md:rounded-[2.8rem] overflow-hidden">
+          <div className="relative flex flex-col justify-center items-center animate-in fade-in zoom-in-95 duration-1000 delay-500 mt-6 lg:mt-0 gap-4 w-full max-w-4xl">
+            <div className="relative w-full aspect-[16/10] rounded-[2rem] md:rounded-[2.5rem] overflow-hidden shadow-2xl bg-white p-1 border-2 border-white group">
+              <div className="relative w-full h-full rounded-[1.8rem] md:rounded-[2.3rem] overflow-hidden">
                 <Image 
                   src={heroImage?.imageUrl || fallbackHero}
                   alt="Sede UPTJAA"
                   fill
-                  sizes="(max-width: 768px) 100vw, 80vw"
+                  sizes="(max-width: 768px) 100vw, 70vw"
                   className="object-cover transition-transform duration-1000 group-hover:scale-105"
                   priority
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#284D99]/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               </div>
             </div>
             
             <div className="pt-1">
-              <Link href={googleMapsUrl} target="_blank" className="inline-flex items-center gap-3 text-[#284D99] hover:text-[#4DCEE5] font-black text-base md:text-xl transition-all hover:scale-105 group">
+              <Link href={googleMapsUrl} target="_blank" className="inline-flex items-center gap-2 text-[#284D99] hover:text-[#4DCEE5] font-black text-sm md:text-lg transition-all hover:scale-105 group">
                 Visita nuestra sede
-                <MapPin className="h-5 w-5 md:h-7 md:w-7 text-[#284D99] group-hover:animate-bounce" />
+                <MapPin className="h-4 w-4 md:h-5 md:w-5 text-[#284D99] group-hover:animate-bounce" />
               </Link>
             </div>
           </div>
         </section>
 
-        <section className="py-12 md:py-20 relative">
+        <section className="py-12 md:py-16 relative">
           <div className="container mx-auto px-4 md:px-6">
-            <div className="text-center mb-8 md:mb-12 space-y-2 animate-in fade-in slide-in-from-bottom-10 duration-1000">
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-[#284D99] tracking-tighter">Tu éxito es nuestro <span className="text-[#4DCEE5]">objetivo</span></h2>
-              <div className="w-12 md:w-16 h-1 bg-gradient-to-r from-[#4DCEE5] to-[#284D99] mx-auto rounded-full" />
+            <div className="text-center mb-10 space-y-1 animate-in fade-in slide-in-from-bottom-10 duration-1000">
+              <h2 className="text-xl md:text-3xl font-black text-[#284D99] tracking-tighter">Tu éxito es nuestro <span className="text-[#4DCEE5]">objetivo</span></h2>
+              <div className="w-10 h-1 bg-gradient-to-r from-[#4DCEE5] to-[#284D99] mx-auto rounded-full" />
             </div>
             
-            <div className="grid md:grid-cols-3 gap-6 md:gap-8 max-w-6xl mx-auto">
-              {benefits.map((benefit, idx) => {
-                const CardContent = (
-                  <div className="p-5 md:p-6 h-full rounded-[1.5rem] md:rounded-[2rem] bg-white flex flex-col items-center text-center space-y-4">
-                    <div className={`p-3 md:p-4 rounded-xl ${benefit.color} shadow-lg group-hover:scale-110 transition-all duration-500`}>
-                      {benefit.icon}
+            <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+              {benefits.map((benefit, idx) => (
+                <Dialog key={idx}>
+                  <DialogTrigger asChild>
+                    <div 
+                      className="group relative rounded-[1.8rem] bg-white border border-gray-100 shadow-md transition-all duration-500 hover:-translate-y-1 hover:shadow-xl cursor-pointer p-6 text-center space-y-3"
+                    >
+                      <div className={`mx-auto p-3 rounded-xl ${benefit.color} shadow-lg group-hover:scale-110 transition-transform duration-500 w-fit`}>
+                        {benefit.icon}
+                      </div>
+                      <div className="space-y-1">
+                        <h3 className="text-base md:text-lg font-black text-[#284D99] group-hover:text-[#4DCEE5] transition-colors uppercase tracking-tighter">{benefit.title}</h3>
+                        <p className="text-xs md:text-sm text-[#284D99]/60 leading-relaxed font-semibold">{benefit.desc}</p>
+                      </div>
                     </div>
-                    <div className="space-y-2">
-                      <h3 className="text-lg md:text-xl font-black text-[#284D99] group-hover:text-[#4DCEE5] transition-colors uppercase tracking-tighter">{benefit.title}</h3>
-                      <p className="text-sm md:text-base text-[#284D99]/60 leading-relaxed font-semibold">{benefit.desc}</p>
-                    </div>
-                  </div>
-                );
-
-                const CardWrapper = (
-                  <div 
-                    key={idx} 
-                    className={`group relative rounded-[1.7rem] md:rounded-[2.2rem] bg-white border border-gray-100 shadow-md transition-all duration-700 hover:-translate-y-2 hover:shadow-[0_15px_30px_-10px_rgba(40,77,153,0.1)] animate-in fade-in slide-in-from-bottom-12 duration-1000 ${benefit.modalContent ? 'cursor-pointer' : ''}`} 
-                    style={{ animationDelay: `${idx * 150}ms` }}
-                  >
-                    {CardContent}
-                  </div>
-                );
-
-                if (benefit.modalContent) {
-                  return (
-                    <Dialog key={idx}>
-                      <DialogTrigger asChild>
-                        {CardWrapper}
-                      </DialogTrigger>
-                      <DialogContent className="max-w-lg rounded-[2.5rem] border-none shadow-3xl p-6 md:p-8 overflow-hidden max-h-[90vh] flex flex-col">
-                        <DialogHeader className="mb-4 shrink-0">
-                          <DialogTitle className="text-xl md:text-2xl font-black text-[#284D99] flex items-center gap-4 tracking-tighter">
-                            <div className={`p-3 rounded-xl ${benefit.color} text-white shadow-lg`}>
-                              {benefit.icon}
-                            </div>
-                            {benefit.title}
-                          </DialogTitle>
-                        </DialogHeader>
-                        <div className="bg-blue-50/30 p-6 md:p-8 rounded-[2rem] border-2 border-dashed border-blue-100 overflow-y-auto">
-                          {benefit.modalContent}
+                  </DialogTrigger>
+                  <DialogContent className="max-w-sm md:max-w-md rounded-[2rem] border-none shadow-3xl p-6 overflow-hidden max-h-[85vh] flex flex-col">
+                    <DialogHeader className="mb-4 shrink-0">
+                      <DialogTitle className="text-lg md:text-xl font-black text-[#284D99] flex items-center gap-3 tracking-tighter">
+                        <div className={`p-2.5 rounded-xl ${benefit.color} text-white shadow-lg`}>
+                          {benefit.icon}
                         </div>
-                      </DialogContent>
-                    </Dialog>
-                  );
-                }
-
-                return CardWrapper;
-              })}
+                        {benefit.title}
+                      </DialogTitle>
+                    </DialogHeader>
+                    <div className="bg-blue-50/30 p-5 rounded-[1.5rem] border-2 border-dashed border-blue-100 overflow-y-auto">
+                      {benefit.modalContent}
+                    </div>
+                  </DialogContent>
+                </Dialog>
+              ))}
             </div>
           </div>
         </section>
 
-        <section className="py-8 md:py-12 bg-gradient-to-b from-[#F1F5F9] to-white relative overflow-hidden">
-          <div className="container mx-auto px-4 md:px-6 max-w-4xl relative z-10">
-            <div className="bg-white rounded-[1.5rem] md:rounded-[2rem] overflow-hidden shadow-lg border-2 border-white flex flex-col animate-in fade-in duration-1000">
-              <div className="p-6 md:p-8 flex flex-col justify-center space-y-2 text-center">
-                <div className="inline-flex items-center justify-center gap-2 text-[#4DCEE5] font-black tracking-widest uppercase text-xs md:text-sm">
-                  <MapPin className="h-4 w-4 animate-bounce" />
+        <section className="py-10 bg-gradient-to-b from-[#F1F5F9] to-white relative overflow-hidden">
+          <div className="container mx-auto px-4 md:px-6 max-w-3xl relative z-10">
+            <div className="bg-white rounded-[2rem] overflow-hidden shadow-lg border-2 border-white flex flex-col animate-in fade-in duration-1000">
+              <div className="p-6 flex flex-col justify-center space-y-2 text-center">
+                <div className="inline-flex items-center justify-center gap-1.5 text-[#4DCEE5] font-black tracking-widest uppercase text-[10px] md:text-xs">
+                  <MapPin className="h-3.5 w-3.5 animate-bounce" />
                   Ubicación Estratégica
                 </div>
-                <h2 className="text-xl md:text-3xl font-black text-[#284D99] leading-tight tracking-tighter">Nuestra Sede</h2>
-                <p className="text-xs md:text-sm text-[#284D99]/50 font-semibold max-w-2xl mx-auto leading-relaxed">
+                <h2 className="text-xl md:text-2xl font-black text-[#284D99] leading-tight tracking-tighter">Nuestra Sede</h2>
+                <p className="text-[10px] md:text-xs text-[#284D99]/50 font-semibold max-w-xl mx-auto leading-relaxed">
                   Sede Principal "Menca de Leoni". Carretera Nacional El Tigre - Ciudad Bolívar, Sector San José de Guanipa, El Tigre, Anzoátegui.
                 </p>
               </div>
-              <div className="w-full h-[200px] sm:h-[250px] md:h-[300px] bg-muted relative group">
+              <div className="w-full h-[180px] md:h-[220px] bg-muted relative">
                 <iframe 
                   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3947.2341936411!2d-64.247644625211!3d8.887142991166744!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8dc596a77519199d%3A0xc62f790c8a52e50c!2sUniversidad%20Polit%C3%A9cnica%20Territorial%20Jos%C3%A9%20Antonio%20Anzo%C3%A1tegui!5e0!3m2!1ses!2sve!4v1716321234567!5m2!1ses!2sve" 
-                  className="absolute inset-0 w-full h-full border-0 grayscale-[0.2] hover:grayscale-0 transition-all duration-1000"
+                  className="absolute inset-0 w-full h-full border-0 grayscale-[0.2]"
                   allowFullScreen={true} 
                   loading="lazy" 
                   referrerPolicy="no-referrer-when-downgrade"
@@ -286,49 +259,38 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="mt-6 flex flex-wrap justify-center items-center gap-3 md:gap-4">
-              <div className="flex items-center gap-2 p-2 rounded-lg bg-white border border-blue-50 transition-all hover:shadow-md hover:scale-[1.05] group shadow-sm min-w-[180px]">
-                <div className="p-2 rounded-lg bg-blue-100/50 group-hover:bg-[#4DCEE5]/20 transition-colors">
-                  <Phone className="h-4 w-4 text-[#4DCEE5]" />
-                </div>
-                <span className="font-black text-xs md:text-sm text-[#284D99]">0412-312-9614</span>
-              </div>
-              <Link 
-                href="https://www.instagram.com/uptjaa.oficial/" 
-                target="_blank"
-                className="flex items-center gap-2 p-2 rounded-lg bg-white border border-pink-50 hover:shadow-md hover:scale-[1.05] transition-all group shadow-sm min-w-[180px]"
-              >
-                <div className="p-2 rounded-lg bg-pink-100/50 group-hover:bg-pink-100 transition-colors">
-                  <Instagram className="h-4 w-4 text-[#E4405F]" />
-                </div>
-                <span className="font-black text-xs md:text-sm text-[#284D99]">@uptjaa.oficial</span>
-              </Link>
-              <Link 
-                href={facebookUrl} 
-                target="_blank"
-                className="flex items-center gap-2 p-2 rounded-lg bg-white border border-blue-50 hover:shadow-md hover:scale-[1.05] transition-all group shadow-sm min-w-[180px]"
-              >
-                <div className="p-2 rounded-lg bg-blue-100/50 group-hover:bg-blue-100 transition-colors">
-                  <Facebook className="h-4 w-4 text-[#1877F2]" />
-                </div>
-                <span className="font-black text-xs md:text-sm text-[#284D99]">UPTJAA Oficial</span>
-              </Link>
+            <div className="mt-6 flex flex-wrap justify-center items-center gap-3">
+              {[
+                { icon: <Phone className="h-3.5 w-3.5 text-[#4DCEE5]" />, text: "0412-312-9614", bg: "bg-blue-50" },
+                { icon: <Instagram className="h-3.5 w-3.5 text-[#E4405F]" />, text: "@uptjaa.oficial", bg: "bg-pink-50", link: "https://www.instagram.com/uptjaa.oficial/" },
+                { icon: <Facebook className="h-3.5 w-3.5 text-[#1877F2]" />, text: "UPTJAA Oficial", bg: "bg-blue-50", link: facebookUrl }
+              ].map((item, i) => {
+                const content = (
+                  <div className={`flex items-center gap-2 p-2 rounded-lg bg-white border border-gray-100 transition-all hover:shadow-md hover:scale-105 shadow-sm min-w-[140px]`}>
+                    <div className={`p-1.5 rounded-lg ${item.bg}/50`}>
+                      {item.icon}
+                    </div>
+                    <span className="font-black text-[10px] md:text-xs text-[#284D99]">{item.text}</span>
+                  </div>
+                );
+                return item.link ? <Link key={i} href={item.link} target="_blank">{content}</Link> : <div key={i}>{content}</div>;
+              })}
             </div>
           </div>
         </section>
       </main>
 
-      <footer className="py-8 md:py-12 bg-white relative z-10 border-t">
-        <div className="container mx-auto px-4 md:px-6 flex flex-col items-center space-y-4">
-          <div className="flex items-center gap-4 opacity-40 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-500">
-            <div className="relative w-8 h-8 md:w-10 md:h-10">
+      <footer className="py-8 bg-white relative z-10 border-t">
+        <div className="container mx-auto px-4 md:px-6 flex flex-col items-center space-y-3">
+          <div className="flex items-center gap-3 opacity-40">
+            <div className="relative w-6 h-6 md:w-8 md:h-8">
               <Image src={logoImage?.imageUrl || fallbackLogo} alt="Logo UPTJAA" fill className="object-contain" />
             </div>
-            <span className="text-base md:text-xl font-black text-[#284D99]">UPTJAA</span>
+            <span className="text-sm md:text-lg font-black text-[#284D99]">UPTJAA</span>
           </div>
-          <p className="text-[10px] md:text-xs font-bold text-[#284D99]/40 text-center max-w-xl leading-relaxed">
+          <p className="text-[9px] md:text-[10px] font-bold text-[#284D99]/40 text-center leading-relaxed">
             &copy; {currentYear || '2026'} Universidad Politécnica Territorial José Antonio Anzoátegui.<br />
-            Comprometidos con la educación tecnológica soberana de Venezuela.
+            Educación tecnológica soberana de Venezuela.
           </p>
         </div>
       </footer>
