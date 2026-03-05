@@ -133,7 +133,6 @@ export default function Home() {
   ];
 
   const handleStatusCheck = () => {
-    // REQUERIMIENTO: Solo se puede acceder si se inicia sesión primero
     if (!user || user.isAnonymous) {
       router.push("/login");
     } else {

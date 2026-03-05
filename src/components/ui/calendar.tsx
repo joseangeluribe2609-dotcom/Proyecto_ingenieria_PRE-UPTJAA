@@ -56,7 +56,6 @@ function Calendar({
         dropdowns: "flex items-center gap-0.5 px-0.5 z-20",
         dropdown: "relative inline-flex items-center",
         dropdown_root: "flex items-center",
-        /* REQUERIMIENTO: Flechas de mes y año pegadas al texto con distancia simétrica */
         month_dropdown: "font-black text-primary uppercase text-[10px] tracking-tighter bg-white border-2 border-primary/10 rounded-lg px-1 py-1 cursor-pointer focus:ring-2 focus:ring-accent focus:outline-none hover:border-accent transition-all w-fit",
         year_dropdown: "font-black text-primary text-[10px] tracking-tighter bg-white border-2 border-primary/10 rounded-lg px-1 py-1 cursor-pointer focus:ring-2 focus:ring-accent focus:outline-none hover:border-accent transition-all w-fit",
         ...classNames,
