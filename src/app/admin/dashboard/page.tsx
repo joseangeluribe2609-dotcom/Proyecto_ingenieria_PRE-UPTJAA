@@ -334,7 +334,7 @@ export default function AdminDashboard() {
                   </div>
                   <div className="flex-1 bg-white p-10 overflow-auto">
                     {adminPlusTab === 'new' && (
-                      <div className="space-y-8 animate-in fade-in slide-in-from-right-4 max-w-lg mx-auto">
+                      <div className="space-y-8 animate-in fade-in slide-in-from-right-4 max-w-2xl mx-auto">
                         <div>
                           <h3 className="text-3xl font-black text-primary tracking-tighter mb-2">Registrar Administrador</h3>
                           <p className="text-muted-foreground font-medium">Otorga permisos mediante el UID de Firebase.</p>
