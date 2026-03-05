@@ -239,8 +239,8 @@ export default function Home() {
                       <DialogTrigger asChild>
                         {CardWrapper}
                       </DialogTrigger>
-                      <DialogContent className="max-w-2xl rounded-[2.5rem] border-none shadow-3xl p-6 md:p-10 overflow-hidden">
-                        <DialogHeader className="mb-6">
+                      <DialogContent className="max-w-lg rounded-[2.5rem] border-none shadow-3xl p-6 md:p-8 overflow-hidden max-h-[90vh] flex flex-col">
+                        <DialogHeader className="mb-4 shrink-0">
                           <DialogTitle className="text-xl md:text-2xl font-black text-[#284D99] flex items-center gap-4 tracking-tighter">
                             <div className={`p-3 rounded-xl ${benefit.color} text-white shadow-lg`}>
                               {benefit.icon}
@@ -248,7 +248,7 @@ export default function Home() {
                             {benefit.title}
                           </DialogTitle>
                         </DialogHeader>
-                        <div className="bg-blue-50/30 p-6 md:p-8 rounded-[2rem] border-2 border-dashed border-blue-100">
+                        <div className="bg-blue-50/30 p-6 md:p-8 rounded-[2rem] border-2 border-dashed border-blue-100 overflow-y-auto">
                           {benefit.modalContent}
                         </div>
                       </DialogContent>
