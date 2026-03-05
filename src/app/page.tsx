@@ -6,6 +6,14 @@ import Image from "next/image";
 import { ArrowRight, ClipboardCheck, BookOpen, MapPin, ExternalLink, Phone, Instagram, Facebook, History, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 
 export default function Home() {
   const [currentYear, setCurrentYear] = useState<number | null>(null);
@@ -131,7 +139,8 @@ export default function Home() {
                   icon: <History className="h-4 w-4 md:h-5 md:w-5 text-white" />,
                   title: "Un poco sobre nosotros",
                   desc: "La UPTJAA nace con la misión de transformar la educación técnica en Venezuela, impulsando el desarrollo soberano y la innovación constante.",
-                  color: "bg-gradient-to-br from-[#284D99] to-[#3b82f6]"
+                  color: "bg-gradient-to-br from-[#284D99] to-[#3b82f6]",
+                  modalContent: "La Universidad Politécnica Territorial José Antonio Anzoátegui (UPTJAA) es una institución pública de educación universitaria fundada originalmente el 6 de mayo de 1977 como el IUTET. Tras su transformación oficial el 2 de mayo de 2014 bajo la Misión Alma Mater, se consolidó como un eje educativo estratégico con sede principal en El Tigre (Carretera Nacional El Tigre-Bolívar) y núcleos operativos en Anaco, Barcelona y Pariaguán, enfocados en el desarrollo territorial y la formación técnica bajo el principio de \"Aprender Haciendo\"."
                 },
                 {
                   icon: <BookOpen className="h-4 w-4 md:h-5 md:w-5 text-white" />,
@@ -145,12 +154,8 @@ export default function Home() {
                   desc: "Formamos ciudadanos con consciencia social, pensamiento crítico y ética profesional.",
                   color: "bg-gradient-to-br from-[#1e3a8a] to-[#4DCEE5]"
                 }
-              ].map((benefit, idx) => (
-                <div 
-                  key={idx} 
-                  className="group relative rounded-[1rem] md:rounded-[1.2rem] bg-white border border-gray-100 shadow-sm transition-all duration-700 hover:-translate-y-1 hover:shadow-md animate-in fade-in slide-in-from-bottom-12 duration-1000" 
-                  style={{ animationDelay: `${idx * 150}ms` }}
-                >
+              ].map((benefit, idx) => {
+                const CardContent = (
                   <div className="p-4 md:p-5 h-full rounded-[0.9rem] md:rounded-[1.1rem] bg-white flex flex-col items-center text-center space-y-2">
                     <div className={`p-2 rounded-lg ${benefit.color} shadow-sm group-hover:scale-110 transition-all duration-500`}>
                       {benefit.icon}
@@ -160,8 +165,43 @@ export default function Home() {
                       <p className="text-[9px] md:text-[10px] text-[#284D99]/60 leading-relaxed font-medium">{benefit.desc}</p>
                     </div>
                   </div>
-                </div>
-              ))}
+                );
+
+                const CardWrapper = (
+                  <div 
+                    key={idx} 
+                    className={`group relative rounded-[1rem] md:rounded-[1.2rem] bg-white border border-gray-100 shadow-sm transition-all duration-700 hover:-translate-y-1 hover:shadow-md animate-in fade-in slide-in-from-bottom-12 duration-1000 ${benefit.modalContent ? 'cursor-pointer' : ''}`} 
+                    style={{ animationDelay: `${idx * 150}ms` }}
+                  >
+                    {CardContent}
+                  </div>
+                );
+
+                if (benefit.modalContent) {
+                  return (
+                    <Dialog key={idx}>
+                      <DialogTrigger asChild>
+                        {CardWrapper}
+                      </DialogTrigger>
+                      <DialogContent className="max-w-2xl rounded-[2.5rem] border-none shadow-2xl p-8 md:p-12 overflow-hidden">
+                        <DialogHeader className="mb-6">
+                          <DialogTitle className="text-2xl md:text-3xl font-black text-[#284D99] flex items-center gap-4 tracking-tighter">
+                            <div className={`p-3 rounded-2xl ${benefit.color} text-white shadow-lg`}>
+                              {benefit.icon}
+                            </div>
+                            {benefit.title}
+                          </DialogTitle>
+                        </DialogHeader>
+                        <div className="text-sm md:text-base text-[#284D99]/70 leading-relaxed font-medium bg-blue-50/30 p-6 md:p-8 rounded-[1.5rem] border-2 border-dashed border-blue-100">
+                          {benefit.modalContent}
+                        </div>
+                      </DialogContent>
+                    </Dialog>
+                  );
+                }
+
+                return CardWrapper;
+              })}
             </div>
           </div>
         </section>
@@ -176,7 +216,7 @@ export default function Home() {
                 </div>
                 <h2 className="text-base md:text-xl font-black text-[#284D99] leading-tight">Nuestra Sede</h2>
                 <p className="text-[9px] md:text-[11px] text-[#284D99]/50 font-medium max-w-2xl mx-auto leading-relaxed">
-                  Sede Principal "Menca de Leoni". Carretera Nacional El Tigre - Ciudad Bolívar, Sector San José de Guanipa, El Tigre, Anzoátegui.
+                  Sede Principal \"Menca de Leoni\". Carretera Nacional El Tigre - Ciudad Bolívar, Sector San José de Guanipa, El Tigre, Anzoátegui.
                 </p>
               </div>
               <div className="w-full h-[150px] sm:h-[180px] md:h-[220px] bg-muted relative group">
