@@ -8,24 +8,41 @@ import { LogOut, User, LayoutDashboard, Settings } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { usePathname, useRouter } from "next/navigation";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { isUserAdmin } from "@/lib/auth-constants";
+import { useAuth, useUser, useDoc, useMemoFirebase } from "@/firebase";
+import { signOut } from "firebase/auth";
+import { doc } from "firebase/firestore";
 
 export function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
+  const auth = useAuth();
+  const { user } = useUser();
+  
   const [isAdminUser, setIsAdminUser] = useState(false);
+  
+  // Verificación de rol administrativo en Firestore
+  const adminDocRef = useMemoFirebase(() => user ? doc(auth.app.firestore, "roles_admin", user.uid) : null, [auth, user]);
+  const { data: adminRole } = useDoc(adminDocRef);
+
   const isAdminPath = pathname.startsWith("/admin");
   const isAuthPage = ["/", "/login", "/register"].includes(pathname);
   const logoImage = PlaceHolderImages.find(img => img.id === "university-logo");
 
   useEffect(() => {
-    const cedula = localStorage.getItem("userCedula");
-    setIsAdminUser(isUserAdmin(cedula));
-  }, []);
+    if (adminRole) {
+      setIsAdminUser(true);
+    } else {
+      setIsAdminUser(false);
+    }
+  }, [adminRole]);
 
-  const handleLogout = () => {
-    localStorage.removeItem("userCedula");
-    router.push("/");
+  const handleLogout = async () => {
+    try {
+      await signOut(auth);
+      router.push("/");
+    } catch (error) {
+      console.error("Logout error:", error);
+    }
   };
 
   if (isAuthPage) return null;
@@ -50,7 +67,6 @@ export function Navbar() {
         <div className="flex items-center gap-4">
           {!isAdminPath ? (
             <>
-              {/* Al hacer clic en Catálogo, redirigimos a /dashboard sin parámetros de búsqueda */}
               <Link href="/dashboard">
                 <Button variant="ghost" className="hidden sm:flex items-center gap-2 font-bold text-lg">
                   <LayoutDashboard className="h-5 w-5" />

@@ -5,45 +5,54 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Lock, IdCard, Eye, EyeOff } from "lucide-react";
+import { ArrowLeft, Lock, Mail, Eye, EyeOff, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { isUserAdmin } from "@/lib/auth-constants";
-import { 
-  Select, 
-  SelectContent, 
-  SelectItem, 
-  SelectTrigger, 
-  SelectValue 
-} from "@/components/ui/select";
+import { useAuth } from "@/firebase";
+import { signInWithEmailAndPassword } from "firebase/auth";
+import { useToast } from "@/hooks/use-toast";
 
 export default function LoginPage() {
   const router = useRouter();
+  const { toast } = useToast();
+  const auth = useAuth();
+  
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
-  const [cedula, setCedula] = useState("");
-  const [nationality, setNationality] = useState("V");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  
   const logoImage = PlaceHolderImages.find(img => img.id === "university-logo");
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
     
-    const fullCedula = `${nationality}-${cedula}`;
-    // Guardamos la cédula completa en localStorage para simular una sesión
-    localStorage.setItem("userCedula", fullCedula);
-    
-    // Simulación de autenticación con redirección inteligente
-    setTimeout(() => {
-      if (isUserAdmin(fullCedula) || isUserAdmin(cedula)) {
-        router.push("/admin/dashboard");
-      } else {
-        router.push("/dashboard");
-      }
-    }, 1000);
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+      toast({
+        title: "Sesión iniciada",
+        description: "Bienvenido de nuevo al portal.",
+      });
+      // La redirección será manejada por el estado de auth o manual aquí
+      router.push("/dashboard");
+    } catch (error: any) {
+      console.error("Login error:", error);
+      let message = "Cédula o contraseña incorrecta.";
+      if (error.code === 'auth/user-not-found') message = "Usuario no registrado. Por favor regístrate.";
+      if (error.code === 'auth/wrong-password') message = "La contraseña es incorrecta.";
+      
+      toast({
+        variant: "destructive",
+        title: "Error de acceso",
+        description: message,
+      });
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -66,45 +75,26 @@ export default function LoginPage() {
               />
             </div>
           </div>
-          <CardTitle className="text-3xl font-black text-primary tracking-tight">PRE-UPTJAA</CardTitle>
+          <CardTitle className="text-3xl font-black text-primary tracking-tight">ACCESO PRE-UPTJAA</CardTitle>
           <CardDescription className="text-base">
-            Ingresa tu cédula y contraseña para acceder a tu perfil
+            Ingresa tus credenciales registradas en la base de datos
           </CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleLogin} className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="cedula">Número de Cédula</Label>
-              <div className="flex gap-2">
-                <Select value={nationality} onValueChange={setNationality}>
-                  <SelectTrigger className="w-[70px] h-12">
-                    <SelectValue placeholder="V/E" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="V">V</SelectItem>
-                    <SelectItem value="E">E</SelectItem>
-                  </SelectContent>
-                </Select>
-                <div className="relative flex-1">
-                  <Input 
-                    id="cedula" 
-                    placeholder="Ej: 27123456" 
-                    required 
-                    className="pl-10 h-12"
-                    inputMode="numeric"
-                    pattern="[0-9]*"
-                    maxLength={10}
-                    value={cedula}
-                    onChange={(e) => setCedula(e.target.value)}
-                    onKeyPress={(e) => {
-                      if (!/[0-9]/.test(e.key)) {
-                        e.preventDefault();
-                      }
-                    }}
-                    title="Por favor, ingrese solo números para la cédula"
-                  />
-                  <IdCard className="absolute left-3 top-3.5 h-5 w-5 text-muted-foreground" />
-                </div>
+              <Label htmlFor="email">Correo Electrónico</Label>
+              <div className="relative">
+                <Input 
+                  id="email" 
+                  type="email"
+                  placeholder="usuario@ejemplo.com" 
+                  required 
+                  className="pl-10 h-12"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                />
+                <Mail className="absolute left-3 top-3.5 h-5 w-5 text-muted-foreground" />
               </div>
             </div>
             <div className="space-y-2">
@@ -114,7 +104,9 @@ export default function LoginPage() {
                   id="password" 
                   type={showPassword ? "text" : "password"} 
                   required 
-                  className="pl-10 pr-10 h-12" 
+                  className="pl-10 pr-10 h-12"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
                 />
                 <Lock className="absolute left-3 top-3.5 h-5 w-5 text-muted-foreground" />
                 <button
@@ -127,7 +119,7 @@ export default function LoginPage() {
               </div>
             </div>
             <Button type="submit" className="w-full bg-primary font-bold text-lg h-12" disabled={loading}>
-              {loading ? "Iniciando sesión..." : "Entrar"}
+              {loading ? <Loader2 className="h-5 w-5 animate-spin mr-2" /> : "Validar y Entrar"}
             </Button>
           </form>
         </CardContent>
@@ -135,7 +127,7 @@ export default function LoginPage() {
           <div className="text-sm text-muted-foreground">
             ¿No tienes cuenta?{" "}
             <Link href="/register" className="text-accent font-semibold hover:underline">
-              Regístrate aquí
+              Regístrate en la base de datos
             </Link>
           </div>
         </CardFooter>

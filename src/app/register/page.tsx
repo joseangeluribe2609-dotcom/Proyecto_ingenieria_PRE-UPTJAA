@@ -1,16 +1,17 @@
+
 "use client";
 
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, User, Phone, IdCard, Lock, Mail, Info, Eye, EyeOff } from "lucide-react";
+import { ArrowLeft, User, Phone, IdCard, Lock, Mail, Info, Eye, EyeOff, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { useToast } from "@/hooks/use-toast";
 import { 
   Select, 
@@ -19,10 +20,16 @@ import {
   SelectTrigger, 
   SelectValue 
 } from "@/components/ui/select";
+import { useAuth, useFirestore, setDocumentNonBlocking } from "@/firebase";
+import { createUserWithEmailAndPassword } from "firebase/auth";
+import { doc } from "firebase/firestore";
 
 export default function RegisterPage() {
   const router = useRouter();
   const { toast } = useToast();
+  const auth = useAuth();
+  const db = useFirestore();
+  
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -39,7 +46,7 @@ export default function RegisterPage() {
 
   const logoImage = PlaceHolderImages.find(img => img.id === "university-logo");
 
-  const handleRegister = (e: React.FormEvent) => {
+  const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
     
     if (formData.password !== formData.confirmPassword) {
@@ -51,12 +58,56 @@ export default function RegisterPage() {
       return;
     }
 
+    if (formData.password.length < 6) {
+      toast({
+        variant: "destructive",
+        title: "Seguridad",
+        description: "La contraseña debe tener al menos 6 caracteres.",
+      });
+      return;
+    }
+
     setLoading(true);
-    // Simulate registration
-    setTimeout(() => {
-      setLoading(false);
+
+    try {
+      // 1. Crear usuario en Firebase Auth
+      const userCredential = await createUserWithEmailAndPassword(auth, formData.email, formData.password);
+      const user = userCredential.user;
+
+      // 2. Guardar datos adicionales en Firestore
+      const studentRef = doc(db, "students", user.uid);
+      const fullCedula = `${nationality}-${formData.cedula}`;
+      
+      setDocumentNonBlocking(studentRef, {
+        id: user.uid,
+        firstName: formData.name,
+        lastName: formData.lastname,
+        email: formData.email,
+        phoneNumber: formData.phone,
+        cedulaNumber: fullCedula,
+        registrationDateTime: new Date().toISOString()
+      }, { merge: true });
+
+      toast({
+        title: "¡Bienvenido!",
+        description: "Tu cuenta ha sido creada exitosamente.",
+      });
+
       router.push("/dashboard");
-    }, 1500);
+    } catch (error: any) {
+      console.error("Registration error:", error);
+      let message = "No se pudo completar el registro.";
+      if (error.code === 'auth/email-already-in-use') message = "Este correo ya está registrado.";
+      if (error.code === 'auth/invalid-email') message = "El formato del correo es inválido.";
+      
+      toast({
+        variant: "destructive",
+        title: "Error",
+        description: message,
+      });
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -84,9 +135,9 @@ export default function RegisterPage() {
               />
             </div>
           </div>
-          <CardTitle className="text-5xl font-black text-primary tracking-tighter uppercase">PRE-UPTJAA</CardTitle>
+          <CardTitle className="text-5xl font-black text-primary tracking-tighter uppercase">REGISTRO PRE-UPTJAA</CardTitle>
           <CardDescription className="text-lg">
-            Únete a nuestra comunidad universitaria y comienza tu preinscripción
+            Crea tu expediente digital para el proceso de admisión
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -94,14 +145,16 @@ export default function RegisterPage() {
             <div className="space-y-2">
               <div className="flex items-center gap-2">
                 <Label htmlFor="name">Nombre</Label>
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <Info className="h-4 w-4 text-accent cursor-help" />
-                  </TooltipTrigger>
-                  <TooltipContent>
-                    <p>Poner el nombre completo sin alias ni sobre nombre</p>
-                  </TooltipContent>
-                </Tooltip>
+                <TooltipProvider>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Info className="h-4 w-4 text-accent cursor-help" />
+                    </TooltipTrigger>
+                    <TooltipContent>
+                      <p>Poner el nombre completo sin alias ni sobre nombre</p>
+                    </TooltipContent>
+                  </Tooltip>
+                </TooltipProvider>
               </div>
               <div className="relative">
                 <Input 
@@ -118,14 +171,16 @@ export default function RegisterPage() {
             <div className="space-y-2">
               <div className="flex items-center gap-2">
                 <Label htmlFor="lastname">Apellido</Label>
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <Info className="h-4 w-4 text-accent cursor-help" />
-                  </TooltipTrigger>
-                  <TooltipContent>
-                    <p>Poner el apellido completo sin alias ni sobre nombre</p>
-                  </TooltipContent>
-                </Tooltip>
+                <TooltipProvider>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Info className="h-4 w-4 text-accent cursor-help" />
+                    </TooltipTrigger>
+                    <TooltipContent>
+                      <p>Poner el apellido completo sin alias ni sobre nombre</p>
+                    </TooltipContent>
+                  </Tooltip>
+                </TooltipProvider>
               </div>
               <div className="relative">
                 <Input 
@@ -197,7 +252,7 @@ export default function RegisterPage() {
               </div>
             </div>
             <div className="space-y-2 sm:col-span-2">
-              <Label htmlFor="email">Ingrese su correo electrónico</Label>
+              <Label htmlFor="email">Correo electrónico (Será tu usuario)</Label>
               <div className="relative">
                 <Input 
                   id="email" 
@@ -254,7 +309,7 @@ export default function RegisterPage() {
               </div>
             </div>
             <Button type="submit" className="w-full bg-primary sm:col-span-2 mt-4 font-bold h-14 text-xl rounded-xl shadow-lg hover:shadow-primary/20 transition-all" disabled={loading}>
-              {loading ? "Creando cuenta..." : "Completar Registro"}
+              {loading ? <Loader2 className="h-6 w-6 animate-spin" /> : "Completar Registro Oficial"}
             </Button>
           </form>
         </CardContent>

@@ -17,10 +17,9 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { isUserAdmin } from "@/lib/auth-constants";
 import { useToast } from "@/hooks/use-toast";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { useFirestore, useCollection, useMemoFirebase, updateDocumentNonBlocking, deleteDocumentNonBlocking, setDocumentNonBlocking, useDoc } from "@/firebase";
+import { useFirestore, useCollection, useMemoFirebase, updateDocumentNonBlocking, deleteDocumentNonBlocking, setDocumentNonBlocking, useDoc, useUser } from "@/firebase";
 import { collection, doc, query, orderBy } from "firebase/firestore";
 import { format, isToday } from 'date-fns';
 import { es } from 'date-fns/locale';
@@ -70,10 +69,16 @@ export default function AdminDashboard() {
   const router = useRouter();
   const { toast } = useToast();
   const db = useFirestore();
+  const { user, isUserLoading } = useUser();
+  
   const [isAuthorized, setIsAuthorized] = useState<boolean | null>(null);
   
+  // Consulta de roles administrativos reales en Firestore
+  const adminDocRef = useMemoFirebase(() => user ? doc(db, "roles_admin", user.uid) : null, [db, user]);
+  const { data: adminRole, isLoading: loadingRole } = useDoc(adminDocRef);
+
   const registrationsQuery = useMemoFirebase(() => query(collection(db, "preRegistrations"), orderBy("submissionDateTime", "desc")), [db]);
-  const { data: registrations, isLoading: loading } = useCollection(registrationsQuery);
+  const { data: registrations, isLoading: loadingRegs } = useCollection(registrationsQuery);
   
   const adminsQuery = useMemoFirebase(() => query(collection(db, "roles_admin")), [db]);
   const { data: admins } = useCollection(adminsQuery);
@@ -88,7 +93,7 @@ export default function AdminDashboard() {
 
   const [isAdminPlusOpen, setIsAdminPlusOpen] = useState(false);
   const [adminPlusTab, setAdminPlusTab] = useState<"new" | "list" | "dates">("new");
-  const [newAdmin, setNewAdmin] = useState({ name: "", cedula: "", email: "", password: "", nationality: "V" });
+  const [newAdmin, setNewAdmin] = useState({ name: "", cedula: "", email: "", password: "", nationality: "V", uid: "" });
   const [enrollmentRange, setEnrollmentRange] = useState<{ from: Date | undefined; to: Date | undefined }>({
     from: undefined,
     to: undefined
@@ -98,14 +103,16 @@ export default function AdminDashboard() {
   const [appointmentDate, setAppointmentDate] = useState<Date | undefined>(undefined);
 
   useEffect(() => {
-    const cedula = localStorage.getItem("userCedula");
-    if (!isUserAdmin(cedula)) {
-      setIsAuthorized(false);
-      setTimeout(() => router.push("/dashboard"), 3000);
-    } else {
-      setIsAuthorized(true);
+    if (!isUserLoading && !loadingRole) {
+      if (!user || !adminRole) {
+        setIsAuthorized(false);
+        const timer = setTimeout(() => router.push("/dashboard"), 3000);
+        return () => clearTimeout(timer);
+      } else {
+        setIsAuthorized(true);
+      }
     }
-  }, [router]);
+  }, [user, isUserLoading, adminRole, loadingRole, router]);
 
   useEffect(() => {
     if (globalSettings?.startDate && globalSettings?.endDate) {
@@ -191,15 +198,18 @@ export default function AdminDashboard() {
 
   const handleAddAdmin = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newAdmin.cedula || !newAdmin.name) return;
-    const adminRef = doc(db, "roles_admin", newAdmin.cedula);
+    if (!newAdmin.uid || !newAdmin.name) {
+       toast({ variant: "destructive", title: "Faltan datos", description: "Debes ingresar el UID del usuario de Firebase para otorgar permisos." });
+       return;
+    }
+    const adminRef = doc(db, "roles_admin", newAdmin.uid);
     setDocumentNonBlocking(adminRef, {
       ...newAdmin,
       role: "admin",
       createdAt: new Date().toISOString()
     }, { merge: true });
     toast({ title: "Admin Registrado", description: `${newAdmin.name} ahora tiene acceso al panel.` });
-    setNewAdmin({ name: "", cedula: "", email: "", password: "", nationality: "V" });
+    setNewAdmin({ name: "", cedula: "", email: "", password: "", nationality: "V", uid: "" });
   };
 
   const handleUpdateDates = () => {
@@ -229,13 +239,15 @@ export default function AdminDashboard() {
       <div className="min-h-screen flex flex-col items-center justify-center p-4 text-center">
         <ShieldAlert className="h-20 w-20 text-destructive mb-6" />
         <h1 className="text-3xl font-bold text-primary mb-2">Acceso Denegado</h1>
-        <p className="text-muted-foreground mb-6">No tienes permisos para acceder al panel de admisiones.</p>
+        <p className="text-muted-foreground mb-6">No tienes permisos de administrador en la base de datos oficial.</p>
         <p className="text-sm text-muted-foreground animate-pulse">Redirigiendo al catálogo...</p>
       </div>
     );
   }
 
-  if (isAuthorized === null || loading) return <div className="min-h-screen flex items-center justify-center"><Loader2 className="h-12 w-12 animate-spin text-primary" /></div>;
+  if (isUserLoading || loadingRole || (isAuthorized && loadingRegs)) {
+    return <div className="min-h-screen flex items-center justify-center"><Loader2 className="h-12 w-12 animate-spin text-primary" /></div>;
+  }
 
   return (
     <div className="min-h-screen bg-[#F0F4F8]">
@@ -284,10 +296,19 @@ export default function AdminDashboard() {
                       <div className="space-y-8 animate-in fade-in slide-in-from-right-4">
                         <div>
                           <h3 className="text-3xl font-black text-primary tracking-tighter mb-2">Registrar Administrador</h3>
-                          <p className="text-muted-foreground font-medium">Asigna permisos de gestión a un nuevo usuario.</p>
+                          <p className="text-muted-foreground font-medium">Otorga permisos mediante el UID de Firebase.</p>
                         </div>
                         <form onSubmit={handleAddAdmin} className="space-y-6">
                           <div className="grid gap-4">
+                            <div className="space-y-2">
+                              <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">UID del Usuario (Firebase)</Label>
+                              <Input 
+                                placeholder="Copia el UID desde la consola de Auth" 
+                                className="h-12 rounded-xl" 
+                                value={newAdmin.uid}
+                                onChange={e => setNewAdmin({...newAdmin, uid: e.target.value})}
+                              />
+                            </div>
                             <div className="space-y-2">
                               <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">Nombre Completo</Label>
                               <Input 
@@ -297,40 +318,16 @@ export default function AdminDashboard() {
                                 onChange={e => setNewAdmin({...newAdmin, name: e.target.value})}
                               />
                             </div>
-                            <div className="grid grid-cols-1 gap-4">
-                              <div className="space-y-2">
-                                <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">Número de Cédula</Label>
-                                <div className="flex gap-2">
-                                  <Select value={newAdmin.nationality} onValueChange={val => setNewAdmin({...newAdmin, nationality: val})}>
-                                    <SelectTrigger className="w-[80px] h-12 rounded-xl">
-                                      <SelectValue placeholder="V/E" />
-                                    </SelectTrigger>
-                                    <SelectContent>
-                                      <SelectItem value="V">V</SelectItem>
-                                      <SelectItem value="E">E</SelectItem>
-                                    </SelectContent>
-                                  </Select>
-                                  <div className="relative flex-1">
-                                    <Input 
-                                      placeholder="27123456" 
-                                      className="h-12 rounded-xl pl-10"
-                                      inputMode="numeric"
-                                      pattern="[0-9]*"
-                                      maxLength={10}
-                                      value={newAdmin.cedula}
-                                      onChange={e => setNewAdmin({...newAdmin, cedula: e.target.value})}
-                                      onKeyPress={(e) => {
-                                        if (!/[0-9]/.test(e.key)) {
-                                          e.preventDefault();
-                                        }
-                                      }}
-                                    />
-                                    <IdCard className="absolute left-3 top-3.5 h-5 w-5 text-muted-foreground" />
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
                             <div className="grid grid-cols-2 gap-4">
+                              <div className="space-y-2">
+                                <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">Cédula</Label>
+                                <Input 
+                                  placeholder="27123456" 
+                                  className="h-12 rounded-xl"
+                                  value={newAdmin.cedula}
+                                  onChange={e => setNewAdmin({...newAdmin, cedula: e.target.value})}
+                                />
+                              </div>
                               <div className="space-y-2">
                                 <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">Correo Institucional</Label>
                                 <Input 
@@ -340,20 +337,10 @@ export default function AdminDashboard() {
                                   onChange={e => setNewAdmin({...newAdmin, email: e.target.value})}
                                 />
                               </div>
-                              <div className="space-y-2">
-                                <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">Contraseña de Admin</Label>
-                                <Input 
-                                  type="password"
-                                  placeholder="••••••••" 
-                                  className="h-12 rounded-xl"
-                                  value={newAdmin.password}
-                                  onChange={e => setNewAdmin({...newAdmin, password: e.target.value})}
-                                />
-                              </div>
                             </div>
                           </div>
                           <Button type="submit" className="w-full h-14 rounded-2xl font-black text-lg bg-accent text-white shadow-xl">
-                            Dar Acceso como Administrador
+                            Guardar Permisos de Admin
                           </Button>
                         </form>
                       </div>
@@ -362,7 +349,7 @@ export default function AdminDashboard() {
                       <div className="space-y-8 animate-in fade-in slide-in-from-right-4">
                         <div>
                           <h3 className="text-3xl font-black text-primary tracking-tighter mb-2">Equipo de Gestión</h3>
-                          <p className="text-muted-foreground font-medium">Lista de usuarios con acceso al panel.</p>
+                          <p className="text-muted-foreground font-medium">Lista oficial de administradores en Firestore.</p>
                         </div>
                         <ScrollArea className="h-[400px] border rounded-3xl p-4">
                           <div className="space-y-4">
@@ -374,34 +361,12 @@ export default function AdminDashboard() {
                                   </div>
                                   <div>
                                     <p className="font-black text-primary">{admin.name}</p>
-                                    <p className="text-xs font-bold text-muted-foreground">{admin.nationality || "V"}-{admin.cedula || admin.id}</p>
+                                    <p className="text-xs font-bold text-muted-foreground">UID: {admin.id}</p>
                                   </div>
                                 </div>
-                                <Popover>
-                                  <PopoverTrigger asChild>
-                                    <Button variant="ghost" className="h-10 px-4 rounded-xl font-bold gap-2 text-primary">
-                                      <Eye className="h-4 w-4" /> Ver Datos
-                                    </Button>
-                                  </PopoverTrigger>
-                                  <PopoverContent className="w-80 rounded-[2rem] p-6 shadow-2xl">
-                                    <div className="space-y-4">
-                                      <h4 className="font-black text-primary uppercase text-xs tracking-widest border-b pb-2">Información de Acceso</h4>
-                                      <div className="space-y-3">
-                                        <div className="flex flex-col">
-                                          <span className="text-[10px] uppercase font-black text-muted-foreground">Correo</span>
-                                          <span className="font-bold text-primary">{admin.email}</span>
-                                        </div>
-                                        <div className="flex flex-col">
-                                          <span className="text-[10px] uppercase font-black text-muted-foreground">Contraseña</span>
-                                          <div className="flex items-center gap-2">
-                                            <Key className="h-3 w-3 text-accent" />
-                                            <span className="font-black text-primary tracking-tighter">{admin.password || "admin123"}</span>
-                                          </div>
-                                        </div>
-                                      </div>
-                                    </div>
-                                  </PopoverContent>
-                                </Popover>
+                                <div className="text-right">
+                                   <p className="text-xs font-black text-primary/60 uppercase">{admin.email}</p>
+                                </div>
                               </div>
                             ))}
                           </div>
@@ -419,24 +384,11 @@ export default function AdminDashboard() {
                             <div className="bg-white p-6 rounded-[2rem] shadow-2xl border border-blue-100">
                               <CalendarUI
                                 mode="range"
-                                captionLayout="dropdown"
-                                fromYear={2026}
-                                toYear={2050}
                                 selected={{ from: enrollmentRange.from, to: enrollmentRange.to }}
                                 onSelect={(range) => setEnrollmentRange({ from: range?.from, to: range?.to })}
                                 locale={es}
                                 className="rounded-xl"
                               />
-                            </div>
-                            <div className="text-center space-y-3">
-                              <p className="text-[10px] font-black text-primary/40 uppercase tracking-[0.3em]">Periodo Académico:</p>
-                              <div className="bg-white px-8 py-4 rounded-2xl shadow-sm border border-blue-50">
-                                <p className="text-xl font-black text-[#284D99]">
-                                  {enrollmentRange.from && enrollmentRange.to ? (
-                                    `Del ${format(enrollmentRange.from, 'dd')} al ${format(enrollmentRange.to, 'dd')} de ${format(enrollmentRange.to, 'MMMM', {locale: es})}, ${format(enrollmentRange.to, 'yyyy')}`
-                                  ) : "Seleccione el rango en el calendario"}
-                                </p>
-                              </div>
                             </div>
                             <Button onClick={handleUpdateDates} className="w-full h-14 rounded-2xl font-black text-lg bg-primary text-white shadow-xl hover:scale-[1.02] transition-transform">
                               Actualizar Calendario Global
@@ -481,7 +433,7 @@ export default function AdminDashboard() {
             <CardHeader className="flex flex-row items-center justify-between p-8 border-b border-gray-100">
               <div>
                 <CardTitle className="text-2xl font-black text-primary tracking-tight">Últimos Aspirantes</CardTitle>
-                <CardDescription className="text-base font-medium">Lista actualizada en tiempo real</CardDescription>
+                <CardDescription className="text-base font-medium">Lista de registros oficiales</CardDescription>
               </div>
             </CardHeader>
             <Table>
@@ -596,21 +548,6 @@ export default function AdminDashboard() {
                               </PieChart>
                             </ChartContainer>
                           </div>
-
-                          <div className="grid grid-cols-3 gap-2 pt-4 border-t">
-                            <div className="text-center">
-                              <p className="text-[8px] font-black uppercase text-blue-600">OPSU</p>
-                              <p className="text-lg font-black text-primary">{career.breakdown.opsu}</p>
-                            </div>
-                            <div className="text-center">
-                              <p className="text-[8px] font-black uppercase text-accent">CONV.</p>
-                              <p className="text-lg font-black text-primary">{career.breakdown.convenio}</p>
-                            </div>
-                            <div className="text-center">
-                              <p className="text-[8px] font-black uppercase text-gray-500">EQUIV.</p>
-                              <p className="text-lg font-black text-primary">{career.breakdown.equivalencia}</p>
-                            </div>
-                          </div>
                         </div>
                       </PopoverContent>
                     </Popover>
@@ -622,11 +559,6 @@ export default function AdminDashboard() {
                   <p className="text-sm text-muted-foreground italic text-center py-10">Esperando datos de inscripciones...</p>
                 )}
               </div>
-
-              <Button variant="secondary" className="w-full mt-10 h-14 rounded-2xl font-bold bg-[#F0F4F8] text-[#284D99] hover:bg-gray-100 group transition-all">
-                Ver análisis detallado
-                <ArrowRight className="ml-3 h-5 w-5 transition-transform group-hover:translate-x-1" />
-              </Button>
             </Card>
 
             <Card className="border-none shadow-xl rounded-[2rem] p-6 bg-primary text-white overflow-hidden relative group">
@@ -644,7 +576,6 @@ export default function AdminDashboard() {
                   Exportar CSV
                 </Button>
               </div>
-              <div className="absolute -bottom-6 -right-6 h-32 w-32 bg-accent/20 rounded-full blur-3xl group-hover:scale-150 transition-transform" />
             </Card>
           </div>
         </div>
@@ -658,7 +589,6 @@ export default function AdminDashboard() {
               </div>
               <DialogTitle className="text-5xl font-black tracking-tighter mb-2 relative z-10">{selectedRegistration?.applicationFirstName} {selectedRegistration?.applicationLastName}</DialogTitle>
               <DialogDescription className="text-white/70 font-bold text-lg relative z-10">Folio de Registro: #{selectedRegistration?.id}</DialogDescription>
-              <div className="absolute top-0 right-0 h-full w-1/3 bg-accent/10 blur-[100px] pointer-events-none" />
             </DialogHeader>
             <ScrollArea className="flex-1 p-10 bg-white">
               {selectedRegistration && (
@@ -667,15 +597,8 @@ export default function AdminDashboard() {
                   <div className="p-6 bg-[#F8FAFC] rounded-[2rem] border-2 border-transparent hover:border-accent/10 transition-all group">
                     <Label className="text-muted-foreground text-[10px] uppercase font-black tracking-[0.2em] mb-2 block">Identificación</Label>
                     <div className="flex items-center gap-3 font-black text-2xl text-primary">
-                      <IdCard className="h-6 w-6 text-accent group-hover:scale-110 transition-transform" />
+                      <IdCard className="h-6 w-6 text-accent" />
                       {selectedRegistration?.applicationCedulaNumber}
-                    </div>
-                  </div>
-                  <div className="p-6 bg-[#F8FAFC] rounded-[2rem] border-2 border-transparent hover:border-accent/10 transition-all group">
-                    <Label className="text-muted-foreground text-[10px] uppercase font-black tracking-[0.2em] mb-2 block">Sexo / Género</Label>
-                    <div className="flex items-center gap-3 font-black text-2xl text-primary">
-                      <UserCheck className="h-6 w-6 text-accent group-hover:scale-110 transition-transform" />
-                      {selectedRegistration?.applicationGender}
                     </div>
                   </div>
                    <div className="p-6 bg-accent/5 rounded-[2rem] border-2 border-accent/20 group">
@@ -684,7 +607,7 @@ export default function AdminDashboard() {
                   </div>
                 </div>
 
-                <div className="p-8 bg-[#284D99] rounded-[2.5rem] shadow-xl text-white group hover:-translate-y-1 transition-all">
+                <div className="p-8 bg-[#284D99] rounded-[2.5rem] shadow-xl text-white">
                   <Label className="text-accent text-[10px] uppercase font-black tracking-[0.3em] mb-3 block">Programa Nacional de Formación (PNF)</Label>
                   <div className="flex items-center gap-5 font-black text-4xl tracking-tighter">
                     <BookOpen className="h-10 w-10 text-accent" />
@@ -692,55 +615,6 @@ export default function AdminDashboard() {
                   </div>
                 </div>
 
-                <div className="grid md:grid-cols-2 gap-10">
-                   <div className="space-y-6">
-                    <h4 className="font-black text-primary uppercase text-sm border-b-4 border-accent/20 pb-3 flex items-center gap-3">
-                      <Users className="h-5 w-5 text-accent" /> Información de Contacto
-                    </h4>
-                    <div className="space-y-4">
-                      <div className="flex items-center gap-4 text-lg font-bold text-primary/80">
-                        <div className="p-2 bg-blue-50 rounded-lg"><Users className="h-5 w-5 text-accent" /></div>
-                        {selectedRegistration?.applicationPhoneNumber}
-                      </div>
-                      <div className="flex items-center gap-4 text-lg font-bold text-primary/80">
-                        <div className="p-2 bg-blue-50 rounded-lg"><Calendar className="h-5 w-5 text-accent" /></div>
-                        {selectedRegistration?.applicationBirthDate ? format(new Date(selectedRegistration.applicationBirthDate), 'dd/MM/yyyy') : 'N/A'}
-                      </div>
-                      <div className="flex items-start gap-4 text-lg font-bold italic text-primary/60 bg-[#F8FAFC] p-6 rounded-[2rem] border-2 border-dashed">
-                        <Users className="h-6 w-6 text-accent shrink-0 mt-1" /> 
-                        {selectedRegistration?.applicationAddress}
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="space-y-6">
-                    <h4 className="font-black text-primary uppercase text-sm border-b-4 border-accent/20 pb-3 flex items-center gap-3">
-                      <Paperclip className="h-5 w-5 text-accent" /> Documentación Digital
-                    </h4>
-                    <div className="grid gap-6">
-                      {[
-                        { key: 'opsuCertificateUrl', label: 'Planilla OPSU' },
-                        { key: 'convenioCertificateUrl', label: 'Acta de Convenio' },
-                        { key: 'equivalenciaCertificateUrl', label: 'Cert. Equivalencia' }
-                      ].map(doc => selectedRegistration[doc.key] && (
-                        <div key={doc.key} className="group/doc">
-                          <span className="text-[10px] text-muted-foreground font-black uppercase tracking-widest mb-2 block">{doc.label}</span>
-                          <div 
-                            className="relative aspect-[16/6] rounded-[2rem] border-2 border-gray-100 overflow-hidden bg-gray-50 group cursor-zoom-in shadow-sm hover:shadow-xl transition-all"
-                            onClick={() => handleZoom(selectedRegistration[doc.key], doc.label)}
-                          >
-                            <Image src={selectedRegistration[doc.key]} alt={doc.label} fill className="object-cover group-hover:scale-105 transition-transform" />
-                            <div className="absolute inset-0 bg-primary/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
-                              <ZoomIn className="text-accent h-10 w-10" />
-                            </div>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Sección de Gestión de Correcciones y Citas */}
                 <div className="p-8 bg-gray-50 rounded-[3rem] border-2 border-dashed space-y-8">
                   <div className="flex items-center gap-3 text-primary">
                     <MessageSquare className="h-6 w-6 text-accent" />
@@ -756,7 +630,6 @@ export default function AdminDashboard() {
                         value={adminNotes}
                         onChange={(e) => setAdminNotes(e.target.value)}
                       />
-                      <p className="text-[10px] text-muted-foreground font-bold italic">Estas notas serán visibles para el estudiante en su estatus.</p>
                     </div>
 
                     <div className="space-y-2">
@@ -769,13 +642,6 @@ export default function AdminDashboard() {
                           locale={es}
                           className="rounded-xl scale-90"
                         />
-                        {appointmentDate && (
-                          <div className="mt-2 text-center">
-                            <Badge className="bg-blue-100 text-blue-700 font-black h-8 px-4 rounded-lg">
-                              Cita: {format(appointmentDate, 'dd/MM/yyyy')}
-                            </Badge>
-                          </div>
-                        )}
                       </div>
                     </div>
                   </div>
@@ -791,14 +657,13 @@ export default function AdminDashboard() {
             </ScrollArea>
             <DialogFooter className="p-10 border-t bg-[#F8FAFC] flex flex-col sm:flex-row gap-4 sm:justify-between items-center">
               <div className="flex gap-4">
-                <Button className="bg-blue-600 hover:bg-blue-700 font-black h-16 px-10 rounded-2xl text-lg shadow-xl shadow-blue-500/20" onClick={() => handleUpdateStatus(selectedRegistration?.id, "Aprobado")}>
+                <Button className="bg-blue-600 hover:bg-blue-700 font-black h-16 px-10 rounded-2xl text-lg" onClick={() => handleUpdateStatus(selectedRegistration?.id, "Aprobado")}>
                   <CheckCircle2 className="mr-3 h-6 w-6" /> Aprobar Expediente
                 </Button>
                 <Button variant="outline" className="border-red-100 bg-white text-red-600 hover:bg-red-50 font-black h-16 px-10 rounded-2xl text-lg" onClick={() => handleUpdateStatus(selectedRegistration?.id, "Rechazado")}>
                   <X className="mr-3 h-6 w-6" /> Rechazar
                 </Button>
               </div>
-              <Button variant="ghost" className="font-black h-16 px-8 rounded-2xl text-primary/40 hover:text-primary transition-colors" onClick={() => setIsExpedienteOpen(false)}>Cerrar</Button>
             </DialogFooter>
           </DialogContent>
         </Dialog>
@@ -808,8 +673,7 @@ export default function AdminDashboard() {
             <DialogTitle className="sr-only">Ampliación de {zoomedDoc?.title}</DialogTitle>
             <div className="relative w-full h-full flex items-center justify-center">
               {zoomedDoc && <div className="relative w-full h-full p-20"><Image src={zoomedDoc.url} alt={zoomedDoc.title} fill sizes="100vw" className="object-contain" priority/></div>}
-              <Button variant="ghost" size="icon" className="absolute top-10 right-10 text-white/50 hover:text-white hover:bg-white/10 z-50 h-20 w-20 rounded-full" onClick={() => setIsZoomOpen(false)}><X className="h-10 w-10" /></Button>
-              <div className="absolute bottom-16 left-1/2 -translate-x-1/2 bg-white/10 backdrop-blur-2xl text-white px-12 py-6 rounded-[2.5rem] font-black text-2xl border border-white/20 uppercase tracking-[0.3em]">{zoomedDoc?.title}</div>
+              <Button variant="ghost" size="icon" className="absolute top-10 right-10 text-white/50 hover:text-white z-50 h-20 w-20 rounded-full" onClick={() => setIsZoomOpen(false)}><X className="h-10 w-10" /></Button>
             </div>
           </DialogContent>
         </Dialog>
