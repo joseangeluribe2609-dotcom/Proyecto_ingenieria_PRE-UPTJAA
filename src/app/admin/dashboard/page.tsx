@@ -742,7 +742,19 @@ export default function AdminDashboard() {
                         <User className="h-6 w-6 text-accent" />
                         <h4 className="font-black uppercase text-sm tracking-widest">Datos Personales</h4>
                       </div>
-                      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div className="p-5 bg-gray-50 rounded-2xl border">
+                          <Label className="text-muted-foreground text-[10px] uppercase font-black tracking-widest mb-1 block">Nombres</Label>
+                          <div className="font-black text-lg text-primary uppercase">
+                            {selectedRegistration?.applicationFirstName}
+                          </div>
+                        </div>
+                        <div className="p-5 bg-gray-50 rounded-2xl border">
+                          <Label className="text-muted-foreground text-[10px] uppercase font-black tracking-widest mb-1 block">Apellidos</Label>
+                          <div className="font-black text-lg text-primary uppercase">
+                            {selectedRegistration?.applicationLastName}
+                          </div>
+                        </div>
                         <div className="p-5 bg-gray-50 rounded-2xl border">
                           <Label className="text-muted-foreground text-[10px] uppercase font-black tracking-widest mb-1 block">Identificación</Label>
                           <div className="flex items-center gap-2 font-black text-lg text-primary">
