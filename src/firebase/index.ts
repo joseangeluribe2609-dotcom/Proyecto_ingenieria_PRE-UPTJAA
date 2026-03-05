@@ -14,13 +14,8 @@ export function initializeFirebase() {
   let firebaseApp: FirebaseApp;
 
   if (!getApps().length) {
-    try {
-      // Intento de inicialización automática para App Hosting
-      firebaseApp = initializeApp();
-    } catch (e) {
-      // Fallback a la configuración manual en desarrollo o si falla la automática
-      firebaseApp = initializeApp(firebaseConfig);
-    }
+    // Siempre usamos la configuración manual para mayor estabilidad en el cliente
+    firebaseApp = initializeApp(firebaseConfig);
   } else {
     firebaseApp = getApp();
   }

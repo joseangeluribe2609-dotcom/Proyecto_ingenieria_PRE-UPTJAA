@@ -133,12 +133,21 @@ export default function Home() {
   ];
 
   const handleStatusCheck = () => {
+    // REQUERIMIENTO: Solo se puede acceder si se inicia sesión primero
     if (!user || user.isAnonymous) {
       router.push("/login");
     } else {
       setIsStatusDialogOpen(true);
     }
   };
+
+  if (isUserLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-[#F8FAFC]">
+        <Loader2 className="h-12 w-12 animate-spin text-primary" />
+      </div>
+    );
+  }
 
   return (
     <div className="flex flex-col min-h-screen bg-[#F8FAFC] overflow-x-hidden selection:bg-[#4DCEE5]/30">

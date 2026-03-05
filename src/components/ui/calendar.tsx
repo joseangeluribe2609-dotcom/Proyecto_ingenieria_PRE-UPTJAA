@@ -18,9 +18,9 @@ function Calendar({
   return (
     <DayPicker
       showOutsideDays={showOutsideDays}
-      className={cn("p-3", className)}
+      className={cn("p-3 w-full", className)}
       classNames={{
-        months: "flex flex-col sm:flex-row space-y-4 sm:space-x-4 sm:space-y-0",
+        months: "flex flex-col sm:flex-row space-y-4 sm:space-x-4 sm:space-y-0 w-full",
         month: "space-y-4 w-full",
         month_caption: "flex justify-center pt-1 relative items-center gap-1",
         caption_label: "hidden", 
@@ -56,7 +56,8 @@ function Calendar({
         dropdowns: "flex items-center gap-0.5 px-0.5 z-20",
         dropdown: "relative inline-flex items-center",
         dropdown_root: "flex items-center",
-        month_dropdown: "font-black text-primary uppercase text-[10px] tracking-tighter bg-white border-2 border-primary/10 rounded-lg px-0.5 py-1 cursor-pointer focus:ring-2 focus:ring-accent focus:outline-none hover:border-accent transition-all w-fit",
+        /* REQUERIMIENTO: Flechas de mes y año pegadas al texto con distancia simétrica */
+        month_dropdown: "font-black text-primary uppercase text-[10px] tracking-tighter bg-white border-2 border-primary/10 rounded-lg px-1 py-1 cursor-pointer focus:ring-2 focus:ring-accent focus:outline-none hover:border-accent transition-all w-fit",
         year_dropdown: "font-black text-primary text-[10px] tracking-tighter bg-white border-2 border-primary/10 rounded-lg px-1 py-1 cursor-pointer focus:ring-2 focus:ring-accent focus:outline-none hover:border-accent transition-all w-fit",
         ...classNames,
       }}

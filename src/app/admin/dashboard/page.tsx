@@ -107,7 +107,7 @@ export default function AdminDashboard() {
   }, []);
 
   useEffect(() => {
-    if (!isUserLoading && !loadingRole && !loadingStudent) {
+    if (isClient && !isUserLoading && !loadingRole && !loadingStudent) {
       if (!user) {
         setIsAuthorized(false);
         router.push("/login");
@@ -127,7 +127,7 @@ export default function AdminDashboard() {
         return () => clearTimeout(timer);
       }
     }
-  }, [user, isUserLoading, adminRole, loadingRole, studentProfile, loadingStudent, router]);
+  }, [isClient, user, isUserLoading, adminRole, loadingRole, studentProfile, loadingStudent, router]);
 
   useEffect(() => {
     if (globalSettings?.startDate && globalSettings?.endDate) {
@@ -303,7 +303,7 @@ export default function AdminDashboard() {
     setIsExpedienteOpen(true);
   };
 
-  if (isAuthorized === false) {
+  if (isClient && isAuthorized === false) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center p-4 text-center bg-white">
         <ShieldAlert className="h-20 w-20 text-destructive mb-6" />
@@ -367,7 +367,7 @@ export default function AdminDashboard() {
                         <div>
                           <h3 className="text-3xl font-black text-primary tracking-tighter mb-2">Registrar Administrador</h3>
                           <p className="text-muted-foreground font-medium text-sm leading-relaxed">
-                            Esta pestaña está diseñada para crear a los administradores del sistema. Estos podrán entrar y salir del panel cuando quieran, usando la cédula y la contraseña que ellos mismos elijan.
+                            Cree administradores que puedan gestionar el portal con su propia cédula y clave.
                           </p>
                         </div>
                         <form onSubmit={handleAddAdmin} className="space-y-6 pb-10">
@@ -386,7 +386,7 @@ export default function AdminDashboard() {
                                 </Button>
                               </div>
                               <Input 
-                                placeholder="ID de identificación del administrador" 
+                                placeholder="ID de identificación" 
                                 className="h-12 rounded-xl" 
                                 value={newAdmin.uid}
                                 onChange={e => setNewAdmin({...newAdmin, uid: e.target.value})}
@@ -528,11 +528,6 @@ export default function AdminDashboard() {
                                         <span className="text-[10px] font-black uppercase text-muted-foreground">Teléfono:</span>
                                         <p className="text-xs font-bold text-primary">{admin.phone}</p>
                                       </div>
-                                      <div className="flex items-center gap-3">
-                                        <Lock className="h-4 w-4 text-accent" />
-                                        <span className="text-[10px] font-black uppercase text-muted-foreground">Contraseña:</span>
-                                        <p className="text-xs font-bold text-primary">{admin.password}</p>
-                                      </div>
                                     </div>
                                     <div className="flex justify-end pt-4 border-t border-gray-100 mt-2">
                                       <Button 
@@ -566,7 +561,7 @@ export default function AdminDashboard() {
                               selected={{ from: enrollmentRange.from, to: enrollmentRange.to }}
                               onSelect={(range) => setEnrollmentRange({ from: range?.from, to: range?.to })}
                               locale={es}
-                              className="rounded-xl"
+                              className="rounded-xl w-full"
                               captionLayout="dropdown"
                               startMonth={new Date(2024, 0)}
                               endMonth={new Date(2030, 11)}
@@ -713,7 +708,7 @@ export default function AdminDashboard() {
         </div>
 
         <Dialog open={isExpedienteOpen} onOpenChange={setIsExpedienteOpen}>
-          <DialogContent className="max-w-[850px] h-[90vh] p-0 overflow-y-auto flex flex-col rounded-[3rem] border-none shadow-2xl">
+          <DialogContent className="max-w-[1000px] h-[90vh] p-0 overflow-y-auto flex flex-col rounded-[3rem] border-none shadow-2xl">
             <DialogHeader className="p-10 bg-primary text-white relative shrink-0">
               <div className="flex items-center gap-3 text-accent mb-4">
                 <FileSearch className="h-6 w-6" />
@@ -829,13 +824,14 @@ export default function AdminDashboard() {
                     </div>
                 </div>
 
+                {/* REQUERIMIENTO: Calendario de citas más ancho y cómodo */}
                 <div className="p-8 bg-gray-50 rounded-[3rem] border-2 border-dashed space-y-8">
                   <div className="flex items-center gap-3 text-primary">
                     <MessageSquare className="h-6 w-6 text-accent" />
                     <h4 className="font-black uppercase text-sm tracking-widest">Gestión Administrativa</h4>
                   </div>
                   
-                  <div className="grid md:grid-cols-1 gap-8">
+                  <div className="grid grid-cols-1 gap-8">
                     <div className="space-y-2">
                       <Label className="font-black text-xs uppercase text-muted-foreground tracking-widest">Notas / Observaciones</Label>
                       <Textarea 
@@ -857,22 +853,24 @@ export default function AdminDashboard() {
                           />
                           <Search className="absolute left-3 top-3 h-5 w-5 text-muted-foreground" />
                         </div>
-                        <div className="flex justify-center bg-gray-50/50 rounded-xl p-6 border border-dashed w-full">
-                          <CalendarUI
-                            mode="single"
-                            selected={appointmentDate}
-                            onSelect={(d) => {
-                              setAppointmentDate(d);
-                              if (d) setManualDateSearch(format(d, "dd/MM/yyyy"));
-                            }}
-                            month={appointmentMonth}
-                            onMonthChange={setAppointmentMonth}
-                            locale={es}
-                            className="rounded-xl w-full"
-                            captionLayout="dropdown"
-                            startMonth={new Date(2024, 0)}
-                            endMonth={new Date(2030, 11)}
-                          />
+                        <div className="flex justify-center bg-gray-50/50 rounded-xl p-8 border border-dashed w-full">
+                          <div className="w-full max-w-[600px]">
+                            <CalendarUI
+                              mode="single"
+                              selected={appointmentDate}
+                              onSelect={(d) => {
+                                setAppointmentDate(d);
+                                if (d) setManualDateSearch(format(d, "dd/MM/yyyy"));
+                              }}
+                              month={appointmentMonth}
+                              onMonthChange={setAppointmentMonth}
+                              locale={es}
+                              className="rounded-xl w-full"
+                              captionLayout="dropdown"
+                              startMonth={new Date(2024, 0)}
+                              endMonth={new Date(2030, 11)}
+                            />
+                          </div>
                         </div>
                       </div>
                     </div>
