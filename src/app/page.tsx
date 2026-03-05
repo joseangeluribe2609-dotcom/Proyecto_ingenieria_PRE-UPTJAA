@@ -170,23 +170,13 @@ export default function Home() {
                   <MapPin className="h-3 w-3 md:h-5 md:w-5 animate-bounce" />
                   Ubicación Estratégica
                 </div>
-                <h2 className="text-xl md:text-3xl font-black text-[#284D99] leading-tight">Esta es nuestra sede</h2>
-                
-                <div className="space-y-2">
-                  <div className="flex items-center gap-2">
-                    <Link href={googleMapsUrl} target="_blank" className="text-red-600 font-black text-sm hover:underline flex items-center gap-1">
-                      (visítanos) 
-                      <MapPin className="h-4 w-4" />
-                    </Link>
-                  </div>
-                  <p className="text-xs md:text-sm text-[#284D99]/60 leading-relaxed font-medium border-l-2 border-[#4DCEE5] pl-3 py-1">
-                    Sede Principal "Menca de Leoni". Carretera Nacional El Tigre - Ciudad Bolívar, Sector San José de Guanipa, El Tigre, Anzoátegui.
-                  </p>
-                </div>
-
+                <h2 className="text-xl md:text-3xl font-black text-[#284D99] leading-tight">Nuestra Sede</h2>
+                <p className="text-xs md:text-sm text-[#284D99]/60 leading-relaxed font-medium border-l-2 border-[#4DCEE5] pl-3 py-1">
+                  Sede Principal "Menca de Leoni". Carretera Nacional El Tigre - Ciudad Bolívar, Sector San José de Guanipa, El Tigre, Anzoátegui.
+                </p>
                 <Link href={googleMapsUrl} target="_blank" className="pt-2">
                   <Button className="bg-gradient-to-br from-[#284D99] to-[#1e3a8a] hover:shadow-xl text-white font-black px-6 py-3 rounded-xl flex items-center gap-2 w-full md:w-auto justify-center text-sm md:text-base transition-all hover:scale-105 h-auto">
-                    Ir con Google Maps
+                    Ver en Google Maps
                     <ExternalLink className="h-4 w-4" />
                   </Button>
                 </Link>
