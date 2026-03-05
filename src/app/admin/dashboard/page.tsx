@@ -354,18 +354,18 @@ export default function AdminDashboard() {
                                   <Sparkles className="h-3 w-3" /> (generar UID automático)
                                 </Button>
                               </div>
-                              <input 
+                              <Input 
                                 placeholder="Copia el UID desde la consola de Auth" 
-                                className="flex h-12 w-full rounded-xl border border-input bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm" 
+                                className="h-12 rounded-xl" 
                                 value={newAdmin.uid}
                                 onChange={e => setNewAdmin({...newAdmin, uid: e.target.value})}
                               />
                             </div>
                             <div className="space-y-2">
                               <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">Nombre y apellido completo</Label>
-                              <input 
+                              <Input 
                                 placeholder="Ej: Juan Perez" 
-                                className="flex h-12 w-full rounded-xl border border-input bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm" 
+                                className="h-12 rounded-xl" 
                                 value={newAdmin.name}
                                 onChange={e => setNewAdmin({...newAdmin, name: e.target.value})}
                               />
@@ -373,9 +373,9 @@ export default function AdminDashboard() {
                             <div className="grid grid-cols-2 gap-4">
                               <div className="space-y-2">
                                 <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">Cédula</Label>
-                                <input 
+                                <Input 
                                   placeholder="27123456" 
-                                  className="flex h-12 w-full rounded-xl border border-input bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm"
+                                  className="h-12 rounded-xl"
                                   value={newAdmin.cedula}
                                   onChange={e => setNewAdmin({...newAdmin, cedula: e.target.value})}
                                 />
@@ -383,9 +383,9 @@ export default function AdminDashboard() {
                               <div className="space-y-2">
                                 <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">Teléfono</Label>
                                 <div className="relative">
-                                  <input 
+                                  <Input 
                                     placeholder="04121234567" 
-                                    className="flex h-12 w-full rounded-xl border border-input bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm pl-10"
+                                    className="h-12 rounded-xl pl-10"
                                     value={newAdmin.phone}
                                     onChange={e => setNewAdmin({...newAdmin, phone: e.target.value})}
                                   />
@@ -395,9 +395,9 @@ export default function AdminDashboard() {
                             </div>
                             <div className="space-y-2">
                               <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">Correo Institucional</Label>
-                              <input 
+                              <Input 
                                 placeholder="admin@uptjaa.edu.ve" 
-                                className="flex h-12 w-full rounded-xl border border-input bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm"
+                                className="h-12 rounded-xl"
                                 value={newAdmin.email}
                                 onChange={e => setNewAdmin({...newAdmin, email: e.target.value})}
                               />
@@ -406,10 +406,10 @@ export default function AdminDashboard() {
                               <div className="space-y-2">
                                 <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">Contraseña (Mínimo 6 dígitos)</Label>
                                 <div className="relative">
-                                  <input 
+                                  <Input 
                                     type="password"
                                     placeholder="••••••••" 
-                                    className="flex h-12 w-full rounded-xl border border-input bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm pl-10"
+                                    className="h-12 rounded-xl pl-10"
                                     value={newAdmin.password}
                                     onChange={e => setNewAdmin({...newAdmin, password: e.target.value})}
                                   />
@@ -419,10 +419,10 @@ export default function AdminDashboard() {
                               <div className="space-y-2">
                                 <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">Confirmar Contraseña</Label>
                                 <div className="relative">
-                                  <input 
+                                  <Input 
                                     type="password"
                                     placeholder="••••••••" 
-                                    className="flex h-12 w-full rounded-xl border border-input bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm pl-10"
+                                    className="h-12 rounded-xl pl-10"
                                     value={newAdmin.confirmPassword}
                                     onChange={e => setNewAdmin({...newAdmin, confirmPassword: e.target.value})}
                                   />
