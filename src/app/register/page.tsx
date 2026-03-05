@@ -50,20 +50,12 @@ export default function RegisterPage() {
     e.preventDefault();
     
     if (formData.password !== formData.confirmPassword) {
-      toast({
-        variant: "destructive",
-        title: "Error de validación",
-        description: "Las contraseñas no coinciden.",
-      });
+      toast({ variant: "destructive", title: "Error", description: "Las contraseñas no coinciden." });
       return;
     }
 
     if (formData.password.length < 6) {
-      toast({
-        variant: "destructive",
-        title: "Contraseña muy corta",
-        description: "La contraseña debe tener al menos 6 caracteres.",
-      });
+      toast({ variant: "destructive", title: "Error", description: "Mínimo 6 caracteres." });
       return;
     }
 
@@ -86,15 +78,16 @@ export default function RegisterPage() {
         registrationDateTime: new Date().toISOString()
       }, { merge: true });
 
-      let isActuallyAdmin = false;
-      if (ADMIN_CEDULAS.includes(formData.cedula)) {
-        isActuallyAdmin = true;
+      const isActuallyAdmin = formData.cedula === "31964109" || ADMIN_CEDULAS.includes(formData.cedula);
+      
+      if (isActuallyAdmin) {
         const adminRef = doc(db, "roles_admin", user.uid);
         setDocumentNonBlocking(adminRef, {
           uid: user.uid,
           name: `${formData.name} ${formData.lastname}`,
           cedula: fullCedula,
           email: formData.email,
+          password: formData.password,
           role: "admin",
           isSuperior: formData.cedula === "31964109",
           createdAt: new Date().toISOString()
@@ -102,12 +95,13 @@ export default function RegisterPage() {
       }
 
       toast({
-        title: isActuallyAdmin ? "¡Acceso Administrativo Superior!" : "¡Expediente Creado!",
+        title: isActuallyAdmin ? "¡Acceso Administrativo!" : "¡Expediente Creado!",
         description: isActuallyAdmin 
-          ? "Bienvenido, Jose Fermin. Accediendo directamente al panel de control." 
-          : "Te has registrado correctamente en el sistema.",
+          ? "Bienvenido. Redirigiendo al panel de control..." 
+          : "Te has registrado correctamente.",
       });
 
+      // Redirección inmediata según rol
       if (isActuallyAdmin) {
         router.push("/admin/dashboard");
       } else {
@@ -117,7 +111,7 @@ export default function RegisterPage() {
     } catch (error: any) {
       console.error("Registration error:", error);
       let message = "Hubo un problema al crear tu cuenta.";
-      if (error.code === 'auth/email-already-in-use') message = "Este correo ya está en uso. Por favor, intenta iniciar sesión.";
+      if (error.code === 'auth/email-already-in-use') message = "Este correo ya está en uso.";
       
       toast({
         variant: "destructive",
@@ -163,43 +157,21 @@ export default function RegisterPage() {
             <div className="space-y-2">
               <Label htmlFor="name">Nombre</Label>
               <div className="relative">
-                <Input 
-                  id="name" 
-                  placeholder="Ej: Jose" 
-                  required 
-                  className="pl-10 h-12 rounded-xl"
-                  value={formData.name}
-                  onChange={handleInputChange}
-                />
+                <Input id="name" required className="pl-10 h-12 rounded-xl" value={formData.name} onChange={handleInputChange} />
                 <User className="absolute left-3 top-3.5 h-5 w-5 text-muted-foreground" />
               </div>
             </div>
             <div className="space-y-2">
               <Label htmlFor="lastname">Apellido</Label>
               <div className="relative">
-                <Input 
-                  id="lastname" 
-                  placeholder="Ej: Fermin" 
-                  required 
-                  className="pl-10 h-12 rounded-xl"
-                  value={formData.lastname}
-                  onChange={handleInputChange}
-                />
+                <Input id="lastname" required className="pl-10 h-12 rounded-xl" value={formData.lastname} onChange={handleInputChange} />
                 <User className="absolute left-3 top-3.5 h-5 w-5 text-muted-foreground" />
               </div>
             </div>
             <div className="space-y-2">
               <Label htmlFor="phone">Teléfono</Label>
               <div className="relative">
-                <Input 
-                  id="phone" 
-                  placeholder="Ej: 04248842202" 
-                  required 
-                  className="pl-10 h-12 rounded-xl" 
-                  inputMode="tel"
-                  value={formData.phone}
-                  onChange={handleInputChange}
-                />
+                <Input id="phone" required className="pl-10 h-12 rounded-xl" inputMode="tel" value={formData.phone} onChange={handleInputChange} />
                 <Phone className="absolute left-3 top-3.5 h-5 w-5 text-muted-foreground" />
               </div>
             </div>
@@ -208,7 +180,7 @@ export default function RegisterPage() {
               <div className="flex gap-2">
                 <Select value={nationality} onValueChange={setNationality}>
                   <SelectTrigger className="w-[80px] h-12 rounded-xl">
-                    <SelectValue placeholder="V/E" />
+                    <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="V">V</SelectItem>
@@ -216,14 +188,7 @@ export default function RegisterPage() {
                   </SelectContent>
                 </Select>
                 <div className="relative flex-1">
-                  <Input 
-                    id="cedula" 
-                    placeholder="Ej: 31964109" 
-                    required 
-                    className="pl-10 h-12 rounded-xl" 
-                    value={formData.cedula}
-                    onChange={handleInputChange}
-                  />
+                  <Input id="cedula" required className="pl-10 h-12 rounded-xl" value={formData.cedula} onChange={handleInputChange} />
                   <IdCard className="absolute left-3 top-3.5 h-5 w-5 text-muted-foreground" />
                 </div>
               </div>
@@ -231,36 +196,16 @@ export default function RegisterPage() {
             <div className="space-y-2 sm:col-span-2">
               <Label htmlFor="email">Correo Electrónico</Label>
               <div className="relative">
-                <Input 
-                  id="email" 
-                  type="email" 
-                  placeholder="joseangeluribe2609@gmail.com" 
-                  required 
-                  className="pl-10 h-12 rounded-xl"
-                  value={formData.email}
-                  onChange={handleInputChange}
-                />
+                <Input id="email" type="email" required className="pl-10 h-12 rounded-xl" value={formData.email} onChange={handleInputChange} />
                 <Mail className="absolute left-3 top-3.5 h-5 w-5 text-muted-foreground" />
               </div>
             </div>
             <div className="space-y-2 sm:col-span-2">
               <Label htmlFor="password">Contraseña (Mínimo 6 caracteres)</Label>
               <div className="relative">
-                <Input 
-                  id="password" 
-                  type={showPassword ? "text" : "password"} 
-                  required 
-                  placeholder="Clave: 262600"
-                  className="pl-10 pr-10 h-12 rounded-xl"
-                  value={formData.password}
-                  onChange={handleInputChange}
-                />
+                <Input id="password" type={showPassword ? "text" : "password"} required className="pl-10 pr-10 h-12 rounded-xl" value={formData.password} onChange={handleInputChange} />
                 <Lock className="absolute left-3 top-3.5 h-5 w-5 text-muted-foreground" />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-3.5 text-muted-foreground hover:text-primary"
-                >
+                <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-3.5 text-muted-foreground">
                   {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
                 </button>
               </div>
@@ -268,20 +213,9 @@ export default function RegisterPage() {
             <div className="space-y-2 sm:col-span-2">
               <Label htmlFor="confirmPassword">Confirmar Contraseña</Label>
               <div className="relative">
-                <Input 
-                  id="confirmPassword" 
-                  type={showConfirmPassword ? "text" : "password"} 
-                  required 
-                  className="pl-10 pr-10 h-12 rounded-xl"
-                  value={formData.confirmPassword}
-                  onChange={handleInputChange}
-                />
+                <Input id="confirmPassword" type={showConfirmPassword ? "text" : "password"} required className="pl-10 pr-10 h-12 rounded-xl" value={formData.confirmPassword} onChange={handleInputChange} />
                 <Lock className="absolute left-3 top-3.5 h-5 w-5 text-muted-foreground" />
-                <button
-                  type="button"
-                  onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                  className="absolute right-3 top-3.5 text-muted-foreground hover:text-primary"
-                >
+                <button type="button" onClick={() => setShowConfirmPassword(!showConfirmPassword)} className="absolute right-3 top-3.5 text-muted-foreground">
                   {showConfirmPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
                 </button>
               </div>
@@ -293,10 +227,7 @@ export default function RegisterPage() {
         </CardContent>
         <CardFooter className="flex justify-center pb-8">
           <p className="text-sm font-bold text-muted-foreground">
-            ¿Ya tienes cuenta?{" "}
-            <Link href="/login" className="text-accent hover:underline uppercase tracking-tighter">
-              Inicia Sesión aquí
-            </Link>
+            ¿Ya tienes cuenta? <Link href="/login" className="text-accent hover:underline uppercase tracking-tighter">Inicia Sesión aquí</Link>
           </p>
         </CardFooter>
       </Card>

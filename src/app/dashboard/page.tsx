@@ -16,14 +16,23 @@ import { collection, query, orderBy, doc, where } from "firebase/firestore";
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { cn } from "@/lib/utils";
+import { ADMIN_CEDULAS } from "@/lib/auth-constants";
 
 function DashboardContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const db = useFirestore();
-  const { user } = useUser();
+  const { user, isUserLoading } = useUser();
   const queryParam = searchParams.get("q") || "";
   const [searchTerm, setSearchTerm] = useState(queryParam);
+
+  // Verificación de rol administrativo para redirección forzada
+  const adminDocRef = useMemoFirebase(() => user ? doc(db, "roles_admin", user.uid) : null, [db, user]);
+  const { data: adminRole } = useDoc(adminDocRef);
+  
+  const studentDocRef = useMemoFirebase(() => user ? doc(db, "students", user.uid) : null, [db, user]);
+  const { data: studentProfile } = useDoc(studentDocRef);
 
   const careersRef = useMemoFirebase(() => query(collection(db, "careers"), orderBy("name", "asc")), [db]);
   const { data: careers, isLoading } = useCollection(careersRef);
@@ -36,6 +45,18 @@ function DashboardContent() {
     return query(collection(db, "preRegistrations"), where("studentId", "==", user.uid));
   }, [db, user]);
   const { data: myRegistrations } = useCollection(myRegistrationsQuery);
+
+  // Redirigir administradores fuera del catálogo de estudiantes
+  useEffect(() => {
+    if (!isUserLoading && user) {
+      const userCedula = studentProfile?.cedulaNumber?.split('-')[1] || studentProfile?.cedulaNumber;
+      const isSuperAdmin = userCedula === "31964109" || ADMIN_CEDULAS.includes(userCedula);
+      
+      if (adminRole || isSuperAdmin) {
+        router.push("/admin/dashboard");
+      }
+    }
+  }, [user, isUserLoading, adminRole, studentProfile, router]);
 
   useEffect(() => {
     setSearchTerm(queryParam);
@@ -65,7 +86,7 @@ function DashboardContent() {
     ? `Del ${format(new Date(globalSettings.startDate), 'dd')} al ${format(new Date(globalSettings.endDate), 'dd')} de ${format(new Date(globalSettings.endDate), 'MMMM', {locale: es})}, ${format(new Date(globalSettings.endDate), 'yyyy')}`
     : "Fechas por confirmar";
 
-  if (isLoading) {
+  if (isLoading || isUserLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="flex flex-col items-center gap-4">
@@ -253,8 +274,6 @@ function DashboardContent() {
     </div>
   );
 }
-
-import { cn } from "@/lib/utils";
 
 export default function DashboardPage() {
   return (
