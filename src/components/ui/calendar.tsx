@@ -57,8 +57,8 @@ function Calendar({
         dropdowns: "flex items-center gap-1 px-8 z-20",
         dropdown: "relative inline-flex items-center",
         dropdown_root: "flex items-center",
-        month_dropdown: "font-black text-primary uppercase text-xs tracking-tighter bg-white border-2 border-primary/10 rounded-lg px-2 py-1.5 cursor-pointer focus:ring-2 focus:ring-accent focus:outline-none hover:border-accent transition-all",
-        year_dropdown: "font-black text-primary text-xs tracking-tighter bg-white border-2 border-primary/10 rounded-lg px-2 py-1.5 cursor-pointer focus:ring-2 focus:ring-accent focus:outline-none hover:border-accent transition-all",
+        month_dropdown: "font-black text-primary uppercase text-xs tracking-tighter bg-white border-2 border-primary/10 rounded-lg pl-1.5 pr-0.5 py-1.5 cursor-pointer focus:ring-2 focus:ring-accent focus:outline-none hover:border-accent transition-all",
+        year_dropdown: "font-black text-primary text-xs tracking-tighter bg-white border-2 border-primary/10 rounded-lg pl-1.5 pr-0.5 py-1.5 cursor-pointer focus:ring-2 focus:ring-accent focus:outline-none hover:border-accent transition-all",
         ...classNames,
       }}
       components={{
