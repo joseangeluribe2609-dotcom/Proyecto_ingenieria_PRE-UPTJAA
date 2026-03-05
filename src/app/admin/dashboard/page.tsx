@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { Navbar } from "@/components/navbar";
 import {
-  Users, FileText, Calendar, TrendingUp, MoreVertical, ArrowRight, ShieldAlert, UserPlus, IdCard, Eye, Clock, CheckCircle2, Trash2, FileSearch, BookOpen, ZoomIn, X, Loader2, Database, UserCheck, Paperclip, Settings2, CalendarDays, Key, PieChart as PieChartIcon, MessageSquare, ChevronDown, Mail
+  Users, FileText, Calendar, TrendingUp, MoreVertical, ArrowRight, ShieldAlert, UserPlus, IdCard, Eye, Clock, CheckCircle2, Trash2, FileSearch, BookOpen, ZoomIn, X, Loader2, Database, UserCheck, Paperclip, Settings2, CalendarDays, Key, PieChart as PieChartIcon, MessageSquare, ChevronDown, Mail, Phone, Lock
 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -98,7 +98,16 @@ export default function AdminDashboard() {
 
   const [isAdminPlusOpen, setIsAdminPlusOpen] = useState(false);
   const [adminPlusTab, setAdminPlusTab] = useState<"new" | "list" | "dates">("new");
-  const [newAdmin, setNewAdmin] = useState({ name: "", cedula: "", email: "", password: "", nationality: "V", uid: "" });
+  const [newAdmin, setNewAdmin] = useState({ 
+    name: "", 
+    cedula: "", 
+    email: "", 
+    password: "", 
+    confirmPassword: "",
+    phone: "",
+    nationality: "V", 
+    uid: "" 
+  });
   const [enrollmentRange, setEnrollmentRange] = useState<{ from: Date | undefined; to: Date | undefined }>({
     from: undefined,
     to: undefined
@@ -207,14 +216,31 @@ export default function AdminDashboard() {
        toast({ variant: "destructive", title: "Faltan datos", description: "Debes ingresar el UID del usuario de Firebase para otorgar permisos." });
        return;
     }
+    if (newAdmin.password !== newAdmin.confirmPassword) {
+      toast({ variant: "destructive", title: "Contraseñas no coinciden", description: "La contraseña y su confirmación deben ser iguales." });
+      return;
+    }
+    
     const adminRef = doc(db, "roles_admin", newAdmin.uid);
+    const { confirmPassword, ...adminDataToSave } = newAdmin;
+    
     setDocumentNonBlocking(adminRef, {
-      ...newAdmin,
+      ...adminDataToSave,
       role: "admin",
       createdAt: new Date().toISOString()
     }, { merge: true });
+    
     toast({ title: "Admin Registrado", description: `${newAdmin.name} ahora tiene acceso al panel.` });
-    setNewAdmin({ name: "", cedula: "", email: "", password: "", nationality: "V", uid: "" });
+    setNewAdmin({ 
+      name: "", 
+      cedula: "", 
+      email: "", 
+      password: "", 
+      confirmPassword: "",
+      phone: "",
+      nationality: "V", 
+      uid: "" 
+    });
   };
 
   const handleUpdateDates = () => {
@@ -274,7 +300,7 @@ export default function AdminDashboard() {
               </DialogTrigger>
               <DialogContent className="max-w-4xl p-0 overflow-hidden rounded-[2.5rem] border-none shadow-2xl">
                 <DialogTitle className="sr-only">Gestión Avanzada de Administradores y Fechas</DialogTitle>
-                <div className="flex h-[600px]">
+                <div className="flex h-[700px]">
                   <div className="w-1/3 bg-primary p-8 text-white flex flex-col gap-4">
                     <div className="flex items-center gap-3 text-accent mb-8">
                       <Settings2 className="h-8 w-8" />
@@ -303,7 +329,7 @@ export default function AdminDashboard() {
                           <h3 className="text-3xl font-black text-primary tracking-tighter mb-2">Registrar Administrador</h3>
                           <p className="text-muted-foreground font-medium">Otorga permisos mediante el UID de Firebase.</p>
                         </div>
-                        <form onSubmit={handleAddAdmin} className="space-y-6">
+                        <form onSubmit={handleAddAdmin} className="space-y-6 pb-10">
                           <div className="grid gap-4">
                             <div className="space-y-2">
                               <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">UID del Usuario (Firebase)</Label>
@@ -334,13 +360,53 @@ export default function AdminDashboard() {
                                 />
                               </div>
                               <div className="space-y-2">
-                                <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">Correo Institucional</Label>
-                                <Input 
-                                  placeholder="admin@uptjaa.edu.ve" 
-                                  className="h-12 rounded-xl"
-                                  value={newAdmin.email}
-                                  onChange={e => setNewAdmin({...newAdmin, email: e.target.value})}
-                                />
+                                <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">Teléfono</Label>
+                                <div className="relative">
+                                  <Input 
+                                    placeholder="04121234567" 
+                                    className="h-12 rounded-xl pl-10"
+                                    value={newAdmin.phone}
+                                    onChange={e => setNewAdmin({...newAdmin, phone: e.target.value})}
+                                  />
+                                  <Phone className="absolute left-3 top-3.5 h-4 w-4 text-muted-foreground" />
+                                </div>
+                              </div>
+                            </div>
+                            <div className="space-y-2">
+                              <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">Correo Institucional</Label>
+                              <Input 
+                                placeholder="admin@uptjaa.edu.ve" 
+                                className="h-12 rounded-xl"
+                                value={newAdmin.email}
+                                onChange={e => setNewAdmin({...newAdmin, email: e.target.value})}
+                              />
+                            </div>
+                            <div className="grid grid-cols-2 gap-4">
+                              <div className="space-y-2">
+                                <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">Contraseña</Label>
+                                <div className="relative">
+                                  <Input 
+                                    type="password"
+                                    placeholder="••••••••" 
+                                    className="h-12 rounded-xl pl-10"
+                                    value={newAdmin.password}
+                                    onChange={e => setNewAdmin({...newAdmin, password: e.target.value})}
+                                  />
+                                  <Lock className="absolute left-3 top-3.5 h-4 w-4 text-muted-foreground" />
+                                </div>
+                              </div>
+                              <div className="space-y-2">
+                                <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">Confirmar Contraseña</Label>
+                                <div className="relative">
+                                  <Input 
+                                    type="password"
+                                    placeholder="••••••••" 
+                                    className="h-12 rounded-xl pl-10"
+                                    value={newAdmin.confirmPassword}
+                                    onChange={e => setNewAdmin({...newAdmin, confirmPassword: e.target.value})}
+                                  />
+                                  <Lock className="absolute left-3 top-3.5 h-4 w-4 text-muted-foreground" />
+                                </div>
                               </div>
                             </div>
                           </div>
@@ -356,7 +422,7 @@ export default function AdminDashboard() {
                           <h3 className="text-3xl font-black text-primary tracking-tighter mb-2">Equipo de Gestión</h3>
                           <p className="text-muted-foreground font-medium">Lista oficial de administradores en Firestore.</p>
                         </div>
-                        <ScrollArea className="h-[400px] rounded-3xl p-2 md:p-4 border bg-gray-50/30">
+                        <ScrollArea className="h-[500px] rounded-3xl p-2 md:p-4 border bg-gray-50/30">
                           <div className="space-y-4 max-w-2xl mx-auto">
                             {admins?.map((admin) => (
                               <Collapsible key={admin.id} className="w-full">
@@ -372,7 +438,7 @@ export default function AdminDashboard() {
                                   </div>
                                 </CollapsibleTrigger>
                                 <CollapsibleContent className="animate-in fade-in slide-in-from-top-2">
-                                  <div className="mx-4 mb-4 mt-2 p-6 bg-gray-50 rounded-2xl border border-dashed border-gray-200 space-y-3">
+                                  <div className="mx-4 mb-4 mt-2 p-6 bg-gray-50 rounded-2xl border border-dashed border-gray-200 space-y-4">
                                     <div className="flex items-center gap-3">
                                       <Key className="h-4 w-4 text-accent" />
                                       <div className="min-w-0">
@@ -387,6 +453,15 @@ export default function AdminDashboard() {
                                         <p className="text-xs font-bold text-primary truncate">{admin.email}</p>
                                       </div>
                                     </div>
+                                    {admin.phone && (
+                                      <div className="flex items-center gap-3">
+                                        <Phone className="h-4 w-4 text-accent" />
+                                        <div className="min-w-0">
+                                          <p className="text-[10px] font-black uppercase text-muted-foreground tracking-widest">Teléfono</p>
+                                          <p className="text-xs font-bold text-primary truncate">{admin.phone}</p>
+                                        </div>
+                                      </div>
+                                    )}
                                   </div>
                                 </CollapsibleContent>
                               </Collapsible>
