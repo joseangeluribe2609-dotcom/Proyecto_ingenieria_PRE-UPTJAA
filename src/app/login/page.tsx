@@ -42,11 +42,12 @@ export default function LoginPage() {
     e.preventDefault();
     setLoading(true);
     
+    const cleanCedula = cedula.trim();
+    const cleanPassword = password.trim();
+    const fullCedula = `${nationality}-${cleanCedula}`;
+
     try {
-      const cleanCedula = cedula.trim();
-      const fullCedula = `${nationality}-${cleanCedula}`;
-      
-      // 1. Búsqueda en Administradores (Colección roles_admin) por cédula
+      // 1. Búsqueda prioritaria en Administradores (Colección roles_admin)
       const adminsRef = collection(db, "roles_admin");
       const adminQuery = query(adminsRef, where("cedula", "in", [fullCedula, cleanCedula]));
       const adminSnap = await getDocs(adminQuery);
@@ -55,12 +56,12 @@ export default function LoginPage() {
         const adminDoc = adminSnap.docs[0];
         const adminData = adminDoc.data();
         
-        // Verificamos la contraseña directamente contra el expediente
-        if (adminData.password === password) {
+        // Verificamos la contraseña directamente contra el expediente (comparación exacta pero limpia)
+        if (adminData.password?.toString().trim() === cleanPassword) {
           const emailToUse = adminData.email?.trim().toLowerCase();
           
           if (!emailToUse || !emailToUse.includes('@')) {
-            toast({ variant: "destructive", title: "Error de Expediente", description: "El administrador no tiene un correo válido configurado." });
+            toast({ variant: "destructive", title: "Expediente Incompleto", description: "El administrador no tiene un correo válido." });
             setLoading(false);
             return;
           }
@@ -68,19 +69,31 @@ export default function LoginPage() {
           let userUid = "";
           try {
             // Intentamos loguear con Firebase Auth
-            const userCred = await signInWithEmailAndPassword(auth, emailToUse, password);
+            const userCred = await signInWithEmailAndPassword(auth, emailToUse, cleanPassword);
             userUid = userCred.user.uid;
           } catch (authError: any) {
-            // Si no existe la cuenta técnica, la creamos usando los datos del expediente
-            if (authError.code === 'auth/user-not-found' || authError.code === 'auth/invalid-credential' || authError.code === 'auth/invalid-email') {
-              const newCred = await createUserWithEmailAndPassword(auth, emailToUse, password);
-              userUid = newCred.user.uid;
+            // Si no existe la cuenta técnica o hay error de credenciales pero la clave de Firestore es correcta, sincronizamos
+            if (authError.code === 'auth/user-not-found' || authError.code === 'auth/invalid-credential' || authError.code === 'auth/invalid-email' || authError.code === 'auth/wrong-password') {
+              try {
+                // Intentamos crear la cuenta si no existe o si la clave fue actualizada en Firestore
+                const newCred = await createUserWithEmailAndPassword(auth, emailToUse, cleanPassword);
+                userUid = newCred.user.uid;
+              } catch (createError: any) {
+                // Si la creación falla porque ya existe el correo pero con otra clave en Auth
+                if (createError.code === 'auth/email-already-in-use') {
+                   // En este prototipo, si la clave de Firestore es correcta pero la de Auth no, informamos al usuario
+                   toast({ variant: "destructive", title: "Error de Sincronización", description: "La clave en el expediente no coincide con la de acceso técnico. Contacte al Admin Superior." });
+                   setLoading(false);
+                   return;
+                }
+                throw createError;
+              }
             } else {
               throw authError;
             }
           }
 
-          // CRITICAL: Sincronizar el UID de Auth con el documento roles_admin para que el Dashboard lo reconozca
+          // Sincronizar el UID de Auth con el documento roles_admin
           if (adminDoc.id !== userUid) {
             const newAdminRef = doc(db, "roles_admin", userUid);
             setDocumentNonBlocking(newAdminRef, {
@@ -88,7 +101,6 @@ export default function LoginPage() {
               uid: userUid
             }, { merge: true });
             
-            // Opcional: Eliminar el registro viejo si era un ID temporal/manual
             if (adminDoc.id.length < 20 || adminDoc.id !== adminData.uid) {
               deleteDocumentNonBlocking(doc(db, "roles_admin", adminDoc.id));
             }
@@ -113,9 +125,8 @@ export default function LoginPage() {
         const studentData = studentSnap.docs[0].data();
         const studentEmail = studentData.email?.trim();
         
-        await signInWithEmailAndPassword(auth, studentEmail, password);
+        await signInWithEmailAndPassword(auth, studentEmail, cleanPassword);
         
-        // Redirección definitiva basada en cédulas maestras
         if (cleanCedula === "31964109" || ADMIN_CEDULAS.includes(cleanCedula)) {
           router.push("/admin/dashboard");
         } else {
