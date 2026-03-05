@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState, useMemo } from "react";
@@ -6,7 +5,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { Navbar } from "@/components/navbar";
 import {
-  Users, FileText, Calendar, TrendingUp, MoreVertical, ArrowRight, ShieldAlert, UserPlus, IdCard, Eye, Clock, CheckCircle2, Trash2, FileSearch, BookOpen, ZoomIn, X, Loader2, Database, UserCheck, Paperclip, Settings2, CalendarDays, Key, PieChart as PieChartIcon, MessageSquare, ChevronDown, Mail, Phone, Lock, Sparkles
+  Users, FileText, Calendar, TrendingUp, MoreVertical, ShieldAlert, UserPlus, IdCard, Eye, Clock, CheckCircle2, Trash2, FileSearch, BookOpen, ChevronDown, Mail, Phone, Lock, Sparkles, Database, Settings2, CalendarDays, Key, PieChart as PieChartIcon, MessageSquare, X, Loader2
 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -25,13 +24,6 @@ import { format, isToday } from 'date-fns';
 import { es } from 'date-fns/locale';
 import { Calendar as CalendarUI } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { 
-  Select, 
-  SelectContent, 
-  SelectItem, 
-  SelectTrigger, 
-  SelectValue 
-} from "@/components/ui/select";
 import { 
   Pie, 
   PieChart, 
@@ -329,7 +321,7 @@ export default function AdminDashboard() {
                         key={tab.id}
                         variant="ghost" 
                         onClick={() => setAdminPlusTab(tab.id as any)}
-                        className={`justify-start h-14 rounded-2xl font-bold px-6 gap-4 hover:bg-white/10 ${adminPlusTab === tab.id ? 'bg-white/10 text-accent' : 'text-white/60'}`}
+                        className={`justify-start h-14 rounded-2xl font-bold px-6 gap-4 hover:bg-white/10 ${adminPlusTab === tab.id ? 'bg-white/10 text-accent' : 'text-white'}`}
                       >
                         <tab.icon className="h-5 w-5" />
                         {tab.label}
