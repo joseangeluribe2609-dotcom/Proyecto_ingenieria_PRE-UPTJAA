@@ -5,13 +5,13 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { Navbar } from "@/components/navbar";
 import {
-  Users, FileText, Calendar as CalendarIcon, TrendingUp, MoreVertical, ShieldAlert, UserPlus, IdCard, Eye, EyeOff, Clock, CheckCircle2, Trash2, FileSearch, BookOpen, ChevronDown, Mail, Phone, Lock, Sparkles, Database, Settings2, CalendarDays, Key, PieChart as PieChartIcon, MessageSquare, X, Loader2, ImageIcon, MapPin, User, Search
+  Users, FileText, Calendar as CalendarIcon, TrendingUp, MoreVertical, ShieldAlert, UserPlus, IdCard, Eye, EyeOff, CheckCircle2, Trash2, FileSearch, BookOpen, ChevronDown, Mail, Phone, Lock, Sparkles, Database, Settings2, CalendarDays, Key, PieChart as PieChartIcon, MessageSquare, X, Loader2, ImageIcon, MapPin, User, Search
 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -23,7 +23,6 @@ import { collection, doc, query, orderBy } from "firebase/firestore";
 import { format, isToday } from 'date-fns';
 import { es } from 'date-fns/locale';
 import { Calendar as CalendarUI } from "@/components/ui/calendar";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import {
   Collapsible,
   CollapsibleContent,
@@ -38,7 +37,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Separator } from "@/components/ui/separator";
 
 export default function AdminDashboard() {
   const router = useRouter();
@@ -47,6 +45,7 @@ export default function AdminDashboard() {
   const { user, isUserLoading } = useUser();
   
   const [isAuthorized, setIsAuthorized] = useState<boolean | null>(null);
+  const [isClient, setIsClient] = useState(false);
   
   const adminDocRef = useMemoFirebase(() => user ? doc(db, "roles_admin", user.uid) : null, [db, user]);
   const { data: adminRole, isLoading: loadingRole } = useDoc(adminDocRef);
@@ -64,7 +63,7 @@ export default function AdminDashboard() {
     if (!admins) return [];
     const seen = new Set();
     return admins.filter(admin => {
-      const uniqueKey = (admin.cedula || admin.email || admin.id).toString().toLowerCase().trim();
+      const uniqueKey = (admin.cedula || admin.email || admin.id || '').toString().toLowerCase().trim();
       if (seen.has(uniqueKey)) return false;
       seen.add(uniqueKey);
       return true;
@@ -100,8 +99,12 @@ export default function AdminDashboard() {
 
   const [adminNotes, setAdminNotes] = useState("");
   const [appointmentDate, setAppointmentDate] = useState<Date | undefined>(undefined);
-  const [appointmentMonth, setAppointmentMonth] = useState<Date>(new Date());
+  const [appointmentMonth, setAppointmentMonth] = useState<Date | undefined>(undefined);
   const [manualDateSearch, setManualDateSearch] = useState("");
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   useEffect(() => {
     if (!isUserLoading && !loadingRole && !loadingStudent) {
@@ -142,6 +145,7 @@ export default function AdminDashboard() {
       setAppointmentDate(d);
       setManualDateSearch(d ? format(d, "dd/MM/yyyy") : "");
       if (d) setAppointmentMonth(d);
+      else setAppointmentMonth(new Date(2026, 2, 1));
     }
   }, [selectedRegistration]);
 
@@ -171,7 +175,8 @@ export default function AdminDashboard() {
   const stats = useMemo(() => {
     if (!registrations || registrations.length === 0) return { total: 0, hoy: 0, citas: 0, tasa: 0 };
     const total = registrations.length;
-    const hoy = registrations.filter(r => r.submissionDateTime && r.submissionDateTime !== "" && isToday(new Date(r.submissionDateTime))).length;
+    const now = new Date();
+    const hoy = registrations.filter(r => r.submissionDateTime && isToday(new Date(r.submissionDateTime))).length;
     const aprobados = registrations.filter(r => r.status === 'Aprobado').length;
     const tasa = total > 0 ? Math.round((aprobados / total) * 100) : 0;
     return { total, hoy, citas: 0, tasa };
@@ -309,7 +314,7 @@ export default function AdminDashboard() {
     );
   }
 
-  if (isUserLoading || loadingRole || loadingStudent || (isAuthorized && loadingRegs)) {
+  if (!isClient || isUserLoading || loadingRole || loadingStudent || (isAuthorized && loadingRegs)) {
     return <div className="min-h-screen flex items-center justify-center bg-white"><Loader2 className="h-12 w-12 animate-spin text-primary" /></div>;
   }
 
@@ -325,12 +330,10 @@ export default function AdminDashboard() {
           </div>
           <div className="flex gap-3">
             <Dialog open={isAdminPlusOpen} onOpenChange={setIsAdminPlusOpen}>
-              <DialogTrigger asChild>
-                <Button className="bg-primary hover:bg-primary/90 text-white font-black h-12 px-8 rounded-xl shadow-lg flex items-center gap-2">
-                  <Settings2 className="h-5 w-5 text-accent" />
-                  Admin+
-                </Button>
-              </DialogTrigger>
+              <Button onClick={() => setIsAdminPlusOpen(true)} className="bg-primary hover:bg-primary/90 text-white font-black h-12 px-8 rounded-xl shadow-lg flex items-center gap-2">
+                <Settings2 className="h-5 w-5 text-accent" />
+                Admin+
+              </Button>
               <DialogContent className="max-w-5xl p-0 overflow-hidden rounded-[2.5rem] border-none shadow-2xl">
                 <DialogTitle className="sr-only">Gestión Avanzada</DialogTitle>
                 <div className="flex h-[700px]">
@@ -854,7 +857,7 @@ export default function AdminDashboard() {
                           />
                           <Search className="absolute left-3 top-3 h-5 w-5 text-muted-foreground" />
                         </div>
-                        <div className="flex justify-center bg-gray-50/50 rounded-xl p-4 border border-dashed w-full">
+                        <div className="flex justify-center bg-gray-50/50 rounded-xl p-6 border border-dashed w-full">
                           <CalendarUI
                             mode="single"
                             selected={appointmentDate}

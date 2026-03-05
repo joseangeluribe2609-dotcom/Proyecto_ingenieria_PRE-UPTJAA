@@ -9,10 +9,8 @@ import {
   ClipboardCheck, 
   BookOpen, 
   MapPin, 
-  ExternalLink, 
   Phone, 
   Instagram, 
-  Facebook, 
   History, 
   Users, 
   MousePointer2,
@@ -21,9 +19,7 @@ import {
   AlertCircle,
   CalendarRange,
   MessageSquare,
-  Loader2,
-  IdCard,
-  User
+  Loader2
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
@@ -33,7 +29,6 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
 } from "@/components/ui/dialog";
 import { useUser, useFirestore, useCollection, useMemoFirebase } from "@/firebase";
 import { collection, query, where } from "firebase/firestore";
@@ -213,7 +208,7 @@ export default function Home() {
                   onClick={handleStatusCheck}
                   size="lg" 
                   variant="outline" 
-                  className="flex-1 w-full h-12 md:h-14 text-sm md:text-base font-black rounded-xl border-2 border-white bg-white/50 backdrop-blur-xl text-[#284D99] hover:bg-white hover:text-[#284D99] shadow-lg transition-all"
+                  className="flex-1 w-full h-12 md:h-14 text-sm md:text-base font-black rounded-xl border-2 border-white bg-white/50 backdrop-blur-xl text-[#284D99] hover:bg-white hover:text-[#284D99] !text-[#284D99] shadow-lg transition-all"
                 >
                   Ver Mi Estatus
                 </Button>
@@ -373,7 +368,7 @@ export default function Home() {
               </div>
               <div className="w-full h-[180px] md:h-[220px] bg-muted relative">
                 <iframe 
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3947.2341936411!2d-64.247644625211!3d8.887142991166744!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8dc596a77519199d%3A0xc62f790c8a52e50c!2sUniversidad%20Polit%C3%A9cnica%20Territorial%20Jos%C3%A9%20Antonio%20Anzo%C3%A1tegui!5e0!3m2!1ses!2sve!4v1716321234567!5m2!1ses!2sve" 
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3947.2341936411!2d-64.247644625211!3d8.887142991166744!2m3!1f0!2f0!3f0!3m2!i1024!2i768!4f13.1!3m3!1m2!1s0x8dc596a77519199d%3A0xc62f790c8a52e50c!2sUniversidad%20Polit%C3%A9cnica%20Territorial%20Jos%C3%A9%20Antonio%20Anzo%C3%A1tegui!5e0!3m2!1ses!2sve!4v1716321234567!5m2!1ses!2sve" 
                   className="absolute inset-0 w-full h-full border-0 grayscale-[0.2]"
                   allowFullScreen={true} 
                   loading="lazy" 
