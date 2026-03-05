@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState, useMemo } from "react";
@@ -228,8 +229,8 @@ export default function AdminDashboard() {
                     </div>
                     <div className="space-y-4">
                       <Label className="font-black text-xs uppercase text-muted-foreground tracking-widest">Asignación de Fecha Presencial</Label>
-                      <div className="bg-white p-8 rounded-[2rem] border-2 w-full flex justify-center overflow-hidden">
-                        <div className="w-full max-w-full">
+                      <div className="bg-white p-8 rounded-[2rem] border-2 w-full flex justify-center">
+                        <div className="w-full">
                           <CalendarUI mode="single" selected={appointmentDate} onSelect={setAppointmentDate} month={appointmentMonth} onMonthChange={setAppointmentMonth} locale={es} className="rounded-xl w-full" captionLayout="dropdown" startMonth={new Date(2024, 0)} endMonth={new Date(2030, 11)} />
                         </div>
                       </div>

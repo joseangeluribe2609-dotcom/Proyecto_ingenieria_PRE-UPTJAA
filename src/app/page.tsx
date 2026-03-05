@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect, useMemo } from "react";
@@ -13,7 +14,12 @@ import {
   CheckCircle2,
   AlertCircle,
   CalendarRange,
-  Loader2
+  Loader2,
+  MapPin,
+  Phone,
+  Instagram,
+  Facebook,
+  Twitter
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
@@ -142,9 +148,9 @@ export default function Home() {
               onClick={handleStatusCheck}
               size="lg" 
               variant="outline" 
-              className="flex-1 h-16 text-lg font-black rounded-2xl border-2 border-primary/20 bg-white hover:bg-primary/5 transition-colors"
+              className="flex-1 h-16 text-lg font-black rounded-2xl border-2 border-primary/20 bg-white hover:bg-primary/5 transition-colors group"
             >
-              <span className="text-[#284D99]">Ver Mi Estatus</span>
+              <span className="text-[#284D99] group-hover:text-[#284D99]">Ver Mi Estatus</span>
             </Button>
           </div>
         </div>
@@ -232,9 +238,32 @@ export default function Home() {
         </DialogContent>
       </Dialog>
 
-      <footer className="py-12 bg-white border-t">
-        <div className="container mx-auto px-6 text-center space-y-4">
-          <p className="text-sm font-bold text-[#284D99]/40">&copy; {new Date().getFullYear()} Universidad Politécnica Territorial José Antonio Anzoátegui.</p>
+      <footer className="py-16 bg-white border-t mt-20">
+        <div className="container mx-auto px-6 text-center space-y-10">
+          <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+            <div className="flex flex-col items-center gap-3">
+              <div className="p-4 bg-primary/5 rounded-2xl"><MapPin className="h-8 w-8 text-primary" /></div>
+              <h4 className="font-black text-[#284D99] uppercase text-sm tracking-widest">Sede Principal</h4>
+              <p className="text-muted-foreground font-medium text-sm">San José de Guanipa, Estado Anzoátegui</p>
+            </div>
+            <div className="flex flex-col items-center gap-3">
+              <div className="p-4 bg-primary/5 rounded-2xl"><Phone className="h-8 w-8 text-primary" /></div>
+              <h4 className="font-black text-[#284D99] uppercase text-sm tracking-widest">Atención</h4>
+              <p className="text-muted-foreground font-medium text-sm">0412-312-9614</p>
+            </div>
+            <div className="flex flex-col items-center gap-3">
+              <div className="flex gap-4">
+                <div className="p-3 bg-primary/5 rounded-xl hover:bg-primary hover:text-white transition-all cursor-pointer"><Instagram className="h-6 w-6" /></div>
+                <div className="p-3 bg-primary/5 rounded-xl hover:bg-primary hover:text-white transition-all cursor-pointer"><Twitter className="h-6 w-6" /></div>
+                <div className="p-3 bg-primary/5 rounded-xl hover:bg-primary hover:text-white transition-all cursor-pointer"><Facebook className="h-6 w-6" /></div>
+              </div>
+              <h4 className="font-black text-[#284D99] uppercase text-sm tracking-widest">Redes Sociales</h4>
+              <p className="text-muted-foreground font-medium text-sm">@UPTJAAOficial</p>
+            </div>
+          </div>
+          <div className="pt-10 border-t">
+            <p className="text-sm font-bold text-[#284D99]/40">&copy; {new Date().getFullYear()} Universidad Politécnica Territorial José Antonio Anzoátegui.</p>
+          </div>
         </div>
       </footer>
     </div>
