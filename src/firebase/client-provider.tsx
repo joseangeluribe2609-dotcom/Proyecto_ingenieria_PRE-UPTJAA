@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useMemo, useEffect, useState, type ReactNode } from 'react';
@@ -15,7 +14,6 @@ export function FirebaseClientProvider({ children }: FirebaseClientProviderProps
   const [isAuthReady, setIsAuthReady] = useState(false);
   
   const firebaseServices = useMemo(() => {
-    // Initialize Firebase on the client side, once per component mount.
     return initializeFirebase();
   }, []);
 
@@ -23,15 +21,12 @@ export function FirebaseClientProvider({ children }: FirebaseClientProviderProps
     const auth = firebaseServices.auth;
     if (!auth) return;
 
-    // Monitor auth state
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       if (user) {
         setIsAuthReady(true);
       } else {
-        // If no user, sign in anonymously to satisfy security rules
         signInAnonymously(auth).catch((err) => {
           console.error("Anonymous sign-in failed:", err);
-          // Still set ready to allow the app to show its own error states
           setIsAuthReady(true);
         });
       }
@@ -40,12 +35,11 @@ export function FirebaseClientProvider({ children }: FirebaseClientProviderProps
     return () => unsubscribe();
   }, [firebaseServices.auth]);
 
-  // Optionally show a loader while the initial auth connection is established
   if (!isAuthReady) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-background">
+      <div className="min-h-screen flex flex-col items-center justify-center bg-background text-center p-4">
         <Loader2 className="h-12 w-12 animate-spin text-primary mb-4" />
-        <p className="text-primary font-bold animate-pulse">Conectando con el servidor de seguridad...</p>
+        <p className="text-primary font-bold animate-pulse text-lg">Sincronizando seguridad institucional...</p>
       </div>
     );
   }
