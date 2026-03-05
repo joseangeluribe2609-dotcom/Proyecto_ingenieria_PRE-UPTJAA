@@ -691,7 +691,7 @@ export default function AdminDashboard() {
             </DialogHeader>
             <ScrollArea className="flex-1 p-10 bg-white">
               {selectedRegistration && (
-              <div className="grid gap-12 pb-10">
+              <div className="grid gap-8 pb-10">
                 {/* Cabecera de Estatus y Carrera */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="p-8 bg-primary rounded-[2.5rem] text-white col-span-1">
@@ -707,84 +707,98 @@ export default function AdminDashboard() {
                   </div>
                 </div>
 
-                {/* Sección: Datos Personales */}
-                <div className="space-y-6">
-                  <div className="flex items-center gap-3 text-primary">
-                    <User className="h-6 w-6 text-accent" />
-                    <h4 className="font-black uppercase text-sm tracking-widest">Datos Personales</h4>
-                  </div>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <div className="p-5 bg-gray-50 rounded-2xl border">
-                      <Label className="text-muted-foreground text-[10px] uppercase font-black tracking-widest mb-1 block">Identificación</Label>
-                      <div className="flex items-center gap-2 font-black text-lg text-primary">
-                        <IdCard className="h-5 w-5 text-accent" />
-                        {selectedRegistration?.applicationCedulaNumber}
+                {/* BARRA DE DATOS DE PREINSCRIPCIÓN (COLAPSABLE) */}
+                <Collapsible className="w-full">
+                  <CollapsibleTrigger asChild>
+                    <div className="w-full h-20 bg-primary/5 rounded-[2rem] border-2 border-primary/20 flex items-center justify-between px-10 cursor-pointer hover:bg-primary/10 transition-all group">
+                      <div className="flex items-center gap-4">
+                        <Database className="h-7 w-7 text-accent" />
+                        <h3 className="font-black text-primary text-2xl tracking-tighter uppercase">Datos de la Preinscripción</h3>
                       </div>
+                      <ChevronDown className="h-6 w-6 text-primary group-data-[state=open]:rotate-180 transition-transform" />
                     </div>
-                    <div className="p-5 bg-gray-50 rounded-2xl border">
-                      <Label className="text-muted-foreground text-[10px] uppercase font-black tracking-widest mb-1 block">Género</Label>
-                      <div className="font-black text-lg text-primary">
-                        {selectedRegistration?.applicationGender}
+                  </CollapsibleTrigger>
+                  <CollapsibleContent className="pt-10 space-y-12 animate-in fade-in slide-in-from-top-4">
+                    {/* Sección: Datos Personales */}
+                    <div className="space-y-6">
+                      <div className="flex items-center gap-3 text-primary">
+                        <User className="h-6 w-6 text-accent" />
+                        <h4 className="font-black uppercase text-sm tracking-widest">Datos Personales</h4>
                       </div>
-                    </div>
-                    <div className="p-5 bg-gray-50 rounded-2xl border">
-                      <Label className="text-muted-foreground text-[10px] uppercase font-black tracking-widest mb-1 block">Fecha Nacimiento</Label>
-                      <div className="font-black text-lg text-primary">
-                        {selectedRegistration?.applicationBirthDate ? format(new Date(selectedRegistration.applicationBirthDate), 'dd/MM/yyyy') : 'N/A'}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Sección: Información de Contacto */}
-                <div className="space-y-6">
-                  <div className="flex items-center gap-3 text-primary">
-                    <Phone className="h-6 w-6 text-accent" />
-                    <h4 className="font-black uppercase text-sm tracking-widest">Contacto y Ubicación</h4>
-                  </div>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div className="p-5 bg-gray-50 rounded-2xl border">
-                      <Label className="text-muted-foreground text-[10px] uppercase font-black tracking-widest mb-1 block">Teléfono de Contacto</Label>
-                      <div className="flex items-center gap-2 font-black text-lg text-primary">
-                        <Phone className="h-5 w-5 text-accent" />
-                        {selectedRegistration?.applicationPhoneNumber}
-                      </div>
-                    </div>
-                    <div className="p-5 bg-gray-50 rounded-2xl border">
-                      <Label className="text-muted-foreground text-[10px] uppercase font-black tracking-widest mb-1 block">Dirección de Habitación</Label>
-                      <div className="flex items-start gap-2 font-bold text-sm text-primary leading-tight">
-                        <MapPin className="h-5 w-5 text-accent shrink-0 mt-0.5" />
-                        {selectedRegistration?.applicationAddress}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Sección: Documentación Digital */}
-                <div className="space-y-6">
-                  <div className="flex items-center gap-3 text-primary">
-                    <ImageIcon className="h-6 w-6 text-accent" />
-                    <h4 className="font-black uppercase text-sm tracking-widest">Documentación Digital</h4>
-                  </div>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    {[
-                      { label: "Notas Certificadas", url: selectedRegistration.notasCertificadasUrl },
-                      { label: "Certificado OPSU", url: selectedRegistration.opsuCertificateUrl },
-                      { label: "Certificado Convenio", url: selectedRegistration.convenioCertificateUrl },
-                      { label: "Certificado Equivalencia", url: selectedRegistration.equivalenciaCertificateUrl },
-                    ].map((doc, idx) => doc.url ? (
-                      <div key={idx} className="space-y-3 p-4 bg-gray-50 rounded-2xl border border-dashed hover:border-accent/40 transition-colors">
-                        <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">{doc.label}</p>
-                        <div className="relative h-48 rounded-xl overflow-hidden border bg-white group cursor-zoom-in" onClick={() => window.open(doc.url, '_blank')}>
-                          <Image src={doc.url} alt={doc.label} fill className="object-contain group-hover:scale-105 transition-transform" />
-                          <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors flex items-center justify-center">
-                            <Eye className="text-white opacity-0 group-hover:opacity-100 h-8 w-8" />
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div className="p-5 bg-gray-50 rounded-2xl border">
+                          <Label className="text-muted-foreground text-[10px] uppercase font-black tracking-widest mb-1 block">Identificación</Label>
+                          <div className="flex items-center gap-2 font-black text-lg text-primary">
+                            <IdCard className="h-5 w-5 text-accent" />
+                            {selectedRegistration?.applicationCedulaNumber}
+                          </div>
+                        </div>
+                        <div className="p-5 bg-gray-50 rounded-2xl border">
+                          <Label className="text-muted-foreground text-[10px] uppercase font-black tracking-widest mb-1 block">Género</Label>
+                          <div className="font-black text-lg text-primary">
+                            {selectedRegistration?.applicationGender}
+                          </div>
+                        </div>
+                        <div className="p-5 bg-gray-50 rounded-2xl border">
+                          <Label className="text-muted-foreground text-[10px] uppercase font-black tracking-widest mb-1 block">Fecha Nacimiento</Label>
+                          <div className="font-black text-lg text-primary">
+                            {selectedRegistration?.applicationBirthDate ? format(new Date(selectedRegistration.applicationBirthDate), 'dd/MM/yyyy') : 'N/A'}
                           </div>
                         </div>
                       </div>
-                    ) : null)}
-                  </div>
-                </div>
+                    </div>
+
+                    {/* Sección: Información de Contacto */}
+                    <div className="space-y-6">
+                      <div className="flex items-center gap-3 text-primary">
+                        <Phone className="h-6 w-6 text-accent" />
+                        <h4 className="font-black uppercase text-sm tracking-widest">Contacto y Ubicación</h4>
+                      </div>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div className="p-5 bg-gray-50 rounded-2xl border">
+                          <Label className="text-muted-foreground text-[10px] uppercase font-black tracking-widest mb-1 block">Teléfono de Contacto</Label>
+                          <div className="flex items-center gap-2 font-black text-lg text-primary">
+                            <Phone className="h-5 w-5 text-accent" />
+                            {selectedRegistration?.applicationPhoneNumber}
+                          </div>
+                        </div>
+                        <div className="p-5 bg-gray-50 rounded-2xl border">
+                          <Label className="text-muted-foreground text-[10px] uppercase font-black tracking-widest mb-1 block">Dirección de Habitación</Label>
+                          <div className="flex items-start gap-2 font-bold text-sm text-primary leading-tight">
+                            <MapPin className="h-5 w-5 text-accent shrink-0 mt-0.5" />
+                            {selectedRegistration?.applicationAddress}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Sección: Documentación Digital */}
+                    <div className="space-y-6">
+                      <div className="flex items-center gap-3 text-primary">
+                        <ImageIcon className="h-6 w-6 text-accent" />
+                        <h4 className="font-black uppercase text-sm tracking-widest">Documentación Digital</h4>
+                      </div>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        {[
+                          { label: "Notas Certificadas", url: selectedRegistration.notasCertificadasUrl },
+                          { label: "Certificado OPSU", url: selectedRegistration.opsuCertificateUrl },
+                          { label: "Certificado Convenio", url: selectedRegistration.convenioCertificateUrl },
+                          { label: "Certificado Equivalencia", url: selectedRegistration.equivalenciaCertificateUrl },
+                        ].map((doc, idx) => doc.url ? (
+                          <div key={idx} className="space-y-3 p-4 bg-gray-50 rounded-2xl border border-dashed hover:border-accent/40 transition-colors">
+                            <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">{doc.label}</p>
+                            <div className="relative h-48 rounded-xl overflow-hidden border bg-white group cursor-zoom-in" onClick={() => window.open(doc.url, '_blank')}>
+                              <Image src={doc.url} alt={doc.label} fill className="object-contain group-hover:scale-105 transition-transform" />
+                              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors flex items-center justify-center">
+                                <Eye className="text-white opacity-0 group-hover:opacity-100 h-8 w-8" />
+                              </div>
+                            </div>
+                          </div>
+                        ) : null)}
+                      </div>
+                    </div>
+                  </CollapsibleContent>
+                </Collapsible>
 
                 {/* Sección de Gestión Administrativa */}
                 <div className="p-8 bg-gray-50 rounded-[3rem] border-2 border-dashed space-y-8">
