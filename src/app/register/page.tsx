@@ -118,15 +118,24 @@ export default function RegisterPage() {
       }
       
     } catch (error: any) {
-      console.error("Registration error:", error);
+      console.error("Registration error details:", error);
+      let title = "Error en el Proceso";
       let message = "No se pudo completar el registro.";
-      if (error.code === 'auth/email-already-in-use') message = "Este correo electrónico ya está en uso.";
-      if (error.code === 'auth/invalid-email') message = "El formato del correo es inválido.";
-      if (error.code === 'auth/weak-password') message = "La contraseña debe tener al menos 6 caracteres por seguridad de Firebase.";
+      
+      if (error.code === 'auth/email-already-in-use') {
+        title = "Correo en uso";
+        message = "Este correo electrónico ya está registrado. Por favor, intenta iniciar sesión con tus credenciales.";
+      } else if (error.code === 'auth/invalid-email') {
+        message = "El formato del correo es inválido.";
+      } else if (error.code === 'auth/weak-password') {
+        message = "La contraseña debe tener al menos 6 caracteres por seguridad.";
+      } else if (error.code === 'auth/operation-not-allowed') {
+        message = "El registro por correo/contraseña no está habilitado en Firebase.";
+      }
       
       toast({
         variant: "destructive",
-        title: "Error en el Proceso",
+        title: title,
         description: message,
       });
     } finally {
