@@ -11,9 +11,9 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { useAuth, useFirestore } from "@/firebase";
+import { useAuth, useFirestore, setDocumentNonBlocking, deleteDocumentNonBlocking } from "@/firebase";
 import { signInWithEmailAndPassword, createUserWithEmailAndPassword } from "firebase/auth";
-import { collection, query, where, getDocs } from "firebase/firestore";
+import { collection, query, where, getDocs, doc } from "firebase/firestore";
 import { useToast } from "@/hooks/use-toast";
 import { 
   Select, 
@@ -46,56 +46,65 @@ export default function LoginPage() {
       const cleanCedula = cedula.trim();
       const fullCedula = `${nationality}-${cleanCedula}`;
       
-      // 1. Búsqueda prioritaria en Administradores (Colección roles_admin)
+      // 1. Búsqueda en Administradores (Colección roles_admin) por cédula
       const adminsRef = collection(db, "roles_admin");
       const adminQuery = query(adminsRef, where("cedula", "in", [fullCedula, cleanCedula]));
       const adminSnap = await getDocs(adminQuery);
 
       if (!adminSnap.empty) {
-        const adminData = adminSnap.docs[0].data();
+        const adminDoc = adminSnap.docs[0];
+        const adminData = adminDoc.data();
         
-        // Verificamos la contraseña directamente contra Firestore (Admin+)
+        // Verificamos la contraseña directamente contra el expediente
         if (adminData.password === password) {
-          const emailToUse = adminData.email?.trim();
+          const emailToUse = adminData.email?.trim().toLowerCase();
           
-          if (!emailToUse || !emailToUse.includes('@') || emailToUse.length < 5) {
-            toast({
-              variant: "destructive",
-              title: "Datos Incompletos",
-              description: "El expediente de administrador no tiene un correo válido.",
-            });
+          if (!emailToUse || !emailToUse.includes('@')) {
+            toast({ variant: "destructive", title: "Error de Expediente", description: "El administrador no tiene un correo válido configurado." });
             setLoading(false);
             return;
           }
 
+          let userUid = "";
           try {
-            await signInWithEmailAndPassword(auth, emailToUse, password);
+            // Intentamos loguear con Firebase Auth
+            const userCred = await signInWithEmailAndPassword(auth, emailToUse, password);
+            userUid = userCred.user.uid;
           } catch (authError: any) {
+            // Si no existe la cuenta técnica, la creamos usando los datos del expediente
             if (authError.code === 'auth/user-not-found' || authError.code === 'auth/invalid-credential' || authError.code === 'auth/invalid-email') {
-              await createUserWithEmailAndPassword(auth, emailToUse, password);
+              const newCred = await createUserWithEmailAndPassword(auth, emailToUse, password);
+              userUid = newCred.user.uid;
             } else {
               throw authError;
             }
           }
+
+          // CRITICAL: Sincronizar el UID de Auth con el documento roles_admin para que el Dashboard lo reconozca
+          if (adminDoc.id !== userUid) {
+            const newAdminRef = doc(db, "roles_admin", userUid);
+            setDocumentNonBlocking(newAdminRef, {
+              ...adminData,
+              uid: userUid
+            }, { merge: true });
+            
+            // Opcional: Eliminar el registro viejo si era un ID temporal/manual
+            if (adminDoc.id.length < 20 || adminDoc.id !== adminData.uid) {
+              deleteDocumentNonBlocking(doc(db, "roles_admin", adminDoc.id));
+            }
+          }
           
-          toast({
-            title: "Acceso Administrativo",
-            description: `Bienvenido, ${adminData.name}. Entrando al panel...`,
-          });
+          toast({ title: "Acceso Administrativo", description: `Bienvenido, ${adminData.name}.` });
           router.push("/admin/dashboard");
           return;
         } else {
-          toast({ 
-            variant: "destructive", 
-            title: "Clave Incorrecta", 
-            description: "La contraseña no coincide con los registros de administración." 
-          });
+          toast({ variant: "destructive", title: "Error", description: "La contraseña es incorrecta para este administrador." });
           setLoading(false);
           return;
         }
       }
 
-      // 2. Si no es admin por registro, buscamos en Estudiantes pero verificamos si es superadmin por cédula
+      // 2. Si no es admin en roles_admin, buscamos en Estudiantes
       const studentsRef = collection(db, "students");
       const studentQuery = query(studentsRef, where("cedulaNumber", "in", [fullCedula, cleanCedula]));
       const studentSnap = await getDocs(studentQuery);
@@ -103,12 +112,10 @@ export default function LoginPage() {
       if (!studentSnap.empty) {
         const studentData = studentSnap.docs[0].data();
         const studentEmail = studentData.email?.trim();
-
-        if (!studentEmail) throw new Error("Estudiante sin correo.");
         
         await signInWithEmailAndPassword(auth, studentEmail, password);
         
-        // Redirección definitiva basada en rol de administrador
+        // Redirección definitiva basada en cédulas maestras
         if (cleanCedula === "31964109" || ADMIN_CEDULAS.includes(cleanCedula)) {
           router.push("/admin/dashboard");
         } else {
@@ -117,22 +124,11 @@ export default function LoginPage() {
         return;
       }
 
-      toast({
-        variant: "destructive",
-        title: "Cédula no encontrada",
-        description: "No existe un expediente registrado con este número de cédula.",
-      });
+      toast({ variant: "destructive", title: "No encontrado", description: "La cédula ingresada no está registrada." });
 
     } catch (error: any) {
       console.error("Login error:", error);
-      let message = "Cédula o contraseña incorrecta.";
-      if (error.code === 'auth/wrong-password') message = "La contraseña es incorrecta.";
-      
-      toast({
-        variant: "destructive",
-        title: "Error de Acceso",
-        description: message,
-      });
+      toast({ variant: "destructive", title: "Error de Acceso", description: "Cédula o contraseña inválida." });
     } finally {
       setLoading(false);
     }

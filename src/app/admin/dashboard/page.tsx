@@ -54,24 +54,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-const chartConfig = {
-  count: {
-    label: "Aspirantes",
-  },
-  opsu: {
-    label: "OPSU",
-    color: "hsl(var(--primary))",
-  },
-  convenio: {
-    label: "Convenio",
-    color: "hsl(var(--accent))",
-  },
-  equivalencia: {
-    label: "Equivalencia",
-    color: "hsl(var(--muted-foreground))",
-  },
-} satisfies ChartConfig;
-
 export default function AdminDashboard() {
   const router = useRouter();
   const { toast } = useToast();
@@ -124,15 +106,26 @@ export default function AdminDashboard() {
 
   useEffect(() => {
     if (!isUserLoading && !loadingRole && !loadingStudent) {
-      const userCedula = studentProfile?.cedulaNumber?.split('-')[1] || studentProfile?.cedulaNumber;
-      const isSuperAdmin = userCedula === "31964109" || ADMIN_CEDULAS.includes(userCedula);
+      if (!user) {
+        setIsAuthorized(false);
+        router.push("/login");
+        return;
+      }
 
-      if (!user || (!adminRole && !isSuperAdmin)) {
+      const userCedula = studentProfile?.cedulaNumber?.split('-')[1] || studentProfile?.cedulaNumber;
+      
+      // Acceso autorizado si:
+      // 1. El documento roles_admin/{uid} existe (Admins creados en el panel)
+      // 2. O la cédula está en la lista blanca de administradores superiores
+      const hasAdminRole = !!adminRole;
+      const isMasterAdmin = userCedula === "31964109" || ADMIN_CEDULAS.includes(userCedula);
+
+      if (hasAdminRole || isMasterAdmin) {
+        setIsAuthorized(true);
+      } else {
         setIsAuthorized(false);
         const timer = setTimeout(() => router.push("/dashboard"), 3000);
         return () => clearTimeout(timer);
-      } else {
-        setIsAuthorized(true);
       }
     }
   }, [user, isUserLoading, adminRole, loadingRole, studentProfile, loadingStudent, router]);
@@ -199,7 +192,7 @@ export default function AdminDashboard() {
       result += chars.charAt(Math.floor(Math.random() * chars.length));
     }
     setNewAdmin(prev => ({ ...prev, uid: result }));
-    toast({ title: "ID Generado", description: "Se ha creado un identificador único automáticamente." });
+    toast({ title: "ID Generado", description: "Identificador temporal creado." });
   };
 
   const handleUpdateStatus = (id: string, newStatus: string) => {
@@ -225,35 +218,24 @@ export default function AdminDashboard() {
 
   const handleDeleteRegistration = (id: string) => {
     deleteDocumentNonBlocking(doc(db, "preRegistrations", id));
-    toast({ variant: "destructive", title: "Registro Eliminar", description: "La solicitud ha sido removida de la lista." });
+    toast({ variant: "destructive", title: "Registro Eliminar", description: "La solicitud ha sido removida." });
     setIsExpedienteOpen(false);
   };
 
   const handleDeleteAdmin = (id: string, name: string) => {
     deleteDocumentNonBlocking(doc(db, "roles_admin", id));
-    toast({ variant: "destructive", title: "Administrador Eliminado", description: `Los permisos de ${name} han sido revocados.` });
+    toast({ variant: "destructive", title: "Administrador Eliminado", description: `Permisos revocados.` });
   };
 
   const handleAddAdmin = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newAdmin.uid || !newAdmin.name) {
-       toast({ variant: "destructive", title: "Faltan datos", description: "Debes ingresar el UID del usuario para otorgar permisos." });
+    if (!newAdmin.uid || !newAdmin.name || !newAdmin.email || !newAdmin.cedula) {
+       toast({ variant: "destructive", title: "Faltan datos", description: "Todos los campos son obligatorios." });
        return;
     }
 
-    const trimmedEmail = newAdmin.email.trim().toLowerCase();
-    if (!trimmedEmail || !trimmedEmail.includes('@') || trimmedEmail.length < 5) {
-      toast({ variant: "destructive", title: "Correo Inválido", description: "Debes ingresar un correo electrónico institucional válido." });
-      return;
-    }
-
     if (newAdmin.password !== newAdmin.confirmPassword) {
-      toast({ variant: "destructive", title: "Contraseñas no coinciden", description: "La clave y confirmación deben ser iguales." });
-      return;
-    }
-    
-    if (newAdmin.password.length < 6) {
-      toast({ variant: "destructive", title: "Clave muy corta", description: "La contraseña debe tener al menos 6 caracteres." });
+      toast({ variant: "destructive", title: "Error", description: "Las contraseñas no coinciden." });
       return;
     }
 
@@ -263,13 +245,13 @@ export default function AdminDashboard() {
     
     setDocumentNonBlocking(adminRef, {
       ...adminDataToSave,
-      email: trimmedEmail,
+      email: newAdmin.email.toLowerCase().trim(),
       cedula: fullCedula,
       role: "admin",
       createdAt: new Date().toISOString()
     }, { merge: true });
     
-    toast({ title: "Admin Registrado", description: `${newAdmin.name} ahora tiene acceso con sus credenciales.` });
+    toast({ title: "Admin Registrado", description: `${newAdmin.name} ha sido añadido al equipo.` });
     setNewAdmin({ 
       name: "", 
       cedula: "", 
@@ -304,7 +286,7 @@ export default function AdminDashboard() {
       <div className="min-h-screen flex flex-col items-center justify-center p-4 text-center bg-white">
         <ShieldAlert className="h-20 w-20 text-destructive mb-6" />
         <h1 className="text-3xl font-bold text-primary mb-2">Acceso Denegado</h1>
-        <p className="text-muted-foreground mb-6">No tienes permisos para ver esta sección.</p>
+        <p className="text-muted-foreground mb-6">No tienes privilegios administrativos. Contacta al soporte técnico.</p>
         <p className="text-sm text-muted-foreground animate-pulse">Redirigiendo...</p>
       </div>
     );
@@ -365,14 +347,14 @@ export default function AdminDashboard() {
                         <div>
                           <h3 className="text-3xl font-black text-primary tracking-tighter mb-2">Registrar Administrador</h3>
                           <p className="text-muted-foreground font-medium text-sm leading-relaxed">
-                            Esta pestaña está diseñada para crear a los administradores del sistema. Estos podrán entrar y salir del panel cuando quieran; deben usar la cédula y la contraseña que ellos elijan. Por eso se creó este apartado.
+                            Esta pestaña está diseñada para crear a los administradores del sistema. Estos podrán entrar y salir del panel cuando quieran usando su cédula y contraseña.
                           </p>
                         </div>
                         <form onSubmit={handleAddAdmin} className="space-y-6 pb-10">
                           <div className="grid gap-4">
                             <div className="space-y-2">
                               <div className="flex items-center justify-between">
-                                <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">UID del Usuario (Firebase)</Label>
+                                <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">ID del Sistema</Label>
                                 <Button 
                                   type="button" 
                                   variant="ghost" 
@@ -380,18 +362,18 @@ export default function AdminDashboard() {
                                   onClick={generateRandomUid}
                                   className="h-6 px-2 text-[10px] font-black uppercase text-accent hover:bg-accent/10 rounded-md flex items-center gap-1"
                                 >
-                                  <Sparkles className="h-3 w-3" /> (generar UID automático)
+                                  <Sparkles className="h-3 w-3" /> (generar ID automático)
                                 </Button>
                               </div>
                               <Input 
-                                placeholder="UID desde la consola de Auth" 
+                                placeholder="ID de identificación del administrador" 
                                 className="h-12 rounded-xl" 
                                 value={newAdmin.uid}
                                 onChange={e => setNewAdmin({...newAdmin, uid: e.target.value})}
                               />
                             </div>
                             <div className="space-y-2">
-                              <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">Nombre y apellido completo</Label>
+                              <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">Nombre completo</Label>
                               <Input 
                                 placeholder="Ej: Juan Perez" 
                                 className="h-12 rounded-xl" 
@@ -431,7 +413,7 @@ export default function AdminDashboard() {
                               </div>
                             </div>
                             <div className="space-y-2">
-                              <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">Correo Institucional</Label>
+                              <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">Correo Electrónico</Label>
                               <Input 
                                 type="email"
                                 placeholder="admin@uptjaa.edu.ve" 
@@ -440,9 +422,9 @@ export default function AdminDashboard() {
                                 onChange={e => setNewAdmin({...newAdmin, email: e.target.value})}
                               />
                             </div>
-                            <div className="grid grid-cols-2 gap-6 mt-16 border-t pt-10">
+                            <div className="grid grid-cols-2 gap-6 mt-4">
                               <div className="space-y-2">
-                                <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">Contraseña (Mínimo 6 dígitos)</Label>
+                                <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">Contraseña</Label>
                                 <div className="relative">
                                   <Input 
                                     type={showAdminPassword ? "text" : "password"}
@@ -481,7 +463,7 @@ export default function AdminDashboard() {
                               </div>
                             </div>
                           </div>
-                          <Button type="submit" className="w-full h-14 rounded-2xl font-black text-lg bg-accent text-white shadow-xl mt-16 transition-all hover:scale-[1.01]">
+                          <Button type="submit" className="w-full h-14 rounded-2xl font-black text-lg bg-accent text-white shadow-xl mt-8">
                             Guardar Permisos de Admin
                           </Button>
                         </form>
@@ -491,7 +473,7 @@ export default function AdminDashboard() {
                       <div className="space-y-8 animate-in fade-in slide-in-from-right-4">
                         <div className="text-center">
                           <h3 className="text-3xl font-black text-primary tracking-tighter mb-2">Equipo de Gestión</h3>
-                          <p className="text-muted-foreground font-medium">Lista de administradores en el sistema.</p>
+                          <p className="text-muted-foreground font-medium">Lista de administradores autorizados.</p>
                         </div>
                         <ScrollArea className="h-[500px] rounded-3xl p-4 border bg-gray-50/30">
                           <div className="space-y-4 max-w-2xl mx-auto">
