@@ -46,6 +46,13 @@ import {
 } from "@/components/ui/collapsible";
 import { cn } from "@/lib/utils";
 import { ADMIN_CEDULAS } from "@/lib/auth-constants";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 const chartConfig = {
   count: {
@@ -240,9 +247,11 @@ export default function AdminDashboard() {
     
     const adminRef = doc(db, "roles_admin", newAdmin.uid);
     const { confirmPassword, ...adminDataToSave } = newAdmin;
+    const fullCedula = `${newAdmin.nationality}-${newAdmin.cedula}`;
     
     setDocumentNonBlocking(adminRef, {
       ...adminDataToSave,
+      cedula: fullCedula,
       role: "admin",
       createdAt: new Date().toISOString()
     }, { merge: true });
@@ -380,12 +389,23 @@ export default function AdminDashboard() {
                             <div className="grid grid-cols-2 gap-4">
                               <div className="space-y-2">
                                 <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">Cédula</Label>
-                                <Input 
-                                  placeholder="27123456" 
-                                  className="h-12 rounded-xl"
-                                  value={newAdmin.cedula}
-                                  onChange={e => setNewAdmin({...newAdmin, cedula: e.target.value})}
-                                />
+                                <div className="flex gap-2">
+                                  <Select value={newAdmin.nationality} onValueChange={v => setNewAdmin({...newAdmin, nationality: v})}>
+                                    <SelectTrigger className="w-[70px] h-12 rounded-xl">
+                                      <SelectValue />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                      <SelectItem value="V">V</SelectItem>
+                                      <SelectItem value="E">E</SelectItem>
+                                    </SelectContent>
+                                  </Select>
+                                  <Input 
+                                    placeholder="27123456" 
+                                    className="h-12 rounded-xl"
+                                    value={newAdmin.cedula}
+                                    onChange={e => setNewAdmin({...newAdmin, cedula: e.target.value})}
+                                  />
+                                </div>
                               </div>
                               <div className="space-y-2">
                                 <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">Teléfono</Label>

@@ -12,7 +12,7 @@ import { Label } from "@/components/ui/label";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { useAuth, useFirestore } from "@/firebase";
-import { signInWithEmailAndPassword } from "firebase/auth";
+import { signInWithEmailAndPassword, createUserWithEmailAndPassword } from "firebase/auth";
 import { collection, query, where, getDocs, doc, getDoc } from "firebase/firestore";
 import { useToast } from "@/hooks/use-toast";
 import { 
@@ -43,74 +43,77 @@ export default function LoginPage() {
     setLoading(true);
     
     try {
-      const fullCedula = `${nationality}-${cedula}`;
+      const cleanCedula = cedula.trim();
+      const fullCedula = `${nationality}-${cleanCedula}`;
       
-      // Intentar buscar primero en la colección de administradores
+      // Búsqueda prioritaria en Administradores (Admin+)
       const adminsRef = collection(db, "roles_admin");
-      const adminQuery = query(adminsRef, where("cedula", "==", fullCedula));
+      // Buscamos tanto con prefijo como sin él para mayor flexibilidad
+      const adminQuery = query(adminsRef, where("cedula", "in", [fullCedula, cleanCedula]));
       const adminSnap = await getDocs(adminQuery);
-
-      let email = "";
-      let userName = "";
-      let found = false;
 
       if (!adminSnap.empty) {
         const adminData = adminSnap.docs[0].data();
-        email = adminData.email;
-        userName = adminData.name || "Administrador";
-        found = true;
-      } else {
-        // Si no es admin, buscar en la colección de estudiantes
-        const studentsRef = collection(db, "students");
-        const studentQuery = query(studentsRef, where("cedulaNumber", "==", fullCedula));
-        const studentSnap = await getDocs(studentQuery);
-
-        if (!studentSnap.empty) {
-          const studentData = studentSnap.docs[0].data();
-          email = studentData.email;
-          userName = `${studentData.firstName} ${studentData.lastName}`;
-          found = true;
+        
+        // Verificamos la contraseña directamente contra lo registrado en el Panel Admin+
+        if (adminData.password === password) {
+          try {
+            // Intentamos loguear con Firebase Auth
+            await signInWithEmailAndPassword(auth, adminData.email, password);
+          } catch (authError: any) {
+            // Si el admin existe en Firestore pero no tiene cuenta técnica en Auth, la creamos al vuelo (Lazy Creation)
+            if (authError.code === 'auth/user-not-found' || authError.code === 'auth/invalid-credential') {
+              await createUserWithEmailAndPassword(auth, adminData.email, password);
+            } else {
+              throw authError;
+            }
+          }
+          
+          toast({
+            title: "Acceso Administrativo",
+            description: `Bienvenido, ${adminData.name}. Redirigiendo al panel de control...`,
+          });
+          router.push("/admin/dashboard");
+          return;
+        } else {
+          toast({ variant: "destructive", title: "Contraseña Incorrecta", description: "La clave no coincide con el registro de administrador." });
+          setLoading(false);
+          return;
         }
       }
 
-      if (!found) {
-        toast({
-          variant: "destructive",
-          title: "Cédula no registrada",
-          description: "No se encontró ningún expediente con esta cédula.",
-        });
-        setLoading(false);
+      // Si no es admin en roles_admin, buscamos en Estudiantes
+      const studentsRef = collection(db, "students");
+      const studentQuery = query(studentsRef, where("cedulaNumber", "in", [fullCedula, cleanCedula]));
+      const studentSnap = await getDocs(studentQuery);
+
+      if (!studentSnap.empty) {
+        const studentData = studentSnap.docs[0].data();
+        
+        // Proceder con la autenticación estándar
+        await signInWithEmailAndPassword(auth, studentData.email, password);
+        
+        // Doble verificación: si por alguna razón esta cédula está en ADMIN_CEDULAS pero no en roles_admin
+        if (ADMIN_CEDULAS.includes(cleanCedula)) {
+          router.push("/admin/dashboard");
+        } else {
+          router.push("/dashboard");
+        }
         return;
       }
 
-      // Proceder con la autenticación usando el correo encontrado
-      const userCredential = await signInWithEmailAndPassword(auth, email, password);
-      const user = userCredential.user;
+      // Si llegamos aquí, no se encontró ningún expediente
+      toast({
+        variant: "destructive",
+        title: "Cédula no registrada",
+        description: "No se encontró ningún expediente (estudiante o administrador) con esta cédula.",
+      });
 
-      // Verificar permisos finales para redirección
-      const adminDocRef = doc(db, "roles_admin", user.uid);
-      const adminDoc = await getDoc(adminDocRef);
-
-      if (adminDoc.exists() || ADMIN_CEDULAS.includes(cedula)) {
-        toast({
-          title: "Acceso Administrativo",
-          description: `Bienvenido al Panel de Control, ${userName}.`,
-        });
-        router.push("/admin/dashboard");
-      } else {
-        toast({
-          title: "Acceso Estudiantil",
-          description: `Hola ${userName}, bienvenido al portal.`,
-        });
-        router.push("/dashboard");
-      }
     } catch (error: any) {
       console.error("Login error:", error);
       let message = "Cédula o contraseña incorrecta.";
-      
-      if (error.code === 'auth/wrong-password') message = "La contraseña es incorrecta para este usuario.";
-      if (error.code === 'auth/invalid-credential') message = "Los datos ingresados no coinciden con ningún registro activo.";
-      if (error.code === 'auth/user-not-found') message = "No existe un usuario de autenticación para este correo.";
+      if (error.code === 'auth/wrong-password') message = "La contraseña es incorrecta.";
+      if (error.code === 'auth/too-many-requests') message = "Demasiados intentos fallidos. Intenta más tarde.";
       
       toast({
         variant: "destructive",
