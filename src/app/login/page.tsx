@@ -171,7 +171,7 @@ export default function LoginPage() {
             </div>
 
             <Button type="submit" className="w-full bg-primary font-black text-lg h-14 rounded-xl shadow-lg shadow-primary/20" disabled={loading}>
-              {loading ? <Loader2 className="h-6 w-6 animate-spin mr-2" /> : "Validar y Entrar"}
+              {loading ? <Loader2 className="h-6 w-6 animate-spin mr-2" /> : "Entrar"}
             </Button>
           </form>
         </CardContent>
