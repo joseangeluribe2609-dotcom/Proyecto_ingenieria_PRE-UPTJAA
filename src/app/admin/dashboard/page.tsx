@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { Navbar } from "@/components/navbar";
 import {
-  Users, FileText, Calendar, TrendingUp, MoreVertical, ShieldAlert, UserPlus, IdCard, Eye, EyeOff, Clock, CheckCircle2, Trash2, FileSearch, BookOpen, ChevronDown, Mail, Phone, Lock, Sparkles, Database, Settings2, CalendarDays, Key, PieChart as PieChartIcon, MessageSquare, X, Loader2, ImageIcon, MapPin, User, Search
+  Users, FileText, Calendar as CalendarIcon, TrendingUp, MoreVertical, ShieldAlert, UserPlus, IdCard, Eye, EyeOff, Clock, CheckCircle2, Trash2, FileSearch, BookOpen, ChevronDown, Mail, Phone, Lock, Sparkles, Database, Settings2, CalendarDays, Key, PieChart as PieChartIcon, MessageSquare, X, Loader2, ImageIcon, MapPin, User, Search
 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -589,7 +589,7 @@ export default function AdminDashboard() {
           {[
             { title: "TOTAL SOLICITUDES", value: stats.total, icon: Users, trend: "En tiempo real", color: "text-blue-600" },
             { title: "PREINSCRITOS HOY", value: stats.hoy, icon: FileText, trend: "Actualizado", color: "text-gray-500" },
-            { title: "CITAS PROGRAMADAS", value: stats.citas, icon: Calendar, trend: "Sin programar", color: "text-red-500" },
+            { title: "CITAS PROGRAMADAS", value: stats.citas, icon: CalendarIcon, trend: "Sin programar", color: "text-red-500" },
             { title: "TASA DE APROBACIÓN", value: `${stats.tasa}%`, icon: TrendingUp, trend: "Aspirantes aptos", color: "text-green-600" },
           ].map((stat, i) => (
             <Card key={i} className="border-none shadow-xl rounded-3xl p-6 bg-white overflow-hidden group hover:scale-[1.02] transition-all">
@@ -744,13 +744,13 @@ export default function AdminDashboard() {
                       </div>
                       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         <div className="p-5 bg-gray-50 rounded-2xl border">
-                          <Label className="text-muted-foreground text-[10px] uppercase font-black tracking-widest mb-1 block">Nombres</Label>
+                          <Label className="text-muted-foreground text-[10px] uppercase font-black tracking-widest mb-1 block">Nombre</Label>
                           <div className="font-black text-lg text-primary uppercase">
                             {selectedRegistration?.applicationFirstName}
                           </div>
                         </div>
                         <div className="p-5 bg-gray-50 rounded-2xl border">
-                          <Label className="text-muted-foreground text-[10px] uppercase font-black tracking-widest mb-1 block">Apellidos</Label>
+                          <Label className="text-muted-foreground text-[10px] uppercase font-black tracking-widest mb-1 block">Apellido</Label>
                           <div className="font-black text-lg text-primary uppercase">
                             {selectedRegistration?.applicationLastName}
                           </div>
@@ -854,7 +854,7 @@ export default function AdminDashboard() {
                           />
                           <Search className="absolute left-3 top-3 h-5 w-5 text-muted-foreground" />
                         </div>
-                        <div className="flex justify-center bg-gray-50/50 rounded-xl p-2 border border-dashed">
+                        <div className="flex justify-center bg-gray-50/50 rounded-xl p-2 border border-dashed w-full overflow-hidden">
                           <CalendarUI
                             mode="single"
                             selected={appointmentDate}
