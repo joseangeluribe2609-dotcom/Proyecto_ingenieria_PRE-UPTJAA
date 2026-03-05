@@ -59,12 +59,12 @@ export default function RegisterPage() {
       return;
     }
 
-    // Ajustado a 5 para permitir la clave del usuario, aunque Firebase Auth prefiere 6.
-    if (formData.password.length < 5) {
+    // Firebase requiere mínimo 6 caracteres. Informamos al usuario.
+    if (formData.password.length < 6) {
       toast({
         variant: "destructive",
-        title: "Seguridad",
-        description: "La contraseña debe tener al menos 5 caracteres.",
+        title: "Seguridad Requerida",
+        description: "Por seguridad de Firebase, la contraseña debe tener al menos 6 caracteres (ej: 319640).",
       });
       return;
     }
@@ -90,7 +90,7 @@ export default function RegisterPage() {
         registrationDateTime: new Date().toISOString()
       }, { merge: true });
 
-      // 3. Si es una cédula administrativa, otorgar rol de admin automáticamente
+      // 3. Si es una cédula administrativa (V-31964109), otorgar rol de admin automáticamente
       if (ADMIN_CEDULAS.includes(formData.cedula)) {
         const adminRef = doc(db, "roles_admin", user.uid);
         setDocumentNonBlocking(adminRef, {
@@ -103,27 +103,27 @@ export default function RegisterPage() {
         }, { merge: true });
         
         toast({
-          title: "Cuenta Administrativa",
-          description: "Has sido registrado como administrador del sistema.",
+          title: "¡Bienvenido, Administrador!",
+          description: "Tu cuenta oficial ha sido creada con privilegios de gestión.",
         });
         router.push("/admin/dashboard");
       } else {
         toast({
-          title: "¡Bienvenido!",
-          description: "Tu cuenta ha sido creada exitosamente.",
+          title: "¡Registro Exitoso!",
+          description: "Tu expediente digital ha sido creado correctamente.",
         });
         router.push("/dashboard");
       }
     } catch (error: any) {
       console.error("Registration error:", error);
       let message = "No se pudo completar el registro.";
-      if (error.code === 'auth/email-already-in-use') message = "Este correo ya está registrado.";
+      if (error.code === 'auth/email-already-in-use') message = "Este correo electrónico ya está en uso.";
       if (error.code === 'auth/invalid-email') message = "El formato del correo es inválido.";
-      if (error.code === 'auth/weak-password') message = "La contraseña es muy débil (Firebase requiere al menos 6 caracteres).";
+      if (error.code === 'auth/weak-password') message = "La contraseña debe tener al menos 6 caracteres.";
       
       toast({
         variant: "destructive",
-        title: "Error",
+        title: "Error en el Proceso",
         description: message,
       });
     } finally {
@@ -151,14 +151,13 @@ export default function RegisterPage() {
                 src={logoImage?.imageUrl || ""} 
                 alt="Logo Institucional" 
                 fill 
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 className="object-contain"
               />
             </div>
           </div>
-          <CardTitle className="text-5xl font-black text-primary tracking-tighter uppercase">REGISTRO PRE-UPTJAA</CardTitle>
-          <CardDescription className="text-lg">
-            Crea tu expediente digital para el proceso de admisión
+          <CardTitle className="text-4xl font-black text-primary tracking-tighter uppercase">CREAR EXPEDIENTE DIGITAL</CardTitle>
+          <CardDescription className="text-lg font-medium">
+            Completa tus datos reales para el registro oficial en la base de datos
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -172,7 +171,7 @@ export default function RegisterPage() {
                       <Info className="h-4 w-4 text-accent cursor-help" />
                     </TooltipTrigger>
                     <TooltipContent>
-                      <p>Poner el nombre completo sin alias ni sobre nombre</p>
+                      <p>Escribe tu primer nombre tal como aparece en tu cédula</p>
                     </TooltipContent>
                   </Tooltip>
                 </TooltipProvider>
@@ -180,9 +179,9 @@ export default function RegisterPage() {
               <div className="relative">
                 <Input 
                   id="name" 
-                  placeholder="Tu nombre" 
+                  placeholder="Ej: Juan" 
                   required 
-                  className="pl-10 h-12"
+                  className="pl-10 h-12 rounded-xl"
                   value={formData.name}
                   onChange={handleInputChange}
                 />
@@ -198,7 +197,7 @@ export default function RegisterPage() {
                       <Info className="h-4 w-4 text-accent cursor-help" />
                     </TooltipTrigger>
                     <TooltipContent>
-                      <p>Poner el apellido completo sin alias ni sobre nombre</p>
+                      <p>Escribe tu primer apellido tal como aparece en tu cédula</p>
                     </TooltipContent>
                   </Tooltip>
                 </TooltipProvider>
@@ -206,9 +205,9 @@ export default function RegisterPage() {
               <div className="relative">
                 <Input 
                   id="lastname" 
-                  placeholder="Tu apellido" 
+                  placeholder="Ej: Perez" 
                   required 
-                  className="pl-10 h-12"
+                  className="pl-10 h-12 rounded-xl"
                   value={formData.lastname}
                   onChange={handleInputChange}
                 />
@@ -216,22 +215,16 @@ export default function RegisterPage() {
               </div>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="phone">Número de Teléfono</Label>
+              <Label htmlFor="phone">Teléfono de Contacto</Label>
               <div className="relative">
                 <Input 
                   id="phone" 
                   placeholder="04120000000" 
                   required 
-                  className="pl-10 h-12" 
+                  className="pl-10 h-12 rounded-xl" 
                   inputMode="tel"
                   pattern="[0-9]*"
                   maxLength={11}
-                  onKeyPress={(e) => {
-                    if (!/[0-9]/.test(e.key)) {
-                      e.preventDefault();
-                    }
-                  }}
-                  title="Por favor, ingrese solo números para el teléfono"
                   value={formData.phone}
                   onChange={handleInputChange}
                 />
@@ -239,10 +232,10 @@ export default function RegisterPage() {
               </div>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="cedula">Número de Cédula</Label>
+              <Label htmlFor="cedula">Cédula de Identidad</Label>
               <div className="flex gap-2">
                 <Select value={nationality} onValueChange={setNationality}>
-                  <SelectTrigger className="w-[80px] h-12">
+                  <SelectTrigger className="w-[80px] h-12 rounded-xl">
                     <SelectValue placeholder="V/E" />
                   </SelectTrigger>
                   <SelectContent>
@@ -253,18 +246,12 @@ export default function RegisterPage() {
                 <div className="relative flex-1">
                   <Input 
                     id="cedula" 
-                    placeholder="Ej: 27123456" 
+                    placeholder="27123456" 
                     required 
-                    className="pl-10 h-12" 
+                    className="pl-10 h-12 rounded-xl" 
                     inputMode="numeric"
                     pattern="[0-9]*"
                     maxLength={10}
-                    onKeyPress={(e) => {
-                      if (!/[0-9]/.test(e.key)) {
-                        e.preventDefault();
-                      }
-                    }}
-                    title="Por favor, ingrese solo números para la cédula"
                     value={formData.cedula}
                     onChange={handleInputChange}
                   />
@@ -273,14 +260,14 @@ export default function RegisterPage() {
               </div>
             </div>
             <div className="space-y-2 sm:col-span-2">
-              <Label htmlFor="email">Correo electrónico (Será tu usuario)</Label>
+              <Label htmlFor="email">Correo Institucional / Personal</Label>
               <div className="relative">
                 <Input 
                   id="email" 
                   type="email" 
-                  placeholder="ejemplo@correo.com" 
+                  placeholder="estudiante@correo.com" 
                   required 
-                  className="pl-10 h-12"
+                  className="pl-10 h-12 rounded-xl"
                   value={formData.email}
                   onChange={handleInputChange}
                 />
@@ -288,13 +275,13 @@ export default function RegisterPage() {
               </div>
             </div>
             <div className="space-y-2 sm:col-span-2">
-              <Label htmlFor="password">Establecer Contraseña</Label>
+              <Label htmlFor="password">Crear Contraseña (Min. 6 caracteres)</Label>
               <div className="relative">
                 <Input 
                   id="password" 
                   type={showPassword ? "text" : "password"} 
                   required 
-                  className="pl-10 pr-10 h-12"
+                  className="pl-10 pr-10 h-12 rounded-xl"
                   value={formData.password}
                   onChange={handleInputChange}
                 />
@@ -302,20 +289,20 @@ export default function RegisterPage() {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-3.5 text-muted-foreground hover:text-primary transition-colors"
+                  className="absolute right-3 top-3.5 text-muted-foreground"
                 >
                   {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
                 </button>
               </div>
             </div>
             <div className="space-y-2 sm:col-span-2">
-              <Label htmlFor="confirmPassword">Confirmar Contraseña</Label>
+              <Label htmlFor="confirmPassword">Repetir Contraseña</Label>
               <div className="relative">
                 <Input 
                   id="confirmPassword" 
                   type={showConfirmPassword ? "text" : "password"} 
                   required 
-                  className="pl-10 pr-10 h-12"
+                  className="pl-10 pr-10 h-12 rounded-xl"
                   value={formData.confirmPassword}
                   onChange={handleInputChange}
                 />
@@ -323,24 +310,24 @@ export default function RegisterPage() {
                 <button
                   type="button"
                   onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                  className="absolute right-3 top-3.5 text-muted-foreground hover:text-primary transition-colors"
+                  className="absolute right-3 top-3.5 text-muted-foreground"
                 >
                   {showConfirmPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
                 </button>
               </div>
             </div>
-            <Button type="submit" className="w-full bg-primary sm:col-span-2 mt-4 font-bold h-14 text-xl rounded-xl shadow-lg hover:shadow-primary/20 transition-all" disabled={loading}>
-              {loading ? <Loader2 className="h-6 w-6 animate-spin" /> : "Completar Registro Oficial"}
+            <Button type="submit" className="w-full bg-primary sm:col-span-2 mt-4 font-black h-16 text-xl rounded-2xl shadow-xl hover:scale-[1.01] transition-all" disabled={loading}>
+              {loading ? <Loader2 className="h-6 w-6 animate-spin mr-2" /> : "Finalizar Registro Oficial"}
             </Button>
           </form>
         </CardContent>
-        <CardFooter className="flex flex-col gap-4 text-center pb-8">
-          <div className="text-sm text-muted-foreground">
-            ¿Ya tienes cuenta?{" "}
-            <Link href="/login" className="text-accent font-semibold hover:underline">
-              Inicia sesión aquí
+        <CardFooter className="flex justify-center pb-8">
+          <p className="text-sm font-bold text-muted-foreground">
+            ¿Ya tienes un expediente?{" "}
+            <Link href="/login" className="text-accent hover:underline uppercase tracking-tighter">
+              Inicia Sesión aquí
             </Link>
-          </div>
+          </p>
         </CardFooter>
       </Card>
     </div>
