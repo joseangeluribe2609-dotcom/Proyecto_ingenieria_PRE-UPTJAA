@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState, useMemo } from "react";
@@ -5,7 +6,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { Navbar } from "@/components/navbar";
 import {
-  Users, FileText, Calendar, TrendingUp, MoreVertical, ShieldAlert, UserPlus, IdCard, Eye, EyeOff, Clock, CheckCircle2, Trash2, FileSearch, BookOpen, ChevronDown, Mail, Phone, Lock, Sparkles, Database, Settings2, CalendarDays, Key, PieChart as PieChartIcon, MessageSquare, X, Loader2, ImageIcon, MapPin, User
+  Users, FileText, Calendar, TrendingUp, MoreVertical, ShieldAlert, UserPlus, IdCard, Eye, EyeOff, Clock, CheckCircle2, Trash2, FileSearch, BookOpen, ChevronDown, Mail, Phone, Lock, Sparkles, Database, Settings2, CalendarDays, Key, PieChart as PieChartIcon, MessageSquare, X, Loader2, ImageIcon, MapPin, User, Search
 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -100,6 +101,7 @@ export default function AdminDashboard() {
 
   const [adminNotes, setAdminNotes] = useState("");
   const [appointmentDate, setAppointmentDate] = useState<Date | undefined>(undefined);
+  const [manualDateSearch, setManualDateSearch] = useState("");
 
   useEffect(() => {
     if (!isUserLoading && !loadingRole && !loadingStudent) {
@@ -136,9 +138,33 @@ export default function AdminDashboard() {
   useEffect(() => {
     if (selectedRegistration) {
       setAdminNotes(selectedRegistration.notes || "");
-      setAppointmentDate(selectedRegistration.appointmentDate ? new Date(selectedRegistration.appointmentDate) : undefined);
+      const d = selectedRegistration.appointmentDate ? new Date(selectedRegistration.appointmentDate) : undefined;
+      setAppointmentDate(d);
+      setManualDateSearch(d ? format(d, "dd/MM/yyyy") : "");
     }
   }, [selectedRegistration]);
+
+  const handleManualDateChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    let value = e.target.value.replace(/\D/g, "");
+    if (value.length > 8) value = value.slice(0, 8);
+    
+    let formatted = value;
+    if (value.length > 2) formatted = value.slice(0, 2) + "/" + value.slice(2);
+    if (value.length > 4) formatted = formatted.slice(0, 5) + "/" + formatted.slice(5);
+    
+    setManualDateSearch(formatted);
+
+    if (value.length === 8) {
+      const day = parseInt(value.slice(0, 2));
+      const month = parseInt(value.slice(2, 4)) - 1;
+      const year = parseInt(value.slice(4, 8));
+      const newDate = new Date(year, month, day);
+      
+      if (!isNaN(newDate.getTime()) && year >= 1900 && year <= 2100) {
+        setAppointmentDate(newDate);
+      }
+    }
+  };
 
   const stats = useMemo(() => {
     if (!registrations || registrations.length === 0) return { total: 0, hoy: 0, citas: 0, tasa: 0 };
@@ -801,14 +827,28 @@ export default function AdminDashboard() {
                     </div>
                     <div className="space-y-2">
                       <Label className="font-black text-xs uppercase text-muted-foreground tracking-widest">Fecha de Cita Presencial</Label>
-                      <div className="bg-white p-4 rounded-2xl border-2 flex justify-center">
-                        <CalendarUI
-                          mode="single"
-                          selected={appointmentDate}
-                          onSelect={setAppointmentDate}
-                          locale={es}
-                          className="rounded-xl scale-90"
-                        />
+                      <div className="bg-white p-6 rounded-2xl border-2 flex flex-col gap-4">
+                        <div className="relative">
+                          <Input 
+                            placeholder="Buscar fecha (Ej: 15/05/2026)"
+                            className="h-11 pl-10 rounded-xl border-dashed focus-visible:ring-accent"
+                            value={manualDateSearch}
+                            onChange={handleManualDateChange}
+                          />
+                          <Search className="absolute left-3 top-3 h-5 w-5 text-muted-foreground" />
+                        </div>
+                        <div className="flex justify-center bg-gray-50/50 rounded-xl p-2 border border-dashed">
+                          <CalendarUI
+                            mode="single"
+                            selected={appointmentDate}
+                            onSelect={(d) => {
+                              setAppointmentDate(d);
+                              if (d) setManualDateSearch(format(d, "dd/MM/yyyy"));
+                            }}
+                            locale={es}
+                            className="rounded-xl scale-90"
+                          />
+                        </div>
                       </div>
                     </div>
                   </div>
