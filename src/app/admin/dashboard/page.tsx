@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState, useMemo } from "react";
@@ -351,7 +350,7 @@ export default function AdminDashboard() {
                                   onClick={generateRandomUid}
                                   className="h-6 px-2 text-[10px] font-black uppercase text-accent hover:bg-accent/10 rounded-md flex items-center gap-1"
                                 >
-                                  <Sparkles className="h-3 w-3" /> Generar
+                                  <Sparkles className="h-3 w-3" /> (generar UID automático)
                                 </Button>
                               </div>
                               <Input 
