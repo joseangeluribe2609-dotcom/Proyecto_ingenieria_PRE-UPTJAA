@@ -846,15 +846,15 @@ export default function AdminDashboard() {
                       <Label className="font-black text-xs uppercase text-muted-foreground tracking-widest">Fecha de Cita Presencial</Label>
                       <div className="bg-white p-6 rounded-2xl border-2 flex flex-col gap-4">
                         <div className="relative">
-                          <Input 
+                          <input 
                             placeholder="Buscar fecha (Ej: 15/05/2026)"
-                            className="h-11 pl-10 rounded-xl border-dashed focus-visible:ring-accent"
+                            className="flex h-11 w-full rounded-xl border-dashed border-2 bg-background px-3 py-2 pl-10 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent md:text-sm"
                             value={manualDateSearch}
                             onChange={handleManualDateChange}
                           />
                           <Search className="absolute left-3 top-3 h-5 w-5 text-muted-foreground" />
                         </div>
-                        <div className="flex justify-center bg-gray-50/50 rounded-xl p-2 border border-dashed w-full overflow-hidden">
+                        <div className="flex justify-center bg-gray-50/50 rounded-xl p-4 border border-dashed w-full">
                           <CalendarUI
                             mode="single"
                             selected={appointmentDate}
