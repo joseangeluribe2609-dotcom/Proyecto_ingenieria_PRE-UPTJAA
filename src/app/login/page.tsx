@@ -56,12 +56,14 @@ export default function LoginPage() {
         
         // Verificamos la contraseña directamente contra Firestore (Admin+)
         if (adminData.password === password) {
+          const emailToUse = adminData.email?.trim();
+          
           // Validar que el admin tenga un correo electrónico válido registrado
-          if (!adminData.email || !adminData.email.includes('@')) {
+          if (!emailToUse || !emailToUse.includes('@') || emailToUse.length < 5) {
             toast({
               variant: "destructive",
               title: "Datos Incompletos",
-              description: "El administrador no tiene un correo electrónico válido asociado. Contacte al Administrador Superior.",
+              description: "El expediente de administrador no tiene un correo electrónico válido. Contacte al Administrador Superior.",
             });
             setLoading(false);
             return;
@@ -69,14 +71,12 @@ export default function LoginPage() {
 
           try {
             // Intentamos loguear con Firebase Auth usando el correo del expediente
-            await signInWithEmailAndPassword(auth, adminData.email, password);
+            await signInWithEmailAndPassword(auth, emailToUse, password);
           } catch (authError: any) {
-            // Si el admin existe en Firestore pero no tiene cuenta en Auth, la creamos al vuelo (Lazy Creation)
-            if (authError.code === 'auth/user-not-found' || authError.code === 'auth/invalid-credential' || authError.code === 'auth/invalid-email') {
-              // Si el error es invalid-email aquí es porque el string era basura, ya lo validamos arriba pero por si acaso
-              if (authError.code === 'auth/invalid-email') throw authError;
-              
-              await createUserWithEmailAndPassword(auth, adminData.email, password);
+            // Si el admin existe en Firestore pero no tiene cuenta en Auth o hay problemas de credenciales
+            if (authError.code === 'auth/user-not-found' || authError.code === 'auth/invalid-credential' || authError.code === 'auth/invalid-email' || authError.code === 'auth/user-disabled') {
+              // Intentamos creación perezosa (Lazy Creation) si es un error de "no encontrado"
+              await createUserWithEmailAndPassword(auth, emailToUse, password);
             } else {
               throw authError;
             }
@@ -106,9 +106,14 @@ export default function LoginPage() {
 
       if (!studentSnap.empty) {
         const studentData = studentSnap.docs[0].data();
+        const studentEmail = studentData.email?.trim();
+
+        if (!studentEmail) {
+          throw new Error("El estudiante no tiene un correo registrado.");
+        }
         
         // Proceder con la autenticación estándar de Firebase Auth
-        await signInWithEmailAndPassword(auth, studentData.email, password);
+        await signInWithEmailAndPassword(auth, studentEmail, password);
         
         // Si el estudiante es admin por cédula fija (Superior)
         if (ADMIN_CEDULAS.includes(cleanCedula)) {
@@ -130,7 +135,8 @@ export default function LoginPage() {
       console.error("Login error:", error);
       let message = "Cédula o contraseña incorrecta.";
       if (error.code === 'auth/wrong-password') message = "La contraseña es incorrecta.";
-      if (error.code === 'auth/invalid-email') message = "El formato del correo asociado a esta cuenta es inválido.";
+      if (error.code === 'auth/invalid-email') message = "El formato del correo asociado es inválido.";
+      if (error.code === 'auth/user-not-found') message = "Usuario no registrado en el sistema de autenticación.";
       
       toast({
         variant: "destructive",

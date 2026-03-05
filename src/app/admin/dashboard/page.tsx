@@ -241,7 +241,8 @@ export default function AdminDashboard() {
        return;
     }
 
-    if (!newAdmin.email || !newAdmin.email.includes('@')) {
+    const trimmedEmail = newAdmin.email.trim().toLowerCase();
+    if (!trimmedEmail || !trimmedEmail.includes('@') || trimmedEmail.length < 5) {
       toast({ variant: "destructive", title: "Correo Inválido", description: "Debes ingresar un correo electrónico institucional válido." });
       return;
     }
@@ -262,6 +263,7 @@ export default function AdminDashboard() {
     
     setDocumentNonBlocking(adminRef, {
       ...adminDataToSave,
+      email: trimmedEmail,
       cedula: fullCedula,
       role: "admin",
       createdAt: new Date().toISOString()
