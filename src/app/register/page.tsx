@@ -5,13 +5,12 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, User, Phone, IdCard, Lock, Mail, Info, Eye, EyeOff, Loader2 } from "lucide-react";
+import { ArrowLeft, User, Phone, IdCard, Lock, Mail, Eye, EyeOff, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { useToast } from "@/hooks/use-toast";
 import { 
   Select, 
@@ -36,11 +35,11 @@ export default function RegisterPage() {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [nationality, setNationality] = useState("V");
   const [formData, setFormData] = useState({
-    name: "",
-    lastname: "",
-    phone: "",
-    cedula: "",
-    email: "",
+    name: "Jose",
+    lastname: "Fermin",
+    phone: "04248842202",
+    cedula: "31964109",
+    email: "joseangeluribe2609@gmail.com",
     password: "",
     confirmPassword: ""
   });
@@ -71,11 +70,9 @@ export default function RegisterPage() {
     setLoading(true);
 
     try {
-      // 1. Crear usuario en Firebase Auth
       const userCredential = await createUserWithEmailAndPassword(auth, formData.email, formData.password);
       const user = userCredential.user;
 
-      // 2. Guardar datos adicionales en Firestore
       const studentRef = doc(db, "students", user.uid);
       const fullCedula = `${nationality}-${formData.cedula}`;
       
@@ -89,7 +86,6 @@ export default function RegisterPage() {
         registrationDateTime: new Date().toISOString()
       }, { merge: true });
 
-      // 3. Verificar si es una cédula de administrador para asignar el rol
       let isActuallyAdmin = false;
       if (ADMIN_CEDULAS.includes(formData.cedula)) {
         isActuallyAdmin = true;
@@ -112,7 +108,6 @@ export default function RegisterPage() {
           : "Te has registrado correctamente en el sistema.",
       });
 
-      // Redirección inmediata según el rol
       if (isActuallyAdmin) {
         router.push("/admin/dashboard");
       } else {
