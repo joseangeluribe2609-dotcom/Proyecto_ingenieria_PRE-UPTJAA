@@ -147,7 +147,7 @@ export default function Home() {
       </header>
 
       <main className="flex-1 relative z-10">
-        <section className="container mx-auto px-4 md:px-6 py-16 md:py-28 flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-24">
+        <section className="container mx-auto px-4 md:px-6 py-16 md:py-28 flex flex-col lg:flex-row items-center justify-center gap-16 lg:gap-40">
           <div className="flex flex-col space-y-6 text-center lg:text-left animate-in fade-in slide-in-from-left-10 duration-1000 delay-200 lg:max-w-2xl">
             <div className="inline-flex items-center gap-4 px-6 py-2 rounded-full bg-white border border-blue-100 shadow-md self-center lg:self-start mb-2">
               <span className="text-[#284D99] font-black text-sm md:text-base tracking-widest uppercase">
@@ -179,7 +179,7 @@ export default function Home() {
           </div>
 
           <div className="relative flex-1 flex flex-col justify-center items-center animate-in fade-in zoom-in-95 duration-1000 delay-500 mt-12 lg:mt-0 gap-10 lg:max-w-[900px]">
-            <div className="relative w-full max-w-[850px] aspect-[16/10] rounded-[3rem] md:rounded-[4rem] overflow-hidden shadow-[0_30px_60px_-20px_rgba(40,77,153,0.3)] bg-white p-2 border-2 border-white group">
+            <div className="relative w-full max-w-[900px] aspect-[16/10] rounded-[3rem] md:rounded-[4rem] overflow-hidden shadow-[0_30px_60px_-20px_rgba(40,77,153,0.3)] bg-white p-2 border-2 border-white group">
               <div className="relative w-full h-full rounded-[2.8rem] md:rounded-[3.8rem] overflow-hidden">
                 <Image 
                   src={heroImage?.imageUrl || fallbackHero}
