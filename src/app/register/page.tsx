@@ -89,7 +89,7 @@ export default function RegisterPage() {
         registrationDateTime: new Date().toISOString()
       }, { merge: true });
 
-      // 3. Verificar si es el administrador principal o secundario
+      // 3. Verificar si es una cédula de administrador para asignar el rol en la base de datos
       if (ADMIN_CEDULAS.includes(formData.cedula)) {
         const adminRef = doc(db, "roles_admin", user.uid);
         setDocumentNonBlocking(adminRef, {
@@ -100,19 +100,18 @@ export default function RegisterPage() {
           role: "admin",
           createdAt: new Date().toISOString()
         }, { merge: true });
-        
-        toast({
-          title: "¡Bienvenido, Administrador!",
-          description: "Tu cuenta de gestión ha sido activada exitosamente.",
-        });
-        router.push("/admin/dashboard");
-      } else {
-        toast({
-          title: "¡Registro Exitoso!",
-          description: "Tu expediente digital ha sido creado correctamente.",
-        });
-        router.push("/dashboard");
       }
+
+      // Notificación de éxito general
+      toast({
+        title: "¡Registro Exitoso!",
+        description: "Tu expediente digital ha sido creado correctamente.",
+      });
+
+      // Redirigir siempre al catálogo de estudiantes. 
+      // El acceso al panel administrativo queda reservado exclusivamente a través del Inicio de Sesión.
+      router.push("/dashboard");
+      
     } catch (error: any) {
       console.error("Registration error:", error);
       let message = "No se pudo completar el registro.";
@@ -156,7 +155,7 @@ export default function RegisterPage() {
           </div>
           <CardTitle className="text-4xl font-black text-primary tracking-tighter uppercase">CREAR EXPEDIENTE DIGITAL</CardTitle>
           <CardDescription className="text-lg font-medium">
-            Ingresa tus datos reales. Los administradores serán detectados por su cédula.
+            Ingresa tus datos reales para formalizar tu solicitud.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -230,12 +229,12 @@ export default function RegisterPage() {
               </div>
             </div>
             <div className="space-y-2 sm:col-span-2">
-              <Label htmlFor="email">Correo Electrónico (Para recuperar clave)</Label>
+              <Label htmlFor="email">Correo Electrónico (Necesario para el perfil)</Label>
               <div className="relative">
                 <Input 
                   id="email" 
                   type="email" 
-                  placeholder="admin@uptjaa.edu.ve" 
+                  placeholder="estudiante@ejemplo.com" 
                   required 
                   className="pl-10 h-12 rounded-xl"
                   value={formData.email}
@@ -253,7 +252,7 @@ export default function RegisterPage() {
                       <Info className="h-4 w-4 text-accent cursor-help" />
                     </TooltipTrigger>
                     <TooltipContent>
-                      <p>Para la clave 2626, por favor usa 262600</p>
+                      <p>Para mayor seguridad, usa al menos 6 caracteres.</p>
                     </TooltipContent>
                   </Tooltip>
                 </TooltipProvider>
@@ -300,7 +299,7 @@ export default function RegisterPage() {
               </div>
             </div>
             <Button type="submit" className="w-full bg-primary sm:col-span-2 mt-4 font-black h-16 text-xl rounded-2xl shadow-xl hover:scale-[1.01] transition-all" disabled={loading}>
-              {loading ? <Loader2 className="h-6 w-6 animate-spin mr-2" /> : "Finalizar Registro Oficial"}
+              {loading ? <Loader2 className="h-6 w-6 animate-spin mr-2" /> : "Finalizar Registro"}
             </Button>
           </form>
         </CardContent>
