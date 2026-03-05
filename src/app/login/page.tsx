@@ -44,40 +44,63 @@ export default function LoginPage() {
     
     try {
       const fullCedula = `${nationality}-${cedula}`;
-      const studentsRef = collection(db, "students");
-      const q = query(studentsRef, where("cedulaNumber", "==", fullCedula));
-      const querySnapshot = await getDocs(q);
+      
+      // Intentar buscar primero en la colección de administradores
+      const adminsRef = collection(db, "roles_admin");
+      const adminQuery = query(adminsRef, where("cedula", "==", fullCedula));
+      const adminSnap = await getDocs(adminQuery);
 
-      if (querySnapshot.empty) {
+      let email = "";
+      let userName = "";
+      let found = false;
+
+      if (!adminSnap.empty) {
+        const adminData = adminSnap.docs[0].data();
+        email = adminData.email;
+        userName = adminData.name || "Administrador";
+        found = true;
+      } else {
+        // Si no es admin, buscar en la colección de estudiantes
+        const studentsRef = collection(db, "students");
+        const studentQuery = query(studentsRef, where("cedulaNumber", "==", fullCedula));
+        const studentSnap = await getDocs(studentQuery);
+
+        if (!studentSnap.empty) {
+          const studentData = studentSnap.docs[0].data();
+          email = studentData.email;
+          userName = `${studentData.firstName} ${studentData.lastName}`;
+          found = true;
+        }
+      }
+
+      if (!found) {
         toast({
           variant: "destructive",
           title: "Cédula no registrada",
-          description: "Por favor, crea tu expediente en la sección de Registro primero.",
+          description: "No se encontró ningún expediente con esta cédula.",
         });
         setLoading(false);
         return;
       }
 
-      const studentData = querySnapshot.docs[0].data();
-      const email = studentData.email;
-      const userName = `${studentData.firstName} ${studentData.lastName}`;
-
+      // Proceder con la autenticación usando el correo encontrado
       const userCredential = await signInWithEmailAndPassword(auth, email, password);
       const user = userCredential.user;
 
+      // Verificar permisos finales para redirección
       const adminDocRef = doc(db, "roles_admin", user.uid);
       const adminDoc = await getDoc(adminDocRef);
 
       if (adminDoc.exists() || ADMIN_CEDULAS.includes(cedula)) {
         toast({
           title: "Acceso Administrativo",
-          description: `Bienvenido de nuevo, ${userName}. Accediendo al panel de gestión.`,
+          description: `Bienvenido al Panel de Control, ${userName}.`,
         });
         router.push("/admin/dashboard");
       } else {
         toast({
           title: "Acceso Estudiantil",
-          description: `Hola ${studentData.firstName}, bienvenido al portal de consulta.`,
+          description: `Hola ${userName}, bienvenido al portal.`,
         });
         router.push("/dashboard");
       }
@@ -87,6 +110,7 @@ export default function LoginPage() {
       
       if (error.code === 'auth/wrong-password') message = "La contraseña es incorrecta para este usuario.";
       if (error.code === 'auth/invalid-credential') message = "Los datos ingresados no coinciden con ningún registro activo.";
+      if (error.code === 'auth/user-not-found') message = "No existe un usuario de autenticación para este correo.";
       
       toast({
         variant: "destructive",
