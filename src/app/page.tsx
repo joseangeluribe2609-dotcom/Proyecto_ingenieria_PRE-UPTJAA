@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { 
   ArrowRight, 
   ClipboardCheck, 
@@ -41,6 +42,7 @@ import { es } from "date-fns/locale";
 import { cn } from "@/lib/utils";
 
 export default function Home() {
+  const router = useRouter();
   const [currentYear, setCurrentYear] = useState<number | null>(null);
   const { user, isUserLoading } = useUser();
   const db = useFirestore();
@@ -135,6 +137,12 @@ export default function Home() {
     }
   ];
 
+  const handleStatusCheck = () => {
+    if (!user || user.isAnonymous) {
+      router.push("/login");
+    }
+  };
+
   return (
     <div className="flex flex-col min-h-screen bg-[#F8FAFC] overflow-x-hidden selection:bg-[#4DCEE5]/30">
       <div className="fixed inset-0 pointer-events-none z-0">
@@ -198,86 +206,91 @@ export default function Home() {
                 </Button>
               </Link>
 
-              {user && !user.isAnonymous ? (
-                <Dialog>
-                  <DialogTrigger asChild>
-                    <Button size="lg" variant="outline" className="flex-1 w-full h-12 md:h-14 text-sm md:text-base font-black rounded-xl border-2 border-white bg-white/50 backdrop-blur-xl text-[#284D99] hover:bg-white hover:text-[#284D99] shadow-lg transition-all">
-                      Ver Mi Estatus
-                    </Button>
-                  </DialogTrigger>
-                  <DialogContent className="max-w-xl p-0 overflow-hidden rounded-[2.5rem] border-none shadow-2xl">
-                    <DialogHeader className="p-8 bg-primary text-white">
-                      <div className="flex items-center gap-3 text-accent mb-4">
-                        <ClipboardCheck className="h-6 w-6" />
-                        <span className="font-black uppercase tracking-widest text-xs">Consulta de Estatus</span>
-                      </div>
-                      <DialogTitle className="text-3xl font-black tracking-tighter">Mi Solicitud Actual</DialogTitle>
-                      <DialogDescription className="text-white/70 font-bold">Datos sincronizados con Firestore UPTJAA</DialogDescription>
-                    </DialogHeader>
-                    <div className="p-8 bg-white space-y-6">
-                      {loadingRegs ? (
-                        <div className="flex flex-col items-center py-12 gap-4">
-                          <Loader2 className="h-10 w-10 animate-spin text-primary" />
-                          <p className="font-bold text-primary">Buscando expediente...</p>
+              <div className="flex-1">
+                {user && !user.isAnonymous ? (
+                  <Dialog>
+                    <DialogTrigger asChild>
+                      <Button size="lg" variant="outline" className="w-full h-12 md:h-14 text-sm md:text-base font-black rounded-xl border-2 border-white bg-white/50 backdrop-blur-xl text-[#284D99] hover:bg-white hover:text-[#284D99] shadow-lg transition-all">
+                        Ver Mi Estatus
+                      </Button>
+                    </DialogTrigger>
+                    <DialogContent className="max-w-xl p-0 overflow-hidden rounded-[2.5rem] border-none shadow-2xl">
+                      <DialogHeader className="p-8 bg-primary text-white">
+                        <div className="flex items-center gap-3 text-accent mb-4">
+                          <ClipboardCheck className="h-6 w-6" />
+                          <span className="font-black uppercase tracking-widest text-xs">Consulta de Estatus</span>
                         </div>
-                      ) : myRegistrations && myRegistrations.length > 0 ? (
-                        <div className="space-y-6">
-                          {myRegistrations.map((reg) => (
-                            <div key={reg.id} className="p-6 bg-gray-50 rounded-3xl border-2 border-dashed border-gray-100">
-                              <div className="flex flex-col md:flex-row justify-between gap-6">
-                                <div className="space-y-4">
-                                  <div>
-                                    <p className="text-[10px] font-black uppercase text-muted-foreground tracking-widest mb-1">PNF Seleccionado</p>
-                                    <h4 className="text-xl font-black text-primary">{reg.careerName}</h4>
-                                  </div>
-                                  <div className="flex items-center gap-3">
-                                    <div className={cn(
-                                      "px-4 py-1 rounded-full text-[10px] font-black uppercase tracking-widest",
-                                      reg.status === 'Aprobado' ? 'bg-blue-100 text-blue-700' : 
-                                      reg.status === 'Rechazado' ? 'bg-red-100 text-red-700' : 'bg-gray-100 text-gray-700'
-                                    )}>
-                                      {reg.status}
+                        <DialogTitle className="text-3xl font-black tracking-tighter">Mi Solicitud Actual</DialogTitle>
+                        <DialogDescription className="text-white/70 font-bold">Datos sincronizados con Firestore UPTJAA</DialogDescription>
+                      </DialogHeader>
+                      <div className="p-8 bg-white space-y-6">
+                        {loadingRegs ? (
+                          <div className="flex flex-col items-center py-12 gap-4">
+                            <Loader2 className="h-10 w-10 animate-spin text-primary" />
+                            <p className="font-bold text-primary">Buscando expediente...</p>
+                          </div>
+                        ) : myRegistrations && myRegistrations.length > 0 ? (
+                          <div className="space-y-6">
+                            {myRegistrations.map((reg) => (
+                              <div key={reg.id} className="p-6 bg-gray-50 rounded-3xl border-2 border-dashed border-gray-100">
+                                <div className="flex flex-col md:flex-row justify-between gap-6">
+                                  <div className="space-y-4">
+                                    <div>
+                                      <p className="text-[10px] font-black uppercase text-muted-foreground tracking-widest mb-1">PNF Seleccionado</p>
+                                      <h4 className="text-xl font-black text-primary">{reg.careerName}</h4>
+                                    </div>
+                                    <div className="flex items-center gap-3">
+                                      <div className={cn(
+                                        "px-4 py-1 rounded-full text-[10px] font-black uppercase tracking-widest",
+                                        reg.status === 'Aprobado' ? 'bg-blue-100 text-blue-700' : 
+                                        reg.status === 'Rechazado' ? 'bg-red-100 text-red-700' : 'bg-gray-100 text-gray-700'
+                                      )}>
+                                        {reg.status}
+                                      </div>
                                     </div>
                                   </div>
+                                  {reg.appointmentDate && (
+                                    <div className="bg-blue-100/50 p-4 rounded-2xl border border-blue-200 text-center flex flex-col justify-center min-w-[150px]">
+                                      <CalendarRange className="h-5 w-5 text-blue-600 mx-auto mb-1" />
+                                      <p className="text-sm font-black text-blue-800">Cita Presencial</p>
+                                      <p className="text-lg font-black text-primary">{format(new Date(reg.appointmentDate), 'dd/MM/yyyy')}</p>
+                                    </div>
+                                  )}
                                 </div>
-                                {reg.appointmentDate && (
-                                  <div className="bg-blue-100/50 p-4 rounded-2xl border border-blue-200 text-center flex flex-col justify-center min-w-[150px]">
-                                    <CalendarRange className="h-5 w-5 text-blue-600 mx-auto mb-1" />
-                                    <p className="text-sm font-black text-blue-800">Cita Presencial</p>
-                                    <p className="text-lg font-black text-primary">{format(new Date(reg.appointmentDate), 'dd/MM/yyyy')}</p>
+                                {reg.notes && (
+                                  <div className="mt-4 p-4 bg-orange-50 rounded-2xl border border-orange-100">
+                                    <div className="flex items-center gap-2 text-orange-700 text-[10px] font-black uppercase mb-1">
+                                      <MessageSquare className="h-3 w-3" /> Notas del Admin
+                                    </div>
+                                    <p className="text-sm font-medium text-orange-900">{reg.notes}</p>
                                   </div>
                                 )}
                               </div>
-                              {reg.notes && (
-                                <div className="mt-4 p-4 bg-orange-50 rounded-2xl border border-orange-100">
-                                  <div className="flex items-center gap-2 text-orange-700 text-[10px] font-black uppercase mb-1">
-                                    <MessageSquare className="h-3 w-3" /> Notas del Admin
-                                  </div>
-                                  <p className="text-sm font-medium text-orange-900">{reg.notes}</p>
-                                </div>
-                              )}
-                            </div>
-                          ))}
-                        </div>
-                      ) : (
-                        <div className="text-center py-12 space-y-4">
-                          <AlertCircle className="h-12 w-12 text-muted-foreground/30 mx-auto" />
-                          <p className="text-muted-foreground font-bold italic">Aún no has completado ninguna preinscripción.</p>
-                          <Link href="/dashboard" className="inline-block">
-                            <Button className="bg-accent text-white font-black rounded-xl">Ir al Catálogo</Button>
-                          </Link>
-                        </div>
-                      )}
-                    </div>
-                  </DialogContent>
-                </Dialog>
-              ) : (
-                <Link href="/login" className="flex-1">
-                  <Button size="lg" variant="outline" className="flex-1 w-full h-12 md:h-14 text-sm md:text-base font-black rounded-xl border-2 border-white bg-white/50 backdrop-blur-xl text-[#284D99] hover:bg-white hover:text-[#284D99] shadow-lg transition-all">
+                            ))}
+                          </div>
+                        ) : (
+                          <div className="text-center py-12 space-y-4">
+                            <AlertCircle className="h-12 w-12 text-muted-foreground/30 mx-auto" />
+                            <p className="text-muted-foreground font-bold italic">Aún no has completado ninguna preinscripción.</p>
+                            <Link href="/dashboard" className="inline-block">
+                              <Button className="bg-accent text-white font-black rounded-xl">Ir al Catálogo</Button>
+                            </Link>
+                          </div>
+                        )}
+                      </div>
+                    </DialogContent>
+                  </Dialog>
+                ) : (
+                  <Button 
+                    onClick={handleStatusCheck}
+                    size="lg" 
+                    variant="outline" 
+                    className="w-full h-12 md:h-14 text-sm md:text-base font-black rounded-xl border-2 border-white bg-white/50 backdrop-blur-xl text-[#284D99] hover:bg-white hover:text-[#284D99] shadow-lg transition-all"
+                  >
                     Ver Mi Estatus
                   </Button>
-                </Link>
-              )}
+                )}
+              </div>
             </div>
           </div>
 
