@@ -73,11 +73,9 @@ export default function AdminDashboard() {
   
   const [isAuthorized, setIsAuthorized] = useState<boolean | null>(null);
   
-  // Consulta de roles administrativos
   const adminDocRef = useMemoFirebase(() => user ? doc(db, "roles_admin", user.uid) : null, [db, user]);
   const { data: adminRole, isLoading: loadingRole } = useDoc(adminDocRef);
 
-  // Consulta de perfil de estudiante (para verificar cédula del admin superior)
   const studentDocRef = useMemoFirebase(() => user ? doc(db, "students", user.uid) : null, [db, user]);
   const { data: studentProfile, isLoading: loadingStudent } = useDoc(studentDocRef);
 
@@ -91,8 +89,6 @@ export default function AdminDashboard() {
   const { data: globalSettings } = useDoc(settingsRef);
 
   const [isExpedienteOpen, setIsExpedienteOpen] = useState(false);
-  const [isZoomOpen, setIsZoomOpen] = useState(false);
-  const [zoomedDoc, setZoomedDoc] = useState<{url: string, title: string} | null>(null);
   const [selectedRegistration, setSelectedRegistration] = useState<any>(null);
 
   const [isAdminPlusOpen, setIsAdminPlusOpen] = useState(false);
@@ -346,13 +342,15 @@ export default function AdminDashboard() {
                       <div className="space-y-8 animate-in fade-in slide-in-from-right-4 max-w-2xl mx-auto">
                         <div>
                           <h3 className="text-3xl font-black text-primary tracking-tighter mb-2">Registrar Administrador</h3>
-                          <p className="text-muted-foreground font-medium">Otorga permisos mediante el UID de Firebase.</p>
+                          <p className="text-muted-foreground font-medium text-sm leading-relaxed">
+                            Esta pestaña está diseñada para crear a los administradores del sistema. Estos podrán entrar y salir del panel cuando quieran; deben usar la cédula y la contraseña que ellos elijan. Por eso se creó este apartado.
+                          </p>
                         </div>
                         <form onSubmit={handleAddAdmin} className="space-y-6 pb-10">
                           <div className="grid gap-4">
                             <div className="space-y-2">
                               <div className="flex items-center justify-between">
-                                <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">UID del Usuario</Label>
+                                <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">UID del Usuario (Firebase)</Label>
                                 <Button 
                                   type="button" 
                                   variant="ghost" 
@@ -360,7 +358,7 @@ export default function AdminDashboard() {
                                   onClick={generateRandomUid}
                                   className="h-6 px-2 text-[10px] font-black uppercase text-accent hover:bg-accent/10 rounded-md flex items-center gap-1"
                                 >
-                                  <Sparkles className="h-3 w-3" /> (generar UID)
+                                  <Sparkles className="h-3 w-3" /> (generar UID automático)
                                 </Button>
                               </div>
                               <Input 
@@ -371,7 +369,7 @@ export default function AdminDashboard() {
                               />
                             </div>
                             <div className="space-y-2">
-                              <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">Nombre y apellido</Label>
+                              <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">Nombre y apellido completo</Label>
                               <Input 
                                 placeholder="Ej: Juan Perez" 
                                 className="h-12 rounded-xl" 
@@ -400,7 +398,7 @@ export default function AdminDashboard() {
                               </div>
                             </div>
                             <div className="space-y-2">
-                              <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">Correo</Label>
+                              <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">Correo Institucional</Label>
                               <Input 
                                 placeholder="admin@uptjaa.edu.ve" 
                                 className="h-12 rounded-xl"
@@ -408,9 +406,9 @@ export default function AdminDashboard() {
                                 onChange={e => setNewAdmin({...newAdmin, email: e.target.value})}
                               />
                             </div>
-                            <div className="grid grid-cols-2 gap-6 mt-12 border-t pt-8">
+                            <div className="grid grid-cols-2 gap-6 mt-16 border-t pt-10">
                               <div className="space-y-2">
-                                <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">Contraseña</Label>
+                                <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">Contraseña (Mínimo 6 dígitos)</Label>
                                 <div className="relative">
                                   <Input 
                                     type={showAdminPassword ? "text" : "password"}
@@ -429,7 +427,7 @@ export default function AdminDashboard() {
                                 </div>
                               </div>
                               <div className="space-y-2">
-                                <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">Confirmar Clave</Label>
+                                <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">Confirmar Contraseña</Label>
                                 <div className="relative">
                                   <Input 
                                     type={showAdminConfirmPassword ? "text" : "password"}
@@ -449,8 +447,8 @@ export default function AdminDashboard() {
                               </div>
                             </div>
                           </div>
-                          <Button type="submit" className="w-full h-14 rounded-2xl font-black text-lg bg-accent text-white shadow-xl mt-12">
-                            Guardar Permisos
+                          <Button type="submit" className="w-full h-14 rounded-2xl font-black text-lg bg-accent text-white shadow-xl mt-16 transition-all hover:scale-[1.01]">
+                            Guardar Permisos de Admin
                           </Button>
                         </form>
                       </div>
@@ -736,14 +734,6 @@ export default function AdminDashboard() {
                 Rechazar
               </Button>
             </DialogFooter>
-          </DialogContent>
-        </Dialog>
-
-        <Dialog open={isZoomOpen} onOpenChange={setIsZoomOpen}>
-          <DialogContent className="max-w-none w-screen h-screen p-0 border-none bg-black/95 flex items-center justify-center">
-            <DialogTitle className="sr-only">Zoom</DialogTitle>
-            {zoomedDoc && <div className="relative w-full h-full p-10"><Image src={zoomedDoc.url} alt={zoomedDoc.title} fill className="object-contain" /></div>}
-            <Button variant="ghost" size="icon" className="absolute top-10 right-10 text-white" onClick={() => setIsZoomOpen(false)}><X className="h-10 w-10" /></Button>
           </DialogContent>
         </Dialog>
       </main>
