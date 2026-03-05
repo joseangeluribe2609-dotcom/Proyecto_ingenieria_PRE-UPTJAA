@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState, useMemo } from "react";
@@ -706,17 +705,7 @@ export default function AdminDashboard() {
                   </div>
                 </div>
 
-                <Collapsible className="w-full">
-                  <CollapsibleTrigger asChild>
-                    <div className="w-full h-20 bg-primary/5 rounded-[2rem] border-2 border-primary/20 flex items-center justify-between px-10 cursor-pointer hover:bg-primary/10 transition-all group">
-                      <div className="flex items-center gap-4">
-                        <Database className="h-7 w-7 text-accent" />
-                        <h3 className="font-black text-primary text-2xl tracking-tighter uppercase">Datos de la Preinscripción</h3>
-                      </div>
-                      <ChevronDown className="h-6 w-6 text-primary group-data-[state=open]:rotate-180 transition-transform" />
-                    </div>
-                  </CollapsibleTrigger>
-                  <CollapsibleContent className="pt-10 space-y-12 animate-in fade-in slide-in-from-top-4">
+                <div className="space-y-12 py-10">
                     <div className="space-y-6">
                       <div className="flex items-center gap-3 text-primary">
                         <User className="h-6 w-6 text-accent" />
@@ -792,8 +781,7 @@ export default function AdminDashboard() {
                         ) : null)}
                       </div>
                     </div>
-                  </CollapsibleContent>
-                </Collapsible>
+                </div>
 
                 <div className="p-8 bg-gray-50 rounded-[3rem] border-2 border-dashed space-y-8">
                   <div className="flex items-center gap-3 text-primary">
