@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState, useMemo } from "react";
@@ -74,6 +73,18 @@ export default function AdminDashboard() {
   const adminsQuery = useMemoFirebase(() => query(collection(db, "roles_admin")), [db]);
   const { data: admins } = useCollection(adminsQuery);
 
+  const uniqueAdmins = useMemo(() => {
+    if (!admins) return [];
+    const seen = new Set();
+    return admins.filter(admin => {
+      // Usamos la cédula o el email como clave única para evitar duplicados visuales en la lista
+      const uniqueKey = (admin.cedula || admin.email || admin.id).toString().toLowerCase().trim();
+      if (seen.has(uniqueKey)) return false;
+      seen.add(uniqueKey);
+      return true;
+    });
+  }, [admins]);
+
   const settingsRef = useMemoFirebase(() => doc(db, "appSettings", "enrollment"), [db]);
   const { data: globalSettings } = useDoc(settingsRef);
 
@@ -114,9 +125,6 @@ export default function AdminDashboard() {
 
       const userCedula = studentProfile?.cedulaNumber?.split('-')[1] || studentProfile?.cedulaNumber;
       
-      // Acceso autorizado si:
-      // 1. El documento roles_admin/{uid} existe (Admins creados en el panel)
-      // 2. O la cédula está en la lista blanca de administradores superiores
       const hasAdminRole = !!adminRole;
       const isMasterAdmin = userCedula === "31964109" || ADMIN_CEDULAS.includes(userCedula);
 
@@ -347,7 +355,7 @@ export default function AdminDashboard() {
                         <div>
                           <h3 className="text-3xl font-black text-primary tracking-tighter mb-2">Registrar Administrador</h3>
                           <p className="text-muted-foreground font-medium text-sm leading-relaxed">
-                            Esta pestaña está diseñada para crear a los administradores del sistema. Estos podrán entrar y salir del panel cuando quieran usando su cédula y contraseña.
+                            Esta pestaña está diseñada para crear a los administradores del sistema. Estos podrán entrar y salir del panel cuando quieran, usando la cédula y la contraseña que ellos mismos elijan.
                           </p>
                         </div>
                         <form onSubmit={handleAddAdmin} className="space-y-6 pb-10">
@@ -477,7 +485,7 @@ export default function AdminDashboard() {
                         </div>
                         <ScrollArea className="h-[500px] rounded-3xl p-4 border bg-gray-50/30">
                           <div className="space-y-4 max-w-2xl mx-auto">
-                            {admins?.map((admin) => (
+                            {uniqueAdmins.map((admin) => (
                               <Collapsible key={admin.id} className="w-full">
                                 <CollapsibleTrigger asChild>
                                   <div className="p-6 bg-white rounded-2xl border flex items-center justify-between group shadow-sm cursor-pointer hover:bg-gray-50">
