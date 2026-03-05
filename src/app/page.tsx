@@ -210,7 +210,7 @@ export default function Home() {
                 {user && !user.isAnonymous ? (
                   <Dialog>
                     <DialogTrigger asChild>
-                      <Button size="lg" variant="outline" className="w-full h-12 md:h-14 text-sm md:text-base font-black rounded-xl border-2 border-white bg-white/50 backdrop-blur-xl text-[#284D99] hover:bg-white hover:text-[#284D99] shadow-lg transition-all">
+                      <Button size="lg" variant="outline" className="flex-1 w-full h-12 md:h-14 text-sm md:text-base font-black rounded-xl border-2 border-white bg-white/50 backdrop-blur-xl text-[#284D99] hover:bg-white hover:text-[#284D99] shadow-lg transition-all">
                         Ver Mi Estatus
                       </Button>
                     </DialogTrigger>
@@ -285,7 +285,7 @@ export default function Home() {
                     onClick={handleStatusCheck}
                     size="lg" 
                     variant="outline" 
-                    className="w-full h-12 md:h-14 text-sm md:text-base font-black rounded-xl border-2 border-white bg-white/50 backdrop-blur-xl text-[#284D99] hover:bg-white hover:text-[#284D99] shadow-lg transition-all"
+                    className="flex-1 w-full h-12 md:h-14 text-sm md:text-base font-black rounded-xl border-2 border-white bg-white/50 backdrop-blur-xl text-[#284D99] hover:bg-white hover:text-[#284D99] shadow-lg transition-all"
                   >
                     Ver Mi Estatus
                   </Button>

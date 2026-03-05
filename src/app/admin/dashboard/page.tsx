@@ -865,7 +865,7 @@ export default function AdminDashboard() {
                             month={appointmentMonth}
                             onMonthChange={setAppointmentMonth}
                             locale={es}
-                            className="rounded-xl"
+                            className="rounded-xl w-full"
                             captionLayout="dropdown"
                             startMonth={new Date(2024, 0)}
                             endMonth={new Date(2030, 11)}
