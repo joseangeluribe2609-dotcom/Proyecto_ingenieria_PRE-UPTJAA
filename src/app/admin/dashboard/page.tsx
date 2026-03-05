@@ -219,6 +219,11 @@ export default function AdminDashboard() {
     setIsExpedienteOpen(false);
   };
 
+  const handleDeleteAdmin = (id: string, name: string) => {
+    deleteDocumentNonBlocking(doc(db, "roles_admin", id));
+    toast({ variant: "destructive", title: "Administrador Eliminado", description: `Los permisos de ${name} han sido revocados de la base de datos.` });
+  };
+
   const handleAddAdmin = (e: React.FormEvent) => {
     e.preventDefault();
     if (!newAdmin.uid || !newAdmin.name) {
@@ -503,6 +508,17 @@ export default function AdminDashboard() {
                                         </div>
                                       </div>
                                     )}
+                                    <div className="flex justify-end pt-4">
+                                      <Button 
+                                        variant="ghost" 
+                                        size="sm" 
+                                        className="text-destructive hover:bg-red-50 font-black gap-2 h-10 px-4 rounded-xl"
+                                        onClick={() => handleDeleteAdmin(admin.id, admin.name)}
+                                      >
+                                        <Trash2 className="h-4 w-4" />
+                                        Revocar Permisos
+                                      </Button>
+                                    </div>
                                   </div>
                                 </CollapsibleContent>
                               </Collapsible>
