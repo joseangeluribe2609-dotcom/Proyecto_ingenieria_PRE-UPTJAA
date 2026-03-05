@@ -147,45 +147,45 @@ export default function Home() {
       </header>
 
       <main className="flex-1 relative z-10">
-        <section className="container mx-auto px-4 md:px-6 py-16 md:py-28 flex flex-col lg:flex-row items-center justify-center gap-16 lg:gap-40">
-          <div className="flex flex-col space-y-8 text-center lg:text-left animate-in fade-in slide-in-from-left-10 duration-1000 delay-200 lg:max-w-3xl">
-            <div className="inline-flex items-center gap-4 px-6 py-3 rounded-full bg-white border border-blue-100 shadow-md self-center lg:self-start mb-4">
-              <span className="text-[#284D99] font-black text-sm md:text-lg tracking-widest uppercase">
+        <section className="container mx-auto px-4 md:px-6 py-16 md:py-28 flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-24">
+          <div className="flex flex-col space-y-6 text-center lg:text-left animate-in fade-in slide-in-from-left-10 duration-1000 delay-200 lg:max-w-2xl">
+            <div className="inline-flex items-center gap-4 px-6 py-2 rounded-full bg-white border border-blue-100 shadow-md self-center lg:self-start mb-2">
+              <span className="text-[#284D99] font-black text-sm md:text-base tracking-widest uppercase">
                 Admisiones {currentYear || '2026'} Abiertas
               </span>
             </div>
 
-            <h1 className="text-6xl sm:text-7xl md:text-9xl font-headline font-black text-[#284D99] leading-none tracking-tighter">
+            <h1 className="text-5xl sm:text-6xl md:text-7xl font-headline font-black text-[#284D99] leading-none tracking-tighter">
               Forjando el futuro
             </h1>
 
-            <p className="text-xl md:text-3xl text-[#284D99]/60 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-semibold">
+            <p className="text-lg md:text-xl text-[#284D99]/60 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-semibold">
               Tu camino profesional comienza en la <span className="text-[#284D99] font-black">UPTJAA</span>. Inicia tu preinscripción digital de forma rápida y segura.
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-8 pt-8 w-full max-w-2xl mx-auto lg:mx-0">
+            <div className="flex flex-col sm:flex-row gap-6 pt-6 w-full max-w-xl mx-auto lg:mx-0">
               <Link href="/register" className="flex-1 group">
-                <Button size="lg" className="w-full h-18 md:h-24 text-xl md:text-3xl font-black flex justify-between items-center rounded-3xl bg-gradient-to-br from-[#284D99] to-[#1e3a8a] hover:shadow-[0_20px_60px_-15px_rgba(40,77,153,0.4)] px-12 transition-all group-hover:-translate-y-2 group-hover:scale-[1.03]">
+                <Button size="lg" className="w-full h-16 md:h-20 text-lg md:text-2xl font-black flex justify-between items-center rounded-2xl bg-gradient-to-br from-[#284D99] to-[#1e3a8a] hover:shadow-[0_20px_60px_-15px_rgba(40,77,153,0.4)] px-10 transition-all group-hover:-translate-y-1 group-hover:scale-[1.02]">
                   Comenzar
-                  <ArrowRight className="h-8 w-8 md:h-10 md:w-10 transition-transform group-hover:translate-x-3" />
+                  <ArrowRight className="h-6 w-6 md:h-8 md:w-8 transition-transform group-hover:translate-x-2" />
                 </Button>
               </Link>
               <Link href="/login" className="flex-1">
-                <Button size="lg" variant="outline" className="w-full h-18 md:h-24 text-xl md:text-3xl font-black rounded-3xl border-4 border-white bg-white/50 backdrop-blur-xl text-[#284D99] hover:bg-white hover:border-[#4DCEE5]/30 shadow-2xl transition-all hover:-translate-y-2 hover:text-[#284D99]">
+                <Button size="lg" variant="outline" className="w-full h-16 md:h-20 text-lg md:text-2xl font-black rounded-2xl border-2 border-white bg-white/50 backdrop-blur-xl text-[#284D99] hover:bg-white hover:border-[#4DCEE5]/30 shadow-xl transition-all hover:-translate-y-1 hover:text-[#284D99]">
                   Ver Mi Estatus
                 </Button>
               </Link>
             </div>
           </div>
 
-          <div className="relative flex flex-col justify-center items-center animate-in fade-in zoom-in-95 duration-1000 delay-500 mt-12 lg:mt-0 gap-10 lg:max-w-[700px]">
-            <div className="relative w-full max-w-[650px] aspect-[4/3] rounded-[3rem] md:rounded-[4rem] overflow-hidden shadow-[0_30px_60px_-20px_rgba(40,77,153,0.3)] bg-white p-2 border-2 border-white group">
+          <div className="relative flex-1 flex flex-col justify-center items-center animate-in fade-in zoom-in-95 duration-1000 delay-500 mt-12 lg:mt-0 gap-10 lg:max-w-[900px]">
+            <div className="relative w-full max-w-[850px] aspect-[16/10] rounded-[3rem] md:rounded-[4rem] overflow-hidden shadow-[0_30px_60px_-20px_rgba(40,77,153,0.3)] bg-white p-2 border-2 border-white group">
               <div className="relative w-full h-full rounded-[2.8rem] md:rounded-[3.8rem] overflow-hidden">
                 <Image 
                   src={heroImage?.imageUrl || fallbackHero}
                   alt="Sede UPTJAA"
                   fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
+                  sizes="(max-width: 768px) 100vw, 80vw"
                   className="object-cover transition-transform duration-1000 group-hover:scale-105"
                   priority
                 />
@@ -193,10 +193,10 @@ export default function Home() {
               </div>
             </div>
             
-            <div className="pt-4">
-              <Link href={googleMapsUrl} target="_blank" className="inline-flex items-center gap-6 text-[#284D99] hover:text-[#4DCEE5] font-black text-xl md:text-3xl transition-all hover:scale-105 group">
+            <div className="pt-2">
+              <Link href={googleMapsUrl} target="_blank" className="inline-flex items-center gap-4 text-[#284D99] hover:text-[#4DCEE5] font-black text-lg md:text-2xl transition-all hover:scale-105 group">
                 Visita nuestra sede
-                <MapPin className="h-8 w-8 md:h-10 md:w-10 text-[#284D99] group-hover:animate-bounce" />
+                <MapPin className="h-6 w-6 md:h-8 md:w-8 text-[#284D99] group-hover:animate-bounce" />
               </Link>
             </div>
           </div>
