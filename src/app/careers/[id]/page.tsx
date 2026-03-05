@@ -103,12 +103,23 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
       return;
     }
 
-    const hasAtLeastOneDoc = docs.opsu || docs.convenio || docs.equivalencia || docs.notas;
-    if (!hasAtLeastOneDoc) {
+    // Validación de Notas Certificadas (Requisito aparte)
+    if (!docs.notas) {
+      toast({ 
+        variant: "destructive", 
+        title: "Notas Faltantes", 
+        description: "Debe adjuntar sus Notas Certificadas (requisito obligatorio)." 
+      });
+      return;
+    }
+
+    // Validación de al menos un documento de asignación
+    const hasAtLeastOneAssignmentDoc = docs.opsu || docs.convenio || docs.equivalencia;
+    if (!hasAtLeastOneAssignmentDoc) {
       toast({ 
         variant: "destructive", 
         title: "Documento Faltante", 
-        description: "Debe adjuntar al menos uno de los documentos de asignación para completar la inscripción." 
+        description: "Debe adjuntar al menos uno de los documentos de asignación (OPSU, Convenio o Equivalencia)." 
       });
       return;
     }
@@ -382,6 +393,41 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
                       </div>
                     </div>
 
+                    {/* REQUISITO APARTE: NOTAS CERTIFICADAS */}
+                    <div className="space-y-4">
+                       <h3 className="font-bold text-primary text-sm uppercase tracking-widest border-b pb-2 flex items-center gap-2">
+                         <FileIcon className="h-4 w-4 text-accent" />
+                         Notas Certificadas (Requisito Obligatorio)
+                       </h3>
+                       <div className="bg-muted/20 p-4 rounded-xl border-2 border-dashed border-primary/20">
+                          <Label 
+                            htmlFor="notas-upload" 
+                            className="flex flex-col items-center justify-center w-full h-24 border-2 border-dashed border-blue-200 rounded-xl bg-blue-50/50 hover:bg-blue-50 transition-colors cursor-pointer"
+                          >
+                            <div className="flex flex-col items-center justify-center pt-2 pb-2">
+                              {docs.notas ? (
+                                <>
+                                  <CheckCircle2 className="w-6 h-6 mb-2 text-green-500" />
+                                  <p className="text-green-600 font-black text-[10px] uppercase">Notas Adjuntadas</p>
+                                </>
+                              ) : (
+                                <>
+                                  <Upload className="w-6 h-6 mb-2 text-blue-500 animate-bounce" />
+                                  <p className="text-blue-600 font-black text-[10px] uppercase">Haga clic aquí para adjuntar imagen de sus notas</p>
+                                </>
+                              )}
+                            </div>
+                            <Input 
+                              id="notas-upload" 
+                              type="file" 
+                              accept="image/*" 
+                              onChange={() => handleFileChange('notas')} 
+                              className="hidden" 
+                            />
+                          </Label>
+                       </div>
+                    </div>
+
                     <div className="space-y-4">
                        <h3 className="font-bold text-primary text-sm uppercase tracking-widest border-b pb-2 flex items-center gap-2">
                          <ImageIcon className="h-4 w-4 text-accent" />
@@ -517,52 +563,9 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
                              </div>
                            </AccordionContent>
                          </AccordionItem>
-
-                         <AccordionItem value="notas" className="border-none bg-muted/20 px-4 rounded-xl">
-                           <AccordionTrigger className="hover:no-underline py-3">
-                             <div className="flex items-center gap-2 text-left">
-                               <div className="flex items-center gap-1">
-                                 <span className="text-xs font-bold uppercase text-muted-foreground">Notas Certificadas</span>
-                                 <Tooltip>
-                                   <TooltipTrigger asChild>
-                                     <Info className="h-3 w-3 text-accent cursor-help" />
-                                   </TooltipTrigger>
-                                   <TooltipContent className="max-w-[300px] p-4">
-                                     <p className="text-xs leading-relaxed">
-                                       <strong>Notas Certificadas:</strong> Documento oficial que detalla las calificaciones obtenidas durante el bachillerato. Es un requisito fundamental para verificar tu rendimiento académico previo.
-                                     </p>
-                                   </TooltipContent>
-                                 </Tooltip>
-                               </div>
-                               {docs.notas && <CheckCircle2 className="h-4 w-4 text-green-500" />}
-                             </div>
-                           </AccordionTrigger>
-                           <AccordionContent>
-                             <div className="pb-4">
-                               <Label 
-                                 htmlFor="notas-upload" 
-                                 className="flex flex-col items-center justify-center w-full h-24 border-2 border-dashed border-blue-200 rounded-xl bg-blue-50/50 hover:bg-blue-50 transition-colors cursor-pointer group"
-                               >
-                                 <div className="flex flex-col items-center justify-center pt-2 pb-2">
-                                   <Upload className="w-6 h-6 mb-2 text-blue-500 animate-bounce" />
-                                   <p className="text-blue-600 font-black text-[10px] animate-pulse uppercase">
-                                     Haga clic aquí para adjuntar el documento
-                                   </p>
-                                 </div>
-                                 <Input 
-                                   id="notas-upload" 
-                                   type="file" 
-                                   accept="image/*" 
-                                   onChange={() => handleFileChange('notas')} 
-                                   className="hidden" 
-                                 />
-                               </Label>
-                             </div>
-                           </AccordionContent>
-                         </AccordionItem>
                        </Accordion>
                        <p className="text-[10px] font-black text-accent uppercase tracking-widest text-center animate-pulse">
-                         (Mínimo uno de los documentos anteriores es obligatorio)
+                         (Mínimo uno de los 3 documentos de asignación anteriores es obligatorio)
                        </p>
                     </div>
                   </form>
