@@ -23,6 +23,7 @@ import {
 import { useAuth, useFirestore, setDocumentNonBlocking } from "@/firebase";
 import { createUserWithEmailAndPassword } from "firebase/auth";
 import { doc } from "firebase/firestore";
+import { ADMIN_CEDULAS } from "@/lib/auth-constants";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -58,11 +59,11 @@ export default function RegisterPage() {
       return;
     }
 
-    if (formData.password.length < 6) {
+    if (formData.password.length < 5) {
       toast({
         variant: "destructive",
         title: "Seguridad",
-        description: "La contraseña debe tener al menos 6 caracteres.",
+        description: "La contraseña debe tener al menos 5 caracteres.",
       });
       return;
     }
@@ -88,10 +89,28 @@ export default function RegisterPage() {
         registrationDateTime: new Date().toISOString()
       }, { merge: true });
 
-      toast({
-        title: "¡Bienvenido!",
-        description: "Tu cuenta ha sido creada exitosamente.",
-      });
+      // 3. Si es una cédula administrativa, otorgar rol de admin automáticamente
+      if (ADMIN_CEDULAS.includes(formData.cedula)) {
+        const adminRef = doc(db, "roles_admin", user.uid);
+        setDocumentNonBlocking(adminRef, {
+          uid: user.uid,
+          name: `${formData.name} ${formData.lastname}`,
+          cedula: fullCedula,
+          email: formData.email,
+          role: "admin",
+          createdAt: new Date().toISOString()
+        }, { merge: true });
+        
+        toast({
+          title: "Cuenta Administrativa",
+          description: "Has sido registrado como administrador del sistema.",
+        });
+      } else {
+        toast({
+          title: "¡Bienvenido!",
+          description: "Tu cuenta ha sido creada exitosamente.",
+        });
+      }
 
       router.push("/dashboard");
     } catch (error: any) {
@@ -99,6 +118,7 @@ export default function RegisterPage() {
       let message = "No se pudo completar el registro.";
       if (error.code === 'auth/email-already-in-use') message = "Este correo ya está registrado.";
       if (error.code === 'auth/invalid-email') message = "El formato del correo es inválido.";
+      if (error.code === 'auth/weak-password') message = "La contraseña es muy débil (mínimo 6 caracteres en Firebase).";
       
       toast({
         variant: "destructive",
