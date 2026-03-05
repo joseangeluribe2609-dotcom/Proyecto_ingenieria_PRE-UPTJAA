@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, ClipboardCheck, BookOpen, MapPin, ExternalLink, Phone, Instagram, Facebook, History, Users } from "lucide-react";
+import { ArrowRight, ClipboardCheck, BookOpen, MapPin, ExternalLink, Phone, Instagram, Facebook, History, Users, MousePointer2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import {
@@ -213,6 +213,10 @@ export default function Home() {
                       <div className="space-y-1">
                         <h3 className="text-base md:text-lg font-black text-[#284D99] group-hover:text-[#4DCEE5] transition-colors uppercase tracking-tighter">{benefit.title}</h3>
                         <p className="text-xs md:text-sm text-[#284D99]/60 leading-relaxed font-semibold">{benefit.desc}</p>
+                        <div className="pt-2 flex items-center justify-center gap-1.5 text-[#4DCEE5] font-black text-[10px] md:text-xs uppercase tracking-widest animate-pulse">
+                          <MousePointer2 className="h-3 w-3" />
+                          (Presiona aquí para entrar)
+                        </div>
                       </div>
                     </div>
                   </DialogTrigger>
