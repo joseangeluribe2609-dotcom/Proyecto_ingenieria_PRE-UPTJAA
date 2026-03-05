@@ -200,7 +200,7 @@ export default function RegisterPage() {
               </div>
             </div>
             <div className="space-y-2 sm:col-span-2">
-              <Label htmlFor="password">Contraseña (Mínimo 6 caracteres)</Label>
+              <Label htmlFor="password">Contraseña</Label>
               <div className="relative">
                 <Input id="password" type={showPassword ? "text" : "password"} required className="pl-10 pr-10 h-12 rounded-xl" value={formData.password} onChange={handleInputChange} />
                 <Lock className="absolute left-3 top-3.5 h-5 w-5 text-muted-foreground" />

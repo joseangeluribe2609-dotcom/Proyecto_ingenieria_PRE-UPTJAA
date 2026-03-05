@@ -3,7 +3,27 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, ClipboardCheck, BookOpen, MapPin, ExternalLink, Phone, Instagram, Facebook, History, Users, MousePointer2 } from "lucide-react";
+import { 
+  ArrowRight, 
+  ClipboardCheck, 
+  BookOpen, 
+  MapPin, 
+  ExternalLink, 
+  Phone, 
+  Instagram, 
+  Facebook, 
+  History, 
+  Users, 
+  MousePointer2,
+  CheckCircle2,
+  Clock,
+  AlertCircle,
+  CalendarRange,
+  MessageSquare,
+  Loader2,
+  IdCard,
+  User
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import {
@@ -14,9 +34,23 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { useUser, useFirestore, useCollection, useMemoFirebase } from "@/firebase";
+import { collection, query, where } from "firebase/firestore";
+import { format } from "date-fns";
+import { es } from "date-fns/locale";
+import { cn } from "@/lib/utils";
 
 export default function Home() {
   const [currentYear, setCurrentYear] = useState<number | null>(null);
+  const { user, isUserLoading } = useUser();
+  const db = useFirestore();
+
+  const myRegistrationsQuery = useMemoFirebase(() => {
+    if (!user) return null;
+    return query(collection(db, "preRegistrations"), where("studentId", "==", user.uid));
+  }, [db, user]);
+  
+  const { data: myRegistrations, isLoading: loadingRegs } = useCollection(myRegistrationsQuery);
 
   useEffect(() => {
     setCurrentYear(new Date().getFullYear());
@@ -157,16 +191,92 @@ export default function Home() {
 
             <div className="flex flex-col sm:flex-row gap-3 pt-4 w-full max-w-sm mx-auto lg:mx-0">
               <Link href="/register" className="flex-1 group">
-                <Button size="lg" className="w-full h-12 md:h-14 text-sm md:text-base font-black flex justify-between items-center rounded-xl bg-gradient-to-br from-[#284D99] to-[#1e3a8a] hover:shadow-[0_10px_30px_-10px_rgba(40,77,153,0.3)] px-6 transition-all group-hover:-translate-y-1">
+                <Button size="lg" className="w-full h-12 md:h-14 text-sm md:text-base font-black flex justify-between items-center rounded-xl bg-gradient-to-br from-[#284D99] to-[#1e3a8a] hover:shadow-[0_10px_30px_-10px_rgba(40,77,153,0.3)] px-6 transition-all">
                   Comenzar
-                  <ArrowRight className="h-4 w-4 md:h-5 md:w-5 transition-transform group-hover:translate-x-1" />
+                  <ArrowRight className="h-4 w-4 md:h-5 md:w-5" />
                 </Button>
               </Link>
-              <Link href="/login" className="flex-1">
-                <Button size="lg" variant="outline" className="w-full h-12 md:h-14 text-sm md:text-base font-black rounded-xl border-2 border-white bg-white/50 backdrop-blur-xl text-[#284D99] hover:bg-white shadow-lg transition-all hover:-translate-y-1">
-                  Ver Mi Estatus
-                </Button>
-              </Link>
+
+              {user ? (
+                <Dialog>
+                  <DialogTrigger asChild>
+                    <Button size="lg" variant="outline" className="flex-1 w-full h-12 md:h-14 text-sm md:text-base font-black rounded-xl border-2 border-white bg-white/50 backdrop-blur-xl text-[#284D99] hover:bg-white shadow-lg transition-all">
+                      Ver Mi Estatus
+                    </Button>
+                  </DialogTrigger>
+                  <DialogContent className="max-w-xl p-0 overflow-hidden rounded-[2.5rem] border-none shadow-2xl">
+                    <DialogHeader className="p-8 bg-primary text-white">
+                      <div className="flex items-center gap-3 text-accent mb-4">
+                        <ClipboardCheck className="h-6 w-6" />
+                        <span className="font-black uppercase tracking-widest text-xs">Consulta de Estatus</span>
+                      </div>
+                      <DialogTitle className="text-3xl font-black tracking-tighter">Mi Solicitud Actual</DialogTitle>
+                      <DialogDescription className="text-white/70 font-bold">Datos sincronizados con Firestore UPTJAA</DialogDescription>
+                    </DialogHeader>
+                    <div className="p-8 bg-white space-y-6">
+                      {loadingRegs ? (
+                        <div className="flex flex-col items-center py-12 gap-4">
+                          <Loader2 className="h-10 w-10 animate-spin text-primary" />
+                          <p className="font-bold text-primary">Buscando expediente...</p>
+                        </div>
+                      ) : myRegistrations && myRegistrations.length > 0 ? (
+                        <div className="space-y-6">
+                          {myRegistrations.map((reg) => (
+                            <div key={reg.id} className="p-6 bg-gray-50 rounded-3xl border-2 border-dashed border-gray-100">
+                              <div className="flex flex-col md:flex-row justify-between gap-6">
+                                <div className="space-y-4">
+                                  <div>
+                                    <p className="text-[10px] font-black uppercase text-muted-foreground tracking-widest mb-1">PNF Seleccionado</p>
+                                    <h4 className="text-xl font-black text-primary">{reg.careerName}</h4>
+                                  </div>
+                                  <div className="flex items-center gap-3">
+                                    <div className={cn(
+                                      "px-4 py-1 rounded-full text-[10px] font-black uppercase tracking-widest",
+                                      reg.status === 'Aprobado' ? 'bg-blue-100 text-blue-700' : 
+                                      reg.status === 'Rechazado' ? 'bg-red-100 text-red-700' : 'bg-gray-100 text-gray-700'
+                                    )}>
+                                      {reg.status}
+                                    </div>
+                                  </div>
+                                </div>
+                                {reg.appointmentDate && (
+                                  <div className="bg-blue-100/50 p-4 rounded-2xl border border-blue-200 text-center flex flex-col justify-center min-w-[150px]">
+                                    <CalendarRange className="h-5 w-5 text-blue-600 mx-auto mb-1" />
+                                    <p className="text-sm font-black text-blue-800">Cita Presencial</p>
+                                    <p className="text-lg font-black text-primary">{format(new Date(reg.appointmentDate), 'dd/MM/yyyy')}</p>
+                                  </div>
+                                )}
+                              </div>
+                              {reg.notes && (
+                                <div className="mt-4 p-4 bg-orange-50 rounded-2xl border border-orange-100">
+                                  <div className="flex items-center gap-2 text-orange-700 text-[10px] font-black uppercase mb-1">
+                                    <MessageSquare className="h-3 w-3" /> Notas del Admin
+                                  </div>
+                                  <p className="text-sm font-medium text-orange-900">{reg.notes}</p>
+                                </div>
+                              )}
+                            </div>
+                          ))}
+                        </div>
+                      ) : (
+                        <div className="text-center py-12 space-y-4">
+                          <AlertCircle className="h-12 w-12 text-muted-foreground/30 mx-auto" />
+                          <p className="text-muted-foreground font-bold italic">Aún no has completado ninguna preinscripción.</p>
+                          <Link href="/dashboard" className="inline-block">
+                            <Button className="bg-accent text-white font-black rounded-xl">Ir al Catálogo</Button>
+                          </Link>
+                        </div>
+                      )}
+                    </div>
+                  </DialogContent>
+                </Dialog>
+              ) : (
+                <Link href="/login" className="flex-1">
+                  <Button size="lg" variant="outline" className="w-full h-12 md:h-14 text-sm md:text-base font-black rounded-xl border-2 border-white bg-white/50 backdrop-blur-xl text-[#284D99] hover:bg-white shadow-lg transition-all">
+                    Ver Mi Estatus
+                  </Button>
+                </Link>
+              )}
             </div>
           </div>
 
@@ -205,7 +315,7 @@ export default function Home() {
                 <Dialog key={idx}>
                   <DialogTrigger asChild>
                     <div 
-                      className="group relative rounded-[1.8rem] bg-white border border-gray-100 shadow-md transition-all duration-500 hover:-translate-y-1 hover:shadow-xl cursor-pointer p-6 text-center space-y-3"
+                      className="group relative rounded-[1.8rem] bg-white border border-gray-100 shadow-md transition-all duration-500 hover:shadow-xl cursor-pointer p-6 text-center space-y-3"
                     >
                       <div className={`mx-auto p-3 rounded-xl ${benefit.color} shadow-lg group-hover:scale-110 transition-transform duration-500 w-fit`}>
                         {benefit.icon}
@@ -270,7 +380,7 @@ export default function Home() {
                 { icon: <Facebook className="h-3.5 w-3.5 text-[#1877F2]" />, text: "UPTJAA Oficial", bg: "bg-blue-50", link: facebookUrl }
               ].map((item, i) => {
                 const content = (
-                  <div className={`flex items-center gap-2 p-2 rounded-lg bg-white border border-gray-100 transition-all hover:shadow-md hover:scale-105 shadow-sm min-w-[140px]`}>
+                  <div className={`flex items-center gap-2 p-2 rounded-lg bg-white border border-gray-100 transition-all hover:shadow-md shadow-sm min-w-[140px]`}>
                     <div className={`p-1.5 rounded-lg ${item.bg}/50`}>
                       {item.icon}
                     </div>
