@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { Navbar } from "@/components/navbar";
 import {
-  Users, FileText, Calendar, TrendingUp, MoreVertical, ShieldAlert, UserPlus, IdCard, Eye, EyeOff, Clock, CheckCircle2, Trash2, FileSearch, BookOpen, ChevronDown, Mail, Phone, Lock, Sparkles, Database, Settings2, CalendarDays, Key, PieChart as PieChartIcon, MessageSquare, X, Loader2, ImageIcon
+  Users, FileText, Calendar, TrendingUp, MoreVertical, ShieldAlert, UserPlus, IdCard, Eye, EyeOff, Clock, CheckCircle2, Trash2, FileSearch, BookOpen, ChevronDown, Mail, Phone, Lock, Sparkles, Database, Settings2, CalendarDays, Key, PieChart as PieChartIcon, MessageSquare, X, Loader2, ImageIcon, MapPin, User
 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -25,20 +25,6 @@ import { format, isToday } from 'date-fns';
 import { es } from 'date-fns/locale';
 import { Calendar as CalendarUI } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { 
-  Pie, 
-  PieChart, 
-  Cell, 
-  LabelList 
-} from "recharts";
-import { 
-  ChartConfig, 
-  ChartContainer, 
-  ChartTooltip, 
-  ChartTooltipContent, 
-  ChartLegend, 
-  ChartLegendContent 
-} from "@/components/ui/chart";
 import {
   Collapsible,
   CollapsibleContent,
@@ -53,6 +39,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Separator } from "@/components/ui/separator";
 
 export default function AdminDashboard() {
   const router = useRouter();
@@ -183,12 +170,7 @@ export default function AdminDashboard() {
         name,
         count: `${data.total} solicitudes`,
         val: stats.total > 0 ? (data.total / stats.total) * 100 : 0,
-        breakdown: data,
-        chartData: [
-          { modality: "opsu", count: data.opsu, fill: "hsl(var(--primary))" },
-          { modality: "convenio", count: data.convenio, fill: "hsl(var(--accent))" },
-          { modality: "equivalencia", count: data.equivalencia, fill: "hsl(var(--muted-foreground))" },
-        ].filter(d => d.count > 0)
+        breakdown: data
       }))
       .sort((a, b) => b.breakdown.total - a.breakdown.total);
   }, [registrations, stats.total]);
@@ -699,7 +681,7 @@ export default function AdminDashboard() {
 
         <Dialog open={isExpedienteOpen} onOpenChange={setIsExpedienteOpen}>
           <DialogContent className="max-w-[850px] max-h-[90vh] p-0 overflow-hidden flex flex-col rounded-[3rem] border-none shadow-2xl">
-            <DialogHeader className="p-10 bg-primary text-white relative">
+            <DialogHeader className="p-10 bg-primary text-white relative shrink-0">
               <div className="flex items-center gap-3 text-accent mb-4">
                 <FileSearch className="h-6 w-6" />
                 <span className="font-black uppercase tracking-widest text-xs">Expediente Oficial</span>
@@ -710,32 +692,79 @@ export default function AdminDashboard() {
             <ScrollArea className="flex-1 p-10 bg-white">
               {selectedRegistration && (
               <div className="grid gap-12 pb-10">
+                {/* Cabecera de Estatus y Carrera */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="p-6 bg-[#F8FAFC] rounded-[2rem] border">
-                    <Label className="text-muted-foreground text-[10px] uppercase font-black tracking-widest mb-2 block">Identificación</Label>
-                    <div className="flex items-center gap-3 font-black text-2xl text-primary">
-                      <IdCard className="h-6 w-6 text-accent" />
-                      {selectedRegistration?.applicationCedulaNumber}
+                  <div className="p-8 bg-primary rounded-[2.5rem] text-white col-span-1">
+                    <Label className="text-accent text-[10px] uppercase font-black tracking-widest mb-3 block">PNF Seleccionado</Label>
+                    <div className="flex items-center gap-5 font-black text-3xl tracking-tighter">
+                      <BookOpen className="h-8 w-8 text-accent" />
+                      {selectedRegistration?.careerName}
                     </div>
                   </div>
-                  <div className="p-6 bg-accent/5 rounded-[2rem] border border-accent/20">
+                  <div className="p-8 bg-accent/5 rounded-[2.5rem] border border-accent/20 flex flex-col justify-center items-center text-center">
                     <Label className="text-accent text-[10px] uppercase font-black tracking-widest mb-2 block">Estado Actual</Label>
-                    <Badge className="font-black uppercase tracking-widest bg-accent text-primary h-10 px-6 rounded-xl">{selectedRegistration?.status}</Badge>
+                    <Badge className="font-black uppercase tracking-widest bg-accent text-primary h-10 px-8 rounded-xl text-lg">{selectedRegistration?.status}</Badge>
                   </div>
                 </div>
 
-                <div className="p-8 bg-[#284D99] rounded-[2.5rem] text-white">
-                  <Label className="text-accent text-[10px] uppercase font-black tracking-widest mb-3 block">PNF Seleccionado</Label>
-                  <div className="flex items-center gap-5 font-black text-4xl tracking-tighter">
-                    <BookOpen className="h-10 w-10 text-accent" />
-                    {selectedRegistration?.careerName}
+                {/* Sección: Datos Personales */}
+                <div className="space-y-6">
+                  <div className="flex items-center gap-3 text-primary">
+                    <User className="h-6 w-6 text-accent" />
+                    <h4 className="font-black uppercase text-sm tracking-widest">Datos Personales</h4>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div className="p-5 bg-gray-50 rounded-2xl border">
+                      <Label className="text-muted-foreground text-[10px] uppercase font-black tracking-widest mb-1 block">Identificación</Label>
+                      <div className="flex items-center gap-2 font-black text-lg text-primary">
+                        <IdCard className="h-5 w-5 text-accent" />
+                        {selectedRegistration?.applicationCedulaNumber}
+                      </div>
+                    </div>
+                    <div className="p-5 bg-gray-50 rounded-2xl border">
+                      <Label className="text-muted-foreground text-[10px] uppercase font-black tracking-widest mb-1 block">Género</Label>
+                      <div className="font-black text-lg text-primary">
+                        {selectedRegistration?.applicationGender}
+                      </div>
+                    </div>
+                    <div className="p-5 bg-gray-50 rounded-2xl border">
+                      <Label className="text-muted-foreground text-[10px] uppercase font-black tracking-widest mb-1 block">Fecha Nacimiento</Label>
+                      <div className="font-black text-lg text-primary">
+                        {selectedRegistration?.applicationBirthDate ? format(new Date(selectedRegistration.applicationBirthDate), 'dd/MM/yyyy') : 'N/A'}
+                      </div>
+                    </div>
                   </div>
                 </div>
 
+                {/* Sección: Información de Contacto */}
+                <div className="space-y-6">
+                  <div className="flex items-center gap-3 text-primary">
+                    <Phone className="h-6 w-6 text-accent" />
+                    <h4 className="font-black uppercase text-sm tracking-widest">Contacto y Ubicación</h4>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="p-5 bg-gray-50 rounded-2xl border">
+                      <Label className="text-muted-foreground text-[10px] uppercase font-black tracking-widest mb-1 block">Teléfono de Contacto</Label>
+                      <div className="flex items-center gap-2 font-black text-lg text-primary">
+                        <Phone className="h-5 w-5 text-accent" />
+                        {selectedRegistration?.applicationPhoneNumber}
+                      </div>
+                    </div>
+                    <div className="p-5 bg-gray-50 rounded-2xl border">
+                      <Label className="text-muted-foreground text-[10px] uppercase font-black tracking-widest mb-1 block">Dirección de Habitación</Label>
+                      <div className="flex items-start gap-2 font-bold text-sm text-primary leading-tight">
+                        <MapPin className="h-5 w-5 text-accent shrink-0 mt-0.5" />
+                        {selectedRegistration?.applicationAddress}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Sección: Documentación Digital */}
                 <div className="space-y-6">
                   <div className="flex items-center gap-3 text-primary">
                     <ImageIcon className="h-6 w-6 text-accent" />
-                    <h4 className="font-black uppercase text-sm tracking-widest">Documentos Cargados</h4>
+                    <h4 className="font-black uppercase text-sm tracking-widest">Documentación Digital</h4>
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     {[
@@ -744,7 +773,7 @@ export default function AdminDashboard() {
                       { label: "Certificado Convenio", url: selectedRegistration.convenioCertificateUrl },
                       { label: "Certificado Equivalencia", url: selectedRegistration.equivalenciaCertificateUrl },
                     ].map((doc, idx) => doc.url ? (
-                      <div key={idx} className="space-y-3 p-4 bg-gray-50 rounded-2xl border border-dashed">
+                      <div key={idx} className="space-y-3 p-4 bg-gray-50 rounded-2xl border border-dashed hover:border-accent/40 transition-colors">
                         <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">{doc.label}</p>
                         <div className="relative h-48 rounded-xl overflow-hidden border bg-white group cursor-zoom-in" onClick={() => window.open(doc.url, '_blank')}>
                           <Image src={doc.url} alt={doc.label} fill className="object-contain group-hover:scale-105 transition-transform" />
@@ -757,25 +786,26 @@ export default function AdminDashboard() {
                   </div>
                 </div>
 
+                {/* Sección de Gestión Administrativa */}
                 <div className="p-8 bg-gray-50 rounded-[3rem] border-2 border-dashed space-y-8">
                   <div className="flex items-center gap-3 text-primary">
                     <MessageSquare className="h-6 w-6 text-accent" />
-                    <h4 className="font-black uppercase text-sm tracking-widest">Gestión</h4>
+                    <h4 className="font-black uppercase text-sm tracking-widest">Gestión Administrativa</h4>
                   </div>
                   
                   <div className="grid md:grid-cols-2 gap-8">
                     <div className="space-y-2">
-                      <Label className="font-black text-xs uppercase text-muted-foreground tracking-widest">Notas Administrativas</Label>
+                      <Label className="font-black text-xs uppercase text-muted-foreground tracking-widest">Notas / Observaciones</Label>
                       <Textarea 
-                        placeholder="Observaciones..." 
-                        className="min-h-[120px] rounded-2xl bg-white"
+                        placeholder="Escriba aquí correcciones o notas internas..." 
+                        className="min-h-[120px] rounded-2xl bg-white border-2 focus-visible:ring-accent"
                         value={adminNotes}
                         onChange={(e) => setAdminNotes(e.target.value)}
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label className="font-black text-xs uppercase text-muted-foreground tracking-widest">Cita Presencial</Label>
-                      <div className="bg-white p-4 rounded-2xl border flex justify-center">
+                      <Label className="font-black text-xs uppercase text-muted-foreground tracking-widest">Fecha de Cita Presencial</Label>
+                      <div className="bg-white p-4 rounded-2xl border-2 flex justify-center">
                         <CalendarUI
                           mode="single"
                           selected={appointmentDate}
@@ -786,18 +816,18 @@ export default function AdminDashboard() {
                       </div>
                     </div>
                   </div>
-                  <Button onClick={handleSaveExpedienteInfo} className="w-full bg-primary text-white font-black h-12 rounded-xl">
-                    Guardar Gestión
+                  <Button onClick={handleSaveExpedienteInfo} className="w-full bg-primary hover:bg-primary/90 text-white font-black h-12 rounded-xl transition-all shadow-lg">
+                    Guardar Cambios en Gestión
                   </Button>
                 </div>
               </div>
               )}
             </ScrollArea>
-            <DialogFooter className="p-10 border-t bg-[#F8FAFC] flex gap-4 justify-end">
-              <Button className="bg-blue-600 hover:bg-blue-700 font-black h-14 px-10 rounded-2xl" onClick={() => handleUpdateStatus(selectedRegistration?.id, "Aprobado")}>
-                Aprobar
+            <DialogFooter className="p-10 border-t bg-[#F8FAFC] flex gap-4 justify-end shrink-0">
+              <Button className="bg-blue-600 hover:bg-blue-700 font-black h-14 px-10 rounded-2xl shadow-xl" onClick={() => handleUpdateStatus(selectedRegistration?.id, "Aprobado")}>
+                Aprobar Solicitud
               </Button>
-              <Button variant="outline" className="text-red-600 font-black h-14 px-10 rounded-2xl" onClick={() => handleUpdateStatus(selectedRegistration?.id, "Rechazado")}>
+              <Button variant="outline" className="border-red-200 text-red-600 hover:bg-red-50 font-black h-14 px-10 rounded-2xl" onClick={() => handleUpdateStatus(selectedRegistration?.id, "Rechazado")}>
                 Rechazar
               </Button>
             </DialogFooter>
