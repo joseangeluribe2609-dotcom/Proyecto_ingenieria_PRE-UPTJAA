@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, ClipboardCheck, BookOpen, MapPin, ExternalLink, Phone, Instagram, Facebook } from "lucide-react";
+import { ArrowRight, ClipboardCheck, BookOpen, MapPin, ExternalLink, Phone, Instagram, Facebook, History, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
@@ -128,9 +128,9 @@ export default function Home() {
             <div className="grid md:grid-cols-3 gap-4 md:gap-6 max-w-4xl mx-auto">
               {[
                 {
-                  icon: <ClipboardCheck className="h-4 w-4 md:h-5 md:w-5 text-white" />,
-                  title: "Digital y Veloz",
-                  desc: "Sin colas innecesarias. Carga tus documentos y gestiona todo desde tu cuenta personal.",
+                  icon: <History className="h-4 w-4 md:h-5 md:w-5 text-white" />,
+                  title: "Un poco sobre nosotros",
+                  desc: "La UPTJAA nace con la misión de transformar la educación técnica en Venezuela, impulsando el desarrollo soberano y la innovación constante.",
                   color: "bg-gradient-to-br from-[#284D99] to-[#3b82f6]"
                 },
                 {
@@ -140,7 +140,7 @@ export default function Home() {
                   color: "bg-gradient-to-br from-[#4DCEE5] to-[#284D99]"
                 },
                 {
-                  icon: <MapPin className="h-4 w-4 md:h-5 md:w-5 text-white" />,
+                  icon: <Users className="h-4 w-4 md:h-5 md:w-5 text-white" />,
                   title: "Valores Sólidos",
                   desc: "Formamos ciudadanos con consciencia social, pensamiento crítico y ética profesional.",
                   color: "bg-gradient-to-br from-[#1e3a8a] to-[#4DCEE5]"
