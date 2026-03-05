@@ -240,11 +240,22 @@ export default function AdminDashboard() {
        toast({ variant: "destructive", title: "Faltan datos", description: "Debes ingresar el UID del usuario para otorgar permisos." });
        return;
     }
+
+    if (!newAdmin.email || !newAdmin.email.includes('@')) {
+      toast({ variant: "destructive", title: "Correo Inválido", description: "Debes ingresar un correo electrónico institucional válido." });
+      return;
+    }
+
     if (newAdmin.password !== newAdmin.confirmPassword) {
       toast({ variant: "destructive", title: "Contraseñas no coinciden", description: "La clave y confirmación deben ser iguales." });
       return;
     }
     
+    if (newAdmin.password.length < 6) {
+      toast({ variant: "destructive", title: "Clave muy corta", description: "La contraseña debe tener al menos 6 caracteres." });
+      return;
+    }
+
     const adminRef = doc(db, "roles_admin", newAdmin.uid);
     const { confirmPassword, ...adminDataToSave } = newAdmin;
     const fullCedula = `${newAdmin.nationality}-${newAdmin.cedula}`;
@@ -256,7 +267,7 @@ export default function AdminDashboard() {
       createdAt: new Date().toISOString()
     }, { merge: true });
     
-    toast({ title: "Admin Registrado", description: `${newAdmin.name} ahora tiene acceso.` });
+    toast({ title: "Admin Registrado", description: `${newAdmin.name} ahora tiene acceso con sus credenciales.` });
     setNewAdmin({ 
       name: "", 
       cedula: "", 
@@ -420,6 +431,7 @@ export default function AdminDashboard() {
                             <div className="space-y-2">
                               <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">Correo Institucional</Label>
                               <Input 
+                                type="email"
                                 placeholder="admin@uptjaa.edu.ve" 
                                 className="h-12 rounded-xl"
                                 value={newAdmin.email}

@@ -13,7 +13,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter }
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { useAuth, useFirestore } from "@/firebase";
 import { signInWithEmailAndPassword, createUserWithEmailAndPassword } from "firebase/auth";
-import { collection, query, where, getDocs, doc, getDoc } from "firebase/firestore";
+import { collection, query, where, getDocs } from "firebase/firestore";
 import { useToast } from "@/hooks/use-toast";
 import { 
   Select, 
@@ -46,23 +46,36 @@ export default function LoginPage() {
       const cleanCedula = cedula.trim();
       const fullCedula = `${nationality}-${cleanCedula}`;
       
-      // Búsqueda prioritaria en Administradores (Admin+)
+      // 1. Búsqueda prioritaria en Administradores (Colección roles_admin)
       const adminsRef = collection(db, "roles_admin");
-      // Buscamos tanto con prefijo como sin él para mayor flexibilidad
       const adminQuery = query(adminsRef, where("cedula", "in", [fullCedula, cleanCedula]));
       const adminSnap = await getDocs(adminQuery);
 
       if (!adminSnap.empty) {
         const adminData = adminSnap.docs[0].data();
         
-        // Verificamos la contraseña directamente contra lo registrado en el Panel Admin+
+        // Verificamos la contraseña directamente contra Firestore (Admin+)
         if (adminData.password === password) {
+          // Validar que el admin tenga un correo electrónico válido registrado
+          if (!adminData.email || !adminData.email.includes('@')) {
+            toast({
+              variant: "destructive",
+              title: "Datos Incompletos",
+              description: "El administrador no tiene un correo electrónico válido asociado. Contacte al Administrador Superior.",
+            });
+            setLoading(false);
+            return;
+          }
+
           try {
-            // Intentamos loguear con Firebase Auth
+            // Intentamos loguear con Firebase Auth usando el correo del expediente
             await signInWithEmailAndPassword(auth, adminData.email, password);
           } catch (authError: any) {
-            // Si el admin existe en Firestore pero no tiene cuenta técnica en Auth, la creamos al vuelo (Lazy Creation)
-            if (authError.code === 'auth/user-not-found' || authError.code === 'auth/invalid-credential') {
+            // Si el admin existe en Firestore pero no tiene cuenta en Auth, la creamos al vuelo (Lazy Creation)
+            if (authError.code === 'auth/user-not-found' || authError.code === 'auth/invalid-credential' || authError.code === 'auth/invalid-email') {
+              // Si el error es invalid-email aquí es porque el string era basura, ya lo validamos arriba pero por si acaso
+              if (authError.code === 'auth/invalid-email') throw authError;
+              
               await createUserWithEmailAndPassword(auth, adminData.email, password);
             } else {
               throw authError;
@@ -71,18 +84,22 @@ export default function LoginPage() {
           
           toast({
             title: "Acceso Administrativo",
-            description: `Bienvenido, ${adminData.name}. Redirigiendo al panel de control...`,
+            description: `Bienvenido, ${adminData.name}. Entrando al panel...`,
           });
           router.push("/admin/dashboard");
           return;
         } else {
-          toast({ variant: "destructive", title: "Contraseña Incorrecta", description: "La clave no coincide con el registro de administrador." });
+          toast({ 
+            variant: "destructive", 
+            title: "Clave Incorrecta", 
+            description: "La contraseña no coincide con los registros de administración." 
+          });
           setLoading(false);
           return;
         }
       }
 
-      // Si no es admin en roles_admin, buscamos en Estudiantes
+      // 2. Si no es admin, buscamos en Estudiantes
       const studentsRef = collection(db, "students");
       const studentQuery = query(studentsRef, where("cedulaNumber", "in", [fullCedula, cleanCedula]));
       const studentSnap = await getDocs(studentQuery);
@@ -90,10 +107,10 @@ export default function LoginPage() {
       if (!studentSnap.empty) {
         const studentData = studentSnap.docs[0].data();
         
-        // Proceder con la autenticación estándar
+        // Proceder con la autenticación estándar de Firebase Auth
         await signInWithEmailAndPassword(auth, studentData.email, password);
         
-        // Doble verificación: si por alguna razón esta cédula está en ADMIN_CEDULAS pero no en roles_admin
+        // Si el estudiante es admin por cédula fija (Superior)
         if (ADMIN_CEDULAS.includes(cleanCedula)) {
           router.push("/admin/dashboard");
         } else {
@@ -102,18 +119,18 @@ export default function LoginPage() {
         return;
       }
 
-      // Si llegamos aquí, no se encontró ningún expediente
+      // 3. No se encontró ninguna cédula
       toast({
         variant: "destructive",
-        title: "Cédula no registrada",
-        description: "No se encontró ningún expediente (estudiante o administrador) con esta cédula.",
+        title: "Cédula no encontrada",
+        description: "No existe un expediente registrado con este número de cédula.",
       });
 
     } catch (error: any) {
       console.error("Login error:", error);
       let message = "Cédula o contraseña incorrecta.";
       if (error.code === 'auth/wrong-password') message = "La contraseña es incorrecta.";
-      if (error.code === 'auth/too-many-requests') message = "Demasiados intentos fallidos. Intenta más tarde.";
+      if (error.code === 'auth/invalid-email') message = "El formato del correo asociado a esta cuenta es inválido.";
       
       toast({
         variant: "destructive",
