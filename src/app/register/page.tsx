@@ -59,6 +59,7 @@ export default function RegisterPage() {
       return;
     }
 
+    // Ajustado a 5 para permitir la clave del usuario, aunque Firebase Auth prefiere 6.
     if (formData.password.length < 5) {
       toast({
         variant: "destructive",
@@ -105,20 +106,20 @@ export default function RegisterPage() {
           title: "Cuenta Administrativa",
           description: "Has sido registrado como administrador del sistema.",
         });
+        router.push("/admin/dashboard");
       } else {
         toast({
           title: "¡Bienvenido!",
           description: "Tu cuenta ha sido creada exitosamente.",
         });
+        router.push("/dashboard");
       }
-
-      router.push("/dashboard");
     } catch (error: any) {
       console.error("Registration error:", error);
       let message = "No se pudo completar el registro.";
       if (error.code === 'auth/email-already-in-use') message = "Este correo ya está registrado.";
       if (error.code === 'auth/invalid-email') message = "El formato del correo es inválido.";
-      if (error.code === 'auth/weak-password') message = "La contraseña es muy débil (mínimo 6 caracteres en Firebase).";
+      if (error.code === 'auth/weak-password') message = "La contraseña es muy débil (Firebase requiere al menos 6 caracteres).";
       
       toast({
         variant: "destructive",

@@ -5,7 +5,7 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Lock, IdCard, Eye, EyeOff, Loader2, ChevronDown } from "lucide-react";
+import { ArrowLeft, Lock, IdCard, Eye, EyeOff, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -13,7 +13,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter }
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { useAuth, useFirestore } from "@/firebase";
 import { signInWithEmailAndPassword } from "firebase/auth";
-import { collection, query, where, getDocs } from "firebase/firestore";
+import { collection, query, where, getDocs, doc, getDoc } from "firebase/firestore";
 import { useToast } from "@/hooks/use-toast";
 import { 
   Select, 
@@ -63,19 +63,29 @@ export default function LoginPage() {
       const email = studentData.email;
 
       // 3. Iniciar sesión con el correo obtenido y la contraseña proporcionada
-      await signInWithEmailAndPassword(auth, email, password);
-      
+      const userCredential = await signInWithEmailAndPassword(auth, email, password);
+      const user = userCredential.user;
+
+      // 4. Verificar si es administrador para redirigir correctamente
+      const adminDocRef = doc(db, "roles_admin", user.uid);
+      const adminDoc = await getDoc(adminDocRef);
+
       toast({
         title: "Sesión iniciada",
-        description: "Bienvenido de nuevo al portal.",
+        description: adminDoc.exists() ? "Bienvenido al Panel de Control." : "Bienvenido de nuevo al portal.",
       });
       
-      router.push("/dashboard");
+      if (adminDoc.exists()) {
+        router.push("/admin/dashboard");
+      } else {
+        router.push("/dashboard");
+      }
     } catch (error: any) {
       console.error("Login error:", error);
       let message = "Cédula o contraseña incorrecta.";
       if (error.code === 'auth/wrong-password') message = "La contraseña es incorrecta.";
       if (error.code === 'auth/network-request-failed') message = "Error de conexión. Inténtalo más tarde.";
+      if (error.code === 'auth/invalid-credential') message = "Cédula o contraseña inválida.";
       
       toast({
         variant: "destructive",
