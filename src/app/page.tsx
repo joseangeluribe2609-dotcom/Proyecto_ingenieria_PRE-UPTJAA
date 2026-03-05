@@ -247,7 +247,7 @@ export default function Home() {
                   <MapPin className="h-3.5 w-3.5 animate-bounce" />
                   Ubicación Estratégica
                 </div>
-                <h2 className="text-xl md:text-2xl font-black text-[#284D99] leading-tight tracking-tighter">Nuestra Sede</h2>
+                <h2 className="text-xl md:text-2xl font-black text-[#284D99] leading-tight tracking-tighter">nuestra sede principal</h2>
                 <p className="text-[10px] md:text-xs text-[#284D99]/50 font-semibold max-w-xl mx-auto leading-relaxed">
                   Sede Principal "Menca de Leoni". Carretera Nacional El Tigre - Ciudad Bolívar, Sector San José de Guanipa, El Tigre, Anzoátegui.
                 </p>
