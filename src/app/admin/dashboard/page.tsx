@@ -476,11 +476,29 @@ export default function AdminDashboard() {
                                 </CollapsibleTrigger>
                                 <CollapsibleContent>
                                   <div className="mx-4 mb-4 mt-2 p-6 bg-gray-50 rounded-2xl border border-dashed border-gray-200 space-y-4">
-                                    <div className="flex items-center gap-3">
-                                      <Mail className="h-4 w-4 text-accent" />
-                                      <p className="text-xs font-bold text-primary">{admin.email}</p>
+                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                      <div className="flex items-center gap-3">
+                                        <Mail className="h-4 w-4 text-accent" />
+                                        <span className="text-[10px] font-black uppercase text-muted-foreground">Correo:</span>
+                                        <p className="text-xs font-bold text-primary">{admin.email}</p>
+                                      </div>
+                                      <div className="flex items-center gap-3">
+                                        <IdCard className="h-4 w-4 text-accent" />
+                                        <span className="text-[10px] font-black uppercase text-muted-foreground">Cédula:</span>
+                                        <p className="text-xs font-bold text-primary">{admin.cedula}</p>
+                                      </div>
+                                      <div className="flex items-center gap-3">
+                                        <Phone className="h-4 w-4 text-accent" />
+                                        <span className="text-[10px] font-black uppercase text-muted-foreground">Teléfono:</span>
+                                        <p className="text-xs font-bold text-primary">{admin.phone}</p>
+                                      </div>
+                                      <div className="flex items-center gap-3">
+                                        <Lock className="h-4 w-4 text-accent" />
+                                        <span className="text-[10px] font-black uppercase text-muted-foreground">Contraseña:</span>
+                                        <p className="text-xs font-bold text-primary">{admin.password}</p>
+                                      </div>
                                     </div>
-                                    <div className="flex justify-end pt-4">
+                                    <div className="flex justify-end pt-4 border-t border-gray-100 mt-2">
                                       <Button 
                                         variant="ghost" 
                                         size="sm" 
