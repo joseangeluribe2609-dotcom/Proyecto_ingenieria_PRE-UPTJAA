@@ -402,7 +402,7 @@ export default function AdminDashboard() {
                                 onChange={e => setNewAdmin({...newAdmin, email: e.target.value})}
                               />
                             </div>
-                            <div className="grid grid-cols-2 gap-4 mt-4 border-t pt-4">
+                            <div className="grid grid-cols-2 gap-4 mt-8 border-t pt-4">
                               <div className="space-y-2">
                                 <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">Contraseña (Mínimo 6 dígitos)</Label>
                                 <div className="relative">
@@ -431,7 +431,7 @@ export default function AdminDashboard() {
                               </div>
                             </div>
                           </div>
-                          <Button type="submit" className="w-full h-14 rounded-2xl font-black text-lg bg-accent text-white shadow-xl mt-6">
+                          <Button type="submit" className="w-full h-14 rounded-2xl font-black text-lg bg-accent text-white shadow-xl mt-10">
                             Guardar Permisos de Admin
                           </Button>
                         </form>
