@@ -20,7 +20,7 @@ export default function Home() {
   const fallbackLogo = "https://picsum.photos/seed/logo/200/200";
   const fallbackHero = "https://picsum.photos/seed/hero/1200/800";
 
-  const googleMapsUrl = "https://maps.app.goo.gl/56taN4J6jASe6Y8o9";
+  const googleMapsUrl = "https://maps.app.goo.gl/StTeYA2LdqK3qZ3y8";
   const facebookUrl = "https://www.facebook.com/people/UPT-Jos%C3%A9-Antonio-Anzo%C3%A1tegui-Uptjaa/100064183145081/#";
 
   return (
@@ -170,12 +170,20 @@ export default function Home() {
                   <MapPin className="h-3 w-3 md:h-5 md:w-5 animate-bounce" />
                   Ubicación Estratégica
                 </div>
-                <h2 className="text-xl md:text-4xl font-black text-[#284D99] leading-tight">Encuéntranos en<br />el corazón de la zona</h2>
-                <div className="space-y-4 md:space-y-6">
-                  <p className="text-sm md:text-lg text-[#284D99]/70 leading-relaxed font-bold border-l-4 border-[#4DCEE5] pl-3 py-1">
+                <h2 className="text-xl md:text-3xl font-black text-[#284D99] leading-tight">Esta es nuestra sede</h2>
+                
+                <div className="space-y-2">
+                  <div className="flex items-center gap-2">
+                    <Link href={googleMapsUrl} target="_blank" className="text-red-600 font-black text-sm hover:underline flex items-center gap-1">
+                      (visítanos) 
+                      <MapPin className="h-4 w-4" />
+                    </Link>
+                  </div>
+                  <p className="text-xs md:text-sm text-[#284D99]/60 leading-relaxed font-medium border-l-2 border-[#4DCEE5] pl-3 py-1">
                     Sede Principal "Menca de Leoni". Carretera Nacional El Tigre - Ciudad Bolívar, Sector San José de Guanipa, El Tigre, Anzoátegui.
                   </p>
                 </div>
+
                 <Link href={googleMapsUrl} target="_blank" className="pt-2">
                   <Button className="bg-gradient-to-br from-[#284D99] to-[#1e3a8a] hover:shadow-xl text-white font-black px-6 py-3 rounded-xl flex items-center gap-2 w-full md:w-auto justify-center text-sm md:text-base transition-all hover:scale-105 h-auto">
                     Ir con Google Maps
@@ -194,7 +202,6 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Sección de contacto horizontal - Movida debajo del mapa */}
             <div className="mt-12 flex flex-wrap justify-center items-center gap-3 md:gap-6">
               <div className="flex items-center gap-2 md:gap-3 p-3 md:p-4 rounded-xl bg-white border border-blue-50 transition-all hover:shadow-md hover:scale-[1.01] group min-w-[160px] md:min-w-[200px] shadow-sm">
                 <div className="p-2 rounded-lg bg-blue-100/50 group-hover:bg-[#4DCEE5]/20 transition-colors">
