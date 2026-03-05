@@ -46,7 +46,8 @@ export default function Home() {
   const db = useFirestore();
 
   const myRegistrationsQuery = useMemoFirebase(() => {
-    if (!user) return null;
+    // Solo buscamos registros si el usuario está autenticado y NO es anónimo
+    if (!user || user.isAnonymous) return null;
     return query(collection(db, "preRegistrations"), where("studentId", "==", user.uid));
   }, [db, user]);
   
@@ -197,7 +198,7 @@ export default function Home() {
                 </Button>
               </Link>
 
-              {user ? (
+              {user && !user.isAnonymous ? (
                 <Dialog>
                   <DialogTrigger asChild>
                     <Button size="lg" variant="outline" className="flex-1 w-full h-12 md:h-14 text-sm md:text-base font-black rounded-xl border-2 border-white bg-white/50 backdrop-blur-xl text-[#284D99] hover:bg-white hover:text-[#284D99] shadow-lg transition-all">
@@ -272,7 +273,7 @@ export default function Home() {
                 </Dialog>
               ) : (
                 <Link href="/login" className="flex-1">
-                  <Button size="lg" variant="outline" className="w-full h-12 md:h-14 text-sm md:text-base font-black rounded-xl border-2 border-white bg-white/50 backdrop-blur-xl text-[#284D99] hover:bg-white hover:text-[#284D99] shadow-lg transition-all">
+                  <Button size="lg" variant="outline" className="flex-1 w-full h-12 md:h-14 text-sm md:text-base font-black rounded-xl border-2 border-white bg-white/50 backdrop-blur-xl text-[#284D99] hover:bg-white hover:text-[#284D99] shadow-lg transition-all">
                     Ver Mi Estatus
                   </Button>
                 </Link>
