@@ -175,36 +175,6 @@ export default function Home() {
                   <p className="text-sm md:text-lg text-[#284D99]/70 leading-relaxed font-bold border-l-4 border-[#4DCEE5] pl-3 py-1">
                     Sede Principal "Menca de Leoni". Carretera Nacional El Tigre - Ciudad Bolívar, Sector San José de Guanipa, El Tigre, Anzoátegui.
                   </p>
-                  
-                  {/* Sección de contacto horizontal */}
-                  <div className="flex flex-wrap items-center gap-3 md:gap-4">
-                    <div className="flex items-center gap-2 md:gap-3 p-3 md:p-4 rounded-xl bg-[#F8FAFC] border border-blue-50 transition-all hover:bg-white hover:shadow-md hover:scale-[1.01] group flex-1 min-w-[140px]">
-                      <div className="p-2 rounded-lg bg-blue-100/50 group-hover:bg-[#4DCEE5]/20 transition-colors">
-                        <Phone className="h-4 w-4 md:h-5 md:w-5 text-[#4DCEE5]" />
-                      </div>
-                      <span className="font-black text-xs md:text-sm text-[#284D99]">0412-312-9614</span>
-                    </div>
-                    <Link 
-                      href="https://www.instagram.com/uptjaa.oficial/" 
-                      target="_blank"
-                      className="flex items-center gap-2 md:gap-3 p-3 md:p-4 rounded-xl bg-[#F8FAFC] border border-pink-50 hover:bg-white hover:shadow-md hover:scale-[1.01] transition-all group flex-1 min-w-[140px]"
-                    >
-                      <div className="p-2 rounded-lg bg-pink-100/50 group-hover:bg-pink-100 transition-colors">
-                        <Instagram className="h-4 w-4 md:h-5 md:w-5 text-[#E4405F]" />
-                      </div>
-                      <span className="font-black text-xs md:text-sm text-[#284D99]">@uptjaa.oficial</span>
-                    </Link>
-                    <Link 
-                      href={facebookUrl} 
-                      target="_blank"
-                      className="flex items-center gap-2 md:gap-3 p-3 md:p-4 rounded-xl bg-[#F8FAFC] border border-blue-50 hover:bg-white hover:shadow-md hover:scale-[1.01] transition-all group flex-1 min-w-[140px]"
-                    >
-                      <div className="p-2 rounded-lg bg-blue-100/50 group-hover:bg-blue-100 transition-colors">
-                        <Facebook className="h-4 w-4 md:h-5 md:w-5 text-[#1877F2]" />
-                      </div>
-                      <span className="font-black text-xs md:text-sm text-[#284D99]">UPTJAA Oficial</span>
-                    </Link>
-                  </div>
                 </div>
                 <Link href={googleMapsUrl} target="_blank" className="pt-2">
                   <Button className="bg-gradient-to-br from-[#284D99] to-[#1e3a8a] hover:shadow-xl text-white font-black px-6 py-3 rounded-xl flex items-center gap-2 w-full md:w-auto justify-center text-sm md:text-base transition-all hover:scale-105 h-auto">
@@ -222,6 +192,36 @@ export default function Home() {
                   referrerPolicy="no-referrer-when-downgrade"
                 />
               </div>
+            </div>
+
+            {/* Sección de contacto horizontal - Movida debajo del mapa */}
+            <div className="mt-12 flex flex-wrap justify-center items-center gap-3 md:gap-6">
+              <div className="flex items-center gap-2 md:gap-3 p-3 md:p-4 rounded-xl bg-white border border-blue-50 transition-all hover:shadow-md hover:scale-[1.01] group min-w-[160px] md:min-w-[200px] shadow-sm">
+                <div className="p-2 rounded-lg bg-blue-100/50 group-hover:bg-[#4DCEE5]/20 transition-colors">
+                  <Phone className="h-4 w-4 md:h-5 md:w-5 text-[#4DCEE5]" />
+                </div>
+                <span className="font-black text-xs md:text-sm text-[#284D99]">0412-312-9614</span>
+              </div>
+              <Link 
+                href="https://www.instagram.com/uptjaa.oficial/" 
+                target="_blank"
+                className="flex items-center gap-2 md:gap-3 p-3 md:p-4 rounded-xl bg-white border border-pink-50 hover:shadow-md hover:scale-[1.01] transition-all group min-w-[160px] md:min-w-[200px] shadow-sm"
+              >
+                <div className="p-2 rounded-lg bg-pink-100/50 group-hover:bg-pink-100 transition-colors">
+                  <Instagram className="h-4 w-4 md:h-5 md:w-5 text-[#E4405F]" />
+                </div>
+                <span className="font-black text-xs md:text-sm text-[#284D99]">@uptjaa.oficial</span>
+              </Link>
+              <Link 
+                href={facebookUrl} 
+                target="_blank"
+                className="flex items-center gap-2 md:gap-3 p-3 md:p-4 rounded-xl bg-white border border-blue-50 hover:shadow-md hover:scale-[1.01] transition-all group min-w-[160px] md:min-w-[200px] shadow-sm"
+              >
+                <div className="p-2 rounded-lg bg-blue-100/50 group-hover:bg-blue-100 transition-colors">
+                  <Facebook className="h-4 w-4 md:h-5 md:w-5 text-[#1877F2]" />
+                </div>
+                <span className="font-black text-xs md:text-sm text-[#284D99]">UPTJAA Oficial</span>
+              </Link>
             </div>
           </div>
         </section>
