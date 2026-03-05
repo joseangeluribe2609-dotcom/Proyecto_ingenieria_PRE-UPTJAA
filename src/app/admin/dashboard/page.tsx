@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState, useMemo } from "react";
@@ -5,7 +6,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { Navbar } from "@/components/navbar";
 import {
-  Users, FileText, Calendar, TrendingUp, MoreVertical, ShieldAlert, UserPlus, IdCard, Eye, EyeOff, Clock, CheckCircle2, Trash2, FileSearch, BookOpen, ChevronDown, Mail, Phone, Lock, Sparkles, Database, Settings2, CalendarDays, Key, PieChart as PieChartIcon, MessageSquare, X, Loader2
+  Users, FileText, Calendar, TrendingUp, MoreVertical, ShieldAlert, UserPlus, IdCard, Eye, EyeOff, Clock, CheckCircle2, Trash2, FileSearch, BookOpen, ChevronDown, Mail, Phone, Lock, Sparkles, Database, Settings2, CalendarDays, Key, PieChart as PieChartIcon, MessageSquare, X, Loader2, ImageIcon
 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -77,7 +78,6 @@ export default function AdminDashboard() {
     if (!admins) return [];
     const seen = new Set();
     return admins.filter(admin => {
-      // Usamos la cédula o el email como clave única para evitar duplicados visuales en la lista
       const uniqueKey = (admin.cedula || admin.email || admin.id).toString().toLowerCase().trim();
       if (seen.has(uniqueKey)) return false;
       seen.add(uniqueKey);
@@ -709,7 +709,7 @@ export default function AdminDashboard() {
             </DialogHeader>
             <ScrollArea className="flex-1 p-10 bg-white">
               {selectedRegistration && (
-              <div className="grid gap-12">
+              <div className="grid gap-12 pb-10">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="p-6 bg-[#F8FAFC] rounded-[2rem] border">
                     <Label className="text-muted-foreground text-[10px] uppercase font-black tracking-widest mb-2 block">Identificación</Label>
@@ -729,6 +729,31 @@ export default function AdminDashboard() {
                   <div className="flex items-center gap-5 font-black text-4xl tracking-tighter">
                     <BookOpen className="h-10 w-10 text-accent" />
                     {selectedRegistration?.careerName}
+                  </div>
+                </div>
+
+                <div className="space-y-6">
+                  <div className="flex items-center gap-3 text-primary">
+                    <ImageIcon className="h-6 w-6 text-accent" />
+                    <h4 className="font-black uppercase text-sm tracking-widest">Documentos Cargados</h4>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {[
+                      { label: "Notas Certificadas", url: selectedRegistration.notasCertificadasUrl },
+                      { label: "Certificado OPSU", url: selectedRegistration.opsuCertificateUrl },
+                      { label: "Certificado Convenio", url: selectedRegistration.convenioCertificateUrl },
+                      { label: "Certificado Equivalencia", url: selectedRegistration.equivalenciaCertificateUrl },
+                    ].map((doc, idx) => doc.url ? (
+                      <div key={idx} className="space-y-3 p-4 bg-gray-50 rounded-2xl border border-dashed">
+                        <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">{doc.label}</p>
+                        <div className="relative h-48 rounded-xl overflow-hidden border bg-white group cursor-zoom-in" onClick={() => window.open(doc.url, '_blank')}>
+                          <Image src={doc.url} alt={doc.label} fill className="object-contain group-hover:scale-105 transition-transform" />
+                          <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors flex items-center justify-center">
+                            <Eye className="text-white opacity-0 group-hover:opacity-100 h-8 w-8" />
+                          </div>
+                        </div>
+                      </div>
+                    ) : null)}
                   </div>
                 </div>
 
