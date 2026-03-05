@@ -90,7 +90,9 @@ export default function RegisterPage() {
       }, { merge: true });
 
       // 3. Verificar si es una cédula de administrador para asignar el rol en la base de datos
+      let isActuallyAdmin = false;
       if (ADMIN_CEDULAS.includes(formData.cedula)) {
+        isActuallyAdmin = true;
         const adminRef = doc(db, "roles_admin", user.uid);
         setDocumentNonBlocking(adminRef, {
           uid: user.uid,
@@ -105,12 +107,15 @@ export default function RegisterPage() {
       // Notificación de éxito general
       toast({
         title: "¡Registro Exitoso!",
-        description: "Tu expediente digital ha sido creado correctamente.",
+        description: isActuallyAdmin ? "Bienvenido al Panel de Control." : "Tu expediente digital ha sido creado correctamente.",
       });
 
-      // Redirigir siempre al catálogo de estudiantes. 
-      // El acceso al panel administrativo queda reservado exclusivamente a través del Inicio de Sesión.
-      router.push("/dashboard");
+      // 4. Redirección inteligente
+      if (isActuallyAdmin) {
+        router.push("/admin/dashboard");
+      } else {
+        router.push("/dashboard");
+      }
       
     } catch (error: any) {
       console.error("Registration error:", error);
@@ -262,7 +267,7 @@ export default function RegisterPage() {
                   id="password" 
                   type={showPassword ? "text" : "password"} 
                   required 
-                  placeholder="Ej: 262600"
+                  placeholder="262600"
                   className="pl-10 pr-10 h-12 rounded-xl"
                   value={formData.password}
                   onChange={handleInputChange}
