@@ -8,7 +8,7 @@ import { LogOut, User, LayoutDashboard, Settings } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { usePathname, useRouter } from "next/navigation";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { useAuth, useUser, useDoc, useMemoFirebase } from "@/firebase";
+import { useAuth, useUser, useDoc, useMemoFirebase, useFirestore } from "@/firebase";
 import { signOut } from "firebase/auth";
 import { doc } from "firebase/firestore";
 
@@ -16,12 +16,13 @@ export function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
   const auth = useAuth();
+  const db = useFirestore();
   const { user } = useUser();
   
   const [isAdminUser, setIsAdminUser] = useState(false);
   
-  // Verificación de rol administrativo en Firestore
-  const adminDocRef = useMemoFirebase(() => user ? doc(auth.app.firestore, "roles_admin", user.uid) : null, [auth, user]);
+  // Verificación de rol administrativo en Firestore utilizando la instancia correcta de db
+  const adminDocRef = useMemoFirebase(() => user ? doc(db, "roles_admin", user.uid) : null, [db, user]);
   const { data: adminRole } = useDoc(adminDocRef);
 
   const isAdminPath = pathname.startsWith("/admin");
