@@ -43,6 +43,7 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
+import { cn } from "@/lib/utils";
 
 const chartConfig = {
   count: {
@@ -321,7 +322,10 @@ export default function AdminDashboard() {
                         key={tab.id}
                         variant="ghost" 
                         onClick={() => setAdminPlusTab(tab.id as any)}
-                        className={`justify-start h-14 rounded-2xl font-bold px-6 gap-4 hover:bg-white/10 ${adminPlusTab === tab.id ? 'bg-white/10 text-accent' : 'text-white'}`}
+                        className={cn(
+                          "justify-start h-14 rounded-2xl font-bold px-6 gap-4 hover:bg-white/10 text-white",
+                          adminPlusTab === tab.id && "bg-white/10 text-accent"
+                        )}
                       >
                         <tab.icon className="h-5 w-5" />
                         {tab.label}
@@ -350,18 +354,18 @@ export default function AdminDashboard() {
                                   <Sparkles className="h-3 w-3" /> (generar UID automático)
                                 </Button>
                               </div>
-                              <Input 
+                              <input 
                                 placeholder="Copia el UID desde la consola de Auth" 
-                                className="h-12 rounded-xl" 
+                                className="flex h-12 w-full rounded-xl border border-input bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm" 
                                 value={newAdmin.uid}
                                 onChange={e => setNewAdmin({...newAdmin, uid: e.target.value})}
                               />
                             </div>
                             <div className="space-y-2">
-                              <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">Nombre Completo</Label>
-                              <Input 
+                              <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">Nombre y apellido completo</Label>
+                              <input 
                                 placeholder="Ej: Juan Perez" 
-                                className="h-12 rounded-xl" 
+                                className="flex h-12 w-full rounded-xl border border-input bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm" 
                                 value={newAdmin.name}
                                 onChange={e => setNewAdmin({...newAdmin, name: e.target.value})}
                               />
@@ -369,9 +373,9 @@ export default function AdminDashboard() {
                             <div className="grid grid-cols-2 gap-4">
                               <div className="space-y-2">
                                 <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">Cédula</Label>
-                                <Input 
+                                <input 
                                   placeholder="27123456" 
-                                  className="h-12 rounded-xl"
+                                  className="flex h-12 w-full rounded-xl border border-input bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm"
                                   value={newAdmin.cedula}
                                   onChange={e => setNewAdmin({...newAdmin, cedula: e.target.value})}
                                 />
@@ -379,9 +383,9 @@ export default function AdminDashboard() {
                               <div className="space-y-2">
                                 <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">Teléfono</Label>
                                 <div className="relative">
-                                  <Input 
+                                  <input 
                                     placeholder="04121234567" 
-                                    className="h-12 rounded-xl pl-10"
+                                    className="flex h-12 w-full rounded-xl border border-input bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm pl-10"
                                     value={newAdmin.phone}
                                     onChange={e => setNewAdmin({...newAdmin, phone: e.target.value})}
                                   />
@@ -391,9 +395,9 @@ export default function AdminDashboard() {
                             </div>
                             <div className="space-y-2">
                               <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">Correo Institucional</Label>
-                              <Input 
+                              <input 
                                 placeholder="admin@uptjaa.edu.ve" 
-                                className="h-12 rounded-xl"
+                                className="flex h-12 w-full rounded-xl border border-input bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm"
                                 value={newAdmin.email}
                                 onChange={e => setNewAdmin({...newAdmin, email: e.target.value})}
                               />
@@ -402,10 +406,10 @@ export default function AdminDashboard() {
                               <div className="space-y-2">
                                 <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">Contraseña (Mínimo 6 dígitos)</Label>
                                 <div className="relative">
-                                  <Input 
+                                  <input 
                                     type="password"
                                     placeholder="••••••••" 
-                                    className="h-12 rounded-xl pl-10"
+                                    className="flex h-12 w-full rounded-xl border border-input bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm pl-10"
                                     value={newAdmin.password}
                                     onChange={e => setNewAdmin({...newAdmin, password: e.target.value})}
                                   />
@@ -415,10 +419,10 @@ export default function AdminDashboard() {
                               <div className="space-y-2">
                                 <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">Confirmar Contraseña</Label>
                                 <div className="relative">
-                                  <Input 
+                                  <input 
                                     type="password"
                                     placeholder="••••••••" 
-                                    className="h-12 rounded-xl pl-10"
+                                    className="flex h-12 w-full rounded-xl border border-input bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm pl-10"
                                     value={newAdmin.confirmPassword}
                                     onChange={e => setNewAdmin({...newAdmin, confirmPassword: e.target.value})}
                                   />
