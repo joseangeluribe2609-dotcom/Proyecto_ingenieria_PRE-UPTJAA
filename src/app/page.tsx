@@ -200,7 +200,7 @@ export default function Home() {
               {user ? (
                 <Dialog>
                   <DialogTrigger asChild>
-                    <Button size="lg" variant="outline" className="flex-1 w-full h-12 md:h-14 text-sm md:text-base font-black rounded-xl border-2 border-white bg-white/50 backdrop-blur-xl text-[#284D99] hover:bg-white shadow-lg transition-all">
+                    <Button size="lg" variant="outline" className="flex-1 w-full h-12 md:h-14 text-sm md:text-base font-black rounded-xl border-2 border-white bg-white/50 backdrop-blur-xl text-[#284D99] hover:bg-white hover:text-[#284D99] shadow-lg transition-all">
                       Ver Mi Estatus
                     </Button>
                   </DialogTrigger>
@@ -272,7 +272,7 @@ export default function Home() {
                 </Dialog>
               ) : (
                 <Link href="/login" className="flex-1">
-                  <Button size="lg" variant="outline" className="w-full h-12 md:h-14 text-sm md:text-base font-black rounded-xl border-2 border-white bg-white/50 backdrop-blur-xl text-[#284D99] hover:bg-white shadow-lg transition-all">
+                  <Button size="lg" variant="outline" className="w-full h-12 md:h-14 text-sm md:text-base font-black rounded-xl border-2 border-white bg-white/50 backdrop-blur-xl text-[#284D99] hover:bg-white hover:text-[#284D99] shadow-lg transition-all">
                     Ver Mi Estatus
                   </Button>
                 </Link>
@@ -377,7 +377,7 @@ export default function Home() {
               {[
                 { icon: <Phone className="h-3.5 w-3.5 text-[#4DCEE5]" />, text: "0412-312-9614", bg: "bg-blue-50" },
                 { icon: <Instagram className="h-3.5 w-3.5 text-[#E4405F]" />, text: "@uptjaa.oficial", bg: "bg-pink-50", link: "https://www.instagram.com/uptjaa.oficial/" },
-                { icon: <Facebook className="h-3.5 w-3.5 text-[#1877F2]" />, text: "UPTJAA Oficial", bg: "bg-blue-50", link: facebookUrl }
+                { icon: <Phone className="h-3.5 w-3.5 text-[#1877F2]" />, text: "UPTJAA Oficial", bg: "bg-blue-50", link: facebookUrl }
               ].map((item, i) => {
                 const content = (
                   <div className={`flex items-center gap-2 p-2 rounded-lg bg-white border border-gray-100 transition-all hover:shadow-md shadow-sm min-w-[140px]`}>
