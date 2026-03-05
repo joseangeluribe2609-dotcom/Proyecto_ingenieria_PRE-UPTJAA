@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -35,11 +34,11 @@ export default function RegisterPage() {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [nationality, setNationality] = useState("V");
   const [formData, setFormData] = useState({
-    name: "Jose",
-    lastname: "Fermin",
-    phone: "04248842202",
-    cedula: "31964109",
-    email: "joseangeluribe2609@gmail.com",
+    name: "",
+    lastname: "",
+    phone: "",
+    cedula: "",
+    email: "",
     password: "",
     confirmPassword: ""
   });
