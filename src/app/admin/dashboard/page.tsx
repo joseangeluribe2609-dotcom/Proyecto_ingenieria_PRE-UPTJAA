@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState, useMemo } from "react";
@@ -229,6 +230,10 @@ export default function AdminDashboard() {
       toast({ variant: "destructive", title: "Contraseñas no coinciden", description: "La contraseña y su confirmación deben ser iguales." });
       return;
     }
+    if (newAdmin.password.length < 6) {
+      toast({ variant: "destructive", title: "Contraseña inválida", description: "La contraseña debe tener al menos 6 dígitos." });
+      return;
+    }
     
     const adminRef = doc(db, "roles_admin", newAdmin.uid);
     const { confirmPassword, ...adminDataToSave } = newAdmin;
@@ -403,7 +408,7 @@ export default function AdminDashboard() {
                             </div>
                             <div className="grid grid-cols-2 gap-4">
                               <div className="space-y-2">
-                                <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">Contraseña</Label>
+                                <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">Contraseña (Mínimo 6 dígitos)</Label>
                                 <div className="relative">
                                   <Input 
                                     type="password"
@@ -487,7 +492,7 @@ export default function AdminDashboard() {
                               </Collapsible>
                             ))}
                             {(!admins || admins.length === 0) && (
-                              <p className="text-center py-20 text-muted-foreground italic font-medium">No hay administradores registrados.</p>
+                              <p className="text-center py-24 text-muted-foreground italic font-medium">No hay administradores registrados.</p>
                             )}
                           </div>
                         </ScrollArea>
