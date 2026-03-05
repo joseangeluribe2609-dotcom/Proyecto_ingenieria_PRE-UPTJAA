@@ -35,7 +35,7 @@ export default function Home() {
     {
       icon: <History className="h-4 w-4 md:h-5 md:w-5 text-white" />,
       title: "Un poco sobre nosotros",
-      desc: "La UPTJAA nace con la misión de transformar la educación técnica en Venezuela, impulsando el desarrollo soberano e innovación.",
+      desc: "La UPTJAA nace con la misión de transformar la educación técnica en Venezuela, impulsando el desarrollo soberano y la innovación constante.",
       color: "bg-gradient-to-br from-[#284D99] to-[#3b82f6]",
       modalContent: (
         <div className="space-y-4 text-xs md:text-sm text-[#284D99]/70 leading-relaxed font-medium">
@@ -156,8 +156,8 @@ export default function Home() {
       </header>
 
       <main className="flex-1 relative z-10">
-        <section className="container mx-auto px-4 md:px-6 py-4 md:py-6 grid lg:grid-cols-2 gap-6 md:gap-8 items-center">
-          <div className="flex flex-col space-y-2 text-center lg:text-left animate-in fade-in slide-in-from-left-10 duration-1000 delay-200">
+        <section className="container mx-auto px-4 md:px-6 py-4 md:py-6 flex flex-col lg:flex-row items-center justify-center gap-4 md:gap-6">
+          <div className="flex flex-col space-y-2 text-center lg:text-left animate-in fade-in slide-in-from-left-10 duration-1000 delay-200 lg:max-w-md">
             <div className="inline-flex items-center gap-2 px-2 py-1 rounded-full bg-white border border-blue-100 shadow-sm self-center lg:self-start mb-1">
               <span className="text-[#284D99] font-bold text-[7px] md:text-[8px] tracking-widest uppercase">
                 Admisiones {currentYear || '2026'} Abiertas
@@ -187,8 +187,8 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="relative flex flex-col justify-center items-center animate-in fade-in zoom-in-95 duration-1000 delay-500 mt-2 lg:mt-0 gap-3">
-            <div className="relative w-full max-w-[350px] aspect-[4/3] rounded-[1rem] md:rounded-[1.2rem] overflow-hidden shadow-[0_8px_20px_-5px_rgba(40,77,153,0.15)] bg-white p-1 border border-white group">
+          <div className="relative flex flex-col justify-center items-center animate-in fade-in zoom-in-95 duration-1000 delay-500 mt-2 lg:mt-0 gap-3 lg:max-w-[400px]">
+            <div className="relative w-full max-w-[320px] aspect-[4/3] rounded-[1rem] md:rounded-[1.2rem] overflow-hidden shadow-[0_8px_20px_-5px_rgba(40,77,153,0.15)] bg-white p-1 border border-white group">
               <div className="relative w-full h-full rounded-[0.8rem] md:rounded-[1rem] overflow-hidden">
                 <Image 
                   src={heroImage?.imageUrl || fallbackHero}
