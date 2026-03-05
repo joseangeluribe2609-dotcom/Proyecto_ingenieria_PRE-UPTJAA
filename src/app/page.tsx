@@ -71,14 +71,11 @@ export default function Home() {
               </span>
             </div>
 
-            <h1 className="text-xl sm:text-2xl md:text-4xl font-headline font-black text-[#284D99] leading-tight md:leading-[1.1] tracking-tight">
-              Forjando<br />
-              <span className="relative inline-block text-transparent bg-clip-text bg-gradient-to-r from-[#4DCEE5] to-[#284D99] animate-gradient">
-                el futuro
-              </span>
+            <h1 className="text-xl sm:text-2xl md:text-3xl font-headline font-black text-[#284D99] leading-tight md:leading-[1.1] tracking-tight">
+              Forjando el futuro
             </h1>
 
-            <p className="text-xs md:text-sm text-[#284D99]/60 max-w-sm mx-auto lg:mx-0 leading-relaxed font-medium">
+            <p className="text-[10px] md:text-xs text-[#284D99]/60 max-w-sm mx-auto lg:mx-0 leading-relaxed font-medium">
               Tu camino profesional comienza en la <span className="text-[#284D99] font-bold">UPTJAA</span>. Inicia tu preinscripción digital de forma rápida y segura.
             </p>
 
@@ -97,7 +94,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="relative flex justify-center items-center animate-in fade-in zoom-in-95 duration-1000 delay-500 mt-4 lg:mt-0">
+          <div className="relative flex flex-col justify-center items-center animate-in fade-in zoom-in-95 duration-1000 delay-500 mt-4 lg:mt-0 gap-6">
             <div className="relative w-full max-w-[450px] aspect-[4/3] rounded-[1.5rem] md:rounded-[2rem] overflow-hidden shadow-[0_10px_30px_-5px_rgba(40,77,153,0.15)] bg-white p-1 border border-white group">
               <div className="relative w-full h-full rounded-[1.2rem] md:rounded-[1.8rem] overflow-hidden">
                 <Image 
@@ -111,13 +108,18 @@ export default function Home() {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#284D99]/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               </div>
             </div>
+            
+            <Link href={googleMapsUrl} target="_blank" className="inline-flex items-center gap-2 text-red-600 hover:text-red-700 font-black text-sm transition-all hover:scale-105 group">
+              Visita nuestra sede
+              <MapPin className="h-5 w-5 text-red-600 group-hover:animate-bounce" />
+            </Link>
           </div>
         </section>
 
         <section className="py-8 md:py-12 relative">
           <div className="container mx-auto px-4 md:px-6">
             <div className="text-center mb-6 md:mb-10 space-y-1 animate-in fade-in slide-in-from-bottom-10 duration-1000">
-              <h2 className="text-lg sm:text-2xl md:text-3xl font-black text-[#284D99] tracking-tight">Tu éxito es nuestro <span className="text-[#4DCEE5]">objetivo</span></h2>
+              <h2 className="text-lg sm:text-2xl md:text-2xl font-black text-[#284D99] tracking-tight">Tu éxito es nuestro <span className="text-[#4DCEE5]">objetivo</span></h2>
               <div className="w-10 md:w-16 h-1 bg-gradient-to-r from-[#4DCEE5] to-[#284D99] mx-auto rounded-full" />
             </div>
             
@@ -152,8 +154,8 @@ export default function Home() {
                       {benefit.icon}
                     </div>
                     <div className="space-y-1">
-                      <h3 className="text-sm md:text-base font-black text-[#284D99] group-hover:text-[#4DCEE5] transition-colors">{benefit.title}</h3>
-                      <p className="text-[10px] md:text-xs text-[#284D99]/60 leading-relaxed font-medium">{benefit.desc}</p>
+                      <h3 className="text-xs md:text-sm font-black text-[#284D99] group-hover:text-[#4DCEE5] transition-colors">{benefit.title}</h3>
+                      <p className="text-[9px] md:text-[10px] text-[#284D99]/60 leading-relaxed font-medium">{benefit.desc}</p>
                     </div>
                   </div>
                 </div>
@@ -175,13 +177,6 @@ export default function Home() {
                 <p className="text-[10px] md:text-xs text-[#284D99]/50 font-medium border-l-2 border-[#4DCEE5] pl-3 py-1 leading-relaxed">
                   Sede Principal "Menca de Leoni". Carretera Nacional El Tigre - Ciudad Bolívar, Sector San José de Guanipa, El Tigre, Anzoátegui.
                 </p>
-
-                <div className="pt-2">
-                  <Link href={googleMapsUrl} target="_blank" className="inline-flex items-center gap-2 text-red-600 hover:text-red-700 font-black text-sm transition-all hover:scale-105 group">
-                    Visita nuestra sede
-                    <MapPin className="h-5 w-5 text-red-600 group-hover:animate-bounce" />
-                  </Link>
-                </div>
               </div>
               <div className="lg:w-1/2 h-[180px] sm:h-[250px] lg:h-auto bg-muted relative group">
                 <iframe 
@@ -232,9 +227,9 @@ export default function Home() {
             <div className="relative w-5 h-5 md:w-6 md:h-6">
               <Image src={logoImage?.imageUrl || fallbackLogo} alt="Logo UPTJAA" fill className="object-contain" />
             </div>
-            <span className="text-sm md:text-base font-black text-[#284D99]">UPTJAA</span>
+            <span className="text-xs md:text-sm font-black text-[#284D99]">UPTJAA</span>
           </div>
-          <p className="text-[8px] md:text-[10px] font-bold text-[#284D99]/40 text-center max-w-md leading-relaxed">
+          <p className="text-[8px] md:text-[9px] font-bold text-[#284D99]/40 text-center max-w-md leading-relaxed">
             &copy; {currentYear || '2025'} Universidad Politécnica Territorial José Antonio Anzoátegui.<br />
             Comprometidos con la educación tecnológica soberana de Venezuela.
           </p>
