@@ -382,7 +382,7 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
                     <div className="space-y-4">
                        <h3 className="font-bold text-primary text-sm uppercase tracking-widest border-b pb-2 flex items-center gap-2">
                          <ImageIcon className="h-4 w-4 text-accent" />
-                         Documentos de Asignación (Mínimo uno)
+                         Documentos de Asignación
                        </h3>
                        
                        <Accordion type="single" collapsible className="w-full">
@@ -515,6 +515,9 @@ export default function CareerDetailPage({ params }: { params: Promise<{ id: str
                            </AccordionContent>
                          </AccordionItem>
                        </Accordion>
+                       <p className="text-[10px] font-black text-accent uppercase tracking-widest text-center animate-pulse">
+                         (Mínimo uno de los documentos anteriores es obligatorio)
+                       </p>
                     </div>
                   </form>
                 </CardContent>
