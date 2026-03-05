@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState, useMemo } from "react";
@@ -5,7 +6,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { Navbar } from "@/components/navbar";
 import {
-  Users, FileText, Calendar, TrendingUp, MoreVertical, ShieldAlert, UserPlus, IdCard, Eye, Clock, CheckCircle2, Trash2, FileSearch, BookOpen, ChevronDown, Mail, Phone, Lock, Sparkles, Database, Settings2, CalendarDays, Key, PieChart as PieChartIcon, MessageSquare, X, Loader2
+  Users, FileText, Calendar, TrendingUp, MoreVertical, ShieldAlert, UserPlus, IdCard, Eye, EyeOff, Clock, CheckCircle2, Trash2, FileSearch, BookOpen, ChevronDown, Mail, Phone, Lock, Sparkles, Database, Settings2, CalendarDays, Key, PieChart as PieChartIcon, MessageSquare, X, Loader2
 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -101,6 +102,11 @@ export default function AdminDashboard() {
     nationality: "V", 
     uid: "" 
   });
+  
+  // States for password visibility toggles
+  const [showAdminPassword, setShowAdminPassword] = useState(false);
+  const [showAdminConfirmPassword, setShowAdminConfirmPassword] = useState(false);
+
   const [enrollmentRange, setEnrollmentRange] = useState<{ from: Date | undefined; to: Date | undefined }>({
     from: undefined,
     to: undefined
@@ -407,26 +413,40 @@ export default function AdminDashboard() {
                                 <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">Contraseña (Mínimo 6 dígitos)</Label>
                                 <div className="relative">
                                   <Input 
-                                    type="password"
+                                    type={showAdminPassword ? "text" : "password"}
                                     placeholder="••••••••" 
-                                    className="h-12 rounded-xl pl-10"
+                                    className="h-12 rounded-xl pl-10 pr-10"
                                     value={newAdmin.password}
                                     onChange={e => setNewAdmin({...newAdmin, password: e.target.value})}
                                   />
                                   <Lock className="absolute left-3 top-3.5 h-4 w-4 text-muted-foreground" />
+                                  <button
+                                    type="button"
+                                    onClick={() => setShowAdminPassword(!showAdminPassword)}
+                                    className="absolute right-3 top-3.5 text-muted-foreground hover:text-primary transition-colors"
+                                  >
+                                    {showAdminPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+                                  </button>
                                 </div>
                               </div>
                               <div className="space-y-2">
                                 <Label className="font-black text-xs uppercase tracking-widest text-muted-foreground">Confirmar Contraseña</Label>
                                 <div className="relative">
                                   <Input 
-                                    type="password"
+                                    type={showAdminConfirmPassword ? "text" : "password"}
                                     placeholder="••••••••" 
-                                    className="h-12 rounded-xl pl-10"
+                                    className="h-12 rounded-xl pl-10 pr-10"
                                     value={newAdmin.confirmPassword}
                                     onChange={e => setNewAdmin({...newAdmin, confirmPassword: e.target.value})}
                                   />
                                   <Lock className="absolute left-3 top-3.5 h-4 w-4 text-muted-foreground" />
+                                  <button
+                                    type="button"
+                                    onClick={() => setShowAdminConfirmPassword(!showAdminConfirmPassword)}
+                                    className="absolute right-3 top-3.5 text-muted-foreground hover:text-primary transition-colors"
+                                  >
+                                    {showAdminConfirmPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+                                  </button>
                                 </div>
                               </div>
                             </div>
