@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { Navbar } from "@/components/navbar";
 import {
-  Users, FileText, Calendar, TrendingUp, MoreVertical, ArrowRight, ShieldAlert, UserPlus, IdCard, Eye, Clock, CheckCircle2, Trash2, FileSearch, BookOpen, ZoomIn, X, Loader2, Database, UserCheck, Paperclip, Settings2, CalendarDays, Key, PieChart as PieChartIcon, MessageSquare
+  Users, FileText, Calendar, TrendingUp, MoreVertical, ArrowRight, ShieldAlert, UserPlus, IdCard, Eye, Clock, CheckCircle2, Trash2, FileSearch, BookOpen, ZoomIn, X, Loader2, Database, UserCheck, Paperclip, Settings2, CalendarDays, Key, PieChart as PieChartIcon, MessageSquare, ChevronDown, Mail
 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -46,6 +46,11 @@ import {
   ChartLegend, 
   ChartLegendContent 
 } from "@/components/ui/chart";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible";
 
 const chartConfig = {
   count: {
@@ -354,20 +359,37 @@ export default function AdminDashboard() {
                         <ScrollArea className="h-[400px] rounded-3xl p-2 md:p-4 border bg-gray-50/30">
                           <div className="space-y-4 max-w-2xl mx-auto">
                             {admins?.map((admin) => (
-                              <div key={admin.id} className="p-4 md:p-6 bg-white rounded-2xl border flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 group shadow-sm overflow-hidden">
-                                <div className="flex items-center gap-4 min-w-0">
-                                  <div className="h-10 w-10 md:h-12 md:w-12 rounded-xl bg-blue-100 flex-shrink-0 flex items-center justify-center text-primary font-black">
-                                    {admin.name?.charAt(0)}
+                              <Collapsible key={admin.id} className="w-full">
+                                <CollapsibleTrigger asChild>
+                                  <div className="p-4 md:p-6 bg-white rounded-2xl border flex items-center justify-between gap-4 group shadow-sm overflow-hidden cursor-pointer hover:bg-gray-50 transition-colors">
+                                    <div className="flex items-center gap-4 min-w-0">
+                                      <div className="h-10 w-10 md:h-12 md:w-12 rounded-xl bg-blue-100 flex-shrink-0 flex items-center justify-center text-primary font-black group-data-[state=open]:bg-primary group-data-[state=open]:text-white transition-colors">
+                                        {admin.name?.charAt(0)}
+                                      </div>
+                                      <p className="font-black text-primary truncate text-lg">{admin.name}</p>
+                                    </div>
+                                    <ChevronDown className="h-5 w-5 text-muted-foreground group-data-[state=open]:rotate-180 transition-transform" />
                                   </div>
-                                  <div className="min-w-0">
-                                    <p className="font-black text-primary truncate">{admin.name}</p>
-                                    <p className="text-[10px] md:text-xs font-bold text-muted-foreground truncate">UID: {admin.id}</p>
+                                </CollapsibleTrigger>
+                                <CollapsibleContent className="animate-in fade-in slide-in-from-top-2">
+                                  <div className="mx-4 mb-4 mt-2 p-6 bg-gray-50 rounded-2xl border border-dashed border-gray-200 space-y-3">
+                                    <div className="flex items-center gap-3">
+                                      <Key className="h-4 w-4 text-accent" />
+                                      <div className="min-w-0">
+                                        <p className="text-[10px] font-black uppercase text-muted-foreground tracking-widest">UID Único</p>
+                                        <p className="text-xs font-bold text-primary truncate">{admin.id}</p>
+                                      </div>
+                                    </div>
+                                    <div className="flex items-center gap-3">
+                                      <Mail className="h-4 w-4 text-accent" />
+                                      <div className="min-w-0">
+                                        <p className="text-[10px] font-black uppercase text-muted-foreground tracking-widest">Correo Institucional</p>
+                                        <p className="text-xs font-bold text-primary truncate">{admin.email}</p>
+                                      </div>
+                                    </div>
                                   </div>
-                                </div>
-                                <div className="sm:text-right border-t sm:border-none pt-2 sm:pt-0">
-                                   <p className="text-[10px] md:text-xs font-black text-primary/60 uppercase truncate">{admin.email}</p>
-                                </div>
-                              </div>
+                                </CollapsibleContent>
+                              </Collapsible>
                             ))}
                             {(!admins || admins.length === 0) && (
                               <p className="text-center py-20 text-muted-foreground italic font-medium">No hay administradores registrados.</p>
