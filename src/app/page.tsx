@@ -262,20 +262,20 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="py-16 md:py-24 bg-gradient-to-b from-[#F1F5F9] to-white relative overflow-hidden">
-          <div className="container mx-auto px-4 md:px-6 max-w-6xl relative z-10">
-            <div className="bg-white rounded-[2.5rem] md:rounded-[3.5rem] overflow-hidden shadow-2xl border-2 border-white flex flex-col animate-in fade-in duration-1000">
-              <div className="p-10 md:p-12 flex flex-col justify-center space-y-4 text-center">
-                <div className="inline-flex items-center justify-center gap-4 text-[#4DCEE5] font-black tracking-widest uppercase text-base md:text-xl">
-                  <MapPin className="h-6 w-6 animate-bounce" />
+        <section className="py-12 md:py-16 bg-gradient-to-b from-[#F1F5F9] to-white relative overflow-hidden">
+          <div className="container mx-auto px-4 md:px-6 max-w-4xl relative z-10">
+            <div className="bg-white rounded-[2rem] md:rounded-[2.5rem] overflow-hidden shadow-xl border-2 border-white flex flex-col animate-in fade-in duration-1000">
+              <div className="p-8 md:p-10 flex flex-col justify-center space-y-3 text-center">
+                <div className="inline-flex items-center justify-center gap-3 text-[#4DCEE5] font-black tracking-widest uppercase text-sm md:text-base">
+                  <MapPin className="h-5 w-5 animate-bounce" />
                   Ubicación Estratégica
                 </div>
-                <h2 className="text-3xl md:text-5xl font-black text-[#284D99] leading-tight tracking-tighter">Nuestra Sede</h2>
-                <p className="text-base md:text-xl text-[#284D99]/50 font-semibold max-w-3xl mx-auto leading-relaxed">
+                <h2 className="text-2xl md:text-4xl font-black text-[#284D99] leading-tight tracking-tighter">Nuestra Sede</h2>
+                <p className="text-sm md:text-base text-[#284D99]/50 font-semibold max-w-2xl mx-auto leading-relaxed">
                   Sede Principal "Menca de Leoni". Carretera Nacional El Tigre - Ciudad Bolívar, Sector San José de Guanipa, El Tigre, Anzoátegui.
                 </p>
               </div>
-              <div className="w-full h-[300px] sm:h-[400px] md:h-[500px] bg-muted relative group">
+              <div className="w-full h-[250px] sm:h-[300px] md:h-[350px] bg-muted relative group">
                 <iframe 
                   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3947.2341936411!2d-64.247644625211!3d8.887142991166744!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8dc596a77519199d%3A0xc62f790c8a52e50c!2sUniversidad%20Polit%C3%A9cnica%20Territorial%20Jos%C3%A9%20Antonio%20Anzo%C3%A1tegui!5e0!3m2!1ses!2sve!4v1716321234567!5m2!1ses!2sve" 
                   className="absolute inset-0 w-full h-full border-0 grayscale-[0.2] hover:grayscale-0 transition-all duration-1000"
@@ -286,32 +286,32 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="mt-12 flex flex-wrap justify-center items-center gap-8 md:gap-12">
-              <div className="flex items-center gap-4 p-4 rounded-2xl bg-white border border-blue-50 transition-all hover:shadow-xl hover:scale-[1.05] group shadow-lg min-w-[240px]">
-                <div className="p-4 rounded-xl bg-blue-100/50 group-hover:bg-[#4DCEE5]/20 transition-colors">
-                  <Phone className="h-6 w-6 text-[#4DCEE5]" />
+            <div className="mt-8 flex flex-wrap justify-center items-center gap-4 md:gap-6">
+              <div className="flex items-center gap-3 p-3 rounded-xl bg-white border border-blue-50 transition-all hover:shadow-lg hover:scale-[1.05] group shadow-md min-w-[200px]">
+                <div className="p-3 rounded-lg bg-blue-100/50 group-hover:bg-[#4DCEE5]/20 transition-colors">
+                  <Phone className="h-5 w-5 text-[#4DCEE5]" />
                 </div>
-                <span className="font-black text-base md:text-xl text-[#284D99]">0412-312-9614</span>
+                <span className="font-black text-sm md:text-base text-[#284D99]">0412-312-9614</span>
               </div>
               <Link 
                 href="https://www.instagram.com/uptjaa.oficial/" 
                 target="_blank"
-                className="flex items-center gap-4 p-4 rounded-2xl bg-white border border-pink-50 hover:shadow-xl hover:scale-[1.05] transition-all group shadow-lg min-w-[240px]"
+                className="flex items-center gap-3 p-3 rounded-xl bg-white border border-pink-50 hover:shadow-lg hover:scale-[1.05] transition-all group shadow-md min-w-[200px]"
               >
-                <div className="p-4 rounded-xl bg-pink-100/50 group-hover:bg-pink-100 transition-colors">
-                  <Instagram className="h-6 w-6 text-[#E4405F]" />
+                <div className="p-3 rounded-lg bg-pink-100/50 group-hover:bg-pink-100 transition-colors">
+                  <Instagram className="h-5 w-5 text-[#E4405F]" />
                 </div>
-                <span className="font-black text-base md:text-xl text-[#284D99]">@uptjaa.oficial</span>
+                <span className="font-black text-sm md:text-base text-[#284D99]">@uptjaa.oficial</span>
               </Link>
               <Link 
                 href={facebookUrl} 
                 target="_blank"
-                className="flex items-center gap-4 p-4 rounded-2xl bg-white border border-blue-50 hover:shadow-xl hover:scale-[1.05] transition-all group shadow-lg min-w-[240px]"
+                className="flex items-center gap-3 p-3 rounded-xl bg-white border border-blue-50 hover:shadow-lg hover:scale-[1.05] transition-all group shadow-md min-w-[200px]"
               >
-                <div className="p-4 rounded-xl bg-blue-100/50 group-hover:bg-blue-100 transition-colors">
-                  <Facebook className="h-6 w-6 text-[#1877F2]" />
+                <div className="p-3 rounded-lg bg-blue-100/50 group-hover:bg-blue-100 transition-colors">
+                  <Facebook className="h-5 w-5 text-[#1877F2]" />
                 </div>
-                <span className="font-black text-base md:text-xl text-[#284D99]">UPTJAA Oficial</span>
+                <span className="font-black text-sm md:text-base text-[#284D99]">UPTJAA Oficial</span>
               </Link>
             </div>
           </div>
