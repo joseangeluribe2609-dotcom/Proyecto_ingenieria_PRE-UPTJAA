@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState, useMemo } from "react";
@@ -101,6 +100,7 @@ export default function AdminDashboard() {
 
   const [adminNotes, setAdminNotes] = useState("");
   const [appointmentDate, setAppointmentDate] = useState<Date | undefined>(undefined);
+  const [appointmentMonth, setAppointmentMonth] = useState<Date>(new Date());
   const [manualDateSearch, setManualDateSearch] = useState("");
 
   useEffect(() => {
@@ -141,6 +141,7 @@ export default function AdminDashboard() {
       const d = selectedRegistration.appointmentDate ? new Date(selectedRegistration.appointmentDate) : undefined;
       setAppointmentDate(d);
       setManualDateSearch(d ? format(d, "dd/MM/yyyy") : "");
+      if (d) setAppointmentMonth(d);
     }
   }, [selectedRegistration]);
 
@@ -162,6 +163,7 @@ export default function AdminDashboard() {
       
       if (!isNaN(newDate.getTime()) && year >= 1900 && year <= 2100) {
         setAppointmentDate(newDate);
+        setAppointmentMonth(newDate);
       }
     }
   };
@@ -562,6 +564,9 @@ export default function AdminDashboard() {
                               onSelect={(range) => setEnrollmentRange({ from: range?.from, to: range?.to })}
                               locale={es}
                               className="rounded-xl"
+                              captionLayout="dropdown-buttons"
+                              startMonth={new Date(2024, 0)}
+                              endMonth={new Date(2030, 11)}
                             />
                           </div>
                           <Button onClick={handleUpdateDates} className="w-full h-14 rounded-2xl font-black text-lg bg-primary text-white shadow-xl">
@@ -845,8 +850,13 @@ export default function AdminDashboard() {
                               setAppointmentDate(d);
                               if (d) setManualDateSearch(format(d, "dd/MM/yyyy"));
                             }}
+                            month={appointmentMonth}
+                            onMonthChange={setAppointmentMonth}
                             locale={es}
                             className="rounded-xl scale-90"
+                            captionLayout="dropdown-buttons"
+                            startMonth={new Date(2024, 0)}
+                            endMonth={new Date(2030, 11)}
                           />
                         </div>
                       </div>
