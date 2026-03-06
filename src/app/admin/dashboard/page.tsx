@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState, useMemo } from "react";
@@ -242,9 +241,14 @@ export default function AdminDashboard() {
                 <TableBody>
                   {registrations?.map((item) => (
                     <TableRow key={item.id} className="hover:bg-gray-50/50">
-                      <TableCell className="px-8 py-5">
+                      <TableCell 
+                        className="px-8 py-5 cursor-pointer group/name" 
+                        onClick={() => { setSelectedRegistration(item); setIsExpedienteOpen(true); }}
+                      >
                         <div className="flex flex-col">
-                          <span className="font-bold text-lg text-primary">{item.applicationFirstName} {item.applicationLastName}</span>
+                          <span className="font-bold text-lg text-primary group-hover/name:text-accent transition-colors">
+                            {item.applicationFirstName} {item.applicationLastName}
+                          </span>
                           <span className="text-xs font-bold text-muted-foreground uppercase">{item.applicationCedulaNumber}</span>
                         </div>
                       </TableCell>
