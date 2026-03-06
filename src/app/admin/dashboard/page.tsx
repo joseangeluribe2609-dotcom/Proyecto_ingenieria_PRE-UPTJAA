@@ -252,7 +252,12 @@ export default function AdminDashboard() {
                           <span className="text-xs font-bold text-muted-foreground uppercase">{item.applicationCedulaNumber}</span>
                         </div>
                       </TableCell>
-                      <TableCell className="font-bold text-muted-foreground">{item.careerName}</TableCell>
+                      <TableCell 
+                        className="font-bold text-muted-foreground cursor-pointer hover:text-accent transition-colors"
+                        onClick={() => { setSelectedRegistration(item); setIsExpedienteOpen(true); }}
+                      >
+                        {item.careerName}
+                      </TableCell>
                       <TableCell>
                         <Badge className={cn("rounded-full font-black text-[10px] uppercase", 
                           item.status === 'Aprobado' ? 'bg-blue-100 text-blue-700' : 
