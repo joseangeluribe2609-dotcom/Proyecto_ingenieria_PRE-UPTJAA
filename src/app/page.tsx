@@ -266,11 +266,6 @@ export default function Home() {
                 />
               </div>
 
-              {/* Enlace ubicado debajo del mapa */}
-              <Link href="https://maps.app.goo.gl/WmYDHLed77yA8nT19" target="_blank" className="text-[#284D99] font-black uppercase tracking-widest text-sm hover:text-accent transition-colors animate-pulse mb-2">
-                ( visitanos )
-              </Link>
-
               <div className="text-center pt-4">
                 <Link href="https://maps.app.goo.gl/sWuRsU67txqw3Hpb8" target="_blank" className="group">
                   <h4 className="font-black text-[#284D99] uppercase text-sm tracking-widest mb-1 flex items-center justify-center gap-2 group-hover:text-accent transition-colors">
