@@ -120,7 +120,7 @@ export default function Home() {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-[#F8FAFC]">
         <Loader2 className="h-12 w-12 animate-spin text-primary" />
-        <p className="mt-4 font-bold text-primary animate-pulse">Cargando portal institucional...</p>
+        <p className="mt-4 font-bold text-primary animate-pulse">Sincronizando seguridad institucional...</p>
       </div>
     );
   }
@@ -265,6 +265,15 @@ export default function Home() {
                   className="grayscale hover:grayscale-0 transition-all duration-700"
                 />
               </div>
+
+              {/* ENLACE (VISITA NUESTRO) */}
+              <Link 
+                href="https://maps.app.goo.gl/WmYDHLed77yA8nT19" 
+                target="_blank" 
+                className="text-[#284D99] font-black uppercase tracking-widest text-sm hover:text-accent transition-colors animate-pulse"
+              >
+                ( visita nuestro )
+              </Link>
 
               <div className="text-center pt-2">
                 <h4 className="font-black text-[#284D99] uppercase text-sm tracking-widest mb-1 flex items-center justify-center gap-2">
