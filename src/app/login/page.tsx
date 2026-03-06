@@ -11,9 +11,9 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { useAuth, useFirestore, setDocumentNonBlocking, deleteDocumentNonBlocking } from "@/firebase";
+import { useAuth, useFirestore, useUser } from "@/firebase";
 import { signInWithEmailAndPassword, createUserWithEmailAndPassword } from "firebase/auth";
-import { collection, query, where, getDocs, doc } from "firebase/firestore";
+import { collection, query, where, getDocs } from "firebase/firestore";
 import { useToast } from "@/hooks/use-toast";
 import { 
   Select, 
@@ -40,6 +40,8 @@ export default function LoginPage() {
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!db || !auth) return;
+    
     setLoading(true);
     
     const cleanCedula = cedula.trim();
@@ -77,7 +79,8 @@ export default function LoginPage() {
             }
           }
           
-          toast({ title: "Acceso Administrativo", description: `Bienvenido al sistema.` });
+          toast({ title: "Acceso Administrativo", description: `Bienvenido al sistema de admisiones.` });
+          // Redirección DIRECTA al panel administrativo
           router.push("/admin/dashboard");
           return;
         } else {
@@ -87,7 +90,7 @@ export default function LoginPage() {
         }
       }
 
-      // 2. Si no es admin, buscamos en Estudiantes
+      // 2. Si no es admin en roles_admin, buscamos en Estudiantes pero verificamos si es Admin por Cédula
       const studentsRef = collection(db, "students");
       const studentQuery = query(studentsRef, where("cedulaNumber", "==", fullCedula));
       const studentSnap = await getDocs(studentQuery);
@@ -96,20 +99,24 @@ export default function LoginPage() {
         const studentData = studentSnap.docs[0].data();
         await signInWithEmailAndPassword(auth, studentData.email, cleanPassword);
         
-        // Super Admin Bypass para Jose Fermin
-        if (cleanCedula === "31964109") {
+        // Verificamos si la cédula está en la lista blanca de administradores
+        const isAdminByCedula = cleanCedula === "31964109" || ADMIN_CEDULAS.includes(cleanCedula);
+        
+        if (isAdminByCedula) {
+          toast({ title: "Acceso Administrativo", description: "Bienvenido al portal institucional." });
           router.push("/admin/dashboard");
         } else {
+          toast({ title: "Acceso Estudiantil", description: "Has ingresado correctamente a tu expediente." });
           router.push("/dashboard");
         }
         return;
       }
 
-      toast({ variant: "destructive", title: "No encontrado", description: "La cédula ingresada no está registrada." });
+      toast({ variant: "destructive", title: "No encontrado", description: "La cédula ingresada no está registrada en el sistema." });
 
     } catch (error: any) {
       console.error("Login error:", error);
-      toast({ variant: "destructive", title: "Acceso Denegado", description: "Credenciales inválidas." });
+      toast({ variant: "destructive", title: "Acceso Denegado", description: "Cédula o contraseña incorrectas." });
     } finally {
       setLoading(false);
     }

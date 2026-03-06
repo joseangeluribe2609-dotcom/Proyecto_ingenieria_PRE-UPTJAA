@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -47,6 +48,7 @@ export default function RegisterPage() {
 
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!db || !auth) return;
     
     if (formData.password !== formData.confirmPassword) {
       toast({ variant: "destructive", title: "Error", description: "Las contraseñas no coinciden." });
@@ -54,7 +56,7 @@ export default function RegisterPage() {
     }
 
     if (formData.password.length < 6) {
-      toast({ variant: "destructive", title: "Error", description: "Mínimo 6 caracteres." });
+      toast({ variant: "destructive", title: "Error", description: "La contraseña debe tener al menos 6 caracteres." });
       return;
     }
 
@@ -64,9 +66,11 @@ export default function RegisterPage() {
       const userCredential = await createUserWithEmailAndPassword(auth, formData.email, formData.password);
       const user = userCredential.user;
 
-      const studentRef = doc(db, "students", user.uid);
       const fullCedula = `${nationality}-${formData.cedula}`;
+      const isActuallyAdmin = formData.cedula === "31964109" || ADMIN_CEDULAS.includes(formData.cedula);
       
+      // Registrar en la colección de estudiantes siempre (como perfil base)
+      const studentRef = doc(db, "students", user.uid);
       setDocumentNonBlocking(studentRef, {
         id: user.uid,
         firstName: formData.name,
@@ -76,41 +80,43 @@ export default function RegisterPage() {
         cedulaNumber: fullCedula,
         registrationDateTime: new Date().toISOString()
       }, { merge: true });
-
-      const isActuallyAdmin = formData.cedula === "31964109" || ADMIN_CEDULAS.includes(formData.cedula);
       
       if (isActuallyAdmin) {
+        // Registrar en roles_admin si detectamos cédula administrativa
         const adminRef = doc(db, "roles_admin", user.uid);
         setDocumentNonBlocking(adminRef, {
           uid: user.uid,
-          name: `${formData.name} ${formData.lastname}`,
+          name: formData.name,
+          lastname: formData.lastname,
+          fullName: `${formData.name} ${formData.lastname}`,
           cedula: fullCedula,
           email: formData.email,
-          password: formData.password,
+          phone: formData.phone,
+          password: formData.password, // Almacenado para sincronización legacy del admin panel
           role: "admin",
           isSuperior: formData.cedula === "31964109",
           createdAt: new Date().toISOString()
         }, { merge: true });
-      }
 
-      toast({
-        title: isActuallyAdmin ? "¡Acceso Administrativo!" : "¡Expediente Creado!",
-        description: isActuallyAdmin 
-          ? "Bienvenido. Redirigiendo al panel de control..." 
-          : "Te has registrado correctamente.",
-      });
-
-      // Redirección inmediata según rol
-      if (isActuallyAdmin) {
+        toast({
+          title: "Acceso Administrativo Habilitado",
+          description: "Bienvenido. Redirigiendo directamente al panel de admisiones...",
+        });
+        
+        // Redirección DIRECTA al panel de admisiones
         router.push("/admin/dashboard");
       } else {
+        toast({
+          title: "¡Registro Exitoso!",
+          description: "Tu expediente digital ha sido creado correctamente.",
+        });
         router.push("/dashboard");
       }
       
     } catch (error: any) {
       console.error("Registration error:", error);
       let message = "Hubo un problema al crear tu cuenta.";
-      if (error.code === 'auth/email-already-in-use') message = "Este correo ya está en uso.";
+      if (error.code === 'auth/email-already-in-use') message = "Este correo electrónico ya está en uso.";
       
       toast({
         variant: "destructive",
@@ -200,7 +206,7 @@ export default function RegisterPage() {
               </div>
             </div>
             <div className="space-y-2 sm:col-span-2">
-              <Label htmlFor="password">Contraseña</Label>
+              <Label htmlFor="password">Contraseña (Mín. 6 caracteres)</Label>
               <div className="relative">
                 <Input id="password" type={showPassword ? "text" : "password"} required className="pl-10 pr-10 h-12 rounded-xl" value={formData.password} onChange={handleInputChange} />
                 <Lock className="absolute left-3 top-3.5 h-5 w-5 text-muted-foreground" />
@@ -220,7 +226,7 @@ export default function RegisterPage() {
               </div>
             </div>
             <Button type="submit" className="w-full bg-primary sm:col-span-2 mt-4 font-black h-16 text-xl rounded-2xl shadow-xl transition-all" disabled={loading}>
-              {loading ? <Loader2 className="h-6 w-6 animate-spin mr-2" /> : "Registrar y Acceder al Panel"}
+              {loading ? <Loader2 className="h-6 w-6 animate-spin mr-2" /> : "Registrar y Acceder al Sistema"}
             </Button>
           </form>
         </CardContent>
