@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -53,7 +52,6 @@ export default function LoginPage() {
       // 1. Intentar buscar en la colección de administradores (roles_admin)
       const adminsRef = collection(db, "roles_admin");
       
-      // Intentar buscar tanto con prefijo como sin prefijo para máxima compatibilidad
       const qWithPrefix = query(adminsRef, where("cedula", "==", fullCedula));
       const qNoPrefix = query(adminsRef, where("cedula", "==", cleanCedula));
       
@@ -65,33 +63,36 @@ export default function LoginPage() {
       const adminSnap = !snapWith.empty ? snapWith : snapNo;
 
       if (!adminSnap.empty || isAdminByCedula) {
-        let adminData = adminSnap.empty ? null : adminSnap.docs[0].data();
-        let emailToUse = adminData?.email?.trim().toLowerCase();
+        let adminDataFromDB = adminSnap.empty ? null : adminSnap.docs[0].data();
+        let emailToUse = adminDataFromDB?.email?.trim().toLowerCase();
+        let adminName = adminDataFromDB?.name || "";
+        let adminLastname = adminDataFromDB?.lastname || "";
         
-        // Si es admin por cédula pero no tiene registro aún, buscamos el correo del estudiante
+        // Si no tenemos correo o nombre, intentamos buscar en la tabla de estudiantes para completar el perfil
+        const studentsRef = collection(db, "students");
+        const studentQuery = query(studentsRef, where("cedulaNumber", "in", [fullCedula, cleanCedula]));
+        const studentSnap = await getDocs(studentQuery);
+        
+        if (!studentSnap.empty) {
+          const studentData = studentSnap.docs[0].data();
+          if (!emailToUse) emailToUse = studentData.email;
+          if (!adminName) adminName = studentData.firstName;
+          if (!adminLastname) adminLastname = studentData.lastName;
+        }
+
+        // Fallback final para el correo
         if (!emailToUse) {
-          const studentsRef = collection(db, "students");
-          const studentQuery = query(studentsRef, where("cedulaNumber", "in", [fullCedula, cleanCedula]));
-          const studentSnap = await getDocs(studentQuery);
-          if (!studentSnap.empty) {
-            emailToUse = studentSnap.docs[0].data().email;
-          } else {
-            // Fallback: Si no hay correo, generamos uno institucional basado en la cédula
-            emailToUse = `admin.${cleanCedula}@uptjaa.edu.ve`;
-          }
+          emailToUse = `admin.${cleanCedula}@uptjaa.edu.ve`;
         }
 
         try {
-          // Intentar iniciar sesión con Firebase Auth
           await signInWithEmailAndPassword(auth, emailToUse, cleanPassword);
         } catch (authError: any) {
-          // Si el usuario no existe en Auth (pero sí en nuestra lista), lo creamos silenciosamente
-          if (authError.code === 'auth/user-not-found' || authError.code === 'auth/invalid-credential') {
+          if (authError.code === 'auth/user-not-found' || authError.code === 'auth/invalid-credential' || authError.code === 'auth/invalid-email') {
             try {
               await createUserWithEmailAndPassword(auth, emailToUse, cleanPassword);
             } catch (createError: any) {
               if (createError.code === 'auth/email-already-in-use') {
-                // Si el correo existe pero la clave es incorrecta
                 throw new Error("La contraseña ingresada es incorrecta para este administrador.");
               }
               throw createError;
@@ -101,13 +102,15 @@ export default function LoginPage() {
           }
         }
 
-        // Sincronización final: Asegurar que el documento roles_admin esté vinculado al UID actual
         const currentUser = auth.currentUser;
         if (currentUser) {
           await setDocumentNonBlocking(doc(db, "roles_admin", currentUser.uid), {
             uid: currentUser.uid,
             cedula: fullCedula,
             email: emailToUse,
+            name: adminName,
+            lastname: adminLastname,
+            fullName: adminName && adminLastname ? `${adminName} ${adminLastname}` : (adminDataFromDB?.fullName || ""),
             role: "admin",
             isSuperior: cleanCedula === "31964109",
             lastLogin: new Date().toISOString()

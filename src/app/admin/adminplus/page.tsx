@@ -142,11 +142,11 @@ export default function AdminPlusPage() {
       const adminsRef = collection(db, "roles_admin");
       const currentAdmins = await getDocs(adminsRef);
 
-      if (currentAdmins.size >= 5) {
+      if (currentAdmins.size >= 15) { // Límite ampliado para desarrollo
         toast({ 
           variant: "destructive", 
           title: "Límite Alcanzado", 
-          description: "Ya existen 5 administradores en el sistema. No se permiten más registros." 
+          description: "Ya existe el máximo de administradores permitidos." 
         });
         setRegisteringAdmin(false);
         return;
@@ -210,7 +210,7 @@ export default function AdminPlusPage() {
                 <UserPlus className="h-10 w-10 text-accent" />
                 Nuevo Administrador
               </h3>
-              <p className="text-muted-foreground font-medium">Máximo 5 administradores permanentes en el sistema.</p>
+              <p className="text-muted-foreground font-medium">Gestiona los accesos administrativos del portal.</p>
             </div>
 
             <form onSubmit={handleRegisterNewAdmin} className="grid grid-cols-2 gap-6">
@@ -293,7 +293,7 @@ export default function AdminPlusPage() {
           <Card className="border-none shadow-xl rounded-[3rem] bg-white p-10 h-fit">
             <h3 className="text-2xl font-black text-primary uppercase tracking-tighter mb-6 flex items-center gap-3">
               <Users className="h-8 w-8 text-accent" />
-              Equipo Administrativo ({adminList?.length || 0}/5)
+              Equipo Administrativo ({adminList?.length || 0})
             </h3>
             <div className="space-y-4">
               {adminList?.map((admin) => (
@@ -304,10 +304,12 @@ export default function AdminPlusPage() {
                   >
                     <div className="flex items-center gap-4">
                       <div className="h-12 w-12 rounded-full bg-accent/10 flex items-center justify-center font-black text-accent text-xl">
-                        {admin.name[0]}
+                        {admin.name?.[0] || (admin.email?.[0] || "?").toUpperCase()}
                       </div>
                       <div>
-                        <p className="font-black text-primary text-lg leading-none">{admin.name} {admin.lastname}</p>
+                        <p className="font-black text-primary text-lg leading-none">
+                          {admin.name ? `${admin.name} ${admin.lastname || ''}` : admin.email || 'Administrador'}
+                        </p>
                         <p className="text-xs font-bold text-muted-foreground uppercase mt-1">C.I: {admin.cedula}</p>
                       </div>
                     </div>
@@ -388,7 +390,9 @@ export default function AdminPlusPage() {
           <DialogContent className="rounded-[2.5rem] border-none shadow-2xl p-0 overflow-hidden max-w-md">
             <div className="bg-primary p-8 text-white">
               <div className="p-4 bg-white/10 rounded-2xl w-fit mb-4"><User className="h-8 w-8 text-accent" /></div>
-              <DialogTitle className="text-3xl font-black uppercase tracking-tight">{selectedAdminDetail?.fullName}</DialogTitle>
+              <DialogTitle className="text-3xl font-black uppercase tracking-tight">
+                {selectedAdminDetail?.fullName || selectedAdminDetail?.name || 'Administrador'}
+              </DialogTitle>
               <DialogDescription className="text-white/60 font-bold uppercase tracking-widest text-xs mt-1">Expediente Administrativo</DialogDescription>
             </div>
             <div className="p-8 space-y-6">
@@ -399,7 +403,7 @@ export default function AdminPlusPage() {
                 </div>
                 <div className="p-4 bg-gray-50 rounded-xl border">
                   <Label className="text-[10px] font-black uppercase text-muted-foreground block mb-1">Teléfono</Label>
-                  <p className="font-black text-primary">{selectedAdminDetail?.phone}</p>
+                  <p className="font-black text-primary">{selectedAdminDetail?.phone || 'No registrado'}</p>
                 </div>
               </div>
               <div className="p-4 bg-gray-50 rounded-xl border">
