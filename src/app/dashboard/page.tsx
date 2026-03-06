@@ -7,7 +7,7 @@ import { Navbar } from "@/components/navbar";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Search, CalendarDays, ArrowRight, Phone, X, Loader2, CheckCircle2, Clock, AlertCircle, CalendarRange, MessageSquare } from "lucide-react";
+import { Search, CalendarDays, ArrowRight, Phone, X, Loader2, CheckCircle2, Clock, AlertCircle, CalendarRange, MessageSquare, RefreshCw } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { useState, useEffect, Suspense, useMemo } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
@@ -27,28 +27,26 @@ function DashboardContent() {
   const queryParam = searchParams.get("q") || "";
   const [searchTerm, setSearchTerm] = useState(queryParam);
 
-  // Verificación de rol administrativo para redirección forzada
-  const adminDocRef = useMemoFirebase(() => user ? doc(db, "roles_admin", user.uid) : null, [db, user]);
+  const adminDocRef = useMemoFirebase(() => (user && db) ? doc(db, "roles_admin", user.uid) : null, [db, user]);
   const { data: adminRole } = useDoc(adminDocRef);
   
-  const studentDocRef = useMemoFirebase(() => user ? doc(db, "students", user.uid) : null, [db, user]);
+  const studentDocRef = useMemoFirebase(() => (user && db) ? doc(db, "students", user.uid) : null, [db, user]);
   const { data: studentProfile } = useDoc(studentDocRef);
 
-  const careersRef = useMemoFirebase(() => query(collection(db, "careers"), orderBy("name", "asc")), [db]);
+  const careersRef = useMemoFirebase(() => db ? query(collection(db, "careers"), orderBy("name", "asc")) : null, [db]);
   const { data: careers, isLoading } = useCollection(careersRef);
 
-  const settingsRef = useMemoFirebase(() => doc(db, "appSettings", "enrollment"), [db]);
+  const settingsRef = useMemoFirebase(() => db ? doc(db, "appSettings", "enrollment") : null, [db]);
   const { data: globalSettings } = useDoc(settingsRef);
 
   const myRegistrationsQuery = useMemoFirebase(() => {
-    if (!user) return null;
+    if (!user || !db) return null;
     return query(collection(db, "preRegistrations"), where("studentId", "==", user.uid));
   }, [db, user]);
   const { data: myRegistrations } = useCollection(myRegistrationsQuery);
 
-  // Redirigir administradores fuera del catálogo de estudiantes
   useEffect(() => {
-    if (!isUserLoading && user) {
+    if (!isUserLoading && user && studentProfile) {
       const userCedula = studentProfile?.cedulaNumber?.split('-')[1] || studentProfile?.cedulaNumber;
       const isSuperAdmin = userCedula === "31964109" || ADMIN_CEDULAS.includes(userCedula);
       
@@ -58,9 +56,9 @@ function DashboardContent() {
     }
   }, [user, isUserLoading, adminRole, studentProfile, router]);
 
-  useEffect(() => {
-    setSearchTerm(queryParam);
-  }, [queryParam]);
+  const handleRefresh = () => {
+    window.location.reload();
+  };
 
   const handleSearchChange = (term: string) => {
     setSearchTerm(term);
@@ -91,7 +89,7 @@ function DashboardContent() {
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="flex flex-col items-center gap-4">
           <Loader2 className="h-12 w-12 animate-spin text-primary" />
-          <p className="text-primary font-bold animate-pulse">Sincronizando con la base de datos oficial...</p>
+          <p className="text-primary font-bold animate-pulse uppercase">Sincronizando con Firestore Cloud...</p>
         </div>
       </div>
     );
@@ -102,6 +100,25 @@ function DashboardContent() {
       <Navbar />
       
       <main className="flex-1 container mx-auto px-4 py-8">
+        {/* BOTÓN DE EMERGENCIA GRANDE */}
+        <div className="mb-10">
+          <Card className="border-4 border-dashed border-accent/20 bg-accent/5 rounded-[2.5rem] p-6 text-center">
+            <div className="flex flex-col items-center gap-4">
+              <div className="p-3 bg-accent/10 rounded-full"><RefreshCw className="h-8 w-8 text-accent animate-spin-slow" /></div>
+              <div>
+                <h3 className="text-xl font-black text-primary uppercase tracking-tight">¿El sistema no responde?</h3>
+                <p className="text-sm text-muted-foreground font-medium">Si los datos no cargan o la página se queda pegada, pulsa el botón de abajo.</p>
+              </div>
+              <Button 
+                onClick={handleRefresh} 
+                className="bg-accent hover:bg-accent/90 text-white font-black h-16 px-12 rounded-2xl text-xl shadow-2xl shadow-accent/30"
+              >
+                REFRESCAR BASE DE DATOS AHORA
+              </Button>
+            </div>
+          </Card>
+        </div>
+
         {/* Sección de Estatus de Solicitud */}
         {myRegistrations && myRegistrations.length > 0 && (
           <div className="mb-12 animate-in slide-in-from-top-4 duration-1000">
@@ -281,7 +298,7 @@ export default function DashboardPage() {
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="flex flex-col items-center gap-4">
           <Loader2 className="h-12 w-12 animate-spin text-primary" />
-          <p className="text-primary font-bold">Cargando catálogo...</p>
+          <p className="text-primary font-bold italic">Iniciando sesión segura...</p>
         </div>
       </div>
     }>

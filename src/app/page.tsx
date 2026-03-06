@@ -120,7 +120,7 @@ export default function Home() {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-[#F8FAFC]">
         <Loader2 className="h-12 w-12 animate-spin text-primary" />
-        <p className="mt-4 font-bold text-primary animate-pulse uppercase tracking-tighter">Sincronizando portal...</p>
+        <p className="mt-4 font-bold text-primary animate-pulse uppercase tracking-tighter">Preparando portal seguro...</p>
       </div>
     );
   }
@@ -215,7 +215,7 @@ export default function Home() {
             {loadingRegs ? (
               <div className="flex flex-col items-center justify-center py-20 gap-4">
                 <Loader2 className="h-10 w-10 animate-spin text-primary" />
-                <p className="font-bold text-primary">Sincronizando con Firestore...</p>
+                <p className="font-bold text-primary italic">Sincronizando con Firestore...</p>
               </div>
             ) : myRegistrations && myRegistrations.length > 0 ? (
               <div className="space-y-6">

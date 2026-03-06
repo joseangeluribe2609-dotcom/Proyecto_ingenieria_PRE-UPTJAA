@@ -5,7 +5,7 @@ import { useEffect, useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { Navbar } from "@/components/navbar";
 import {
-  Users, FileText, Calendar as CalendarIcon, TrendingUp, Eye, User, MessageSquare, Settings2, Loader2, BookOpen
+  Users, FileText, Calendar as CalendarIcon, TrendingUp, Eye, User, MessageSquare, Settings2, Loader2, BookOpen, RefreshCw
 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -51,6 +51,10 @@ export default function AdminDashboard() {
   useEffect(() => {
     setIsClient(true);
   }, []);
+
+  const handleFullReset = () => {
+    window.location.reload();
+  };
 
   useEffect(() => {
     if (isClient && !isUserLoading && !loadingRole && !loadingStudent) {
@@ -115,14 +119,23 @@ export default function AdminDashboard() {
     <div className="min-h-screen bg-[#F0F4F8]">
       <Navbar />
       <main className="container mx-auto px-6 py-10">
-        <div className="flex justify-between items-center mb-10">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-6">
           <div>
             <h1 className="text-4xl font-black text-primary tracking-tight">Panel de Admisiones</h1>
-            <p className="text-primary/60 font-medium">Control institucional - UPTJAA</p>
+            <p className="text-primary/60 font-medium italic">Control de expedientes - UPTJAA</p>
           </div>
-          <Button className="bg-primary text-white font-black h-12 rounded-xl shadow-lg flex items-center gap-2">
-            <Settings2 className="h-5 w-5 text-accent" /> ADMIN+
-          </Button>
+          <div className="flex gap-4">
+            <Button 
+              onClick={handleFullReset}
+              className="bg-accent text-white font-black h-14 px-8 rounded-xl shadow-xl flex items-center gap-3 border-b-4 border-accent-foreground/20 hover:scale-105 transition-all"
+            >
+              <RefreshCw className="h-6 w-6" />
+              SINCRO BASE DE DATOS
+            </Button>
+            <Button className="bg-primary text-white font-black h-14 px-8 rounded-xl shadow-lg flex items-center gap-2">
+              <Settings2 className="h-5 w-5 text-accent" /> ADMIN+
+            </Button>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-10">
@@ -226,7 +239,10 @@ export default function AdminDashboard() {
                     <div className="flex items-center gap-3 text-primary"><MessageSquare className="h-6 w-6 text-accent" /><h4 className="font-black uppercase text-sm tracking-widest">Administración de Cita</h4></div>
                     <div className="space-y-4">
                       <Label className="font-black text-xs uppercase text-muted-foreground tracking-widest">Observaciones Institucionales</Label>
-                      <Textarea placeholder="Escriba correcciones si es necesario..." className="min-h-[120px] rounded-2xl border-2" value={adminNotes} onChange={(e) => setAdminNotes(e.target.value)} />
+                      <span className="text-[10px] font-black text-accent uppercase tracking-widest ml-2">(Sugerencia: Revisar Notas Certificadas)</span>
+                      <div className="relative mt-2">
+                        <Textarea placeholder="Escriba correcciones si es necesario..." className="min-h-[120px] rounded-2xl border-2" value={adminNotes} onChange={(e) => setAdminNotes(e.target.value)} />
+                      </div>
                     </div>
                     <div className="space-y-4">
                       <Label className="font-black text-xs uppercase text-muted-foreground tracking-widest">Asignación de Fecha Presencial</Label>

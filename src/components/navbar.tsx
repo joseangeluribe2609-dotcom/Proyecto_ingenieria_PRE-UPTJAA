@@ -23,8 +23,7 @@ export function Navbar() {
   
   const [isAdminUser, setIsAdminUser] = useState(false);
   
-  // Verificación de rol administrativo en Firestore utilizando la instancia correcta de db
-  const adminDocRef = useMemoFirebase(() => user ? doc(db, "roles_admin", user.uid) : null, [db, user]);
+  const adminDocRef = useMemoFirebase(() => (user && db) ? doc(db, "roles_admin", user.uid) : null, [db, user]);
   const { data: adminRole } = useDoc(adminDocRef);
 
   const isAdminPath = pathname.startsWith("/admin");
@@ -50,12 +49,12 @@ export function Navbar() {
 
   const handleRefresh = () => {
     toast({
-      title: "Sincronizando...",
-      description: "Reiniciando conexión con la base de datos.",
+      title: "Sincronizando Sistema...",
+      description: "Restableciendo conexión con los servidores de la UPTJAA.",
     });
     setTimeout(() => {
       window.location.reload();
-    }, 500);
+    }, 800);
   };
 
   if (isAuthPage) return null;
@@ -78,12 +77,22 @@ export function Navbar() {
         </Link>
 
         <div className="flex items-center gap-4">
+          {/* Botón de Refresco Prominente */}
+          <Button 
+            variant="outline" 
+            onClick={handleRefresh} 
+            className="hidden md:flex items-center gap-2 font-black border-2 border-accent text-accent hover:bg-accent hover:text-white transition-all h-12 px-6 rounded-xl shadow-lg"
+          >
+            <RefreshCw className="h-5 w-5 animate-spin-slow" />
+            REINICIAR SISTEMA
+          </Button>
+
+          {/* Versión móvil del botón */}
           <Button 
             variant="ghost" 
             size="icon" 
             onClick={handleRefresh} 
-            className="text-primary h-12 w-12 hover:bg-primary/10 transition-colors"
-            title="Refrescar Base de Datos"
+            className="md:hidden text-accent h-12 w-12"
           >
             <RefreshCw className="h-6 w-6" />
           </Button>
