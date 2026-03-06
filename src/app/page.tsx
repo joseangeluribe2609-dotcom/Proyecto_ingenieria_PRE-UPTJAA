@@ -68,7 +68,7 @@ export default function Home() {
       color: "bg-gradient-to-br from-[#284D99] to-[#3b82f6]",
       modalContent: (
         <div className="space-y-4 text-sm text-[#284D99]/70 leading-relaxed font-medium">
-          <p>La Universidad Politécnica Territorial José Antonio Anzoátegui (UPTJAA) es una institución pública fundada originalmente en 1977.</p>
+          <p>La Universidad Politécnica Territorial José Antonio Anzoátegui (UPTJAA) es una institution pública fundada originalmente en 1977.</p>
           <p>Bajo la Misión Alma Mater, se consolidó como un eje educativo estratégico enfocado en el desarrollo territorial bajo el principio de "Aprender Haciendo".</p>
         </div>
       )
@@ -131,7 +131,7 @@ export default function Home() {
           <div className="relative w-16 h-16">
             <Image src={logoImage?.imageUrl || ""} alt="Logo" fill className="object-contain" priority />
           </div>
-          <span className="font-headline font-black text-3xl tracking-tighter text-[#284D99]">
+          <span className="font-headline font-black text-headline text-3xl tracking-tighter text-[#284D99]">
             PRE-<span className="text-[#4DCEE5]">UPTJAA</span>
           </span>
         </div>
@@ -275,13 +275,6 @@ export default function Home() {
               </div>
               
               <div className="flex flex-col items-center gap-2">
-                <Link 
-                  href="https://maps.app.goo.gl/WmYDHLed77yA8nT19" 
-                  target="_blank" 
-                  className="text-red-600 font-black uppercase tracking-widest text-sm hover:text-red-700 transition-colors animate-pulse"
-                >
-                  ( visitanos )
-                </Link>
                 <Link href="https://maps.app.goo.gl/sWuRsU67txqw3Hpb8" target="_blank" className="group">
                   <h4 className="font-black text-[#284D99] uppercase text-sm tracking-widest mb-1 flex items-center justify-center gap-2 group-hover:text-accent transition-colors">
                     <MapPin className="h-4 w-4 text-accent" /> Sede Principal
