@@ -162,19 +162,19 @@ export default function Home() {
               <span className="text-[#284D99] font-black">Ver Mi Estatus</span>
             </Button>
           </div>
-          <div className="flex justify-center lg:justify-start pt-2">
-            <Link 
-              href="https://maps.app.goo.gl/WmYDHLed77yA8nT19" 
-              target="_blank" 
-              className="text-red-600 font-black uppercase tracking-widest text-sm hover:text-red-700 transition-colors animate-pulse inline-block"
-            >
-              ( visitanos )
-            </Link>
-          </div>
         </div>
 
-        <div className="relative w-full lg:flex-1 aspect-[16/10] rounded-[3rem] overflow-hidden shadow-2xl border-4 border-white">
-          <Image src={heroImage?.imageUrl || ""} alt="Hero" fill className="object-cover" priority />
+        <div className="w-full lg:flex-1 flex flex-col items-center gap-4">
+          <div className="relative w-full aspect-[16/10] rounded-[3rem] overflow-hidden shadow-2xl border-4 border-white">
+            <Image src={heroImage?.imageUrl || ""} alt="Hero" fill className="object-cover" priority />
+          </div>
+          <Link 
+            href="https://maps.app.goo.gl/WmYDHLed77yA8nT19" 
+            target="_blank" 
+            className="text-red-600 font-black uppercase tracking-widest text-sm hover:text-red-700 transition-colors animate-pulse inline-block"
+          >
+            ( visitanos )
+          </Link>
         </div>
       </main>
 
