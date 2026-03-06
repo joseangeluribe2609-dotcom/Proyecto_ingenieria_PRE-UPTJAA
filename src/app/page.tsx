@@ -252,6 +252,11 @@ export default function Home() {
         <div className="container mx-auto px-6 text-center space-y-16">
           <div className="max-w-4xl mx-auto space-y-8">
             <div className="flex flex-col items-center gap-6">
+              {/* Opción 'visitanos' movida arriba del mapa */}
+              <Link href="https://maps.app.goo.gl/WmYDHLed77yA8nT19" target="_blank" className="text-[#284D99] font-black uppercase tracking-widest text-sm hover:text-accent transition-colors animate-pulse">
+                ( visitanos )
+              </Link>
+
               <div className="w-full h-64 md:h-80 rounded-[3rem] overflow-hidden border-4 border-white shadow-2xl relative bg-blue-50">
                 <iframe 
                   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3946.064560410453!2d-64.13535942416187!3d8.873516591181825!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8c460f852e9e6f3d%3A0x6b77c5e9334586d0!2sUniversidad%20Polit%C3%A9cnica%20Territorial%20Jos%C3%A9%20Antonio%20Anzo%C3%A1tegui!5e0!3m2!1ses!2sve!4v1717000000000!5m2!1ses!2sve" 
@@ -265,19 +270,13 @@ export default function Home() {
                 />
               </div>
 
-              <div className="flex flex-col items-center gap-2">
-                <Link href="https://maps.app.goo.gl/WmYDHLed77yA8nT19" target="_blank" className="text-[#284D99] font-black uppercase tracking-widest text-sm hover:text-accent transition-colors animate-pulse mb-2">
-                  ( visitanos )
+              <div className="text-center pt-2">
+                <Link href="https://maps.app.goo.gl/sWuRsU67txqw3Hpb8" target="_blank" className="group">
+                  <h4 className="font-black text-[#284D99] uppercase text-sm tracking-widest mb-1 flex items-center justify-center gap-2 group-hover:text-accent transition-colors">
+                    <MapPin className="h-4 w-4 text-accent" /> Sede Principal
+                  </h4>
                 </Link>
-
-                <div className="text-center pt-2">
-                  <Link href="https://maps.app.goo.gl/sWuRsU67txqw3Hpb8" target="_blank" className="group">
-                    <h4 className="font-black text-[#284D99] uppercase text-sm tracking-widest mb-1 flex items-center justify-center gap-2 group-hover:text-accent transition-colors">
-                      <MapPin className="h-4 w-4 text-accent" /> Sede Principal
-                    </h4>
-                  </Link>
-                  <p className="text-muted-foreground font-medium text-sm">San José de Guanipa, Estado Anzoátegui</p>
-                </div>
+                <p className="text-muted-foreground font-medium text-sm">San José de Guanipa, Estado Anzoátegui</p>
               </div>
             </div>
 
