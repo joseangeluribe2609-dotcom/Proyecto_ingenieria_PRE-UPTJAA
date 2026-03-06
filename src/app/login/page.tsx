@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -12,7 +13,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter }
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { useAuth, useFirestore, setDocumentNonBlocking } from "@/firebase";
 import { signInWithEmailAndPassword, createUserWithEmailAndPassword } from "firebase/auth";
-import { collection, query, where, getDocs, doc } from "firebase/firestore";
+import { collection, query, where, getDocs, doc, deleteDoc } from "firebase/firestore";
 import { useToast } from "@/hooks/use-toast";
 import { 
   Select, 
@@ -49,18 +50,10 @@ export default function LoginPage() {
     const isAdminByCedula = ADMIN_CEDULAS.includes(cleanCedula);
 
     try {
-      // 1. Intentar buscar en la colección de administradores (roles_admin)
+      // Buscar en roles_admin por cédula
       const adminsRef = collection(db, "roles_admin");
-      
-      const qWithPrefix = query(adminsRef, where("cedula", "==", fullCedula));
-      const qNoPrefix = query(adminsRef, where("cedula", "==", cleanCedula));
-      
-      const [snapWith, snapNo] = await Promise.all([
-        getDocs(qWithPrefix),
-        getDocs(qNoPrefix)
-      ]);
-
-      const adminSnap = !snapWith.empty ? snapWith : snapNo;
+      const q = query(adminsRef, where("cedula", "in", [fullCedula, cleanCedula]));
+      const adminSnap = await getDocs(q);
 
       if (!adminSnap.empty || isAdminByCedula) {
         let adminDataFromDB = adminSnap.empty ? null : adminSnap.docs[0].data();
@@ -68,7 +61,7 @@ export default function LoginPage() {
         let adminName = adminDataFromDB?.name || "";
         let adminLastname = adminDataFromDB?.lastname || "";
         
-        // Si no tenemos correo o nombre, intentamos buscar en la tabla de estudiantes para completar el perfil
+        // Buscar en estudiantes para completar perfil
         const studentsRef = collection(db, "students");
         const studentQuery = query(studentsRef, where("cedulaNumber", "in", [fullCedula, cleanCedula]));
         const studentSnap = await getDocs(studentQuery);
@@ -80,7 +73,6 @@ export default function LoginPage() {
           if (!adminLastname) adminLastname = studentData.lastName;
         }
 
-        // Fallback final para el correo
         if (!emailToUse) {
           emailToUse = `admin.${cleanCedula}@uptjaa.edu.ve`;
         }
@@ -93,7 +85,7 @@ export default function LoginPage() {
               await createUserWithEmailAndPassword(auth, emailToUse, cleanPassword);
             } catch (createError: any) {
               if (createError.code === 'auth/email-already-in-use') {
-                throw new Error("La contraseña ingresada es incorrecta para este administrador.");
+                throw new Error("Contraseña incorrecta para esta cuenta administrativa.");
               }
               throw createError;
             }
@@ -104,6 +96,11 @@ export default function LoginPage() {
 
         const currentUser = auth.currentUser;
         if (currentUser) {
+          // Limpiar registros antiguos si existen (para evitar duplicados visuales)
+          if (!adminSnap.empty && adminSnap.docs[0].id !== currentUser.uid) {
+            await deleteDoc(doc(db, "roles_admin", adminSnap.docs[0].id));
+          }
+
           await setDocumentNonBlocking(doc(db, "roles_admin", currentUser.uid), {
             uid: currentUser.uid,
             cedula: fullCedula,
@@ -117,12 +114,12 @@ export default function LoginPage() {
           }, { merge: true });
         }
         
-        toast({ title: "Acceso Administrativo", description: "Identidad validada. Bienvenido al panel institucional." });
+        toast({ title: "Acceso Administrativo", description: "Identidad validada. Bienvenido." });
         router.push("/admin/dashboard");
         return;
       }
 
-      // 2. Si no es admin, buscar en la colección de Estudiantes
+      // Proceso Estudiante
       const studentsRef = collection(db, "students");
       const studentQuery = query(studentsRef, where("cedulaNumber", "in", [fullCedula, cleanCedula]));
       const studentSnap = await getDocs(studentQuery);
@@ -130,23 +127,18 @@ export default function LoginPage() {
       if (!studentSnap.empty) {
         const studentData = studentSnap.docs[0].data();
         await signInWithEmailAndPassword(auth, studentData.email, cleanPassword);
-        toast({ title: "Acceso Estudiantil", description: "Has ingresado correctamente a tu expediente." });
+        toast({ title: "Acceso Estudiantil", description: "Ingreso exitoso." });
         router.push("/dashboard");
         return;
       }
 
-      toast({ variant: "destructive", title: "Cédula no registrada", description: "El número de identificación no se encuentra en el sistema." });
+      toast({ variant: "destructive", title: "Cédula no registrada", description: "Identificación no encontrada." });
 
     } catch (error: any) {
-      console.error("Login error:", error);
-      let errorMessage = "Cédula o contraseña incorrectas.";
-      if (error.message.includes("contraseña ingresada es incorrecta")) {
-        errorMessage = error.message;
-      }
       toast({ 
         variant: "destructive", 
         title: "Error de Acceso", 
-        description: errorMessage 
+        description: error.message || "Cédula o contraseña incorrectas." 
       });
     } finally {
       setLoading(false);

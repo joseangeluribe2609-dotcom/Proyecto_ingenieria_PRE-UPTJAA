@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState, useMemo } from "react";
@@ -14,7 +15,7 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import { useFirestore, useCollection, useMemoFirebase, useDoc, useUser, setDocumentNonBlocking, deleteDocumentNonBlocking } from "@/firebase";
-import { collection, doc, query, getDocs } from "firebase/firestore";
+import { collection, doc, query, getDocs, where } from "firebase/firestore";
 import { format } from "date-fns";
 import { es } from 'date-fns/locale';
 import { Calendar as CalendarUI } from "@/components/ui/calendar";
@@ -46,16 +47,26 @@ export default function AdminPlusPage() {
   const adminsQuery = useMemoFirebase(() => db ? query(collection(db, "roles_admin")) : null, [db]);
   const { data: adminList } = useCollection(adminsQuery);
 
+  // Filtrar administradores duplicados por cédula para la visualización
+  const uniqueAdminList = useMemo(() => {
+    if (!adminList) return [];
+    const seen = new Set();
+    return adminList.filter(admin => {
+      const cleanCedula = admin.cedula?.includes('-') ? admin.cedula.split('-')[1] : admin.cedula;
+      if (!cleanCedula || seen.has(cleanCedula)) return false;
+      seen.add(cleanCedula);
+      return true;
+    });
+  }, [adminList]);
+
   const settingsRef = useMemoFirebase(() => db ? doc(db, "appSettings", "enrollment") : null, [db]);
   const { data: globalSettings } = useDoc(settingsRef);
 
   const [selectedAdminDetail, setSelectedAdminDetail] = useState<any>(null);
 
-  // Estados para Admin+ (Rango de Fechas)
   const [dateRange, setDateRange] = useState<DateRange | undefined>(undefined);
   const [savingSettings, setSavingSettings] = useState(false);
 
-  // Estados para Registro de Admin
   const [newAdmin, setNewAdmin] = useState({
     name: "",
     lastname: "",
@@ -139,21 +150,31 @@ export default function AdminPlusPage() {
     setRegisteringAdmin(true);
 
     try {
-      const adminsRef = collection(db, "roles_admin");
-      const currentAdmins = await getDocs(adminsRef);
+      const fullCedula = `${newAdmin.nationality}-${newAdmin.cedula}`;
+      
+      // Verificar si ya existe un admin con esta cédula
+      const existing = uniqueAdminList.find(a => {
+        const cleanA = a.cedula?.includes('-') ? a.cedula.split('-')[1] : a.cedula;
+        return cleanA === newAdmin.cedula;
+      });
 
-      if (currentAdmins.size >= 15) { // Límite ampliado para desarrollo
+      if (existing) {
+        toast({ variant: "destructive", title: "Ya registrado", description: "Esta cédula ya pertenece a un administrador del sistema." });
+        setRegisteringAdmin(false);
+        return;
+      }
+
+      if (uniqueAdminList.length >= 5) {
         toast({ 
           variant: "destructive", 
           title: "Límite Alcanzado", 
-          description: "Ya existe el máximo de administradores permitidos." 
+          description: "Ya existe el máximo de 5 administradores permitidos." 
         });
         setRegisteringAdmin(false);
         return;
       }
 
-      const adminId = Math.random().toString(36).substr(2, 9);
-      const fullCedula = `${newAdmin.nationality}-${newAdmin.cedula}`;
+      const adminId = `PRE_${newAdmin.nationality}_${newAdmin.cedula}`;
 
       await setDocumentNonBlocking(doc(db, "roles_admin", adminId), {
         uid: adminId,
@@ -203,14 +224,13 @@ export default function AdminPlusPage() {
         </div>
 
         <div className="grid lg:grid-cols-2 gap-10">
-          {/* Parte 1: Registro de Nuevos Admin */}
           <Card className="border-none shadow-2xl rounded-[3rem] bg-white p-10 space-y-8 h-fit">
             <div>
               <h3 className="text-3xl font-black text-primary uppercase tracking-tighter flex items-center gap-3">
                 <UserPlus className="h-10 w-10 text-accent" />
                 Nuevo Administrador
               </h3>
-              <p className="text-muted-foreground font-medium">Gestiona los accesos administrativos del portal.</p>
+              <p className="text-muted-foreground font-medium">Máximo 5 administradores permanentes en el sistema.</p>
             </div>
 
             <form onSubmit={handleRegisterNewAdmin} className="grid grid-cols-2 gap-6">
@@ -289,14 +309,13 @@ export default function AdminPlusPage() {
             </form>
           </Card>
 
-          {/* Parte 2: Listado de Admins */}
           <Card className="border-none shadow-xl rounded-[3rem] bg-white p-10 h-fit">
             <h3 className="text-2xl font-black text-primary uppercase tracking-tighter mb-6 flex items-center gap-3">
               <Users className="h-8 w-8 text-accent" />
-              Equipo Administrativo ({adminList?.length || 0})
+              Equipo Administrativo ({uniqueAdminList.length})
             </h3>
             <div className="space-y-4">
-              {adminList?.map((admin) => (
+              {uniqueAdminList.map((admin) => (
                 <div key={admin.id} className="group relative">
                   <div 
                     onClick={() => setSelectedAdminDetail(admin)}
@@ -304,7 +323,7 @@ export default function AdminPlusPage() {
                   >
                     <div className="flex items-center gap-4">
                       <div className="h-12 w-12 rounded-full bg-accent/10 flex items-center justify-center font-black text-accent text-xl">
-                        {admin.name?.[0] || (admin.email?.[0] || "?").toUpperCase()}
+                        {(admin.name || admin.email || "?")[0].toUpperCase()}
                       </div>
                       <div>
                         <p className="font-black text-primary text-lg leading-none">
@@ -330,7 +349,6 @@ export default function AdminPlusPage() {
           </Card>
         </div>
 
-        {/* Parte 3: Calendario de Inscripciones - GRANDE Y ANCHO */}
         <Card className="border-none shadow-2xl rounded-[3rem] bg-white p-12 space-y-10">
           <div className="text-center space-y-2">
             <h3 className="text-3xl font-black text-primary uppercase tracking-tighter flex items-center justify-center gap-3">
@@ -364,7 +382,6 @@ export default function AdminPlusPage() {
             </div>
           </div>
 
-          {/* Vista Previa de cómo se verá en el sistema */}
           {dateRange?.from && dateRange?.to && (
             <div className="max-w-2xl mx-auto bg-primary/5 border-2 border-dashed border-primary/20 p-8 rounded-[2rem] text-center animate-in fade-in zoom-in duration-500">
               <p className="text-xs font-black text-muted-foreground uppercase tracking-widest mb-3">Vista previa del aviso institucional:</p>
@@ -385,7 +402,6 @@ export default function AdminPlusPage() {
           </div>
         </Card>
 
-        {/* Modal de Detalle de Admin */}
         <Dialog open={!!selectedAdminDetail} onOpenChange={() => setSelectedAdminDetail(null)}>
           <DialogContent className="rounded-[2.5rem] border-none shadow-2xl p-0 overflow-hidden max-w-md">
             <div className="bg-primary p-8 text-white">
