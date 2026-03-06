@@ -1,11 +1,10 @@
-
 "use client";
 
 import { useEffect, useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { Navbar } from "@/components/navbar";
 import {
-  Users, Calendar as CalendarIcon, Loader2, Settings2, UserPlus, Trash2, ChevronDown, User, Lock, RefreshCw, CalendarRange
+  Users, Calendar as CalendarIcon, Loader2, Settings2, UserPlus, Trash2, ChevronDown, User, Lock, RefreshCw, CalendarRange, Info
 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -26,6 +25,7 @@ import {
   SelectValue 
 } from "@/components/ui/select";
 import { DateRange } from "react-day-picker";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
 export default function AdminPlusPage() {
   const router = useRouter();
@@ -299,6 +299,16 @@ export default function AdminPlusPage() {
             <h3 className="text-3xl font-black text-primary uppercase tracking-tighter flex items-center justify-center gap-3">
               <CalendarRange className="h-10 w-10 text-accent" />
               Periodo de Inscripciones
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <div className="p-1 bg-accent/10 rounded-full cursor-help hover:bg-accent/20 transition-colors">
+                    <Info className="h-6 w-6 text-accent" />
+                  </div>
+                </TooltipTrigger>
+                <TooltipContent className="p-4 rounded-xl border-none shadow-xl bg-primary text-white max-w-xs text-center font-bold">
+                  <p>Utiliza los cuadros de color azul oscuro para poner la fecha que se realizarán las inscripciones.</p>
+                </TooltipContent>
+              </Tooltip>
             </h3>
             <p className="text-muted-foreground font-medium text-lg">Selecciona el rango de fechas (Inicio y Cierre) en el calendario institucional.</p>
           </div>
