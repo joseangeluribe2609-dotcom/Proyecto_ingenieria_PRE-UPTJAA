@@ -5,7 +5,7 @@ import { useEffect, useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { Navbar } from "@/components/navbar";
 import {
-  Users, FileText, Calendar as CalendarIcon, TrendingUp, Eye, User, MessageSquare, Settings2, Loader2, BookOpen, RefreshCw
+  Users, FileText, Calendar as CalendarIcon, TrendingUp, Eye, User, MessageSquare, Settings2, Loader2, BookOpen, RefreshCw, PieChart as PieChartIcon, BarChart3
 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useToast } from "@/hooks/use-toast";
 import { useFirestore, useCollection, useMemoFirebase, updateDocumentNonBlocking, useDoc, useUser } from "@/firebase";
 import { collection, doc, query, orderBy } from "firebase/firestore";
@@ -22,6 +23,12 @@ import { es } from 'date-fns/locale';
 import { Calendar as CalendarUI } from "@/components/ui/calendar";
 import { cn } from "@/lib/utils";
 import { ADMIN_CEDULAS } from "@/lib/auth-constants";
+import { 
+  PieChart, Pie, Cell, ResponsiveContainer, Tooltip as RechartsTooltip, Legend,
+  BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip
+} from 'recharts';
+
+const COLORS = ['#284D99', '#4DCEE5', '#F59E0B', '#EF4444'];
 
 export default function AdminDashboard() {
   const router = useRouter();
@@ -91,6 +98,44 @@ export default function AdminDashboard() {
     return { total, hoy, citas: registrations.filter(r => !!r.appointmentDate).length, tasa: total > 0 ? Math.round((aprobados / total) * 100) : 0 };
   }, [registrations]);
 
+  // Lógica de Gráficas solicitadas
+  const chartData = useMemo(() => {
+    if (!registrations) return { ingreso: [], zonas: [] };
+
+    // 1. Tipo de Ingreso (Pastel)
+    let opsu = 0, convenio = 0, equivalencia = 0;
+    registrations.forEach(r => {
+      if (r.opsuCertificateUrl) opsu++;
+      else if (r.convenioCertificateUrl) convenio++;
+      else if (r.equivalenciaCertificateUrl) equivalencia++;
+    });
+
+    const ingreso = [
+      { name: 'OPSU', value: opsu },
+      { name: 'Convenio', value: convenio },
+      { name: 'Equivalencia', value: equivalencia }
+    ].filter(item => item.value > 0);
+
+    // 2. Distribución Geográfica (Lineal/Barras)
+    let barcelona = 0, guanta = 0, lecheria = 0, otros = 0;
+    registrations.forEach(r => {
+      const addr = (r.applicationAddress || "").toLowerCase();
+      if (addr.includes("barcelona")) barcelona++;
+      else if (addr.includes("guanta")) guanta++;
+      else if (addr.includes("lecheria")) lecheria++;
+      else otros++;
+    });
+
+    const zonas = [
+      { name: 'Barcelona', total: barcelona },
+      { name: 'Guanta', total: guanta },
+      { name: 'Lechería', total: lecheria },
+      { name: 'Otros Municipios', total: otros }
+    ];
+
+    return { ingreso, zonas };
+  }, [registrations]);
+
   const handleUpdateStatus = (id: string, newStatus: string) => {
     if (!db) return;
     updateDocumentNonBlocking(doc(db, "preRegistrations", id), { 
@@ -122,7 +167,7 @@ export default function AdminDashboard() {
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-6">
           <div>
             <h1 className="text-4xl font-black text-primary tracking-tight">Panel de Admisiones</h1>
-            <p className="text-primary/60 font-medium italic">Control de expedientes - UPTJAA</p>
+            <p className="text-primary/60 font-medium italic">Gestión de Expedientes y Análisis de Datos - UPTJAA</p>
           </div>
           <div className="flex gap-4">
             <Button 
@@ -131,9 +176,6 @@ export default function AdminDashboard() {
             >
               <RefreshCw className="h-6 w-6" />
               SINCRO BASE DE DATOS
-            </Button>
-            <Button className="bg-primary text-white font-black h-14 px-8 rounded-xl shadow-lg flex items-center gap-2">
-              <Settings2 className="h-5 w-5 text-accent" /> ADMIN+
             </Button>
           </div>
         </div>
@@ -153,48 +195,145 @@ export default function AdminDashboard() {
           ))}
         </div>
 
-        <Card className="border-none shadow-2xl rounded-[2.5rem] bg-white overflow-hidden">
-          <CardHeader className="p-8 border-b border-gray-100 flex flex-row items-center justify-between">
-            <div>
-              <CardTitle className="text-2xl font-black text-primary">Aspirantes Registrados</CardTitle>
-              <CardDescription>Lista de preinscripciones digitales</CardDescription>
-            </div>
-          </CardHeader>
-          <Table>
-            <TableHeader className="bg-gray-50/50">
-              <TableRow>
-                <TableHead className="px-8 font-bold">Aspirante</TableHead>
-                <TableHead className="font-bold">PNF</TableHead>
-                <TableHead className="font-bold">Estatus</TableHead>
-                <TableHead className="text-right px-8 font-bold">Acción</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {registrations?.map((item) => (
-                <TableRow key={item.id} className="hover:bg-gray-50/50">
-                  <TableCell className="px-8 py-5">
-                    <div className="flex flex-col">
-                      <span className="font-bold text-lg text-primary">{item.applicationFirstName} {item.applicationLastName}</span>
-                      <span className="text-xs font-bold text-muted-foreground uppercase">{item.applicationCedulaNumber}</span>
+        <Tabs defaultValue="list" className="space-y-10">
+          <TabsList className="bg-white/50 backdrop-blur p-1 rounded-2xl border w-fit">
+            <TabsTrigger value="list" className="rounded-xl px-8 font-bold flex items-center gap-2">
+              <Users className="h-4 w-4" /> Listado Aspirantes
+            </TabsTrigger>
+            <TabsTrigger value="analytics" className="rounded-xl px-8 font-bold flex items-center gap-2">
+              <TrendingUp className="h-4 w-4" /> Análisis de Datos
+            </TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="list">
+            <Card className="border-none shadow-2xl rounded-[2.5rem] bg-white overflow-hidden">
+              <CardHeader className="p-8 border-b border-gray-100 flex flex-row items-center justify-between">
+                <div>
+                  <CardTitle className="text-2xl font-black text-primary">Aspirantes Registrados</CardTitle>
+                  <CardDescription>Lista de preinscripciones digitales</CardDescription>
+                </div>
+              </CardHeader>
+              <Table>
+                <TableHeader className="bg-gray-50/50">
+                  <TableRow>
+                    <TableHead className="px-8 font-bold">Aspirante</TableHead>
+                    <TableHead className="font-bold">PNF</TableHead>
+                    <TableHead className="font-bold">Estatus</TableHead>
+                    <TableHead className="text-right px-8 font-bold">Acción</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {registrations?.map((item) => (
+                    <TableRow key={item.id} className="hover:bg-gray-50/50">
+                      <TableCell className="px-8 py-5">
+                        <div className="flex flex-col">
+                          <span className="font-bold text-lg text-primary">{item.applicationFirstName} {item.applicationLastName}</span>
+                          <span className="text-xs font-bold text-muted-foreground uppercase">{item.applicationCedulaNumber}</span>
+                        </div>
+                      </TableCell>
+                      <TableCell className="font-bold text-muted-foreground">{item.careerName}</TableCell>
+                      <TableCell>
+                        <Badge className={cn("rounded-full font-black text-[10px] uppercase", 
+                          item.status === 'Aprobado' ? 'bg-blue-100 text-blue-700' : 
+                          item.status === 'Pendiente' ? 'bg-gray-100 text-gray-700' : 'bg-red-100 text-red-700'
+                        )}>{item.status}</Badge>
+                      </TableCell>
+                      <TableCell className="text-right px-8">
+                        <Button variant="ghost" size="icon" onClick={() => { setSelectedRegistration(item); setIsExpedienteOpen(true); }}>
+                          <Eye className="h-5 w-5 text-gray-400" />
+                        </Button>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </Card>
+          </TabsContent>
+
+          <TabsContent value="analytics">
+            <div className="grid md:grid-cols-2 gap-8">
+              {/* Gráfico de Pastel - Tipo de Ingreso */}
+              <Card className="border-none shadow-xl rounded-[2.5rem] bg-white p-8">
+                <CardHeader className="p-0 mb-6">
+                  <div className="flex items-center gap-3 mb-2">
+                    <div className="p-2 bg-blue-50 rounded-lg text-primary"><PieChartIcon className="h-5 w-5" /></div>
+                    <CardTitle className="text-xl font-black text-primary uppercase tracking-tight">Tipo de Ingreso</CardTitle>
+                  </div>
+                  <CardDescription>Distribución por modalidad de admisión</CardDescription>
+                </CardHeader>
+                <div className="h-[350px] w-full">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <PieChart>
+                      <Pie
+                        data={chartData.ingreso}
+                        cx="50%"
+                        cy="50%"
+                        innerRadius={80}
+                        outerRadius={120}
+                        paddingAngle={5}
+                        dataKey="value"
+                      >
+                        {chartData.ingreso.map((entry, index) => (
+                          <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                        ))}
+                      </Pie>
+                      <RechartsTooltip 
+                        contentStyle={{ borderRadius: '15px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }}
+                      />
+                      <Legend verticalAlign="bottom" iconType="circle" />
+                    </PieChart>
+                  </ResponsiveContainer>
+                </div>
+                <div className="mt-4 grid grid-cols-3 gap-4">
+                  {chartData.ingreso.map((item, i) => (
+                    <div key={i} className="text-center p-3 bg-gray-50 rounded-2xl border">
+                      <p className="text-[10px] font-black text-muted-foreground uppercase">{item.name}</p>
+                      <p className="text-xl font-black text-primary">{item.value}</p>
                     </div>
-                  </TableCell>
-                  <TableCell className="font-bold text-muted-foreground">{item.careerName}</TableCell>
-                  <TableCell>
-                    <Badge className={cn("rounded-full font-black text-[10px] uppercase", 
-                      item.status === 'Aprobado' ? 'bg-blue-100 text-blue-700' : 
-                      item.status === 'Pendiente' ? 'bg-gray-100 text-gray-700' : 'bg-red-100 text-red-700'
-                    )}>{item.status}</Badge>
-                  </TableCell>
-                  <TableCell className="text-right px-8">
-                    <Button variant="ghost" size="icon" onClick={() => { setSelectedRegistration(item); setIsExpedienteOpen(true); }}>
-                      <Eye className="h-5 w-5 text-gray-400" />
-                    </Button>
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </Card>
+                  ))}
+                </div>
+              </Card>
+
+              {/* Gráfico de Barras - Distribución Geográfica */}
+              <Card className="border-none shadow-xl rounded-[2.5rem] bg-white p-8">
+                <CardHeader className="p-0 mb-6">
+                  <div className="flex items-center gap-3 mb-2">
+                    <div className="p-2 bg-accent/10 rounded-lg text-accent"><BarChart3 className="h-5 w-5" /></div>
+                    <CardTitle className="text-xl font-black text-primary uppercase tracking-tight">Procedencia Geográfica</CardTitle>
+                  </div>
+                  <CardDescription>Análisis basado en dirección de habitación</CardDescription>
+                </CardHeader>
+                <div className="h-[350px] w-full">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <BarChart data={chartData.zonas}>
+                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E5E7EB" />
+                      <XAxis 
+                        dataKey="name" 
+                        axisLine={false} 
+                        tickLine={false} 
+                        tick={{ fill: '#6B7280', fontSize: 10, fontWeight: 700 }} 
+                      />
+                      <YAxis hide />
+                      <Tooltip 
+                        cursor={{ fill: '#F3F4F6' }}
+                        contentStyle={{ borderRadius: '15px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }}
+                      />
+                      <Bar dataKey="total" fill="#284D99" radius={[10, 10, 10, 10]} barSize={40} />
+                    </BarChart>
+                  </ResponsiveContainer>
+                </div>
+                <div className="mt-4 grid grid-cols-2 gap-4">
+                  {chartData.zonas.map((item, i) => (
+                    <div key={i} className="flex justify-between items-center p-3 bg-gray-50 rounded-2xl border">
+                      <span className="text-[10px] font-black text-muted-foreground uppercase">{item.name}</span>
+                      <span className="text-lg font-black text-primary">{item.total}</span>
+                    </div>
+                  ))}
+                </div>
+              </Card>
+            </div>
+          </TabsContent>
+        </Tabs>
 
         <Dialog open={isExpedienteOpen} onOpenChange={setIsExpedienteOpen}>
           <DialogContent className="max-w-[1200px] h-[90vh] p-0 overflow-y-auto flex flex-col rounded-[3rem] border-none shadow-2xl">
