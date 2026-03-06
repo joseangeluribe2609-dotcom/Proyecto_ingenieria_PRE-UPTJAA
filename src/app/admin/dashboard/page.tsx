@@ -4,7 +4,7 @@ import { useEffect, useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { Navbar } from "@/components/navbar";
 import {
-  Users, FileText, Calendar as CalendarIcon, TrendingUp, Eye, User, MessageSquare, Loader2, BookOpen, RefreshCw, PieChart as PieChartIcon, BarChart3, MapPin
+  Users, FileText, Calendar as CalendarIcon, TrendingUp, Eye, User, MessageSquare, Loader2, BookOpen, RefreshCw, PieChart as PieChartIcon, BarChart3, MapPin, Mail, Phone, Home
 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -433,7 +433,33 @@ export default function AdminDashboard() {
                     </div>
                   </div>
 
-                  <div className="p-10 bg-gray-50 rounded-[3rem] border-2 border-dashed space-y-8">
+                  <div className="flex items-center gap-3 text-primary pt-4"><Phone className="h-6 w-6 text-accent" /><h4 className="font-black uppercase text-sm tracking-widest">Información de Contacto</h4></div>
+                  
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div className="p-5 bg-gray-50 rounded-2xl border flex items-center gap-4">
+                      <div className="p-3 bg-blue-100 rounded-xl text-primary"><Mail className="h-5 w-5" /></div>
+                      <div className="flex-1">
+                        <Label className="text-[10px] font-black uppercase text-muted-foreground block mb-1">Correo Electrónico</Label>
+                        <div className="font-bold text-lg text-primary truncate">{selectedRegistration?.applicationEmail || "No registrado"}</div>
+                      </div>
+                    </div>
+                    <div className="p-5 bg-gray-50 rounded-2xl border flex items-center gap-4">
+                      <div className="p-3 bg-blue-100 rounded-xl text-primary"><Phone className="h-5 w-5" /></div>
+                      <div className="flex-1">
+                        <Label className="text-[10px] font-black uppercase text-muted-foreground block mb-1">Teléfono</Label>
+                        <div className="font-bold text-lg text-primary">{selectedRegistration?.applicationPhoneNumber || "No registrado"}</div>
+                      </div>
+                    </div>
+                    <div className="p-5 bg-gray-50 rounded-2xl border flex items-start gap-4 md:col-span-2">
+                      <div className="p-3 bg-blue-100 rounded-xl text-primary shrink-0"><Home className="h-5 w-5" /></div>
+                      <div className="flex-1">
+                        <Label className="text-[10px] font-black uppercase text-muted-foreground block mb-1">Dirección de Habitación</Label>
+                        <div className="font-bold text-lg text-primary leading-tight">{selectedRegistration?.applicationAddress || "No registrada"}</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-10 bg-gray-50 rounded-[3rem] border-2 border-dashed space-y-8 mt-10">
                     <div className="flex items-center gap-3 text-primary"><MessageSquare className="h-6 w-6 text-accent" /><h4 className="font-black uppercase text-sm tracking-widest">Administración de Cita</h4></div>
                     <div className="space-y-4">
                       <Label className="font-black text-xs uppercase text-muted-foreground tracking-widest">Observaciones Institucionales</Label>

@@ -40,7 +40,8 @@ import {
   File as FileIcon,
   Loader2,
   Camera,
-  ImageIcon
+  ImageIcon,
+  Home
 } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { useToast } from "@/hooks/use-toast";
@@ -147,6 +148,7 @@ export default function CareerDetailPage(props: { params: Promise<{ id: string }
         applicationLastName: formData.get("lastname") as string,
         applicationCedulaNumber: fullCedula,
         applicationPhoneNumber: fullPhone,
+        applicationEmail: user.email,
         applicationGender: formData.get("gender") as string,
         applicationAddress: formData.get("address") as string,
         applicationBirthDate: date.toISOString(),
