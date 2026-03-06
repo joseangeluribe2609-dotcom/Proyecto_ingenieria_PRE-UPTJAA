@@ -25,7 +25,7 @@ import { cn } from "@/lib/utils";
 import { ADMIN_CEDULAS } from "@/lib/auth-constants";
 import { 
   PieChart, Pie, Cell, ResponsiveContainer, Tooltip as RechartsTooltip, Legend,
-  BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip
+  BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, LabelList
 } from 'recharts';
 
 const COLORS = ['#284D99', '#4DCEE5', '#F59E0B', '#EF4444', '#10B981', '#6366F1', '#EC4899', '#8B5CF6', '#F97316'];
@@ -98,11 +98,9 @@ export default function AdminDashboard() {
     return { total, hoy, citas: registrations.filter(r => !!r.appointmentDate).length, tasa: total > 0 ? Math.round((aprobados / total) * 100) : 0 };
   }, [registrations]);
 
-  // Lógica de Gráficas Avanzadas
   const chartData = useMemo(() => {
     if (!registrations) return { ingreso: [], zonas: [], carreras: [] };
 
-    // 1. Tipo de Ingreso (Pastel)
     let opsu = 0, convenio = 0, equivalencia = 0;
     registrations.forEach(r => {
       if (r.opsuCertificateUrl) opsu++;
@@ -116,7 +114,6 @@ export default function AdminDashboard() {
       { name: 'Equivalencia', value: equivalencia }
     ].filter(item => item.value > 0);
 
-    // 2. Distribución Geográfica (Barras)
     const locations = {
       "barcelona": 0, "guanta": 0, "lecheria": 0, "el tigre": 0, "anaco": 0,
       "cantaura": 0, "puerto piritu": 0, "san jose de guanipa": 0, "otros": 0
@@ -146,7 +143,6 @@ export default function AdminDashboard() {
       { name: 'Otros Estados', total: locations["otros"] }
     ].filter(z => z.total > 0);
 
-    // 3. Alumnos por Carreras
     const careerCounts: Record<string, number> = {};
     registrations.forEach(r => {
       if (r.careerName) {
@@ -273,7 +269,6 @@ export default function AdminDashboard() {
 
           <TabsContent value="analytics">
             <div className="grid md:grid-cols-2 gap-8">
-              {/* Gráfico 1: Tipo de Ingreso (Pastel) */}
               <Card className="border-none shadow-xl rounded-[2.5rem] bg-white p-8">
                 <CardHeader className="p-0 mb-6">
                   <div className="flex items-center gap-3 mb-2">
@@ -293,6 +288,10 @@ export default function AdminDashboard() {
                         outerRadius={120}
                         paddingAngle={5}
                         dataKey="value"
+                        label={({ name, value }) => {
+                          const percentage = stats.total > 0 ? ((value / stats.total) * 100).toFixed(1) : 0;
+                          return `${name}: ${percentage}%`;
+                        }}
                       >
                         {chartData.ingreso.map((entry, index) => (
                           <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
@@ -307,7 +306,6 @@ export default function AdminDashboard() {
                 </div>
               </Card>
 
-              {/* Gráfico 2: Procedencia Geográfica (Barras) */}
               <Card className="border-none shadow-xl rounded-[2.5rem] bg-white p-8">
                 <CardHeader className="p-0 mb-6">
                   <div className="flex items-center gap-3 mb-2">
@@ -318,7 +316,7 @@ export default function AdminDashboard() {
                 </CardHeader>
                 <div className="h-[350px] w-full">
                   <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={chartData.zonas} layout="vertical">
+                    <BarChart data={chartData.zonas} layout="vertical" margin={{ left: 20, right: 60 }}>
                       <CartesianGrid strokeDasharray="3 3" horizontal={true} vertical={false} stroke="#E5E7EB" />
                       <XAxis type="number" hide />
                       <YAxis 
@@ -332,13 +330,22 @@ export default function AdminDashboard() {
                         cursor={{ fill: '#F3F4F6' }}
                         contentStyle={{ borderRadius: '15px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }}
                       />
-                      <Bar dataKey="total" fill="#284D99" radius={[0, 10, 10, 0]} barSize={20} />
+                      <Bar dataKey="total" fill="#284D99" radius={[0, 10, 10, 0]} barSize={20}>
+                        <LabelList 
+                          dataKey="total" 
+                          position="right" 
+                          formatter={(value: number) => {
+                            const percentage = stats.total > 0 ? ((value / stats.total) * 100).toFixed(1) : 0;
+                            return `${value} (${percentage}%)`;
+                          }}
+                          style={{ fill: '#284D99', fontSize: 10, fontWeight: 'bold' }}
+                        />
+                      </Bar>
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
               </Card>
 
-              {/* Gráfico 3: Demanda por Carrera */}
               <Card className="md:col-span-2 border-none shadow-xl rounded-[2.5rem] bg-white p-8">
                 <CardHeader className="p-0 mb-6">
                   <div className="flex items-center gap-3 mb-2">
@@ -362,7 +369,9 @@ export default function AdminDashboard() {
                         cursor={{ fill: '#F3F4F6' }}
                         contentStyle={{ borderRadius: '15px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }}
                       />
-                      <Bar dataKey="total" fill="#4DCEE5" radius={[10, 10, 0, 0]} barSize={50} />
+                      <Bar dataKey="total" fill="#4DCEE5" radius={[10, 10, 0, 0]} barSize={50}>
+                        <LabelList dataKey="total" position="top" style={{ fill: '#4DCEE5', fontSize: 10, fontWeight: 'bold' }} />
+                      </Bar>
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
@@ -371,7 +380,6 @@ export default function AdminDashboard() {
           </TabsContent>
         </Tabs>
 
-        {/* Diálogo de Expediente (Se mantiene igual) */}
         <Dialog open={isExpedienteOpen} onOpenChange={setIsExpedienteOpen}>
           <DialogContent className="max-w-[1200px] h-[90vh] p-0 overflow-y-auto flex flex-col rounded-[3rem] border-none shadow-2xl">
             <DialogHeader className="p-10 bg-primary text-white shrink-0">
