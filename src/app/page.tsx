@@ -298,7 +298,11 @@ export default function Home() {
 
               <div className="flex flex-col items-center gap-6">
                 <div className="flex gap-4">
-                  <div className="p-4 bg-primary/5 rounded-2xl hover:bg-primary hover:text-white transition-all cursor-pointer shadow-sm hover:shadow-lg"><Instagram className="h-7 w-7" /></div>
+                  <Link href="https://www.instagram.com/uptjaa.oficial/" target="_blank" rel="noopener noreferrer">
+                    <div className="p-4 bg-primary/5 rounded-2xl hover:bg-primary hover:text-white transition-all cursor-pointer shadow-sm hover:shadow-lg">
+                      <Instagram className="h-7 w-7" />
+                    </div>
+                  </Link>
                   <div className="p-4 bg-primary/5 rounded-2xl hover:bg-primary hover:text-white transition-all cursor-pointer shadow-sm hover:shadow-lg"><Twitter className="h-7 w-7" /></div>
                   <div className="p-4 bg-primary/5 rounded-2xl hover:bg-primary hover:text-white transition-all cursor-pointer shadow-sm hover:shadow-lg"><Facebook className="h-7 w-7" /></div>
                 </div>
