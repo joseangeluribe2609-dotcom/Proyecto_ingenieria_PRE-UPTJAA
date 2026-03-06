@@ -27,6 +27,11 @@ function DashboardContent() {
   const queryParam = searchParams.get("q") || "";
   const isPreview = searchParams.get("preview") === "true";
   const [searchTerm, setSearchTerm] = useState(queryParam);
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   const adminDocRef = useMemoFirebase(() => (user && db) ? doc(db, "roles_admin", user.uid) : null, [db, user]);
   const { data: adminRole } = useDoc(adminDocRef);
@@ -47,8 +52,7 @@ function DashboardContent() {
   const { data: myRegistrations } = useCollection(myRegistrationsQuery);
 
   useEffect(() => {
-    // Si no estamos en modo previsualización, redirigir a los admins a su panel
-    if (!isUserLoading && user && studentProfile && !isPreview) {
+    if (isClient && !isUserLoading && user && studentProfile && !isPreview) {
       const userCedula = studentProfile?.cedulaNumber?.split('-')[1] || studentProfile?.cedulaNumber;
       const isSuperAdmin = userCedula === "31964109" || ADMIN_CEDULAS.includes(userCedula);
       
@@ -56,11 +60,7 @@ function DashboardContent() {
         router.push("/admin/dashboard");
       }
     }
-  }, [user, isUserLoading, adminRole, studentProfile, router, isPreview]);
-
-  const handleRefresh = () => {
-    window.location.reload();
-  };
+  }, [isClient, user, isUserLoading, adminRole, studentProfile, router, isPreview]);
 
   const handleSearchChange = (term: string) => {
     setSearchTerm(term);
@@ -88,7 +88,7 @@ function DashboardContent() {
     ? `Del ${format(new Date(globalSettings.startDate), 'dd')} al ${format(new Date(globalSettings.endDate), 'dd')} de ${format(new Date(globalSettings.endDate), 'MMMM', {locale: es})}, ${format(new Date(globalSettings.endDate), 'yyyy')}`
     : "Fechas por confirmar";
 
-  if (isLoading || isUserLoading) {
+  if (!isClient || isLoading || isUserLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="flex flex-col items-center gap-4">
@@ -104,25 +104,6 @@ function DashboardContent() {
       <Navbar />
       
       <main className="flex-1 container mx-auto px-4 py-8">
-        {/* BOTÓN DE EMERGENCIA GRANDE */}
-        <div className="mb-10">
-          <Card className="border-4 border-dashed border-accent/20 bg-accent/5 rounded-[2.5rem] p-6 text-center">
-            <div className="flex flex-col items-center gap-4">
-              <div className="p-3 bg-accent/10 rounded-full"><RefreshCw className="h-8 w-8 text-accent animate-spin-slow" /></div>
-              <div>
-                <h3 className="text-xl font-black text-primary uppercase tracking-tight">¿El sistema no responde?</h3>
-                <p className="text-sm text-muted-foreground font-medium">Si los datos no cargan o la página se queda pegada, pulsa el botón de abajo.</p>
-              </div>
-              <Button 
-                onClick={handleRefresh} 
-                className="bg-accent hover:bg-accent/90 text-white font-black h-16 px-12 rounded-2xl text-xl shadow-2xl shadow-accent/30"
-              >
-                REFRESCAR BASE DE DATOS AHORA
-              </Button>
-            </div>
-          </Card>
-        </div>
-
         {/* Sección de Estatus de Solicitud */}
         {myRegistrations && myRegistrations.length > 0 && (
           <div className="mb-12 animate-in slide-in-from-top-4 duration-1000">
