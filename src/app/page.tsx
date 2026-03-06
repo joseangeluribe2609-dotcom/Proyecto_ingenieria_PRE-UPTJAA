@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect, useMemo } from "react";
@@ -269,6 +270,10 @@ export default function Home() {
                   className="grayscale hover:grayscale-0 transition-all duration-700"
                 />
               </div>
+              
+              <Link href="https://maps.app.goo.gl/WmYDHLed77yA8nT19" target="_blank" className="text-[#284D99] font-black uppercase tracking-widest text-sm hover:text-accent transition-all animate-pulse -mt-2">
+                ( visitanos )
+              </Link>
 
               <div className="text-center pt-4">
                 <Link href="https://maps.app.goo.gl/sWuRsU67txqw3Hpb8" target="_blank" className="group">
