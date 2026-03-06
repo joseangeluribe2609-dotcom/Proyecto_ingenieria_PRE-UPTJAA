@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect, useMemo } from "react";
@@ -162,6 +161,11 @@ export default function Home() {
             >
               <span className="text-[#284D99] font-black">Ver Mi Estatus</span>
             </Button>
+          </div>
+          <div className="flex justify-center lg:justify-start">
+            <Link href="https://maps.app.goo.gl/WmYDHLed77yA8nT19" target="_blank" className="text-[#284D99] font-black uppercase tracking-widest text-sm hover:text-accent transition-colors animate-pulse mt-4 inline-block">
+              ( visitanos )
+            </Link>
           </div>
         </div>
 
