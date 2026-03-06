@@ -13,7 +13,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter }
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { useAuth, useFirestore, setDocumentNonBlocking } from "@/firebase";
 import { signInWithEmailAndPassword, createUserWithEmailAndPassword } from "firebase/auth";
-import { collection, query, where, getDocs, doc, deleteDoc } from "firebase/firestore";
+import { collection, query, where, getDocs, doc } from "firebase/firestore";
 import { useToast } from "@/hooks/use-toast";
 import { 
   Select, 
@@ -59,7 +59,6 @@ export default function LoginPage() {
         let adminDataFromDB = adminSnap.empty ? null : adminSnap.docs[0].data();
         let emailToUse = adminDataFromDB?.email?.trim().toLowerCase();
         
-        // Si no tiene email en roles_admin, buscamos en estudiantes
         if (!emailToUse) {
           const studentsRef = collection(db, "students");
           const sQuery = query(studentsRef, where("cedulaNumber", "in", [fullCedula, cleanCedula]));
@@ -72,8 +71,17 @@ export default function LoginPage() {
         try {
           await signInWithEmailAndPassword(auth, emailToUse, cleanPassword);
         } catch (authError: any) {
+          // Si el admin existe en DB pero no en Auth, creamos la cuenta
           if (authError.code === 'auth/user-not-found' || authError.code === 'auth/invalid-credential') {
-            await createUserWithEmailAndPassword(auth, emailToUse, cleanPassword);
+            try {
+              await createUserWithEmailAndPassword(auth, emailToUse, cleanPassword);
+            } catch (createError: any) {
+              // Si falla por email ya en uso, significa que el error anterior fue por clave incorrecta
+              if (createError.code === 'auth/email-already-in-use') {
+                throw new Error("Contraseña incorrecta.");
+              }
+              throw createError;
+            }
           } else throw authError;
         }
 
@@ -94,10 +102,9 @@ export default function LoginPage() {
         return;
       }
 
-      // 2. INTENTO DE ACCESO ESTUDIANTIL (Búsqueda Exhaustiva)
+      // 2. INTENTO DE ACCESO ESTUDIANTIL
       let studentEmail = "";
       
-      // Búsqueda en Perfiles de Estudiantes
       const studentsRef = collection(db, "students");
       const studentQuery = query(studentsRef, where("cedulaNumber", "in", [fullCedula, cleanCedula]));
       const studentSnap = await getDocs(studentQuery);
@@ -105,7 +112,6 @@ export default function LoginPage() {
       if (!studentSnap.empty) {
         studentEmail = studentSnap.docs[0].data().email;
       } else {
-        // FALLBACK: Búsqueda en Preinscripciones (por si el perfil base no existe)
         const regsRef = collection(db, "preRegistrations");
         const regQuery = query(regsRef, where("applicationCedulaNumber", "in", [fullCedula, cleanCedula]));
         const regSnap = await getDocs(regQuery);
@@ -116,7 +122,22 @@ export default function LoginPage() {
       }
 
       if (studentEmail) {
-        await signInWithEmailAndPassword(auth, studentEmail, cleanPassword);
+        try {
+          await signInWithEmailAndPassword(auth, studentEmail, cleanPassword);
+        } catch (authError: any) {
+          // Reparación de cuenta estudiantil (si existe en Firestore pero no en Auth)
+          if (authError.code === 'auth/user-not-found' || authError.code === 'auth/invalid-credential') {
+            try {
+              await createUserWithEmailAndPassword(auth, studentEmail, cleanPassword);
+            } catch (createError: any) {
+              if (createError.code === 'auth/email-already-in-use') {
+                throw new Error("Contraseña incorrecta.");
+              }
+              throw createError;
+            }
+          } else throw authError;
+        }
+        
         toast({ title: "Acceso Exitoso", description: "Cargando tu expediente digital..." });
         router.push("/dashboard");
         return;
@@ -130,7 +151,7 @@ export default function LoginPage() {
 
     } catch (error: any) {
       console.error("Login Error:", error);
-      let msg = "Cédula o contraseña incorrectas.";
+      let msg = error.message || "Cédula o contraseña incorrectas.";
       if (error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
         msg = "La contraseña ingresada es incorrecta.";
       }
