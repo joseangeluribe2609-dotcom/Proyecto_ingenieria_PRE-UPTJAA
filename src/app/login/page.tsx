@@ -49,85 +49,55 @@ export default function LoginPage() {
     try {
       // 1. Búsqueda prioritaria en Administradores (Colección roles_admin)
       const adminsRef = collection(db, "roles_admin");
-      const adminQuery = query(adminsRef, where("cedula", "in", [fullCedula, cleanCedula]));
+      const adminQuery = query(adminsRef, where("cedula", "==", fullCedula));
       const adminSnap = await getDocs(adminQuery);
 
       if (!adminSnap.empty) {
-        const adminDoc = adminSnap.docs[0];
-        const adminData = adminDoc.data();
+        const adminData = adminSnap.docs[0].data();
         
-        // Verificamos la contraseña directamente contra el expediente (comparación exacta pero limpia)
+        // Verificamos la contraseña directamente contra el registro de Firestore
         if (adminData.password?.toString().trim() === cleanPassword) {
           const emailToUse = adminData.email?.trim().toLowerCase();
           
           if (!emailToUse || !emailToUse.includes('@')) {
-            toast({ variant: "destructive", title: "Expediente Incompleto", description: "El administrador no tiene un correo válido." });
+            toast({ variant: "destructive", title: "Error de Cuenta", description: "El administrador no tiene un correo válido registrado." });
             setLoading(false);
             return;
           }
 
-          let userUid = "";
+          // Intentamos loguear o crear sesión técnica en Firebase Auth para el Admin
           try {
-            // Intentamos loguear con Firebase Auth
-            const userCred = await signInWithEmailAndPassword(auth, emailToUse, cleanPassword);
-            userUid = userCred.user.uid;
+            await signInWithEmailAndPassword(auth, emailToUse, cleanPassword);
           } catch (authError: any) {
-            // Si no existe la cuenta técnica o hay error de credenciales pero la clave de Firestore es correcta, sincronizamos
-            if (authError.code === 'auth/user-not-found' || authError.code === 'auth/invalid-credential' || authError.code === 'auth/invalid-email' || authError.code === 'auth/wrong-password') {
-              try {
-                // Intentamos crear la cuenta si no existe o si la clave fue actualizada en Firestore
-                const newCred = await createUserWithEmailAndPassword(auth, emailToUse, cleanPassword);
-                userUid = newCred.user.uid;
-              } catch (createError: any) {
-                // Si la creación falla porque ya existe el correo pero con otra clave en Auth
-                if (createError.code === 'auth/email-already-in-use') {
-                   // En este prototipo, si la clave de Firestore es correcta pero la de Auth no, informamos al usuario
-                   toast({ variant: "destructive", title: "Error de Sincronización", description: "La clave en el expediente no coincide con la de acceso técnico. Contacte al Admin Superior." });
-                   setLoading(false);
-                   return;
-                }
-                throw createError;
-              }
+            if (authError.code === 'auth/user-not-found' || authError.code === 'auth/invalid-credential') {
+              // Si no existe en Auth pero sí en roles_admin, lo creamos técnicamente
+              await createUserWithEmailAndPassword(auth, emailToUse, cleanPassword);
             } else {
               throw authError;
             }
           }
-
-          // Sincronizar el UID de Auth con el documento roles_admin
-          if (adminDoc.id !== userUid) {
-            const newAdminRef = doc(db, "roles_admin", userUid);
-            setDocumentNonBlocking(newAdminRef, {
-              ...adminData,
-              uid: userUid
-            }, { merge: true });
-            
-            if (adminDoc.id.length < 20 || adminDoc.id !== adminData.uid) {
-              deleteDocumentNonBlocking(doc(db, "roles_admin", adminDoc.id));
-            }
-          }
           
-          toast({ title: "Acceso Administrativo", description: `Bienvenido, ${adminData.name}.` });
+          toast({ title: "Acceso Administrativo", description: `Bienvenido al sistema.` });
           router.push("/admin/dashboard");
           return;
         } else {
-          toast({ variant: "destructive", title: "Error", description: "La contraseña es incorrecta para este administrador." });
+          toast({ variant: "destructive", title: "Error", description: "Contraseña incorrecta para este administrador." });
           setLoading(false);
           return;
         }
       }
 
-      // 2. Si no es admin en roles_admin, buscamos en Estudiantes
+      // 2. Si no es admin, buscamos en Estudiantes
       const studentsRef = collection(db, "students");
-      const studentQuery = query(studentsRef, where("cedulaNumber", "in", [fullCedula, cleanCedula]));
+      const studentQuery = query(studentsRef, where("cedulaNumber", "==", fullCedula));
       const studentSnap = await getDocs(studentQuery);
 
       if (!studentSnap.empty) {
         const studentData = studentSnap.docs[0].data();
-        const studentEmail = studentData.email?.trim();
+        await signInWithEmailAndPassword(auth, studentData.email, cleanPassword);
         
-        await signInWithEmailAndPassword(auth, studentEmail, cleanPassword);
-        
-        if (cleanCedula === "31964109" || ADMIN_CEDULAS.includes(cleanCedula)) {
+        // Super Admin Bypass para Jose Fermin
+        if (cleanCedula === "31964109") {
           router.push("/admin/dashboard");
         } else {
           router.push("/dashboard");
@@ -139,7 +109,7 @@ export default function LoginPage() {
 
     } catch (error: any) {
       console.error("Login error:", error);
-      toast({ variant: "destructive", title: "Error de Acceso", description: "Cédula o contraseña inválida." });
+      toast({ variant: "destructive", title: "Acceso Denegado", description: "Credenciales inválidas." });
     } finally {
       setLoading(false);
     }

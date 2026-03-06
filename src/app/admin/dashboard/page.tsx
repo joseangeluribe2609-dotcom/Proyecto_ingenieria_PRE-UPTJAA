@@ -1,10 +1,11 @@
+
 "use client";
 
 import { useEffect, useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { Navbar } from "@/components/navbar";
 import {
-  Users, FileText, Calendar as CalendarIcon, TrendingUp, Eye, User, MessageSquare, Loader2, BookOpen, RefreshCw, PieChart as PieChartIcon, BarChart3, MapPin, Mail, Phone, Home, Settings2, Save, AlertTriangle
+  Users, FileText, Calendar as CalendarIcon, TrendingUp, Eye, User, MessageSquare, Loader2, BookOpen, RefreshCw, PieChart as PieChartIcon, BarChart3, MapPin, Mail, Phone, Home, Settings2, Save, AlertTriangle, UserPlus, Trash2, ChevronDown, IdCard, Lock
 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -12,11 +13,12 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useToast } from "@/hooks/use-toast";
-import { useFirestore, useCollection, useMemoFirebase, updateDocumentNonBlocking, useDoc, useUser, setDocumentNonBlocking } from "@/firebase";
-import { collection, doc, query, orderBy } from "firebase/firestore";
+import { useFirestore, useCollection, useMemoFirebase, updateDocumentNonBlocking, useDoc, useUser, setDocumentNonBlocking, deleteDocumentNonBlocking } from "@/firebase";
+import { collection, doc, query, orderBy, where, getDocs } from "firebase/firestore";
 import { isToday } from 'date-fns';
 import { es } from 'date-fns/locale';
 import { Calendar as CalendarUI } from "@/components/ui/calendar";
@@ -27,6 +29,13 @@ import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, LabelList
 } from 'recharts';
 import { format } from "date-fns";
+import { 
+  Select, 
+  SelectContent, 
+  SelectItem, 
+  SelectTrigger, 
+  SelectValue 
+} from "@/components/ui/select";
 
 const COLORS = ['#284D99', '#4DCEE5', '#F59E0B', '#EF4444', '#10B981', '#6366F1', '#EC4899', '#8B5CF6', '#F97316'];
 
@@ -48,20 +57,37 @@ export default function AdminDashboard() {
   const registrationsQuery = useMemoFirebase(() => db ? query(collection(db, "preRegistrations"), orderBy("submissionDateTime", "desc")) : null, [db]);
   const { data: registrations, isLoading: loadingRegs } = useCollection(registrationsQuery);
 
+  const adminsQuery = useMemoFirebase(() => db ? query(collection(db, "roles_admin")) : null, [db]);
+  const { data: adminList } = useCollection(adminsQuery);
+
   const settingsRef = useMemoFirebase(() => db ? doc(db, "appSettings", "enrollment") : null, [db]);
   const { data: globalSettings } = useDoc(settingsRef);
 
   const [isExpedienteOpen, setIsExpedienteOpen] = useState(false);
   const [selectedRegistration, setSelectedRegistration] = useState<any>(null);
+  const [selectedAdminDetail, setSelectedAdminDetail] = useState<any>(null);
 
   const [adminNotes, setAdminNotes] = useState("");
   const [appointmentDate, setAppointmentDate] = useState<Date | undefined>(undefined);
   const [appointmentMonth, setAppointmentMonth] = useState<Date | undefined>(undefined);
 
-  // Estados para Admin+
+  // Estados para Admin+ (Fechas)
   const [globalStart, setGlobalStart] = useState<Date | undefined>(undefined);
   const [globalEnd, setGlobalEnd] = useState<Date | undefined>(undefined);
   const [savingSettings, setSavingSettings] = useState(false);
+
+  // Estados para Registro de Admin
+  const [newAdmin, setNewAdmin] = useState({
+    name: "",
+    lastname: "",
+    phone: "",
+    email: "",
+    cedula: "",
+    password: "",
+    confirmPassword: "",
+    nationality: "V"
+  });
+  const [registeringAdmin, setRegisteringAdmin] = useState(false);
 
   useEffect(() => {
     setIsClient(true);
@@ -78,22 +104,25 @@ export default function AdminDashboard() {
     window.location.reload();
   };
 
+  const isSuperAdmin = useMemo(() => {
+    const userCedula = studentProfile?.cedulaNumber?.split('-')[1] || studentProfile?.cedulaNumber;
+    return userCedula === "31964109" || adminRole?.isSuperior;
+  }, [studentProfile, adminRole]);
+
   useEffect(() => {
     if (isClient && !isUserLoading && !loadingRole && !loadingStudent) {
       if (!user) {
         router.push("/login");
         return;
       }
-      const userCedula = studentProfile?.cedulaNumber?.split('-')[1] || studentProfile?.cedulaNumber;
-      const isMasterAdmin = userCedula === "31964109" || ADMIN_CEDULAS.includes(userCedula);
-      if (adminRole || isMasterAdmin) {
+      if (adminRole || isSuperAdmin) {
         setIsAuthorized(true);
       } else {
         setIsAuthorized(false);
         router.push("/dashboard");
       }
     }
-  }, [isClient, user, isUserLoading, adminRole, studentProfile, loadingRole, loadingStudent, router]);
+  }, [isClient, user, isUserLoading, adminRole, isSuperAdmin, loadingRole, loadingStudent, router]);
 
   useEffect(() => {
     if (selectedRegistration) {
@@ -209,6 +238,68 @@ export default function AdminDashboard() {
     }, 1000);
   };
 
+  const handleRegisterNewAdmin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!db) return;
+
+    if (newAdmin.password !== newAdmin.confirmPassword) {
+      toast({ variant: "destructive", title: "Error", description: "Las contraseñas no coinciden." });
+      return;
+    }
+
+    if (newAdmin.password.length < 6) {
+      toast({ variant: "destructive", title: "Contraseña Corta", description: "La contraseña debe tener al menos 6 dígitos." });
+      return;
+    }
+
+    setRegisteringAdmin(true);
+
+    try {
+      const adminsRef = collection(db, "roles_admin");
+      const currentAdmins = await getDocs(adminsRef);
+
+      if (currentAdmins.size >= 5) {
+        toast({ 
+          variant: "destructive", 
+          title: "Límite Alcanzado", 
+          description: "Ya existen 5 administradores en el sistema. No se permiten más opciones de admin." 
+        });
+        setRegisteringAdmin(false);
+        return;
+      }
+
+      const adminId = Math.random().toString(36).substr(2, 9);
+      const fullCedula = `${newAdmin.nationality}-${newAdmin.cedula}`;
+
+      await setDocumentNonBlocking(doc(db, "roles_admin", adminId), {
+        uid: adminId,
+        name: newAdmin.name,
+        lastname: newAdmin.lastname,
+        fullName: `${newAdmin.name} ${newAdmin.lastname}`,
+        phone: newAdmin.phone,
+        email: newAdmin.email,
+        cedula: fullCedula,
+        password: newAdmin.password,
+        role: "admin",
+        createdAt: new Date().toISOString()
+      }, { merge: true });
+
+      toast({ title: "Registro Permanente", description: "Administrador añadido correctamente al sistema." });
+      setNewAdmin({ name: "", lastname: "", phone: "", email: "", cedula: "", password: "", confirmPassword: "", nationality: "V" });
+    } catch (error) {
+      toast({ variant: "destructive", title: "Error", description: "No se pudo registrar al administrador." });
+    } finally {
+      setRegisteringAdmin(false);
+    }
+  };
+
+  const handleDeleteAdmin = (adminId: string) => {
+    if (!db) return;
+    deleteDocumentNonBlocking(doc(db, "roles_admin", adminId));
+    toast({ title: "Admin Eliminado", description: "El acceso ha sido revocado permanentemente." });
+    setSelectedAdminDetail(null);
+  };
+
   if (!isClient || isUserLoading || loadingRole || loadingStudent || (isAuthorized && loadingRegs)) {
     return <div className="min-h-screen flex items-center justify-center bg-white"><Loader2 className="h-12 w-12 animate-spin text-primary" /></div>;
   }
@@ -219,15 +310,15 @@ export default function AdminDashboard() {
       <main className="container mx-auto px-6 py-10">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-6">
           <div>
-            <h1 className="text-4xl font-black text-primary tracking-tight">Panel de Admisiones</h1>
-            <p className="text-primary/60 font-medium italic">Análisis y Gestión de Nuevos Ingresos - UPTJAA</p>
+            <h1 className="text-4xl font-black text-primary tracking-tight uppercase">Panel de Admisiones</h1>
+            <p className="text-primary/60 font-medium italic">Gestión Institucional UPTJAA</p>
           </div>
           <Button 
             onClick={handleFullReset}
             className="bg-accent text-white font-black h-14 px-8 rounded-xl shadow-xl flex items-center gap-3 border-b-4 border-accent-foreground/20 hover:scale-105 transition-all"
           >
             <RefreshCw className="h-6 w-6" />
-            SINCRONIZAR BASE DE DATOS
+            SINCRONIZAR SISTEMA
           </Button>
         </div>
 
@@ -255,17 +346,15 @@ export default function AdminDashboard() {
               <TrendingUp className="h-4 w-4" /> Análisis de Datos
             </TabsTrigger>
             <TabsTrigger value="adminplus" className="rounded-xl px-8 font-bold flex items-center gap-2 bg-accent/10 text-accent data-[state=active]:bg-accent data-[state=active]:text-white">
-              <Settings2 className="h-4 w-4" /> Configuración (Admin+)
+              <Settings2 className="h-4 w-4" /> Admin+
             </TabsTrigger>
           </TabsList>
 
           <TabsContent value="list">
             <Card className="border-none shadow-2xl rounded-[2.5rem] bg-white overflow-hidden">
-              <CardHeader className="p-8 border-b border-gray-100 flex flex-row items-center justify-between">
-                <div>
-                  <CardTitle className="text-2xl font-black text-primary">Aspirantes Registrados</CardTitle>
-                  <CardDescription>Lista completa de preinscripciones digitales</CardDescription>
-                </div>
+              <CardHeader className="p-8 border-b border-gray-100">
+                <CardTitle className="text-2xl font-black text-primary uppercase">Aspirantes Registrados</CardTitle>
+                <CardDescription>Lista completa de preinscripciones digitales</CardDescription>
               </CardHeader>
               <Table>
                 <TableHeader className="bg-gray-50/50">
@@ -278,22 +367,16 @@ export default function AdminDashboard() {
                 </TableHeader>
                 <TableBody>
                   {registrations?.map((item) => (
-                    <TableRow key={item.id} className="hover:bg-gray-50/50 transition-colors">
-                      <TableCell 
-                        className="px-8 py-5 cursor-pointer group/name" 
-                        onClick={() => { setSelectedRegistration(item); setIsExpedienteOpen(true); }}
-                      >
+                    <TableRow key={item.id} className="hover:bg-gray-50/50 transition-colors cursor-pointer group" onClick={() => { setSelectedRegistration(item); setIsExpedienteOpen(true); }}>
+                      <TableCell className="px-8 py-5">
                         <div className="flex flex-col">
-                          <span className="font-bold text-lg text-primary group-hover/name:text-accent transition-colors">
+                          <span className="font-bold text-lg text-primary group-hover:text-accent transition-colors">
                             {item.applicationFirstName} {item.applicationLastName}
                           </span>
                           <span className="text-xs font-bold text-muted-foreground uppercase">{item.applicationCedulaNumber}</span>
                         </div>
                       </TableCell>
-                      <TableCell 
-                        className="font-bold text-muted-foreground cursor-pointer hover:text-accent transition-colors"
-                        onClick={() => { setSelectedRegistration(item); setIsExpedienteOpen(true); }}
-                      >
+                      <TableCell className="font-bold text-muted-foreground">
                         {item.careerName}
                       </TableCell>
                       <TableCell>
@@ -302,15 +385,10 @@ export default function AdminDashboard() {
                           item.status === 'Pendiente' ? 'bg-gray-100 text-gray-700' : 'bg-red-100 text-red-700'
                         )}>{item.status}</Badge>
                       </TableCell>
-                      <TableCell 
-                        className="text-right px-8 cursor-pointer group/action" 
-                        onClick={() => { setSelectedRegistration(item); setIsExpedienteOpen(true); }}
-                      >
-                        <div className="flex justify-end">
-                          <Button variant="ghost" size="icon" className="group-hover/action:bg-blue-50">
-                            <Eye className="h-5 w-5 text-gray-400 group-hover/action:text-primary transition-colors" />
-                          </Button>
-                        </div>
+                      <TableCell className="text-right px-8">
+                        <Button variant="ghost" size="icon">
+                          <Eye className="h-5 w-5 text-gray-400 group-hover:text-primary" />
+                        </Button>
                       </TableCell>
                     </TableRow>
                   ))}
@@ -327,7 +405,7 @@ export default function AdminDashboard() {
                     <div className="p-2 bg-blue-50 rounded-lg text-primary"><PieChartIcon className="h-5 w-5" /></div>
                     <CardTitle className="text-xl font-black text-primary uppercase tracking-tight">Tipo de Ingreso</CardTitle>
                   </div>
-                  <CardDescription>Distribución por modalidad de asignación</CardDescription>
+                  <CardDescription>Distribución por modalidad</CardDescription>
                 </CardHeader>
                 <div className="h-[350px] w-full">
                   <ResponsiveContainer width="100%" height="100%">
@@ -349,10 +427,8 @@ export default function AdminDashboard() {
                           <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                         ))}
                       </Pie>
-                      <RechartsTooltip 
-                        contentStyle={{ borderRadius: '15px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }}
-                      />
-                      <Legend verticalAlign="bottom" iconType="circle" />
+                      <RechartsTooltip />
+                      <Legend verticalAlign="bottom" />
                     </PieChart>
                   </ResponsiveContainer>
                 </div>
@@ -364,34 +440,17 @@ export default function AdminDashboard() {
                     <div className="p-2 bg-accent/10 rounded-lg text-accent"><MapPin className="h-5 w-5" /></div>
                     <CardTitle className="text-xl font-black text-primary uppercase tracking-tight">Procedencia Geográfica</CardTitle>
                   </div>
-                  <CardDescription>Escaneo basado en el campo 'Dirección'</CardDescription>
+                  <CardDescription>Escaneo por ciudad en dirección</CardDescription>
                 </CardHeader>
                 <div className="h-[350px] w-full">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={chartData.zonas} layout="vertical" margin={{ left: 20, right: 60 }}>
-                      <CartesianGrid strokeDasharray="3 3" horizontal={true} vertical={false} stroke="#E5E7EB" />
+                      <CartesianGrid strokeDasharray="3 3" horizontal={true} vertical={false} />
                       <XAxis type="number" hide />
-                      <YAxis 
-                        dataKey="name" 
-                        type="category" 
-                        axisLine={false} 
-                        tickLine={false} 
-                        tick={{ fill: '#6B7280', fontSize: 10, fontWeight: 700 }} 
-                      />
-                      <RechartsTooltip 
-                        cursor={{ fill: '#F3F4F6' }}
-                        contentStyle={{ borderRadius: '15px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }}
-                      />
-                      <Bar dataKey="total" fill="#284D99" radius={[0, 10, 10, 0]} barSize={20}>
-                        <LabelList 
-                          dataKey="total" 
-                          position="right" 
-                          formatter={(value: number) => {
-                            const percentage = stats.total > 0 ? ((value / stats.total) * 100).toFixed(1) : 0;
-                            return `${value} (${percentage}%)`;
-                          }}
-                          style={{ fill: '#284D99', fontSize: 10, fontWeight: 'bold' }}
-                        />
+                      <YAxis dataKey="name" type="category" axisLine={false} tickLine={false} tick={{ fill: '#6B7280', fontSize: 10, fontWeight: 700 }} />
+                      <RechartsTooltip />
+                      <Bar dataKey="total" fill="#284D99" radius={[0, 10, 10, 0]}>
+                        <LabelList dataKey="total" position="right" formatter={(v: number) => `${v} (${stats.total > 0 ? ((v/stats.total)*100).toFixed(1) : 0}%)`} style={{ fill: '#284D99', fontSize: 10, fontWeight: 'bold' }} />
                       </Bar>
                     </BarChart>
                   </ResponsiveContainer>
@@ -404,25 +463,16 @@ export default function AdminDashboard() {
                     <div className="p-2 bg-red-50 rounded-lg text-red-600"><BarChart3 className="h-5 w-5" /></div>
                     <CardTitle className="text-xl font-black text-primary uppercase tracking-tight">Inscritos por PNF</CardTitle>
                   </div>
-                  <CardDescription>Distribución de la oferta académica actual</CardDescription>
                 </CardHeader>
                 <div className="h-[300px] w-full">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={chartData.carreras}>
-                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E5E7EB" />
-                      <XAxis 
-                        dataKey="name" 
-                        axisLine={false} 
-                        tickLine={false} 
-                        tick={{ fill: '#6B7280', fontSize: 10, fontWeight: 700 }} 
-                      />
+                      <CartesianGrid strokeDasharray="3 3" vertical={false} />
+                      <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fontSize: 10, fontWeight: 700 }} />
                       <YAxis axisLine={false} tickLine={false} />
-                      <RechartsTooltip 
-                        cursor={{ fill: '#F3F4F6' }}
-                        contentStyle={{ borderRadius: '15px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }}
-                      />
-                      <Bar dataKey="total" fill="#4DCEE5" radius={[10, 10, 0, 0]} barSize={50}>
-                        <LabelList dataKey="total" position="top" style={{ fill: '#4DCEE5', fontSize: 10, fontWeight: 'bold' }} />
+                      <RechartsTooltip />
+                      <Bar dataKey="total" fill="#4DCEE5" radius={[10, 10, 0, 0]}>
+                        <LabelList dataKey="total" position="top" style={{ fontSize: 10, fontWeight: 'bold' }} />
                       </Bar>
                     </BarChart>
                   </ResponsiveContainer>
@@ -432,80 +482,186 @@ export default function AdminDashboard() {
           </TabsContent>
 
           <TabsContent value="adminplus">
-            <div className="grid md:grid-cols-3 gap-8">
-              <Card className="md:col-span-2 border-none shadow-2xl rounded-[3rem] bg-white p-10 space-y-10">
+            <div className="grid md:grid-cols-2 gap-10">
+              {/* Parte 1: Registro de Nuevos Admin */}
+              <Card className="border-none shadow-2xl rounded-[3rem] bg-white p-10 space-y-8">
                 <div>
                   <h3 className="text-3xl font-black text-primary uppercase tracking-tighter flex items-center gap-3">
-                    <Settings2 className="h-10 w-10 text-accent" />
-                    Parámetros Maestros del Portal
+                    <UserPlus className="h-10 w-10 text-accent" />
+                    Nuevo Administrador
                   </h3>
-                  <p className="text-muted-foreground font-medium mt-2">Configura las fechas que rigen el proceso de inscripción digital y presencial.</p>
+                  <p className="text-muted-foreground font-medium">Máximo 5 administradores permanentes en el sistema.</p>
                 </div>
 
-                <div className="grid md:grid-cols-2 gap-10">
-                  <div className="space-y-4">
-                    <Label className="font-black text-xs uppercase text-muted-foreground tracking-widest">Inicio de Jornada Global</Label>
-                    <div className="bg-gray-50 p-6 rounded-[2rem] border-2 border-dashed border-primary/10 flex justify-center">
-                      <CalendarUI 
-                        mode="single" 
-                        selected={globalStart} 
-                        onSelect={setGlobalStart} 
-                        locale={es} 
-                        className="rounded-xl"
-                      />
-                    </div>
-                    {globalStart && (
-                      <div className="text-center font-black text-primary text-xl">
-                        {format(globalStart, "PPP", { locale: es })}
-                      </div>
-                    )}
+                <form onSubmit={handleRegisterNewAdmin} className="grid grid-cols-2 gap-6">
+                  <div className="space-y-2">
+                    <Label className="font-bold text-xs uppercase tracking-widest text-muted-foreground">Nombre</Label>
+                    <Input required placeholder="Ej: Juan" value={newAdmin.name} onChange={e => setNewAdmin({...newAdmin, name: e.target.value})} className="h-12 rounded-xl" />
                   </div>
-
-                  <div className="space-y-4">
-                    <Label className="font-black text-xs uppercase text-muted-foreground tracking-widest">Cierre de Jornada Global</Label>
-                    <div className="bg-gray-50 p-6 rounded-[2rem] border-2 border-dashed border-red-100 flex justify-center">
-                      <CalendarUI 
-                        mode="single" 
-                        selected={globalEnd} 
-                        onSelect={setGlobalEnd} 
-                        locale={es} 
-                        className="rounded-xl"
-                      />
-                    </div>
-                    {globalEnd && (
-                      <div className="text-center font-black text-red-600 text-xl">
-                        {format(globalEnd, "PPP", { locale: es })}
-                      </div>
-                    )}
+                  <div className="space-y-2">
+                    <Label className="font-bold text-xs uppercase tracking-widest text-muted-foreground">Apellido</Label>
+                    <Input required placeholder="Ej: Perez" value={newAdmin.lastname} onChange={e => setNewAdmin({...newAdmin, lastname: e.target.value})} className="h-12 rounded-xl" />
                   </div>
-                </div>
-
-                <Button 
-                  onClick={handleSaveGlobalSettings} 
-                  disabled={savingSettings}
-                  className="w-full h-20 bg-accent hover:bg-accent/90 text-white font-black text-2xl rounded-3xl shadow-2xl shadow-accent/20 transition-all hover:scale-[1.02]"
-                >
-                  {savingSettings ? <Loader2 className="h-8 w-8 animate-spin" /> : <><Save className="h-8 w-8 mr-4" /> GUARDAR CONFIGURACIÓN ADMIN+</>}
-                </Button>
+                  <div className="space-y-2">
+                    <Label className="font-bold text-xs uppercase tracking-widest text-muted-foreground">Teléfono</Label>
+                    <Input required placeholder="0412..." value={newAdmin.phone} onChange={e => setNewAdmin({...newAdmin, phone: e.target.value})} className="h-12 rounded-xl" />
+                  </div>
+                  <div className="space-y-2">
+                    <Label className="font-bold text-xs uppercase tracking-widest text-muted-foreground">Cédula</Label>
+                    <div className="flex gap-2">
+                      <Select value={newAdmin.nationality} onValueChange={v => setNewAdmin({...newAdmin, nationality: v})}>
+                        <SelectTrigger className="w-20 h-12 rounded-xl"><SelectValue /></SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="V">V</SelectItem>
+                          <SelectItem value="E">E</SelectItem>
+                        </SelectContent>
+                      </Select>
+                      <Input required placeholder="31..." value={newAdmin.cedula} onChange={e => setNewAdmin({...newAdmin, cedula: e.target.value})} className="h-12 rounded-xl flex-1" />
+                    </div>
+                  </div>
+                  <div className="space-y-2 col-span-2">
+                    <Label className="font-bold text-xs uppercase tracking-widest text-muted-foreground">Correo Electrónico</Label>
+                    <Input required type="email" placeholder="admin@uptjaa.edu.ve" value={newAdmin.email} onChange={e => setNewAdmin({...newAdmin, email: e.target.value})} className="h-12 rounded-xl" />
+                  </div>
+                  <div className="space-y-2">
+                    <Label className="font-bold text-xs uppercase tracking-widest text-muted-foreground">Contraseña (6 dígitos)</Label>
+                    <Input required type="password" placeholder="••••••" value={newAdmin.password} onChange={e => setNewAdmin({...newAdmin, password: e.target.value})} className="h-12 rounded-xl" />
+                  </div>
+                  <div className="space-y-2">
+                    <Label className="font-bold text-xs uppercase tracking-widest text-muted-foreground">Repetir Contraseña</Label>
+                    <Input required type="password" placeholder="••••••" value={newAdmin.confirmPassword} onChange={e => setNewAdmin({...newAdmin, confirmPassword: e.target.value})} className="h-12 rounded-xl" />
+                  </div>
+                  <Button disabled={registeringAdmin} type="submit" className="col-span-2 h-16 bg-primary text-white font-black text-lg rounded-2xl shadow-xl hover:scale-[1.02] transition-all">
+                    {registeringAdmin ? <Loader2 className="animate-spin h-6 w-6" /> : "REGISTRAR ADMINISTRADOR"}
+                  </Button>
+                </form>
               </Card>
 
-              <Card className="border-none shadow-xl rounded-[3rem] bg-primary text-white p-10 flex flex-col justify-between overflow-hidden relative">
-                <div className="relative z-10 space-y-6">
-                  <div className="p-4 bg-white/10 rounded-2xl w-fit"><AlertTriangle className="h-8 w-8 text-accent" /></div>
-                  <h4 className="text-2xl font-black uppercase tracking-tight">Zona de Control Maestro</h4>
-                  <p className="text-white/70 font-medium leading-relaxed">
-                    Esta configuración sobrescribe las fechas manuales de todas las carreras en el catálogo de estudiantes. 
-                    Úselo para iniciar o detener procesos de admisión masivos.
-                  </p>
-                </div>
-                <div className="absolute -bottom-10 -right-10 opacity-10">
-                  <Settings2 className="h-64 w-64" />
-                </div>
-              </Card>
+              <div className="space-y-10">
+                {/* Parte 2: Listado de Admins */}
+                <Card className="border-none shadow-xl rounded-[3rem] bg-white p-10">
+                  <h3 className="text-2xl font-black text-primary uppercase tracking-tighter mb-6 flex items-center gap-3">
+                    <Users className="h-8 w-8 text-accent" />
+                    Equipo Administrativo ({adminList?.length || 0}/5)
+                  </h3>
+                  <div className="space-y-4">
+                    {adminList?.map((admin) => (
+                      <div key={admin.id} className="group relative">
+                        <div 
+                          onClick={() => setSelectedAdminDetail(admin)}
+                          className="flex items-center justify-between p-6 bg-gray-50 rounded-2xl border-2 border-transparent hover:border-accent cursor-pointer transition-all"
+                        >
+                          <div className="flex items-center gap-4">
+                            <div className="h-12 w-12 rounded-full bg-accent/10 flex items-center justify-center font-black text-accent text-xl">
+                              {admin.name[0]}
+                            </div>
+                            <div>
+                              <p className="font-black text-primary text-lg leading-none">{admin.name} {admin.lastname}</p>
+                              <p className="text-xs font-bold text-muted-foreground uppercase mt-1">C.I: {admin.cedula}</p>
+                            </div>
+                          </div>
+                          {isSuperAdmin && admin.cedula !== "V-31964109" && (
+                            <Button 
+                              onClick={(e) => { e.stopPropagation(); handleDeleteAdmin(admin.id); }}
+                              variant="ghost" 
+                              size="icon" 
+                              className="text-red-400 hover:text-red-600 hover:bg-red-50"
+                            >
+                              <Trash2 className="h-5 w-5" />
+                            </Button>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </Card>
+
+                {/* Parte 3: Calendario de Inscripciones */}
+                <Card className="border-none shadow-xl rounded-[3rem] bg-white p-10 space-y-6">
+                  <h3 className="text-2xl font-black text-primary uppercase tracking-tighter flex items-center gap-3">
+                    <CalendarIcon className="h-8 w-8 text-accent" />
+                    Jornada Global
+                  </h3>
+                  <div className="grid grid-cols-2 gap-6">
+                    <div className="space-y-4">
+                      <Label className="font-black text-[10px] uppercase text-muted-foreground tracking-widest flex items-center gap-1">
+                        Inicio de Inscripción <ChevronDown className="h-3 w-3" />
+                      </Label>
+                      <div className="border rounded-2xl p-4 bg-gray-50 flex justify-center">
+                        <CalendarUI 
+                          mode="single" 
+                          selected={globalStart} 
+                          onSelect={setGlobalStart} 
+                          locale={es} 
+                          captionLayout="dropdown"
+                          className="rounded-xl w-full"
+                        />
+                      </div>
+                    </div>
+                    <div className="space-y-4">
+                      <Label className="font-black text-[10px] uppercase text-muted-foreground tracking-widest flex items-center gap-1">
+                        Cierre de Inscripción <ChevronDown className="h-3 w-3" />
+                      </Label>
+                      <div className="border rounded-2xl p-4 bg-gray-50 flex justify-center">
+                        <CalendarUI 
+                          mode="single" 
+                          selected={globalEnd} 
+                          onSelect={setGlobalEnd} 
+                          locale={es} 
+                          captionLayout="dropdown"
+                          className="rounded-xl w-full"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                  <Button 
+                    onClick={handleSaveGlobalSettings} 
+                    disabled={savingSettings}
+                    className="w-full h-16 bg-accent text-white font-black rounded-2xl shadow-xl"
+                  >
+                    {savingSettings ? <Loader2 className="animate-spin h-6 w-6" /> : "PUBLICAR FECHAS EN EL SISTEMA"}
+                  </Button>
+                </Card>
+              </div>
             </div>
           </TabsContent>
         </Tabs>
 
+        {/* Modal de Detalle de Admin */}
+        <Dialog open={!!selectedAdminDetail} onOpenChange={() => setSelectedAdminDetail(null)}>
+          <DialogContent className="rounded-[2.5rem] border-none shadow-2xl p-0 overflow-hidden max-w-md">
+            <div className="bg-primary p-8 text-white">
+              <div className="p-4 bg-white/10 rounded-2xl w-fit mb-4"><User className="h-8 w-8 text-accent" /></div>
+              <DialogTitle className="text-3xl font-black uppercase tracking-tight">{selectedAdminDetail?.fullName}</DialogTitle>
+              <DialogDescription className="text-white/60 font-bold uppercase tracking-widest text-xs mt-1">Expediente Administrativo</DialogDescription>
+            </div>
+            <div className="p-8 space-y-6">
+              <div className="grid grid-cols-2 gap-4">
+                <div className="p-4 bg-gray-50 rounded-xl border">
+                  <Label className="text-[10px] font-black uppercase text-muted-foreground block mb-1">Cédula</Label>
+                  <p className="font-black text-primary">{selectedAdminDetail?.cedula}</p>
+                </div>
+                <div className="p-4 bg-gray-50 rounded-xl border">
+                  <Label className="text-[10px] font-black uppercase text-muted-foreground block mb-1">Teléfono</Label>
+                  <p className="font-black text-primary">{selectedAdminDetail?.phone}</p>
+                </div>
+              </div>
+              <div className="p-4 bg-gray-50 rounded-xl border">
+                <Label className="text-[10px] font-black uppercase text-muted-foreground block mb-1">Correo Institucional</Label>
+                <p className="font-black text-primary">{selectedAdminDetail?.email}</p>
+              </div>
+              <div className="p-4 bg-accent/5 rounded-xl border-2 border-dashed border-accent/20">
+                <Label className="text-[10px] font-black uppercase text-accent block mb-1">Rol de Sistema</Label>
+                <p className="font-black text-primary uppercase">{selectedAdminDetail?.role}</p>
+              </div>
+            </div>
+            <DialogFooter className="p-8 bg-gray-50 border-t">
+              <Button onClick={() => setSelectedAdminDetail(null)} className="w-full bg-primary font-bold rounded-xl h-12">Cerrar Detalle</Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+
+        {/* Modal de Detalle de Aspirante */}
         <Dialog open={isExpedienteOpen} onOpenChange={setIsExpedienteOpen}>
           <DialogContent className="max-w-[1200px] h-[90vh] p-0 overflow-y-auto flex flex-col rounded-[3rem] border-none shadow-2xl">
             <DialogHeader className="p-10 bg-primary text-white shrink-0">
