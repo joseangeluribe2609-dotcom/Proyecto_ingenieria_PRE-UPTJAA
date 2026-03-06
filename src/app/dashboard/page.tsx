@@ -7,21 +7,23 @@ import { Navbar } from "@/components/navbar";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Search, CalendarDays, ArrowRight, Phone, X, Loader2, CheckCircle2, Clock, AlertCircle, CalendarRange, MessageSquare, RefreshCw } from "lucide-react";
+import { Search, CalendarDays, ArrowRight, Phone, X, Loader2, CheckCircle2, Clock, AlertCircle, CalendarRange, MessageSquare, RefreshCw, Trash2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { useState, useEffect, Suspense, useMemo } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
-import { useCollection, useFirestore, useMemoFirebase, useDoc, useUser } from "@/firebase";
+import { useCollection, useFirestore, useMemoFirebase, useDoc, useUser, deleteDocumentNonBlocking } from "@/firebase";
 import { collection, query, orderBy, doc, where } from "firebase/firestore";
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { cn } from "@/lib/utils";
 import { ADMIN_CEDULAS } from "@/lib/auth-constants";
+import { useToast } from "@/hooks/use-toast";
 
 function DashboardContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
+  const { toast } = useToast();
   const db = useFirestore();
   const { user, isUserLoading } = useUser();
   const queryParam = searchParams.get("q") || "";
@@ -53,13 +55,11 @@ function DashboardContent() {
 
   useEffect(() => {
     if (isClient && !isUserLoading && user && !isPreview) {
-      // Prioridad 1: Detección por documento en roles_admin
       if (!loadingAdminRole && adminRole) {
         router.push("/admin/dashboard");
         return;
       }
 
-      // Prioridad 2: Detección por cédula en el perfil de estudiante
       if (!loadingStudent && studentProfile) {
         const userCedula = studentProfile?.cedulaNumber?.split('-')[1] || studentProfile?.cedulaNumber;
         const isSuperAdmin = userCedula === "31964109" || ADMIN_CEDULAS.includes(userCedula);
@@ -87,6 +87,15 @@ function DashboardContent() {
     const params = new URLSearchParams(searchParams.toString());
     params.delete("q");
     router.replace(`/dashboard?${params.toString()}`);
+  };
+
+  const handleDeleteRegistration = (regId: string) => {
+    if (!db) return;
+    deleteDocumentNonBlocking(doc(db, "preRegistrations", regId));
+    toast({
+      title: "Registro Eliminado",
+      description: "Tu solicitud de preinscripción ha sido removida del sistema.",
+    });
   };
 
   const filteredCareers = (careers || []).filter(career => 
@@ -121,7 +130,7 @@ function DashboardContent() {
             </h2>
             <div className="grid gap-6">
               {myRegistrations.map((reg) => (
-                <Card key={reg.id} className="border-none shadow-2xl rounded-[2.5rem] overflow-hidden bg-white">
+                <Card key={reg.id} className="border-none shadow-2xl rounded-[2.5rem] overflow-hidden bg-white group relative">
                   <div className="grid md:grid-cols-4">
                     <div className={cn(
                       "p-8 flex flex-col items-center justify-center text-white text-center gap-2",
@@ -135,7 +144,7 @@ function DashboardContent() {
                       <h3 className="text-2xl font-black">{reg.status}</h3>
                     </div>
                     <div className="md:col-span-3 p-8">
-                      <div className="flex flex-col md:flex-row justify-between items-start gap-6">
+                      <div className="flex flex-col md:flex-row justify-between items-start gap-6 relative">
                         <div className="space-y-4 flex-1">
                           <div>
                             <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-1">Carrera Seleccionada</p>
@@ -152,17 +161,29 @@ function DashboardContent() {
                           )}
                         </div>
 
-                        {reg.appointmentDate && (
-                          <div className="bg-blue-50 p-6 rounded-[2rem] border-2 border-blue-100 min-w-[280px]">
-                            <div className="flex items-center gap-2 text-blue-700 font-black text-xs uppercase tracking-widest mb-3">
-                              <CalendarRange className="h-5 w-5" /> Cita Presencial
+                        <div className="flex items-start gap-4">
+                          {reg.appointmentDate && (
+                            <div className="bg-blue-50 p-6 rounded-[2rem] border-2 border-blue-100 min-w-[280px]">
+                              <div className="flex items-center gap-2 text-blue-700 font-black text-xs uppercase tracking-widest mb-3">
+                                <CalendarRange className="h-5 w-5" /> Cita Presencial
+                              </div>
+                              <p className="text-3xl font-black text-primary tracking-tighter">
+                                {format(new Date(reg.appointmentDate), 'dd/MM/yyyy')}
+                              </p>
+                              <p className="text-sm font-bold text-blue-600/60 mt-1 uppercase tracking-tighter">Acude a la sede con tus documentos</p>
                             </div>
-                            <p className="text-3xl font-black text-primary tracking-tighter">
-                              {format(new Date(reg.appointmentDate), 'dd/MM/yyyy')}
-                            </p>
-                            <p className="text-sm font-bold text-blue-600/60 mt-1 uppercase tracking-tighter">Acude a la sede con tus documentos</p>
-                          </div>
-                        )}
+                          )}
+                          
+                          <Button 
+                            variant="ghost" 
+                            size="icon" 
+                            onClick={() => handleDeleteRegistration(reg.id)}
+                            className="text-muted-foreground hover:text-destructive hover:bg-destructive/10 rounded-full transition-all"
+                            title="Eliminar preinscripción"
+                          >
+                            <X className="h-6 w-6" />
+                          </Button>
+                        </div>
                       </div>
                     </div>
                   </div>
