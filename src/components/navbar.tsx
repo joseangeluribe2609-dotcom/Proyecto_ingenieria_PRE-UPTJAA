@@ -4,13 +4,14 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { LogOut, User, LayoutDashboard, Settings } from "lucide-react";
+import { LogOut, User, LayoutDashboard, Settings, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { usePathname, useRouter } from "next/navigation";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { useAuth, useUser, useDoc, useMemoFirebase, useFirestore } from "@/firebase";
 import { signOut } from "firebase/auth";
 import { doc } from "firebase/firestore";
+import { useToast } from "@/hooks/use-toast";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -18,6 +19,7 @@ export function Navbar() {
   const auth = useAuth();
   const db = useFirestore();
   const { user } = useUser();
+  const { toast } = useToast();
   
   const [isAdminUser, setIsAdminUser] = useState(false);
   
@@ -46,6 +48,16 @@ export function Navbar() {
     }
   };
 
+  const handleRefresh = () => {
+    toast({
+      title: "Sincronizando...",
+      description: "Reiniciando conexión con la base de datos.",
+    });
+    setTimeout(() => {
+      window.location.reload();
+    }, 500);
+  };
+
   if (isAuthPage) return null;
 
   return (
@@ -66,6 +78,16 @@ export function Navbar() {
         </Link>
 
         <div className="flex items-center gap-4">
+          <Button 
+            variant="ghost" 
+            size="icon" 
+            onClick={handleRefresh} 
+            className="text-primary h-12 w-12 hover:bg-primary/10 transition-colors"
+            title="Refrescar Base de Datos"
+          >
+            <RefreshCw className="h-6 w-6" />
+          </Button>
+
           {!isAdminPath ? (
             <>
               <Link href="/dashboard">
