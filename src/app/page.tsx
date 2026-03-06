@@ -251,7 +251,6 @@ export default function Home() {
       <footer className="py-16 bg-white border-t mt-20">
         <div className="container mx-auto px-6 text-center space-y-16">
           <div className="max-w-4xl mx-auto space-y-12">
-            {/* MAPA EN EL MEDIO */}
             <div className="flex flex-col items-center gap-6">
               <div className="w-full h-64 md:h-80 rounded-[3rem] overflow-hidden border-4 border-white shadow-2xl relative bg-blue-50">
                 <iframe 
@@ -266,15 +265,19 @@ export default function Home() {
                 />
               </div>
 
-              <div className="text-center pt-2">
-                <h4 className="font-black text-[#284D99] uppercase text-sm tracking-widest mb-1 flex items-center justify-center gap-2">
-                  <MapPin className="h-4 w-4 text-accent" /> Sede Principal
-                </h4>
-                <p className="text-muted-foreground font-medium text-sm">San José de Guanipa, Estado Anzoátegui</p>
+              <div className="flex flex-col items-center gap-2">
+                <Link href="https://maps.app.goo.gl/WmYDHLed77yA8nT19" target="_blank" className="text-[#284D99] font-black uppercase tracking-widest text-sm hover:text-accent transition-colors animate-pulse">
+                  ( visítanos )
+                </Link>
+                <div className="text-center pt-2">
+                  <h4 className="font-black text-[#284D99] uppercase text-sm tracking-widest mb-1 flex items-center justify-center gap-2">
+                    <MapPin className="h-4 w-4 text-accent" /> Sede Principal
+                  </h4>
+                  <p className="text-muted-foreground font-medium text-sm">San José de Guanipa, Estado Anzoátegui</p>
+                </div>
               </div>
             </div>
 
-            {/* CONTACTO Y REDES ABAJO */}
             <div className="grid md:grid-cols-2 gap-12 items-center">
               <div className="flex flex-col items-center gap-6">
                 <div className="p-6 bg-primary/5 rounded-[2.5rem] border-2 border-dashed border-primary/10">
