@@ -241,11 +241,17 @@ export default function Home() {
       <footer className="py-16 bg-white border-t mt-20">
         <div className="container mx-auto px-6 text-center space-y-10">
           <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-            <div className="flex flex-col items-center gap-3">
-              <div className="p-4 bg-primary/5 rounded-2xl"><MapPin className="h-8 w-8 text-primary" /></div>
+            <Link 
+              href="https://maps.app.goo.gl/ERka3EvqHBErZvB96" 
+              target="_blank" 
+              className="flex flex-col items-center gap-3 group transition-transform hover:scale-105"
+            >
+              <div className="p-4 bg-primary/5 rounded-2xl group-hover:bg-primary/10 transition-colors">
+                <MapPin className="h-8 w-8 text-primary" />
+              </div>
               <h4 className="font-black text-[#284D99] uppercase text-sm tracking-widest">Sede Principal</h4>
-              <p className="text-muted-foreground font-medium text-sm">San José de Guanipa, Estado Anzoátegui</p>
-            </div>
+              <p className="text-muted-foreground font-medium text-sm group-hover:text-primary transition-colors">San José de Guanipa, Estado Anzoátegui</p>
+            </Link>
             <div className="flex flex-col items-center gap-3">
               <div className="p-4 bg-primary/5 rounded-2xl"><Phone className="h-8 w-8 text-primary" /></div>
               <h4 className="font-black text-[#284D99] uppercase text-sm tracking-widest">Atención</h4>
@@ -262,7 +268,7 @@ export default function Home() {
             </div>
           </div>
           <div className="pt-10 border-t">
-            <p className="text-sm font-bold text-[#284D99]/40">&copy; {new Date().getFullYear()} Universidad Politécnica Territorial José Antonio Anzoátegui.</p>
+            <p className="text-sm font-bold text-[#284D99]/40">&copy; {isClient ? new Date().getFullYear() : '2025'} Universidad Politécnica Territorial José Antonio Anzoátegui.</p>
           </div>
         </div>
       </footer>

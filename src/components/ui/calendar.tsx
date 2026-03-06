@@ -54,7 +54,7 @@ function Calendar({
         range_middle:
           "aria-selected:bg-accent aria-selected:text-accent-foreground",
         hidden: "invisible",
-        dropdowns: "flex items-center gap-0 px-0 z-20",
+        dropdowns: "flex items-center gap-0.5 px-0 z-20",
         dropdown: "relative inline-flex items-center",
         dropdown_root: "flex items-center",
         month_dropdown: "font-black text-primary uppercase text-[10px] tracking-tighter bg-white border-2 border-primary/10 rounded-lg px-1 py-1 cursor-pointer focus:ring-2 focus:ring-accent focus:outline-none hover:border-accent transition-all w-fit mr-0.5",
