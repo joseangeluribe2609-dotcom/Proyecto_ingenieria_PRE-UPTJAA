@@ -291,18 +291,18 @@ export default function AdminPlusPage() {
               </div>
             </Card>
 
-            {/* Parte 3: Calendario de Inscripciones */}
-            <Card className="border-none shadow-xl rounded-[3rem] bg-white p-10 space-y-6 h-fit">
-              <h3 className="text-2xl font-black text-primary uppercase tracking-tighter flex items-center gap-3">
+            {/* Parte 3: Calendario de Inscripciones - Centrado */}
+            <Card className="border-none shadow-xl rounded-[3rem] bg-white p-10 space-y-8 h-fit">
+              <h3 className="text-2xl font-black text-primary uppercase tracking-tighter flex items-center justify-center gap-3 text-center">
                 <CalendarIcon className="h-8 w-8 text-accent" />
                 Jornada de Inscripción
               </h3>
-              <div className="grid grid-cols-2 gap-6">
-                <div className="space-y-4">
-                  <Label className="font-black text-[10px] uppercase text-muted-foreground tracking-widest flex items-center gap-1">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-10">
+                <div className="space-y-4 flex flex-col items-center">
+                  <Label className="font-black text-[10px] uppercase text-muted-foreground tracking-widest flex items-center justify-center gap-1 text-center">
                     Inicio <ChevronDown className="h-3 w-3" />
                   </Label>
-                  <div className="border rounded-2xl p-4 bg-gray-50 flex justify-center">
+                  <div className="border rounded-[2rem] p-6 bg-gray-50 flex justify-center shadow-inner w-full">
                     <CalendarUI 
                       mode="single" 
                       selected={globalStart} 
@@ -313,11 +313,11 @@ export default function AdminPlusPage() {
                     />
                   </div>
                 </div>
-                <div className="space-y-4">
-                  <Label className="font-black text-[10px] uppercase text-muted-foreground tracking-widest flex items-center gap-1">
+                <div className="space-y-4 flex flex-col items-center">
+                  <Label className="font-black text-[10px] uppercase text-muted-foreground tracking-widest flex items-center justify-center gap-1 text-center">
                     Cierre <ChevronDown className="h-3 w-3" />
                   </Label>
-                  <div className="border rounded-2xl p-4 bg-gray-50 flex justify-center">
+                  <div className="border rounded-[2rem] p-6 bg-gray-50 flex justify-center shadow-inner w-full">
                     <CalendarUI 
                       mode="single" 
                       selected={globalEnd} 
@@ -332,9 +332,9 @@ export default function AdminPlusPage() {
               <Button 
                 onClick={handleSaveGlobalSettings} 
                 disabled={savingSettings}
-                className="w-full h-16 bg-accent text-white font-black rounded-2xl shadow-xl"
+                className="w-full h-20 bg-accent text-white font-black text-xl rounded-2xl shadow-2xl hover:scale-[1.01] transition-all"
               >
-                {savingSettings ? <Loader2 className="animate-spin h-6 w-6" /> : "PUBLICAR FECHAS EN EL SISTEMA"}
+                {savingSettings ? <Loader2 className="animate-spin h-8 w-8" /> : "PUBLICAR FECHAS EN EL SISTEMA"}
               </Button>
             </Card>
           </div>
