@@ -4,7 +4,7 @@ import { useEffect, useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { Navbar } from "@/components/navbar";
 import {
-  Users, Calendar as CalendarIcon, Loader2, Settings2, UserPlus, Trash2, ChevronDown, User, Lock, RefreshCw, CalendarRange, Info
+  Users, Calendar as CalendarIcon, Loader2, Settings2, UserPlus, Trash2, ChevronDown, User, Lock, RefreshCw, CalendarRange, Info, Eye, EyeOff
 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -67,6 +67,8 @@ export default function AdminPlusPage() {
     nationality: "V"
   });
   const [registeringAdmin, setRegisteringAdmin] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   useEffect(() => {
     setIsClient(true);
@@ -243,11 +245,43 @@ export default function AdminPlusPage() {
               </div>
               <div className="space-y-2">
                 <Label className="font-bold text-xs uppercase tracking-widest text-muted-foreground">Contraseña (6 dígitos)</Label>
-                <Input required type="password" placeholder="••••••" value={newAdmin.password} onChange={e => setNewAdmin({...newAdmin, password: e.target.value})} className="h-12 rounded-xl" />
+                <div className="relative">
+                  <Input 
+                    required 
+                    type={showPassword ? "text" : "password"} 
+                    placeholder="••••••" 
+                    value={newAdmin.password} 
+                    onChange={e => setNewAdmin({...newAdmin, password: e.target.value})} 
+                    className="h-12 rounded-xl pr-10" 
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-primary transition-colors"
+                  >
+                    {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+                  </button>
+                </div>
               </div>
               <div className="space-y-2">
                 <Label className="font-bold text-xs uppercase tracking-widest text-muted-foreground">Repetir Contraseña</Label>
-                <Input required type="password" placeholder="••••••" value={newAdmin.confirmPassword} onChange={e => setNewAdmin({...newAdmin, confirmPassword: e.target.value})} className="h-12 rounded-xl" />
+                <div className="relative">
+                  <Input 
+                    required 
+                    type={showConfirmPassword ? "text" : "password"} 
+                    placeholder="••••••" 
+                    value={newAdmin.confirmPassword} 
+                    onChange={e => setNewAdmin({...newAdmin, confirmPassword: e.target.value})} 
+                    className="h-12 rounded-xl pr-10" 
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-primary transition-colors"
+                  >
+                    {showConfirmPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+                  </button>
+                </div>
               </div>
               <Button disabled={registeringAdmin} type="submit" className="col-span-2 h-16 bg-primary text-white font-black text-lg rounded-2xl shadow-xl hover:scale-[1.02] transition-all">
                 {registeringAdmin ? <Loader2 className="animate-spin h-6 w-6" /> : "REGISTRAR ADMINISTRADOR"}
