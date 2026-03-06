@@ -250,7 +250,7 @@ export default function Home() {
 
       <footer className="py-16 bg-white border-t mt-20">
         <div className="container mx-auto px-6 text-center space-y-16">
-          <div className="max-w-4xl mx-auto space-y-12">
+          <div className="max-w-4xl mx-auto space-y-8">
             <div className="flex flex-col items-center gap-6">
               <div className="w-full h-64 md:h-80 rounded-[3rem] overflow-hidden border-4 border-white shadow-2xl relative bg-blue-50">
                 <iframe 
@@ -266,6 +266,10 @@ export default function Home() {
               </div>
 
               <div className="flex flex-col items-center gap-2">
+                <Link href="https://maps.app.goo.gl/WmYDHLed77yA8nT19" target="_blank" className="text-[#284D99] font-black uppercase tracking-widest text-sm hover:text-accent transition-colors animate-pulse mb-2">
+                  ( visitanos )
+                </Link>
+
                 <div className="text-center pt-2">
                   <Link href="https://maps.app.goo.gl/sWuRsU67txqw3Hpb8" target="_blank" className="group">
                     <h4 className="font-black text-[#284D99] uppercase text-sm tracking-widest mb-1 flex items-center justify-center gap-2 group-hover:text-accent transition-colors">
