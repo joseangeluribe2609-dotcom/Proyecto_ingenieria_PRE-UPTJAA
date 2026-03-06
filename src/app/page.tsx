@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect, useMemo } from "react";
@@ -302,11 +301,13 @@ export default function Home() {
                       <Instagram className="h-7 w-7" />
                     </div>
                   </Link>
-                  <div className="p-4 bg-primary/5 rounded-2xl hover:bg-primary hover:text-white transition-all cursor-pointer shadow-sm hover:shadow-lg">
-                    <svg className="h-7 w-7" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932 6.064-6.933zm-1.292 19.49h2.039L6.486 3.24H4.298l13.311 17.403z" />
-                    </svg>
-                  </div>
+                  <Link href="https://x.com/uptjaa_oficial" target="_blank" rel="noopener noreferrer">
+                    <div className="p-4 bg-primary/5 rounded-2xl hover:bg-primary hover:text-white transition-all cursor-pointer shadow-sm hover:shadow-lg">
+                      <svg className="h-7 w-7" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932 6.064-6.933zm-1.292 19.49h2.039L6.486 3.24H4.298l13.311 17.403z" />
+                      </svg>
+                    </div>
+                  </Link>
                   <Link href="https://www.facebook.com/groups/830081243678297/?ref=share&mibextid=NSMWBT" target="_blank" rel="noopener noreferrer">
                     <div className="p-4 bg-primary/5 rounded-2xl hover:bg-primary hover:text-white transition-all cursor-pointer shadow-sm hover:shadow-lg">
                       <Facebook className="h-7 w-7" />
