@@ -276,15 +276,15 @@ export default function AdminDashboard() {
                   </div>
                   <CardDescription>Distribución por modalidad</CardDescription>
                 </CardHeader>
-                <div className="h-[350px] w-full">
+                <div className="h-[450px] w-full">
                   <ResponsiveContainer width="100%" height="100%">
                     <PieChart>
                       <Pie
                         data={chartData.ingreso}
                         cx="50%"
                         cy="50%"
-                        innerRadius={80}
-                        outerRadius={120}
+                        innerRadius={100}
+                        outerRadius={140}
                         paddingAngle={5}
                         dataKey="value"
                         label={({ name, value }) => {
@@ -311,15 +311,15 @@ export default function AdminDashboard() {
                   </div>
                   <CardDescription>Escaneo por ciudad en dirección</CardDescription>
                 </CardHeader>
-                <div className="h-[350px] w-full">
+                <div className="h-[450px] w-full">
                   <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={chartData.zonas} layout="vertical" margin={{ left: 20, right: 60 }}>
+                    <BarChart data={chartData.zonas} layout="vertical" margin={{ left: 20, right: 80, top: 10, bottom: 10 }}>
                       <CartesianGrid strokeDasharray="3 3" horizontal={true} vertical={false} />
                       <XAxis type="number" hide />
-                      <YAxis dataKey="name" type="category" axisLine={false} tickLine={false} tick={{ fill: '#6B7280', fontSize: 10, fontWeight: 700 }} />
+                      <YAxis dataKey="name" type="category" axisLine={false} tickLine={false} tick={{ fill: '#6B7280', fontSize: 11, fontWeight: 700 }} width={100} />
                       <RechartsTooltip />
                       <Bar dataKey="total" fill="#284D99" radius={[0, 10, 10, 0]}>
-                        <LabelList dataKey="total" position="right" formatter={(v: number) => `${v} (${stats.total > 0 ? ((v/stats.total)*100).toFixed(1) : 0}%)`} style={{ fill: '#284D99', fontSize: 10, fontWeight: 'bold' }} />
+                        <LabelList dataKey="total" position="right" formatter={(v: number) => `${v} (${stats.total > 0 ? ((v/stats.total)*100).toFixed(1) : 0}%)`} style={{ fill: '#284D99', fontSize: 11, fontWeight: 'bold' }} />
                       </Bar>
                     </BarChart>
                   </ResponsiveContainer>
@@ -333,15 +333,15 @@ export default function AdminDashboard() {
                     <CardTitle className="text-xl font-black text-primary uppercase tracking-tight">Inscritos por PNF</CardTitle>
                   </div>
                 </CardHeader>
-                <div className="h-[300px] w-full">
+                <div className="h-[400px] w-full">
                   <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={chartData.carreras}>
+                    <BarChart data={chartData.carreras} margin={{ top: 20, right: 30, left: 20, bottom: 20 }}>
                       <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                      <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fontSize: 10, fontWeight: 700 }} />
+                      <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fontSize: 11, fontWeight: 700 }} />
                       <YAxis axisLine={false} tickLine={false} />
                       <RechartsTooltip />
                       <Bar dataKey="total" fill="#4DCEE5" radius={[10, 10, 0, 0]}>
-                        <LabelList dataKey="total" position="top" style={{ fontSize: 10, fontWeight: 'bold' }} />
+                        <LabelList dataKey="total" position="top" style={{ fontSize: 12, fontWeight: 'bold' }} />
                       </Bar>
                     </BarChart>
                   </ResponsiveContainer>
