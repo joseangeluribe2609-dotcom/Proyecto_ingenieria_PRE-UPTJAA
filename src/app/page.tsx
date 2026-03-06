@@ -267,7 +267,7 @@ export default function Home() {
               </div>
               
               <div className="flex flex-col items-center gap-2">
-                <Link href="https://maps.app.goo.gl/rbsC5LnuhxpHMe3CA" target="_blank" className="group">
+                <Link href="https://maps.app.goo.gl/F7Aoyrjg8mY5LUYd9" target="_blank" className="group">
                   <h4 className="font-black text-[#284D99] uppercase text-sm tracking-widest mb-1 flex items-center justify-center gap-2 group-hover:text-accent transition-colors">
                     <MapPin className="h-4 w-4 text-accent" /> Sede Principal
                   </h4>
