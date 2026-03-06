@@ -4,18 +4,18 @@ import { useEffect, useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { Navbar } from "@/components/navbar";
 import {
-  Users, FileText, Calendar as CalendarIcon, TrendingUp, Eye, User, MessageSquare, Loader2, BookOpen, RefreshCw, PieChart as PieChartIcon, BarChart3, MapPin, Mail, Phone, Home
+  Users, FileText, Calendar as CalendarIcon, TrendingUp, Eye, User, MessageSquare, Loader2, BookOpen, RefreshCw, PieChart as PieChartIcon, BarChart3, MapPin, Mail, Phone, Home, Settings2, Save, AlertTriangle
 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/dialog";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useToast } from "@/hooks/use-toast";
-import { useFirestore, useCollection, useMemoFirebase, updateDocumentNonBlocking, useDoc, useUser } from "@/firebase";
+import { useFirestore, useCollection, useMemoFirebase, updateDocumentNonBlocking, useDoc, useUser, setDocumentNonBlocking } from "@/firebase";
 import { collection, doc, query, orderBy } from "firebase/firestore";
 import { isToday } from 'date-fns';
 import { es } from 'date-fns/locale';
@@ -23,9 +23,10 @@ import { Calendar as CalendarUI } from "@/components/ui/calendar";
 import { cn } from "@/lib/utils";
 import { ADMIN_CEDULAS } from "@/lib/auth-constants";
 import { 
-  PieChart, Pie, Cell, ResponsiveContainer, RechartsTooltip, Legend,
-  BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, LabelList
+  PieChart, Pie, Cell, ResponsiveContainer, Tooltip as RechartsTooltip, Legend,
+  BarChart, Bar, XAxis, YAxis, CartesianGrid, LabelList
 } from 'recharts';
+import { format } from "date-fns";
 
 const COLORS = ['#284D99', '#4DCEE5', '#F59E0B', '#EF4444', '#10B981', '#6366F1', '#EC4899', '#8B5CF6', '#F97316'];
 
@@ -47,6 +48,9 @@ export default function AdminDashboard() {
   const registrationsQuery = useMemoFirebase(() => db ? query(collection(db, "preRegistrations"), orderBy("submissionDateTime", "desc")) : null, [db]);
   const { data: registrations, isLoading: loadingRegs } = useCollection(registrationsQuery);
 
+  const settingsRef = useMemoFirebase(() => db ? doc(db, "appSettings", "enrollment") : null, [db]);
+  const { data: globalSettings } = useDoc(settingsRef);
+
   const [isExpedienteOpen, setIsExpedienteOpen] = useState(false);
   const [selectedRegistration, setSelectedRegistration] = useState<any>(null);
 
@@ -54,9 +58,21 @@ export default function AdminDashboard() {
   const [appointmentDate, setAppointmentDate] = useState<Date | undefined>(undefined);
   const [appointmentMonth, setAppointmentMonth] = useState<Date | undefined>(undefined);
 
+  // Estados para Admin+
+  const [globalStart, setGlobalStart] = useState<Date | undefined>(undefined);
+  const [globalEnd, setGlobalEnd] = useState<Date | undefined>(undefined);
+  const [savingSettings, setSavingSettings] = useState(false);
+
   useEffect(() => {
     setIsClient(true);
   }, []);
+
+  useEffect(() => {
+    if (globalSettings) {
+      if (globalSettings.startDate) setGlobalStart(new Date(globalSettings.startDate));
+      if (globalSettings.endDate) setGlobalEnd(new Date(globalSettings.endDate));
+    }
+  }, [globalSettings]);
 
   const handleFullReset = () => {
     window.location.reload();
@@ -174,6 +190,25 @@ export default function AdminDashboard() {
     toast({ title: "Guardado", description: "Expediente actualizado correctamente." });
   };
 
+  const handleSaveGlobalSettings = () => {
+    if (!db || !globalStart || !globalEnd) {
+      toast({ variant: "destructive", title: "Datos Incompletos", description: "Debes seleccionar ambas fechas." });
+      return;
+    }
+    setSavingSettings(true);
+    setDocumentNonBlocking(doc(db, "appSettings", "enrollment"), {
+      startDate: globalStart.toISOString(),
+      endDate: globalEnd.toISOString(),
+      updatedBy: user?.uid,
+      updatedAt: new Date().toISOString()
+    }, { merge: true });
+    
+    setTimeout(() => {
+      setSavingSettings(false);
+      toast({ title: "Admin+ Configurado", description: "Las fechas globales han sido actualizadas exitosamente." });
+    }, 1000);
+  };
+
   if (!isClient || isUserLoading || loadingRole || loadingStudent || (isAuthorized && loadingRegs)) {
     return <div className="min-h-screen flex items-center justify-center bg-white"><Loader2 className="h-12 w-12 animate-spin text-primary" /></div>;
   }
@@ -218,6 +253,9 @@ export default function AdminDashboard() {
             </TabsTrigger>
             <TabsTrigger value="analytics" className="rounded-xl px-8 font-bold flex items-center gap-2">
               <TrendingUp className="h-4 w-4" /> Análisis de Datos
+            </TabsTrigger>
+            <TabsTrigger value="adminplus" className="rounded-xl px-8 font-bold flex items-center gap-2 bg-accent/10 text-accent data-[state=active]:bg-accent data-[state=active]:text-white">
+              <Settings2 className="h-4 w-4" /> Configuración (Admin+)
             </TabsTrigger>
           </TabsList>
 
@@ -311,7 +349,7 @@ export default function AdminDashboard() {
                           <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                         ))}
                       </Pie>
-                      <Tooltip 
+                      <RechartsTooltip 
                         contentStyle={{ borderRadius: '15px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }}
                       />
                       <Legend verticalAlign="bottom" iconType="circle" />
@@ -340,7 +378,7 @@ export default function AdminDashboard() {
                         tickLine={false} 
                         tick={{ fill: '#6B7280', fontSize: 10, fontWeight: 700 }} 
                       />
-                      <Tooltip 
+                      <RechartsTooltip 
                         cursor={{ fill: '#F3F4F6' }}
                         contentStyle={{ borderRadius: '15px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }}
                       />
@@ -379,7 +417,7 @@ export default function AdminDashboard() {
                         tick={{ fill: '#6B7280', fontSize: 10, fontWeight: 700 }} 
                       />
                       <YAxis axisLine={false} tickLine={false} />
-                      <Tooltip 
+                      <RechartsTooltip 
                         cursor={{ fill: '#F3F4F6' }}
                         contentStyle={{ borderRadius: '15px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }}
                       />
@@ -388,6 +426,80 @@ export default function AdminDashboard() {
                       </Bar>
                     </BarChart>
                   </ResponsiveContainer>
+                </div>
+              </Card>
+            </div>
+          </TabsContent>
+
+          <TabsContent value="adminplus">
+            <div className="grid md:grid-cols-3 gap-8">
+              <Card className="md:col-span-2 border-none shadow-2xl rounded-[3rem] bg-white p-10 space-y-10">
+                <div>
+                  <h3 className="text-3xl font-black text-primary uppercase tracking-tighter flex items-center gap-3">
+                    <Settings2 className="h-10 w-10 text-accent" />
+                    Parámetros Maestros del Portal
+                  </h3>
+                  <p className="text-muted-foreground font-medium mt-2">Configura las fechas que rigen el proceso de inscripción digital y presencial.</p>
+                </div>
+
+                <div className="grid md:grid-cols-2 gap-10">
+                  <div className="space-y-4">
+                    <Label className="font-black text-xs uppercase text-muted-foreground tracking-widest">Inicio de Jornada Global</Label>
+                    <div className="bg-gray-50 p-6 rounded-[2rem] border-2 border-dashed border-primary/10 flex justify-center">
+                      <CalendarUI 
+                        mode="single" 
+                        selected={globalStart} 
+                        onSelect={setGlobalStart} 
+                        locale={es} 
+                        className="rounded-xl"
+                      />
+                    </div>
+                    {globalStart && (
+                      <div className="text-center font-black text-primary text-xl">
+                        {format(globalStart, "PPP", { locale: es })}
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="space-y-4">
+                    <Label className="font-black text-xs uppercase text-muted-foreground tracking-widest">Cierre de Jornada Global</Label>
+                    <div className="bg-gray-50 p-6 rounded-[2rem] border-2 border-dashed border-red-100 flex justify-center">
+                      <CalendarUI 
+                        mode="single" 
+                        selected={globalEnd} 
+                        onSelect={setGlobalEnd} 
+                        locale={es} 
+                        className="rounded-xl"
+                      />
+                    </div>
+                    {globalEnd && (
+                      <div className="text-center font-black text-red-600 text-xl">
+                        {format(globalEnd, "PPP", { locale: es })}
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                <Button 
+                  onClick={handleSaveGlobalSettings} 
+                  disabled={savingSettings}
+                  className="w-full h-20 bg-accent hover:bg-accent/90 text-white font-black text-2xl rounded-3xl shadow-2xl shadow-accent/20 transition-all hover:scale-[1.02]"
+                >
+                  {savingSettings ? <Loader2 className="h-8 w-8 animate-spin" /> : <><Save className="h-8 w-8 mr-4" /> GUARDAR CONFIGURACIÓN ADMIN+</>}
+                </Button>
+              </Card>
+
+              <Card className="border-none shadow-xl rounded-[3rem] bg-primary text-white p-10 flex flex-col justify-between overflow-hidden relative">
+                <div className="relative z-10 space-y-6">
+                  <div className="p-4 bg-white/10 rounded-2xl w-fit"><AlertTriangle className="h-8 w-8 text-accent" /></div>
+                  <h4 className="text-2xl font-black uppercase tracking-tight">Zona de Control Maestro</h4>
+                  <p className="text-white/70 font-medium leading-relaxed">
+                    Esta configuración sobrescribe las fechas manuales de todas las carreras en el catálogo de estudiantes. 
+                    Úselo para iniciar o detener procesos de admisión masivos.
+                  </p>
+                </div>
+                <div className="absolute -bottom-10 -right-10 opacity-10">
+                  <Settings2 className="h-64 w-64" />
                 </div>
               </Card>
             </div>
