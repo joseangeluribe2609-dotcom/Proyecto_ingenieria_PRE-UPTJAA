@@ -5,7 +5,7 @@ import { useEffect, useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { Navbar } from "@/components/navbar";
 import {
-  Users, FileText, Calendar as CalendarIcon, TrendingUp, Eye, User, MessageSquare, Settings2, Loader2, BookOpen, RefreshCw, PieChart as PieChartIcon, BarChart3
+  Users, FileText, Calendar as CalendarIcon, TrendingUp, Eye, User, MessageSquare, Loader2, BookOpen, RefreshCw, PieChart as PieChartIcon, BarChart3, MapPin
 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -28,7 +28,7 @@ import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip
 } from 'recharts';
 
-const COLORS = ['#284D99', '#4DCEE5', '#F59E0B', '#EF4444'];
+const COLORS = ['#284D99', '#4DCEE5', '#F59E0B', '#EF4444', '#10B981', '#6366F1', '#EC4899', '#8B5CF6', '#F97316'];
 
 export default function AdminDashboard() {
   const router = useRouter();
@@ -98,9 +98,9 @@ export default function AdminDashboard() {
     return { total, hoy, citas: registrations.filter(r => !!r.appointmentDate).length, tasa: total > 0 ? Math.round((aprobados / total) * 100) : 0 };
   }, [registrations]);
 
-  // Lógica de Gráficas solicitadas
+  // Lógica de Gráficas Avanzadas
   const chartData = useMemo(() => {
-    if (!registrations) return { ingreso: [], zonas: [] };
+    if (!registrations) return { ingreso: [], zonas: [], carreras: [] };
 
     // 1. Tipo de Ingreso (Pastel)
     let opsu = 0, convenio = 0, equivalencia = 0;
@@ -116,24 +116,47 @@ export default function AdminDashboard() {
       { name: 'Equivalencia', value: equivalencia }
     ].filter(item => item.value > 0);
 
-    // 2. Distribución Geográfica (Lineal/Barras)
-    let barcelona = 0, guanta = 0, lecheria = 0, otros = 0;
+    // 2. Distribución Geográfica (Barras)
+    const locations = {
+      "barcelona": 0, "guanta": 0, "lecheria": 0, "el tigre": 0, "anaco": 0,
+      "cantaura": 0, "puerto piritu": 0, "san jose de guanipa": 0, "otros": 0
+    };
+
     registrations.forEach(r => {
       const addr = (r.applicationAddress || "").toLowerCase();
-      if (addr.includes("barcelona")) barcelona++;
-      else if (addr.includes("guanta")) guanta++;
-      else if (addr.includes("lecheria")) lecheria++;
-      else otros++;
+      let found = false;
+      Object.keys(locations).forEach(city => {
+        if (city !== "otros" && addr.includes(city)) {
+          locations[city as keyof typeof locations]++;
+          found = true;
+        }
+      });
+      if (!found) locations["otros"]++;
     });
 
     const zonas = [
-      { name: 'Barcelona', total: barcelona },
-      { name: 'Guanta', total: guanta },
-      { name: 'Lechería', total: lecheria },
-      { name: 'Otros Municipios', total: otros }
-    ];
+      { name: 'Barcelona', total: locations["barcelona"] },
+      { name: 'Guanta', total: locations["guanta"] },
+      { name: 'Lechería', total: locations["lecheria"] },
+      { name: 'El Tigre', total: locations["el tigre"] },
+      { name: 'Anaco', total: locations["anaco"] },
+      { name: 'Cantaura', total: locations["cantaura"] },
+      { name: 'Puerto Píritu', total: locations["puerto piritu"] },
+      { name: 'Guanipa', total: locations["san jose de guanipa"] },
+      { name: 'Otros Estados', total: locations["otros"] }
+    ].filter(z => z.total > 0);
 
-    return { ingreso, zonas };
+    // 3. Alumnos por Carreras
+    const careerCounts: Record<string, number> = {};
+    registrations.forEach(r => {
+      if (r.careerName) {
+        careerCounts[r.careerName] = (careerCounts[r.careerName] || 0) + 1;
+      }
+    });
+
+    const carreras = Object.entries(careerCounts).map(([name, total]) => ({ name, total }));
+
+    return { ingreso, zonas, carreras };
   }, [registrations]);
 
   const handleUpdateStatus = (id: string, newStatus: string) => {
@@ -167,25 +190,23 @@ export default function AdminDashboard() {
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-6">
           <div>
             <h1 className="text-4xl font-black text-primary tracking-tight">Panel de Admisiones</h1>
-            <p className="text-primary/60 font-medium italic">Gestión de Expedientes y Análisis de Datos - UPTJAA</p>
+            <p className="text-primary/60 font-medium italic">Análisis y Gestión de Nuevos Ingresos - UPTJAA</p>
           </div>
-          <div className="flex gap-4">
-            <Button 
-              onClick={handleFullReset}
-              className="bg-accent text-white font-black h-14 px-8 rounded-xl shadow-xl flex items-center gap-3 border-b-4 border-accent-foreground/20 hover:scale-105 transition-all"
-            >
-              <RefreshCw className="h-6 w-6" />
-              SINCRO BASE DE DATOS
-            </Button>
-          </div>
+          <Button 
+            onClick={handleFullReset}
+            className="bg-accent text-white font-black h-14 px-8 rounded-xl shadow-xl flex items-center gap-3 border-b-4 border-accent-foreground/20 hover:scale-105 transition-all"
+          >
+            <RefreshCw className="h-6 w-6" />
+            SINCRONIZAR BASE DE DATOS
+          </Button>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-10">
           {[
-            { title: "TOTAL", value: stats.total, icon: Users, color: "text-blue-600" },
-            { title: "HOY", value: stats.hoy, icon: FileText, color: "text-gray-500" },
-            { title: "CITAS", value: stats.citas, icon: CalendarIcon, color: "text-red-500" },
-            { title: "APROBACIÓN", value: `${stats.tasa}%`, icon: TrendingUp, color: "text-green-600" },
+            { title: "TOTAL ASPIRANTES", value: stats.total, icon: Users, color: "text-blue-600" },
+            { title: "REGISTROS HOY", value: stats.hoy, icon: FileText, color: "text-gray-500" },
+            { title: "CITAS ASIGNADAS", value: stats.citas, icon: CalendarIcon, color: "text-red-500" },
+            { title: "TASA APROBACIÓN", value: `${stats.tasa}%`, icon: TrendingUp, color: "text-green-600" },
           ].map((stat, i) => (
             <Card key={i} className="border-none shadow-xl rounded-[2rem] p-6 bg-white">
               <div className="p-3 bg-blue-50 rounded-xl w-fit mb-4"><stat.icon className="h-6 w-6 text-primary" /></div>
@@ -210,7 +231,7 @@ export default function AdminDashboard() {
               <CardHeader className="p-8 border-b border-gray-100 flex flex-row items-center justify-between">
                 <div>
                   <CardTitle className="text-2xl font-black text-primary">Aspirantes Registrados</CardTitle>
-                  <CardDescription>Lista de preinscripciones digitales</CardDescription>
+                  <CardDescription>Lista completa de preinscripciones digitales</CardDescription>
                 </div>
               </CardHeader>
               <Table>
@@ -252,14 +273,14 @@ export default function AdminDashboard() {
 
           <TabsContent value="analytics">
             <div className="grid md:grid-cols-2 gap-8">
-              {/* Gráfico de Pastel - Tipo de Ingreso */}
+              {/* Gráfico 1: Tipo de Ingreso (Pastel) */}
               <Card className="border-none shadow-xl rounded-[2.5rem] bg-white p-8">
                 <CardHeader className="p-0 mb-6">
                   <div className="flex items-center gap-3 mb-2">
                     <div className="p-2 bg-blue-50 rounded-lg text-primary"><PieChartIcon className="h-5 w-5" /></div>
                     <CardTitle className="text-xl font-black text-primary uppercase tracking-tight">Tipo de Ingreso</CardTitle>
                   </div>
-                  <CardDescription>Distribución por modalidad de admisión</CardDescription>
+                  <CardDescription>Distribución por modalidad de asignación</CardDescription>
                 </CardHeader>
                 <div className="h-[350px] w-full">
                   <ResponsiveContainer width="100%" height="100%">
@@ -284,28 +305,51 @@ export default function AdminDashboard() {
                     </PieChart>
                   </ResponsiveContainer>
                 </div>
-                <div className="mt-4 grid grid-cols-3 gap-4">
-                  {chartData.ingreso.map((item, i) => (
-                    <div key={i} className="text-center p-3 bg-gray-50 rounded-2xl border">
-                      <p className="text-[10px] font-black text-muted-foreground uppercase">{item.name}</p>
-                      <p className="text-xl font-black text-primary">{item.value}</p>
-                    </div>
-                  ))}
-                </div>
               </Card>
 
-              {/* Gráfico de Barras - Distribución Geográfica */}
+              {/* Gráfico 2: Procedencia Geográfica (Barras) */}
               <Card className="border-none shadow-xl rounded-[2.5rem] bg-white p-8">
                 <CardHeader className="p-0 mb-6">
                   <div className="flex items-center gap-3 mb-2">
-                    <div className="p-2 bg-accent/10 rounded-lg text-accent"><BarChart3 className="h-5 w-5" /></div>
+                    <div className="p-2 bg-accent/10 rounded-lg text-accent"><MapPin className="h-5 w-5" /></div>
                     <CardTitle className="text-xl font-black text-primary uppercase tracking-tight">Procedencia Geográfica</CardTitle>
                   </div>
-                  <CardDescription>Análisis basado en dirección de habitación</CardDescription>
+                  <CardDescription>Escaneo basado en el campo 'Dirección'</CardDescription>
                 </CardHeader>
                 <div className="h-[350px] w-full">
                   <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={chartData.zonas}>
+                    <BarChart data={chartData.zonas} layout="vertical">
+                      <CartesianGrid strokeDasharray="3 3" horizontal={true} vertical={false} stroke="#E5E7EB" />
+                      <XAxis type="number" hide />
+                      <YAxis 
+                        dataKey="name" 
+                        type="category" 
+                        axisLine={false} 
+                        tickLine={false} 
+                        tick={{ fill: '#6B7280', fontSize: 10, fontWeight: 700 }} 
+                      />
+                      <Tooltip 
+                        cursor={{ fill: '#F3F4F6' }}
+                        contentStyle={{ borderRadius: '15px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }}
+                      />
+                      <Bar dataKey="total" fill="#284D99" radius={[0, 10, 10, 0]} barSize={20} />
+                    </BarChart>
+                  </ResponsiveContainer>
+                </div>
+              </Card>
+
+              {/* Gráfico 3: Demanda por Carrera */}
+              <Card className="md:col-span-2 border-none shadow-xl rounded-[2.5rem] bg-white p-8">
+                <CardHeader className="p-0 mb-6">
+                  <div className="flex items-center gap-3 mb-2">
+                    <div className="p-2 bg-red-50 rounded-lg text-red-600"><BarChart3 className="h-5 w-5" /></div>
+                    <CardTitle className="text-xl font-black text-primary uppercase tracking-tight">Inscritos por PNF</CardTitle>
+                  </div>
+                  <CardDescription>Distribución de la oferta académica actual</CardDescription>
+                </CardHeader>
+                <div className="h-[300px] w-full">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <BarChart data={chartData.carreras}>
                       <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E5E7EB" />
                       <XAxis 
                         dataKey="name" 
@@ -313,28 +357,21 @@ export default function AdminDashboard() {
                         tickLine={false} 
                         tick={{ fill: '#6B7280', fontSize: 10, fontWeight: 700 }} 
                       />
-                      <YAxis hide />
+                      <YAxis axisLine={false} tickLine={false} />
                       <Tooltip 
                         cursor={{ fill: '#F3F4F6' }}
                         contentStyle={{ borderRadius: '15px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }}
                       />
-                      <Bar dataKey="total" fill="#284D99" radius={[10, 10, 10, 10]} barSize={40} />
+                      <Bar dataKey="total" fill="#4DCEE5" radius={[10, 10, 0, 0]} barSize={50} />
                     </BarChart>
                   </ResponsiveContainer>
-                </div>
-                <div className="mt-4 grid grid-cols-2 gap-4">
-                  {chartData.zonas.map((item, i) => (
-                    <div key={i} className="flex justify-between items-center p-3 bg-gray-50 rounded-2xl border">
-                      <span className="text-[10px] font-black text-muted-foreground uppercase">{item.name}</span>
-                      <span className="text-lg font-black text-primary">{item.total}</span>
-                    </div>
-                  ))}
                 </div>
               </Card>
             </div>
           </TabsContent>
         </Tabs>
 
+        {/* Diálogo de Expediente (Se mantiene igual) */}
         <Dialog open={isExpedienteOpen} onOpenChange={setIsExpedienteOpen}>
           <DialogContent className="max-w-[1200px] h-[90vh] p-0 overflow-y-auto flex flex-col rounded-[3rem] border-none shadow-2xl">
             <DialogHeader className="p-10 bg-primary text-white shrink-0">
@@ -378,7 +415,6 @@ export default function AdminDashboard() {
                     <div className="flex items-center gap-3 text-primary"><MessageSquare className="h-6 w-6 text-accent" /><h4 className="font-black uppercase text-sm tracking-widest">Administración de Cita</h4></div>
                     <div className="space-y-4">
                       <Label className="font-black text-xs uppercase text-muted-foreground tracking-widest">Observaciones Institucionales</Label>
-                      <span className="text-[10px] font-black text-accent uppercase tracking-widest ml-2">(Sugerencia: Revisar Notas Certificadas)</span>
                       <div className="relative mt-2">
                         <Textarea placeholder="Escriba correcciones si es necesario..." className="min-h-[120px] rounded-2xl border-2" value={adminNotes} onChange={(e) => setAdminNotes(e.target.value)} />
                       </div>
