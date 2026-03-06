@@ -40,11 +40,13 @@ import { cn } from "@/lib/utils";
 export default function Home() {
   const router = useRouter();
   const [isClient, setIsClient] = useState(false);
+  const [currentYear, setCurrentYear] = useState(2025);
   const { user, isUserLoading } = useUser();
   const db = useFirestore();
 
   useEffect(() => {
     setIsClient(true);
+    setCurrentYear(new Date().getFullYear());
   }, []);
 
   const [isStatusDialogOpen, setIsStatusDialogOpen] = useState(false);
@@ -158,7 +160,7 @@ export default function Home() {
               variant="outline" 
               className="flex-1 h-16 text-lg font-black rounded-2xl border-2 border-primary/20 bg-white hover:bg-primary/5 transition-colors group"
             >
-              <span className="text-[#284D99] group-hover:text-[#284D99] font-black">Ver Mi Estatus</span>
+              <span className="text-[#284D99] font-black">Ver Mi Estatus</span>
             </Button>
           </div>
         </div>
@@ -251,26 +253,20 @@ export default function Home() {
           <div className="max-w-4xl mx-auto space-y-12">
             {/* MAPA EN EL MEDIO */}
             <div className="flex flex-col items-center gap-6">
-              <Link 
-                href="https://maps.app.goo.gl/ERka3EvqHBErZvB96" 
-                target="_blank" 
-                className="w-full group transition-transform hover:scale-[1.01]"
-              >
-                <div className="w-full h-64 md:h-80 rounded-[3rem] overflow-hidden border-4 border-white shadow-2xl relative bg-blue-50">
-                  <iframe 
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3946.064560410453!2d-64.13535942416187!3d8.873516591181825!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8c460f852e9e6f3d%3A0x6b77c5e9334586d0!2sUniversidad%20Polit%C3%A9cnica%20Territorial%20Jos%C3%A9%20Antonio%20Anzo%C3%A1tegui!5e0!3m2!1ses!2sve!4v1717000000000!5m2!1ses!2sve" 
-                    width="100%" 
-                    height="100%" 
-                    style={{ border: 0 }} 
-                    allowFullScreen={false} 
-                    loading="lazy" 
-                    referrerPolicy="no-referrer-when-downgrade"
-                    className="grayscale group-hover:grayscale-0 transition-all duration-700"
-                  />
-                </div>
-              </Link>
+              <div className="w-full h-64 md:h-80 rounded-[3rem] overflow-hidden border-4 border-white shadow-2xl relative bg-blue-50">
+                <iframe 
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3946.064560410453!2d-64.13535942416187!3d8.873516591181825!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8c460f852e9e6f3d%3A0x6b77c5e9334586d0!2sUniversidad%20Polit%C3%A9cnica%20Territorial%20Jos%C3%A9%20Antonio%20Anzo%C3%A1tegui!5e0!3m2!1ses!2sve!4v1717000000000!5m2!1ses!2sve" 
+                  width="100%" 
+                  height="100%" 
+                  style={{ border: 0 }} 
+                  allowFullScreen={false} 
+                  loading="lazy" 
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="grayscale hover:grayscale-0 transition-all duration-700"
+                />
+              </div>
 
-              {/* ENLACE DEBAJO DE LA IMAGEN (MAPA) */}
+              {/* ENLACE DEBAJO DE LA IMAGEN DE LA UNIVERSIDAD (MAPA) */}
               <Link 
                 href="https://maps.app.goo.gl/WmYDHLed77yA8nT19" 
                 target="_blank"
@@ -287,7 +283,7 @@ export default function Home() {
               </div>
             </div>
 
-            {/* REDES Y TELEFONO ABAJO */}
+            {/* CONTACTO Y REDES ABAJO */}
             <div className="grid md:grid-cols-2 gap-12 items-center">
               <div className="flex flex-col items-center gap-6">
                 <div className="p-6 bg-primary/5 rounded-[2.5rem] border-2 border-dashed border-primary/10">
@@ -314,7 +310,7 @@ export default function Home() {
           </div>
           
           <div className="pt-12 border-t">
-            <p className="text-sm font-bold text-[#284D99]/40">&copy; {new Date().getFullYear()} Universidad Politécnica Territorial José Antonio Anzoátegui.</p>
+            <p className="text-sm font-bold text-[#284D99]/40">&copy; {currentYear} Universidad Politécnica Territorial José Antonio Anzoátegui.</p>
           </div>
         </div>
       </footer>
