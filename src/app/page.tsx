@@ -164,7 +164,7 @@ export default function Home() {
             </Button>
           </div>
           <div className="flex justify-center lg:justify-start">
-            <Link href="https://maps.app.goo.gl/WmYDHLed77yA8nT19" target="_blank" className="text-[#284D99] font-black uppercase tracking-widest text-sm hover:text-accent transition-colors animate-pulse mt-4 inline-block">
+            <Link href="https://maps.app.goo.gl/WmYDHLed77yA8nT19" target="_blank" className="text-red-600 font-black uppercase tracking-widest text-sm hover:text-red-700 transition-colors animate-pulse mt-4 inline-block">
               ( visitanos )
             </Link>
           </div>
@@ -271,7 +271,7 @@ export default function Home() {
                 />
               </div>
               
-              <Link href="https://maps.app.goo.gl/WmYDHLed77yA8nT19" target="_blank" className="text-[#284D99] font-black uppercase tracking-widest text-sm hover:text-accent transition-all animate-pulse -mt-2">
+              <Link href="https://maps.app.goo.gl/WmYDHLed77yA8nT19" target="_blank" className="text-red-600 font-black uppercase tracking-widest text-sm hover:text-red-700 transition-colors animate-pulse inline-block">
                 ( visitanos )
               </Link>
 
