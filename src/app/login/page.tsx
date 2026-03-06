@@ -50,96 +50,91 @@ export default function LoginPage() {
     const isAdminByCedula = ADMIN_CEDULAS.includes(cleanCedula);
 
     try {
-      // Buscar en roles_admin por cédula
+      // 1. INTENTO DE ACCESO ADMINISTRATIVO
       const adminsRef = collection(db, "roles_admin");
-      const q = query(adminsRef, where("cedula", "in", [fullCedula, cleanCedula]));
-      const adminSnap = await getDocs(q);
+      const qAdmin = query(adminsRef, where("cedula", "in", [fullCedula, cleanCedula]));
+      const adminSnap = await getDocs(qAdmin);
 
       if (!adminSnap.empty || isAdminByCedula) {
         let adminDataFromDB = adminSnap.empty ? null : adminSnap.docs[0].data();
         let emailToUse = adminDataFromDB?.email?.trim().toLowerCase();
-        let adminName = adminDataFromDB?.name || "";
-        let adminLastname = adminDataFromDB?.lastname || "";
         
-        // Buscar en estudiantes para completar perfil
-        const studentsRef = collection(db, "students");
-        const studentQuery = query(studentsRef, where("cedulaNumber", "in", [fullCedula, cleanCedula]));
-        const studentSnap = await getDocs(studentQuery);
-        
-        if (!studentSnap.empty) {
-          const studentData = studentSnap.docs[0].data();
-          if (!emailToUse) emailToUse = studentData.email;
-          if (!adminName) adminName = studentData.firstName;
-          if (!adminLastname) adminLastname = studentData.lastName;
+        // Si no tiene email en roles_admin, buscamos en estudiantes
+        if (!emailToUse) {
+          const studentsRef = collection(db, "students");
+          const sQuery = query(studentsRef, where("cedulaNumber", "in", [fullCedula, cleanCedula]));
+          const sSnap = await getDocs(sQuery);
+          if (!sSnap.empty) emailToUse = sSnap.docs[0].data().email;
         }
 
-        if (!emailToUse) {
-          emailToUse = `admin.${cleanCedula}@uptjaa.edu.ve`;
-        }
+        if (!emailToUse) emailToUse = `admin.${cleanCedula}@uptjaa.edu.ve`;
 
         try {
           await signInWithEmailAndPassword(auth, emailToUse, cleanPassword);
         } catch (authError: any) {
-          if (authError.code === 'auth/user-not-found' || authError.code === 'auth/invalid-credential' || authError.code === 'auth/invalid-email') {
-            try {
-              await createUserWithEmailAndPassword(auth, emailToUse, cleanPassword);
-            } catch (createError: any) {
-              if (createError.code === 'auth/email-already-in-use') {
-                throw new Error("Contraseña incorrecta para esta cuenta administrativa.");
-              }
-              throw createError;
-            }
-          } else {
-            throw authError;
-          }
+          if (authError.code === 'auth/user-not-found' || authError.code === 'auth/invalid-credential') {
+            await createUserWithEmailAndPassword(auth, emailToUse, cleanPassword);
+          } else throw authError;
         }
 
         const currentUser = auth.currentUser;
         if (currentUser) {
-          // Limpiar registros antiguos si existen (para evitar duplicados visuales)
-          if (!adminSnap.empty && adminSnap.docs[0].id !== currentUser.uid) {
-            await deleteDoc(doc(db, "roles_admin", adminSnap.docs[0].id));
-          }
-
           await setDocumentNonBlocking(doc(db, "roles_admin", currentUser.uid), {
             uid: currentUser.uid,
             cedula: fullCedula,
             email: emailToUse,
-            name: adminName,
-            lastname: adminLastname,
-            fullName: adminName && adminLastname ? `${adminName} ${adminLastname}` : (adminDataFromDB?.fullName || ""),
             role: "admin",
             isSuperior: cleanCedula === "31964109",
             lastLogin: new Date().toISOString()
           }, { merge: true });
         }
         
-        toast({ title: "Acceso Administrativo", description: "Identidad validada. Bienvenido." });
+        toast({ title: "Acceso Administrativo", description: "Bienvenido al Panel de Gestión." });
         router.push("/admin/dashboard");
         return;
       }
 
-      // Proceso Estudiante
+      // 2. INTENTO DE ACCESO ESTUDIANTIL (Búsqueda Exhaustiva)
+      let studentEmail = "";
+      
+      // Búsqueda en Perfiles de Estudiantes
       const studentsRef = collection(db, "students");
       const studentQuery = query(studentsRef, where("cedulaNumber", "in", [fullCedula, cleanCedula]));
       const studentSnap = await getDocs(studentQuery);
 
       if (!studentSnap.empty) {
-        const studentData = studentSnap.docs[0].data();
-        await signInWithEmailAndPassword(auth, studentData.email, cleanPassword);
-        toast({ title: "Acceso Estudiantil", description: "Ingreso exitoso." });
+        studentEmail = studentSnap.docs[0].data().email;
+      } else {
+        // FALLBACK: Búsqueda en Preinscripciones (por si el perfil base no existe)
+        const regsRef = collection(db, "preRegistrations");
+        const regQuery = query(regsRef, where("applicationCedulaNumber", "in", [fullCedula, cleanCedula]));
+        const regSnap = await getDocs(regQuery);
+        
+        if (!regSnap.empty) {
+          studentEmail = regSnap.docs[0].data().applicationEmail;
+        }
+      }
+
+      if (studentEmail) {
+        await signInWithEmailAndPassword(auth, studentEmail, cleanPassword);
+        toast({ title: "Acceso Exitoso", description: "Cargando tu expediente digital..." });
         router.push("/dashboard");
         return;
       }
 
-      toast({ variant: "destructive", title: "Cédula no registrada", description: "Identificación no encontrada." });
-
-    } catch (error: any) {
       toast({ 
         variant: "destructive", 
-        title: "Error de Acceso", 
-        description: error.message || "Cédula o contraseña incorrectas." 
+        title: "Cédula no encontrada", 
+        description: "Asegúrate de haberte registrado antes de iniciar sesión." 
       });
+
+    } catch (error: any) {
+      console.error("Login Error:", error);
+      let msg = "Cédula o contraseña incorrectas.";
+      if (error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
+        msg = "La contraseña ingresada es incorrecta.";
+      }
+      toast({ variant: "destructive", title: "Error de Acceso", description: msg });
     } finally {
       setLoading(false);
     }
