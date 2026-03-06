@@ -5,7 +5,7 @@ import { useEffect, useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { Navbar } from "@/components/navbar";
 import {
-  Users, Calendar as CalendarIcon, Loader2, Settings2, UserPlus, Trash2, ChevronDown, User, Lock, RefreshCw
+  Users, Calendar as CalendarIcon, Loader2, Settings2, UserPlus, Trash2, ChevronDown, User, Lock, RefreshCw, CalendarRange
 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -25,6 +25,7 @@ import {
   SelectTrigger, 
   SelectValue 
 } from "@/components/ui/select";
+import { DateRange } from "react-day-picker";
 
 export default function AdminPlusPage() {
   const router = useRouter();
@@ -49,9 +50,8 @@ export default function AdminPlusPage() {
 
   const [selectedAdminDetail, setSelectedAdminDetail] = useState<any>(null);
 
-  // Estados para Admin+ (Fechas)
-  const [globalStart, setGlobalStart] = useState<Date | undefined>(undefined);
-  const [globalEnd, setGlobalEnd] = useState<Date | undefined>(undefined);
+  // Estados para Admin+ (Rango de Fechas)
+  const [dateRange, setDateRange] = useState<DateRange | undefined>(undefined);
   const [savingSettings, setSavingSettings] = useState(false);
 
   // Estados para Registro de Admin
@@ -73,8 +73,10 @@ export default function AdminPlusPage() {
 
   useEffect(() => {
     if (globalSettings) {
-      if (globalSettings.startDate) setGlobalStart(new Date(globalSettings.startDate));
-      if (globalSettings.endDate) setGlobalEnd(new Date(globalSettings.endDate));
+      setDateRange({
+        from: globalSettings.startDate ? new Date(globalSettings.startDate) : undefined,
+        to: globalSettings.endDate ? new Date(globalSettings.endDate) : undefined,
+      });
     }
   }, [globalSettings]);
 
@@ -99,21 +101,21 @@ export default function AdminPlusPage() {
   }, [isClient, user, isUserLoading, adminRole, isSuperAdmin, loadingRole, loadingStudent, router]);
 
   const handleSaveGlobalSettings = () => {
-    if (!db || !globalStart || !globalEnd) {
-      toast({ variant: "destructive", title: "Datos Incompletos", description: "Debes seleccionar ambas fechas." });
+    if (!db || !dateRange?.from || !dateRange?.to) {
+      toast({ variant: "destructive", title: "Rango Incompleto", description: "Debes seleccionar una fecha de inicio y una de cierre en el calendario." });
       return;
     }
     setSavingSettings(true);
     setDocumentNonBlocking(doc(db, "appSettings", "enrollment"), {
-      startDate: globalStart.toISOString(),
-      endDate: globalEnd.toISOString(),
+      startDate: dateRange.from.toISOString(),
+      endDate: dateRange.to.toISOString(),
       updatedBy: user?.uid,
       updatedAt: new Date().toISOString()
     }, { merge: true });
     
     setTimeout(() => {
       setSavingSettings(false);
-      toast({ title: "Configuración Actualizada", description: "Las fechas globales han sido publicadas exitosamente." });
+      toast({ title: "Configuración Actualizada", description: "El periodo de inscripciones ha sido publicado exitosamente." });
     }, 1000);
   };
 
@@ -186,8 +188,8 @@ export default function AdminPlusPage() {
   return (
     <div className="min-h-screen bg-[#F0F4F8]">
       <Navbar />
-      <main className="container mx-auto px-6 py-10">
-        <div className="flex justify-between items-center mb-10">
+      <main className="container mx-auto px-6 py-10 space-y-10">
+        <div className="flex justify-between items-center">
           <div>
             <h1 className="text-4xl font-black text-primary tracking-tight uppercase flex items-center gap-3">
               <Settings2 className="h-10 w-10 text-accent" />
@@ -252,93 +254,79 @@ export default function AdminPlusPage() {
             </form>
           </Card>
 
-          <div className="space-y-10">
-            {/* Parte 2: Listado de Admins */}
-            <Card className="border-none shadow-xl rounded-[3rem] bg-white p-10 h-fit">
-              <h3 className="text-2xl font-black text-primary uppercase tracking-tighter mb-6 flex items-center gap-3">
-                <Users className="h-8 w-8 text-accent" />
-                Equipo Administrativo ({adminList?.length || 0}/5)
-              </h3>
-              <div className="space-y-4">
-                {adminList?.map((admin) => (
-                  <div key={admin.id} className="group relative">
-                    <div 
-                      onClick={() => setSelectedAdminDetail(admin)}
-                      className="flex items-center justify-between p-6 bg-gray-50 rounded-2xl border-2 border-transparent hover:border-accent cursor-pointer transition-all"
-                    >
-                      <div className="flex items-center gap-4">
-                        <div className="h-12 w-12 rounded-full bg-accent/10 flex items-center justify-center font-black text-accent text-xl">
-                          {admin.name[0]}
-                        </div>
-                        <div>
-                          <p className="font-black text-primary text-lg leading-none">{admin.name} {admin.lastname}</p>
-                          <p className="text-xs font-bold text-muted-foreground uppercase mt-1">C.I: {admin.cedula}</p>
-                        </div>
+          {/* Parte 2: Listado de Admins */}
+          <Card className="border-none shadow-xl rounded-[3rem] bg-white p-10 h-fit">
+            <h3 className="text-2xl font-black text-primary uppercase tracking-tighter mb-6 flex items-center gap-3">
+              <Users className="h-8 w-8 text-accent" />
+              Equipo Administrativo ({adminList?.length || 0}/5)
+            </h3>
+            <div className="space-y-4">
+              {adminList?.map((admin) => (
+                <div key={admin.id} className="group relative">
+                  <div 
+                    onClick={() => setSelectedAdminDetail(admin)}
+                    className="flex items-center justify-between p-6 bg-gray-50 rounded-2xl border-2 border-transparent hover:border-accent cursor-pointer transition-all"
+                  >
+                    <div className="flex items-center gap-4">
+                      <div className="h-12 w-12 rounded-full bg-accent/10 flex items-center justify-center font-black text-accent text-xl">
+                        {admin.name[0]}
                       </div>
-                      {isSuperAdmin && admin.cedula !== "V-31964109" && (
-                        <Button 
-                          onClick={(e) => { e.stopPropagation(); handleDeleteAdmin(admin.id); }}
-                          variant="ghost" 
-                          size="icon" 
-                          className="text-red-400 hover:text-red-600 hover:bg-red-50"
-                        >
-                          <Trash2 className="h-5 w-5" />
-                        </Button>
-                      )}
+                      <div>
+                        <p className="font-black text-primary text-lg leading-none">{admin.name} {admin.lastname}</p>
+                        <p className="text-xs font-bold text-muted-foreground uppercase mt-1">C.I: {admin.cedula}</p>
+                      </div>
                     </div>
-                  </div>
-                ))}
-              </div>
-            </Card>
-
-            {/* Parte 3: Calendario de Inscripciones - Centrado */}
-            <Card className="border-none shadow-xl rounded-[3rem] bg-white p-10 space-y-8 h-fit">
-              <h3 className="text-2xl font-black text-primary uppercase tracking-tighter flex items-center justify-center gap-3 text-center">
-                <CalendarIcon className="h-8 w-8 text-accent" />
-                Jornada de Inscripción
-              </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-10">
-                <div className="space-y-4 flex flex-col items-center">
-                  <Label className="font-black text-[10px] uppercase text-muted-foreground tracking-widest flex items-center justify-center gap-1 text-center">
-                    Inicio <ChevronDown className="h-3 w-3" />
-                  </Label>
-                  <div className="border rounded-[2rem] p-6 bg-gray-50 flex justify-center shadow-inner w-full">
-                    <CalendarUI 
-                      mode="single" 
-                      selected={globalStart} 
-                      onSelect={setGlobalStart} 
-                      locale={es} 
-                      captionLayout="dropdown"
-                      className="rounded-xl w-full"
-                    />
+                    {isSuperAdmin && admin.cedula !== "V-31964109" && (
+                      <Button 
+                        onClick={(e) => { e.stopPropagation(); handleDeleteAdmin(admin.id); }}
+                        variant="ghost" 
+                        size="icon" 
+                        className="text-red-400 hover:text-red-600 hover:bg-red-50"
+                      >
+                        <Trash2 className="h-5 w-5" />
+                      </Button>
+                    )}
                   </div>
                 </div>
-                <div className="space-y-4 flex flex-col items-center">
-                  <Label className="font-black text-[10px] uppercase text-muted-foreground tracking-widest flex items-center justify-center gap-1 text-center">
-                    Cierre <ChevronDown className="h-3 w-3" />
-                  </Label>
-                  <div className="border rounded-[2rem] p-6 bg-gray-50 flex justify-center shadow-inner w-full">
-                    <CalendarUI 
-                      mode="single" 
-                      selected={globalEnd} 
-                      onSelect={setGlobalEnd} 
-                      locale={es} 
-                      captionLayout="dropdown"
-                      className="rounded-xl w-full"
-                    />
-                  </div>
-                </div>
-              </div>
-              <Button 
-                onClick={handleSaveGlobalSettings} 
-                disabled={savingSettings}
-                className="w-full h-20 bg-accent text-white font-black text-xl rounded-2xl shadow-2xl hover:scale-[1.01] transition-all"
-              >
-                {savingSettings ? <Loader2 className="animate-spin h-8 w-8" /> : "PUBLICAR FECHAS EN EL SISTEMA"}
-              </Button>
-            </Card>
-          </div>
+              ))}
+            </div>
+          </Card>
         </div>
+
+        {/* Parte 3: Calendario de Inscripciones - GRANDE Y ANCHO */}
+        <Card className="border-none shadow-2xl rounded-[3rem] bg-white p-12 space-y-10">
+          <div className="text-center space-y-2">
+            <h3 className="text-3xl font-black text-primary uppercase tracking-tighter flex items-center justify-center gap-3">
+              <CalendarRange className="h-10 w-10 text-accent" />
+              Periodo de Inscripciones
+            </h3>
+            <p className="text-muted-foreground font-medium text-lg">Selecciona el rango de fechas (Inicio y Cierre) en el calendario institucional.</p>
+          </div>
+          
+          <div className="flex justify-center">
+            <div className="border rounded-[3rem] p-10 bg-gray-50 shadow-inner w-full max-w-5xl">
+              <CalendarUI 
+                mode="range" 
+                selected={dateRange} 
+                onSelect={setDateRange} 
+                numberOfMonths={2}
+                locale={es} 
+                captionLayout="dropdown"
+                className="rounded-xl w-full"
+              />
+            </div>
+          </div>
+
+          <div className="max-w-2xl mx-auto">
+            <Button 
+              onClick={handleSaveGlobalSettings} 
+              disabled={savingSettings}
+              className="w-full h-24 bg-accent text-white font-black text-2xl rounded-[2rem] shadow-2xl hover:scale-[1.01] transition-all border-b-8 border-accent-foreground/20"
+            >
+              {savingSettings ? <Loader2 className="animate-spin h-10 w-10" /> : "PUBLICAR PERIODO EN EL SISTEMA"}
+            </Button>
+          </div>
+        </Card>
 
         {/* Modal de Detalle de Admin */}
         <Dialog open={!!selectedAdminDetail} onOpenChange={() => setSelectedAdminDetail(null)}>
