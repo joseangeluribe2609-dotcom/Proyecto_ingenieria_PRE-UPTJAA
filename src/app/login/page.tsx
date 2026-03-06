@@ -11,9 +11,9 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { useAuth, useFirestore, useUser } from "@/firebase";
+import { useAuth, useFirestore, useUser, setDocumentNonBlocking } from "@/firebase";
 import { signInWithEmailAndPassword, createUserWithEmailAndPassword } from "firebase/auth";
-import { collection, query, where, getDocs } from "firebase/firestore";
+import { collection, query, where, getDocs, doc } from "firebase/firestore";
 import { useToast } from "@/hooks/use-toast";
 import { 
   Select, 
@@ -55,9 +55,9 @@ export default function LoginPage() {
       const adminSnap = await getDocs(adminQuery);
 
       if (!adminSnap.empty) {
-        const adminData = adminSnap.docs[0].data();
+        const adminDoc = adminSnap.docs[0];
+        const adminData = adminDoc.data();
         
-        // Verificamos la contraseña directamente contra el registro de Firestore
         if (adminData.password?.toString().trim() === cleanPassword) {
           const emailToUse = adminData.email?.trim().toLowerCase();
           
@@ -67,20 +67,29 @@ export default function LoginPage() {
             return;
           }
 
-          // Intentamos loguear o crear sesión técnica en Firebase Auth para el Admin
+          let authUser;
           try {
-            await signInWithEmailAndPassword(auth, emailToUse, cleanPassword);
+            const userCred = await signInWithEmailAndPassword(auth, emailToUse, cleanPassword);
+            authUser = userCred.user;
           } catch (authError: any) {
             if (authError.code === 'auth/user-not-found' || authError.code === 'auth/invalid-credential') {
-              // Si no existe en Auth pero sí en roles_admin, lo creamos técnicamente
-              await createUserWithEmailAndPassword(auth, emailToUse, cleanPassword);
+              const userCred = await createUserWithEmailAndPassword(auth, emailToUse, cleanPassword);
+              authUser = userCred.user;
             } else {
               throw authError;
             }
           }
+
+          // Sincronizar el UID de Auth con el documento de roles_admin para que useDoc funcione en el resto del sitio
+          if (authUser && adminDoc.id !== authUser.uid) {
+            await setDocumentNonBlocking(doc(db, "roles_admin", authUser.uid), {
+              ...adminData,
+              uid: authUser.uid,
+              syncedAt: new Date().toISOString()
+            }, { merge: true });
+          }
           
           toast({ title: "Acceso Administrativo", description: `Bienvenido al sistema de admisiones.` });
-          // Redirección DIRECTA al panel administrativo
           router.push("/admin/dashboard");
           return;
         } else {
@@ -90,7 +99,7 @@ export default function LoginPage() {
         }
       }
 
-      // 2. Si no es admin en roles_admin, buscamos en Estudiantes pero verificamos si es Admin por Cédula
+      // 2. Busqueda en Estudiantes (con verificación de cédulas blancas de Admin)
       const studentsRef = collection(db, "students");
       const studentQuery = query(studentsRef, where("cedulaNumber", "==", fullCedula));
       const studentSnap = await getDocs(studentQuery);
@@ -99,7 +108,6 @@ export default function LoginPage() {
         const studentData = studentSnap.docs[0].data();
         await signInWithEmailAndPassword(auth, studentData.email, cleanPassword);
         
-        // Verificamos si la cédula está en la lista blanca de administradores
         const isAdminByCedula = cleanCedula === "31964109" || ADMIN_CEDULAS.includes(cleanCedula);
         
         if (isAdminByCedula) {

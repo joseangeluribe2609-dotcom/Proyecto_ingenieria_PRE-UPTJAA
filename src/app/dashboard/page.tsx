@@ -34,10 +34,10 @@ function DashboardContent() {
   }, []);
 
   const adminDocRef = useMemoFirebase(() => (user && db) ? doc(db, "roles_admin", user.uid) : null, [db, user]);
-  const { data: adminRole } = useDoc(adminDocRef);
+  const { data: adminRole, isLoading: loadingAdminRole } = useDoc(adminDocRef);
   
   const studentDocRef = useMemoFirebase(() => (user && db) ? doc(db, "students", user.uid) : null, [db, user]);
-  const { data: studentProfile } = useDoc(studentDocRef);
+  const { data: studentProfile, isLoading: loadingStudent } = useDoc(studentDocRef);
 
   const careersRef = useMemoFirebase(() => db ? query(collection(db, "careers"), orderBy("name", "asc")) : null, [db]);
   const { data: careers, isLoading } = useCollection(careersRef);
@@ -52,15 +52,26 @@ function DashboardContent() {
   const { data: myRegistrations } = useCollection(myRegistrationsQuery);
 
   useEffect(() => {
-    if (isClient && !isUserLoading && user && studentProfile && !isPreview) {
-      const userCedula = studentProfile?.cedulaNumber?.split('-')[1] || studentProfile?.cedulaNumber;
-      const isSuperAdmin = userCedula === "31964109" || ADMIN_CEDULAS.includes(userCedula);
+    // Si ya cargó la autenticación y el rol de admin, verificamos redirección
+    if (isClient && !isUserLoading && !loadingAdminRole && user && !isPreview) {
       
-      if (adminRole || isSuperAdmin) {
+      // Caso 1: Tiene documento explícito en roles_admin
+      if (adminRole) {
         router.push("/admin/dashboard");
+        return;
+      }
+
+      // Caso 2: Verificación por cédula en el perfil de estudiante (si existe)
+      if (studentProfile) {
+        const userCedula = studentProfile?.cedulaNumber?.split('-')[1] || studentProfile?.cedulaNumber;
+        const isSuperAdmin = userCedula === "31964109" || ADMIN_CEDULAS.includes(userCedula);
+        
+        if (isSuperAdmin) {
+          router.push("/admin/dashboard");
+        }
       }
     }
-  }, [isClient, user, isUserLoading, adminRole, studentProfile, router, isPreview]);
+  }, [isClient, user, isUserLoading, adminRole, loadingAdminRole, studentProfile, router, isPreview]);
 
   const handleSearchChange = (term: string) => {
     setSearchTerm(term);
@@ -104,7 +115,6 @@ function DashboardContent() {
       <Navbar />
       
       <main className="flex-1 container mx-auto px-4 py-8">
-        {/* Sección de Estatus de Solicitud */}
         {myRegistrations && myRegistrations.length > 0 && (
           <div className="mb-12 animate-in slide-in-from-top-4 duration-1000">
             <h2 className="text-2xl font-black text-primary mb-6 flex items-center gap-3">
