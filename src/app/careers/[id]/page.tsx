@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { useState, useEffect } from "react";
+import { useState, use } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Navbar } from "@/components/navbar";
@@ -57,17 +57,18 @@ import { Separator } from "@/components/ui/separator";
 const OFFICIAL_DOC_IMAGE = "https://i.postimg.cc/MHpM84JS/Opera-Instantanea-2025-05-29-155822-es-scribd-com.png";
 
 export default function CareerDetailPage(props: { params: Promise<{ id: string }> }) {
-  const unwrappedParams = React.use(props.params);
-  const id = unwrappedParams.id;
+  // Unwrapping params Promise as required by Next.js 15
+  const params = use(props.params);
+  const id = params.id;
   
   const { toast } = useToast();
   const db = useFirestore();
   const { user } = useUser();
   
-  const careerRef = useMemoFirebase(() => doc(db, "careers", id), [db, id]);
+  const careerRef = useMemoFirebase(() => (db && id) ? doc(db, "careers", id) : null, [db, id]);
   const { data: career, isLoading: pageLoading } = useDoc(careerRef);
 
-  const settingsRef = useMemoFirebase(() => doc(db, "appSettings", "enrollment"), [db]);
+  const settingsRef = useMemoFirebase(() => db ? doc(db, "appSettings", "enrollment") : null, [db]);
   const { data: globalSettings } = useDoc(settingsRef);
   
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -75,7 +76,6 @@ export default function CareerDetailPage(props: { params: Promise<{ id: string }
   const [date, setDate] = useState<Date | undefined>(undefined);
   const [isCalendarOpen, setIsCalendarOpen] = useState(false);
 
-  // Simulación de carga de archivos
   const [docs, setDocs] = useState({
     opsu: false,
     convenio: false,
@@ -105,7 +105,6 @@ export default function CareerDetailPage(props: { params: Promise<{ id: string }
       return;
     }
 
-    // Validación de Notas Certificadas (Requisito aparte)
     if (!docs.notas) {
       toast({ 
         variant: "destructive", 
@@ -115,7 +114,6 @@ export default function CareerDetailPage(props: { params: Promise<{ id: string }
       return;
     }
 
-    // Validación de al menos un documento de asignación
     const hasAtLeastOneAssignmentDoc = docs.opsu || docs.convenio || docs.equivalencia;
     if (!hasAtLeastOneAssignmentDoc) {
       toast({ 
@@ -129,7 +127,7 @@ export default function CareerDetailPage(props: { params: Promise<{ id: string }
     setLoading(true);
 
     try {
-      const registrationsRef = collection(db, "preRegistrations");
+      const registrationsRef = collection(db!, "preRegistrations");
       const registrationId = Math.random().toString(36).substr(2, 9);
       
       const nationality = formData.get("nationality") as string;
@@ -395,7 +393,6 @@ export default function CareerDetailPage(props: { params: Promise<{ id: string }
                       </div>
                     </div>
 
-                    {/* REQUISITO APARTE: NOTAS CERTIFICADAS */}
                     <div className="space-y-4">
                        <h3 className="font-bold text-primary text-sm uppercase tracking-widest border-b pb-2 flex items-center gap-2">
                          <FileIcon className="h-4 w-4 text-accent" />
