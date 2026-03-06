@@ -115,7 +115,7 @@ export function Navbar() {
               )}
             </>
           ) : (
-            <Link href="/dashboard">
+            <Link href="/dashboard?preview=true">
               <Button variant="ghost" className="hidden sm:flex items-center gap-2 font-bold text-lg">
                 <User className="h-5 w-5" />
                 Vista Estudiante

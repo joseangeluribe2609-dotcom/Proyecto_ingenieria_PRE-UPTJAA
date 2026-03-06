@@ -25,6 +25,7 @@ function DashboardContent() {
   const db = useFirestore();
   const { user, isUserLoading } = useUser();
   const queryParam = searchParams.get("q") || "";
+  const isPreview = searchParams.get("preview") === "true";
   const [searchTerm, setSearchTerm] = useState(queryParam);
 
   const adminDocRef = useMemoFirebase(() => (user && db) ? doc(db, "roles_admin", user.uid) : null, [db, user]);
@@ -46,7 +47,8 @@ function DashboardContent() {
   const { data: myRegistrations } = useCollection(myRegistrationsQuery);
 
   useEffect(() => {
-    if (!isUserLoading && user && studentProfile) {
+    // Si no estamos en modo previsualización, redirigir a los admins a su panel
+    if (!isUserLoading && user && studentProfile && !isPreview) {
       const userCedula = studentProfile?.cedulaNumber?.split('-')[1] || studentProfile?.cedulaNumber;
       const isSuperAdmin = userCedula === "31964109" || ADMIN_CEDULAS.includes(userCedula);
       
@@ -54,7 +56,7 @@ function DashboardContent() {
         router.push("/admin/dashboard");
       }
     }
-  }, [user, isUserLoading, adminRole, studentProfile, router]);
+  }, [user, isUserLoading, adminRole, studentProfile, router, isPreview]);
 
   const handleRefresh = () => {
     window.location.reload();
@@ -73,7 +75,9 @@ function DashboardContent() {
 
   const clearSearch = () => {
     setSearchTerm("");
-    router.push("/dashboard");
+    const params = new URLSearchParams(searchParams.toString());
+    params.delete("q");
+    router.replace(`/dashboard?${params.toString()}`);
   };
 
   const filteredCareers = (careers || []).filter(career => 
