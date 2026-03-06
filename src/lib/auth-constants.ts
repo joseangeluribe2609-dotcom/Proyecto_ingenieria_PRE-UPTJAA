@@ -7,7 +7,8 @@
 export const ADMIN_CEDULAS = [
   "31964109", // Jose Fermin - Administrador Superior
   "12342687", // Administrador Autorizado
-  "27123456", // Danni Lissett Fermin Lopres - Administrador
+  "11903627", // Danni Lissett Fermin Lopres - Administrador
+  "27123456", // Administrador Autorizado
   "23125142", // Administrador Adicional
   "12345678", // Administrador de Prueba
   "26262626"  // Administrador de Prueba
