@@ -267,7 +267,7 @@ export default function Home() {
 
               <div className="flex flex-col items-center gap-2">
                 <Link href="https://maps.app.goo.gl/WmYDHLed77yA8nT19" target="_blank" className="text-[#284D99] font-black uppercase tracking-widest text-sm hover:text-accent transition-colors animate-pulse">
-                  ( visítanos )
+                  ( visitanos )
                 </Link>
                 <div className="text-center pt-2">
                   <h4 className="font-black text-[#284D99] uppercase text-sm tracking-widest mb-1 flex items-center justify-center gap-2">
