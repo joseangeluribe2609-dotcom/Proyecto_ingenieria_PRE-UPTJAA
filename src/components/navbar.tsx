@@ -4,7 +4,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { LogOut, User, LayoutDashboard, Settings, RefreshCw } from "lucide-react";
+import { LogOut, User, LayoutDashboard, Settings, RefreshCw, Settings2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { usePathname, useRouter } from "next/navigation";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
@@ -12,6 +12,7 @@ import { useAuth, useUser, useDoc, useMemoFirebase, useFirestore } from "@/fireb
 import { signOut } from "firebase/auth";
 import { doc } from "firebase/firestore";
 import { useToast } from "@/hooks/use-toast";
+import { cn } from "@/lib/utils";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -115,12 +116,26 @@ export function Navbar() {
               )}
             </>
           ) : (
-            <Link href="/dashboard?preview=true">
-              <Button variant="ghost" className="hidden sm:flex items-center gap-2 font-bold text-lg">
-                <User className="h-5 w-5" />
-                Vista Estudiante
-              </Button>
-            </Link>
+            <>
+              <Link href="/admin/dashboard">
+                <Button variant="ghost" className={cn("hidden sm:flex items-center gap-2 font-bold text-lg", pathname === "/admin/dashboard" && "text-accent font-black")}>
+                  <LayoutDashboard className="h-5 w-5" />
+                  Dashboard
+                </Button>
+              </Link>
+              <Link href="/admin/adminplus">
+                <Button variant="ghost" className={cn("hidden sm:flex items-center gap-2 font-bold text-lg", pathname === "/admin/adminplus" && "text-accent font-black")}>
+                  <Settings2 className="h-5 w-5" />
+                  Admin+
+                </Button>
+              </Link>
+              <Link href="/dashboard?preview=true">
+                <Button variant="ghost" className="hidden sm:flex items-center gap-2 font-bold text-lg">
+                  <User className="h-5 w-5" />
+                  Vista Estudiante
+                </Button>
+              </Link>
+            </>
           )}
 
           <Button variant="ghost" size="icon" onClick={handleLogout} className="text-destructive h-12 w-12">
