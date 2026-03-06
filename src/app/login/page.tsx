@@ -11,7 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { useAuth, useFirestore, useUser, setDocumentNonBlocking } from "@/firebase";
+import { useAuth, useFirestore, setDocumentNonBlocking } from "@/firebase";
 import { signInWithEmailAndPassword, createUserWithEmailAndPassword } from "firebase/auth";
 import { collection, query, where, getDocs, doc } from "firebase/firestore";
 import { useToast } from "@/hooks/use-toast";
@@ -47,59 +47,71 @@ export default function LoginPage() {
     const cleanCedula = cedula.trim();
     const cleanPassword = password.trim();
     const fullCedula = `${nationality}-${cleanCedula}`;
+    const isAdminByCedula = cleanCedula === "31964109" || ADMIN_CEDULAS.includes(cleanCedula);
 
     try {
-      // 1. Búsqueda prioritaria en Administradores (Colección roles_admin)
+      // 1. Intentar buscar en la colección de administradores (roles_admin)
       const adminsRef = collection(db, "roles_admin");
       const adminQuery = query(adminsRef, where("cedula", "==", fullCedula));
       const adminSnap = await getDocs(adminQuery);
 
-      if (!adminSnap.empty) {
-        const adminDoc = adminSnap.docs[0];
-        const adminData = adminDoc.data();
+      if (!adminSnap.empty || isAdminByCedula) {
+        let adminData = adminSnap.empty ? null : adminSnap.docs[0].data();
+        let emailToUse = adminData?.email?.trim().toLowerCase();
         
-        if (adminData.password?.toString().trim() === cleanPassword) {
-          const emailToUse = adminData.email?.trim().toLowerCase();
-          
-          if (!emailToUse || !emailToUse.includes('@')) {
-            toast({ variant: "destructive", title: "Error de Cuenta", description: "El administrador no tiene un correo válido registrado." });
-            setLoading(false);
-            return;
+        // Si es admin por cédula pero no tiene registro aún, usamos un correo genérico o el de estudiante
+        if (!emailToUse) {
+          // Intentar buscar en estudiantes para obtener el correo
+          const studentsRef = collection(db, "students");
+          const studentQuery = query(studentsRef, where("cedulaNumber", "==", fullCedula));
+          const studentSnap = await getDocs(studentQuery);
+          if (!studentSnap.empty) {
+            emailToUse = studentSnap.docs[0].data().email;
+          } else {
+            // Fallback extremo si no hay correo
+            emailToUse = `admin.${cleanCedula}@uptjaa.edu.ve`;
           }
-
-          let authUser;
-          try {
-            const userCred = await signInWithEmailAndPassword(auth, emailToUse, cleanPassword);
-            authUser = userCred.user;
-          } catch (authError: any) {
-            if (authError.code === 'auth/user-not-found' || authError.code === 'auth/invalid-credential') {
-              const userCred = await createUserWithEmailAndPassword(auth, emailToUse, cleanPassword);
-              authUser = userCred.user;
-            } else {
-              throw authError;
-            }
-          }
-
-          // Sincronizar el UID de Auth con el documento de roles_admin para que useDoc funcione en el resto del sitio
-          if (authUser && adminDoc.id !== authUser.uid) {
-            await setDocumentNonBlocking(doc(db, "roles_admin", authUser.uid), {
-              ...adminData,
-              uid: authUser.uid,
-              syncedAt: new Date().toISOString()
-            }, { merge: true });
-          }
-          
-          toast({ title: "Acceso Administrativo", description: `Bienvenido al sistema de admisiones.` });
-          router.push("/admin/dashboard");
-          return;
-        } else {
-          toast({ variant: "destructive", title: "Error", description: "Contraseña incorrecta para este administrador." });
-          setLoading(false);
-          return;
         }
+
+        try {
+          // Intentar iniciar sesión
+          await signInWithEmailAndPassword(auth, emailToUse, cleanPassword);
+        } catch (authError: any) {
+          // Si no existe el usuario en Auth, lo creamos
+          if (authError.code === 'auth/user-not-found' || authError.code === 'auth/invalid-credential') {
+            try {
+              await createUserWithEmailAndPassword(auth, emailToUse, cleanPassword);
+            } catch (createError: any) {
+              // Si ya existe el correo pero la clave es distinta en Auth, lanzamos error
+              if (createError.code === 'auth/email-already-in-use') {
+                throw new Error("Contraseña incorrecta para este administrador.");
+              }
+              throw createError;
+            }
+          } else {
+            throw authError;
+          }
+        }
+
+        // Si llegamos aquí, el login fue exitoso. Sincronizamos el documento
+        const currentUser = auth.currentUser;
+        if (currentUser) {
+          await setDocumentNonBlocking(doc(db, "roles_admin", currentUser.uid), {
+            uid: currentUser.uid,
+            cedula: fullCedula,
+            email: emailToUse,
+            role: "admin",
+            isSuperior: cleanCedula === "31964109",
+            lastLogin: new Date().toISOString()
+          }, { merge: true });
+        }
+        
+        toast({ title: "Acceso Administrativo", description: `Bienvenido al panel institucional.` });
+        router.push("/admin/dashboard");
+        return;
       }
 
-      // 2. Busqueda en Estudiantes (con verificación de cédulas blancas de Admin)
+      // 2. Si no es admin, buscar en Estudiantes
       const studentsRef = collection(db, "students");
       const studentQuery = query(studentsRef, where("cedulaNumber", "==", fullCedula));
       const studentSnap = await getDocs(studentQuery);
@@ -108,23 +120,20 @@ export default function LoginPage() {
         const studentData = studentSnap.docs[0].data();
         await signInWithEmailAndPassword(auth, studentData.email, cleanPassword);
         
-        const isAdminByCedula = cleanCedula === "31964109" || ADMIN_CEDULAS.includes(cleanCedula);
-        
-        if (isAdminByCedula) {
-          toast({ title: "Acceso Administrativo", description: "Bienvenido al portal institucional." });
-          router.push("/admin/dashboard");
-        } else {
-          toast({ title: "Acceso Estudiantil", description: "Has ingresado correctamente a tu expediente." });
-          router.push("/dashboard");
-        }
+        toast({ title: "Acceso Estudiantil", description: "Has ingresado correctamente." });
+        router.push("/dashboard");
         return;
       }
 
-      toast({ variant: "destructive", title: "No encontrado", description: "La cédula ingresada no está registrada en el sistema." });
+      toast({ variant: "destructive", title: "No encontrado", description: "La cédula ingresada no está registrada." });
 
     } catch (error: any) {
       console.error("Login error:", error);
-      toast({ variant: "destructive", title: "Acceso Denegado", description: "Cédula o contraseña incorrectas." });
+      toast({ 
+        variant: "destructive", 
+        title: "Error de Acceso", 
+        description: error.message || "Cédula o contraseña incorrectas." 
+      });
     } finally {
       setLoading(false);
     }

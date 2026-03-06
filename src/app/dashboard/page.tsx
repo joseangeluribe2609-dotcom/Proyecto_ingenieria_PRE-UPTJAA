@@ -52,17 +52,15 @@ function DashboardContent() {
   const { data: myRegistrations } = useCollection(myRegistrationsQuery);
 
   useEffect(() => {
-    // Si ya cargó la autenticación y el rol de admin, verificamos redirección
-    if (isClient && !isUserLoading && !loadingAdminRole && user && !isPreview) {
-      
-      // Caso 1: Tiene documento explícito en roles_admin
-      if (adminRole) {
+    if (isClient && !isUserLoading && user && !isPreview) {
+      // Prioridad 1: Detección por documento en roles_admin
+      if (!loadingAdminRole && adminRole) {
         router.push("/admin/dashboard");
         return;
       }
 
-      // Caso 2: Verificación por cédula en el perfil de estudiante (si existe)
-      if (studentProfile) {
+      // Prioridad 2: Detección por cédula en el perfil de estudiante
+      if (!loadingStudent && studentProfile) {
         const userCedula = studentProfile?.cedulaNumber?.split('-')[1] || studentProfile?.cedulaNumber;
         const isSuperAdmin = userCedula === "31964109" || ADMIN_CEDULAS.includes(userCedula);
         
@@ -71,7 +69,7 @@ function DashboardContent() {
         }
       }
     }
-  }, [isClient, user, isUserLoading, adminRole, loadingAdminRole, studentProfile, router, isPreview]);
+  }, [isClient, user, isUserLoading, adminRole, loadingAdminRole, studentProfile, loadingStudent, router, isPreview]);
 
   const handleSearchChange = (term: string) => {
     setSearchTerm(term);
