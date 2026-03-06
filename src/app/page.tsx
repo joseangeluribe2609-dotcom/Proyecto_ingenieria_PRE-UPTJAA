@@ -267,9 +267,11 @@ export default function Home() {
 
               <div className="flex flex-col items-center gap-2">
                 <div className="text-center pt-2">
-                  <h4 className="font-black text-[#284D99] uppercase text-sm tracking-widest mb-1 flex items-center justify-center gap-2">
-                    <MapPin className="h-4 w-4 text-accent" /> Sede Principal
-                  </h4>
+                  <Link href="https://maps.app.goo.gl/sWuRsU67txqw3Hpb8" target="_blank" className="group">
+                    <h4 className="font-black text-[#284D99] uppercase text-sm tracking-widest mb-1 flex items-center justify-center gap-2 group-hover:text-accent transition-colors">
+                      <MapPin className="h-4 w-4 text-accent" /> Sede Principal
+                    </h4>
+                  </Link>
                   <p className="text-muted-foreground font-medium text-sm">San José de Guanipa, Estado Anzoátegui</p>
                 </div>
               </div>
