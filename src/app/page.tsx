@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect, useMemo } from "react";
@@ -163,6 +162,15 @@ export default function Home() {
               <span className="text-[#284D99] font-black">Ver Mi Estatus</span>
             </Button>
           </div>
+          <div className="flex justify-center lg:justify-start pt-2">
+            <Link 
+              href="https://maps.app.goo.gl/WmYDHLed77yA8nT19" 
+              target="_blank" 
+              className="text-red-600 font-black uppercase tracking-widest text-sm hover:text-red-700 transition-colors animate-pulse inline-block"
+            >
+              ( visitanos )
+            </Link>
+          </div>
         </div>
 
         <div className="relative w-full lg:flex-1 aspect-[16/10] rounded-[3rem] overflow-hidden shadow-2xl border-4 border-white">
@@ -266,7 +274,14 @@ export default function Home() {
                 />
               </div>
               
-              <div className="text-center pt-4">
+              <div className="flex flex-col items-center gap-2">
+                <Link 
+                  href="https://maps.app.goo.gl/WmYDHLed77yA8nT19" 
+                  target="_blank" 
+                  className="text-red-600 font-black uppercase tracking-widest text-sm hover:text-red-700 transition-colors animate-pulse"
+                >
+                  ( visitanos )
+                </Link>
                 <Link href="https://maps.app.goo.gl/sWuRsU67txqw3Hpb8" target="_blank" className="group">
                   <h4 className="font-black text-[#284D99] uppercase text-sm tracking-widest mb-1 flex items-center justify-center gap-2 group-hover:text-accent transition-colors">
                     <MapPin className="h-4 w-4 text-accent" /> Sede Principal
