@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect, useMemo } from "react";
@@ -240,14 +241,14 @@ export default function Home() {
 
       <footer className="py-16 bg-white border-t mt-20">
         <div className="container mx-auto px-6 text-center space-y-16">
-          <div className="grid md:grid-cols-3 gap-12 max-w-6xl mx-auto">
-            {/* UBICACIÓN CON MAPA VISUAL */}
+          <div className="max-w-4xl mx-auto space-y-12">
+            {/* MAPA EN EL MEDIO */}
             <Link 
               href="https://maps.app.goo.gl/ERka3EvqHBErZvB96" 
               target="_blank" 
-              className="flex flex-col items-center gap-6 group transition-transform hover:scale-[1.02]"
+              className="flex flex-col items-center gap-6 group transition-transform hover:scale-[1.01]"
             >
-              <div className="w-full h-48 rounded-[2.5rem] overflow-hidden border-4 border-white shadow-xl relative bg-blue-50">
+              <div className="w-full h-64 md:h-80 rounded-[3rem] overflow-hidden border-4 border-white shadow-2xl relative bg-blue-50">
                 <iframe 
                   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3946.064560410453!2d-64.13535942416187!3d8.873516591181825!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8c460f852e9e6f3d%3A0x6b77c5e9334586d0!2sUniversidad%20Polit%C3%A9cnica%20Territorial%20Jos%C3%A9%20Antonio%20Anzo%C3%A1tegui!5e0!3m2!1ses!2sve!4v1717000000000!5m2!1ses!2sve" 
                   width="100%" 
@@ -258,7 +259,6 @@ export default function Home() {
                   referrerPolicy="no-referrer-when-downgrade"
                   className="grayscale group-hover:grayscale-0 transition-all duration-700"
                 />
-                <div className="absolute inset-0 pointer-events-none ring-1 ring-inset ring-black/5 rounded-[2.5rem]"></div>
               </div>
               <div className="text-center">
                 <h4 className="font-black text-[#284D99] uppercase text-sm tracking-widest mb-1 flex items-center justify-center gap-2">
@@ -268,28 +268,32 @@ export default function Home() {
               </div>
             </Link>
 
-            <div className="flex flex-col items-center gap-6">
-              <div className="p-6 bg-primary/5 rounded-[2.5rem] border-2 border-dashed border-primary/10">
-                <Phone className="h-10 w-10 text-primary" />
+            {/* REDES Y TELEFONO ABAJO */}
+            <div className="grid md:grid-cols-2 gap-12 items-center">
+              <div className="flex flex-col items-center gap-6">
+                <div className="p-6 bg-primary/5 rounded-[2.5rem] border-2 border-dashed border-primary/10">
+                  <Phone className="h-10 w-10 text-primary" />
+                </div>
+                <div className="text-center">
+                  <h4 className="font-black text-[#284D99] uppercase text-sm tracking-widest mb-1">Atención</h4>
+                  <p className="text-2xl font-black text-primary">0412-312-9614</p>
+                </div>
               </div>
-              <div className="text-center">
-                <h4 className="font-black text-[#284D99] uppercase text-sm tracking-widest mb-1">Atención</h4>
-                <p className="text-2xl font-black text-primary">0412-312-9614</p>
-              </div>
-            </div>
 
-            <div className="flex flex-col items-center gap-6">
-              <div className="flex gap-4">
-                <div className="p-4 bg-primary/5 rounded-2xl hover:bg-primary hover:text-white transition-all cursor-pointer shadow-sm hover:shadow-lg"><Instagram className="h-7 w-7" /></div>
-                <div className="p-4 bg-primary/5 rounded-2xl hover:bg-primary hover:text-white transition-all cursor-pointer shadow-sm hover:shadow-lg"><Twitter className="h-7 w-7" /></div>
-                <div className="p-4 bg-primary/5 rounded-2xl hover:bg-primary hover:text-white transition-all cursor-pointer shadow-sm hover:shadow-lg"><Facebook className="h-7 w-7" /></div>
-              </div>
-              <div className="text-center">
-                <h4 className="font-black text-[#284D99] uppercase text-sm tracking-widest mb-1">Redes Sociales</h4>
-                <p className="text-muted-foreground font-medium text-sm">@UPTJAAOficial</p>
+              <div className="flex flex-col items-center gap-6">
+                <div className="flex gap-4">
+                  <div className="p-4 bg-primary/5 rounded-2xl hover:bg-primary hover:text-white transition-all cursor-pointer shadow-sm hover:shadow-lg"><Instagram className="h-7 w-7" /></div>
+                  <div className="p-4 bg-primary/5 rounded-2xl hover:bg-primary hover:text-white transition-all cursor-pointer shadow-sm hover:shadow-lg"><Twitter className="h-7 w-7" /></div>
+                  <div className="p-4 bg-primary/5 rounded-2xl hover:bg-primary hover:text-white transition-all cursor-pointer shadow-sm hover:shadow-lg"><Facebook className="h-7 w-7" /></div>
+                </div>
+                <div className="text-center">
+                  <h4 className="font-black text-[#284D99] uppercase text-sm tracking-widest mb-1">Redes Sociales</h4>
+                  <p className="text-muted-foreground font-medium text-sm">@UPTJAAOficial</p>
+                </div>
               </div>
             </div>
           </div>
+          
           <div className="pt-12 border-t">
             <p className="text-sm font-bold text-[#284D99]/40">&copy; {new Date().getFullYear()} Universidad Politécnica Territorial José Antonio Anzoátegui.</p>
           </div>
