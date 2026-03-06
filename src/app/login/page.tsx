@@ -73,12 +73,14 @@ export default function LoginPage() {
         } catch (authError: any) {
           // Si el admin existe en DB pero no en Auth, creamos la cuenta
           if (authError.code === 'auth/user-not-found' || authError.code === 'auth/invalid-credential') {
+            if (cleanPassword.length < 6) {
+              throw new Error("La contraseña administrativa debe tener al menos 6 caracteres.");
+            }
             try {
               await createUserWithEmailAndPassword(auth, emailToUse, cleanPassword);
             } catch (createError: any) {
-              // Si falla por email ya en uso, significa que el error anterior fue por clave incorrecta
               if (createError.code === 'auth/email-already-in-use') {
-                throw new Error("Contraseña incorrecta.");
+                throw new Error("Contraseña incorrecta para esta cuenta administrativa.");
               }
               throw createError;
             }
@@ -127,11 +129,20 @@ export default function LoginPage() {
         } catch (authError: any) {
           // Reparación de cuenta estudiantil (si existe en Firestore pero no en Auth)
           if (authError.code === 'auth/user-not-found' || authError.code === 'auth/invalid-credential') {
+            
+            // Validación preventiva de longitud (auth/weak-password)
+            if (cleanPassword.length < 6) {
+              throw new Error("La contraseña debe tener al menos 6 caracteres para activar tu cuenta de seguridad.");
+            }
+
             try {
               await createUserWithEmailAndPassword(auth, studentEmail, cleanPassword);
             } catch (createError: any) {
               if (createError.code === 'auth/email-already-in-use') {
                 throw new Error("Contraseña incorrecta.");
+              }
+              if (createError.code === 'auth/weak-password') {
+                throw new Error("Contraseña muy débil. Debe tener al menos 6 caracteres.");
               }
               throw createError;
             }
