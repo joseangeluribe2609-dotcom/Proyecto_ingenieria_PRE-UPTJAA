@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect, useMemo } from "react";
@@ -162,12 +163,6 @@ export default function Home() {
               <span className="text-[#284D99] font-black">Ver Mi Estatus</span>
             </Button>
           </div>
-        </div>
-
-        <div className="w-full lg:flex-1 flex flex-col items-center gap-4">
-          <div className="relative w-full aspect-[16/10] rounded-[3rem] overflow-hidden shadow-2xl border-4 border-white">
-            <Image src={heroImage?.imageUrl || ""} alt="Hero" fill className="object-cover" priority />
-          </div>
           <Link 
             href="https://maps.app.goo.gl/WmYDHLed77yA8nT19" 
             target="_blank" 
@@ -175,6 +170,12 @@ export default function Home() {
           >
             ( visitanos )
           </Link>
+        </div>
+
+        <div className="w-full lg:flex-1 flex flex-col items-center gap-4">
+          <div className="relative w-full aspect-[16/10] rounded-[3rem] overflow-hidden shadow-2xl border-4 border-white">
+            <Image src={heroImage?.imageUrl || ""} alt="Hero" fill className="object-cover" priority />
+          </div>
         </div>
       </main>
 

@@ -207,7 +207,6 @@ export default function AdminDashboard() {
                 <div className="space-y-8">
                   <div className="flex items-center gap-3 text-primary"><User className="h-6 w-6 text-accent" /><h4 className="font-black uppercase text-sm tracking-widest">Datos del Expediente</h4></div>
                   
-                  {/* IDENTIFICACIÓN DETALLADA */}
                   <div className="grid md:grid-cols-3 gap-6">
                     <div className="p-5 bg-gray-50 rounded-2xl border">
                       <Label className="text-[10px] font-black uppercase text-muted-foreground block mb-1">Nombre(s)</Label>
@@ -231,7 +230,6 @@ export default function AdminDashboard() {
                     </div>
                     <div className="space-y-4">
                       <Label className="font-black text-xs uppercase text-muted-foreground tracking-widest">Asignación de Fecha Presencial</Label>
-                      {/* CALENDARIO MÁS ANCHO */}
                       <div className="bg-white p-8 rounded-[2rem] border-2 w-full flex justify-center">
                         <div className="w-full">
                           <CalendarUI 
