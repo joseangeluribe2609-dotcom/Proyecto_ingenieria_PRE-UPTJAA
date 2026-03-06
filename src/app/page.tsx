@@ -120,7 +120,7 @@ export default function Home() {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-[#F8FAFC]">
         <Loader2 className="h-12 w-12 animate-spin text-primary" />
-        <p className="mt-4 font-bold text-primary animate-pulse">Sincronizando seguridad institucional...</p>
+        <p className="mt-4 font-bold text-primary animate-pulse uppercase tracking-tighter">Sincronizando portal...</p>
       </div>
     );
   }
@@ -249,10 +249,11 @@ export default function Home() {
       </Dialog>
 
       <footer className="py-16 bg-white border-t mt-20">
-        <div className="container mx-auto px-6 text-center space-y-16">
-          <div className="max-w-4xl mx-auto space-y-8">
-            <div className="flex flex-col items-center gap-6">
-              {/* Opción 'visitanos' movida arriba del mapa */}
+        <div className="container mx-auto px-6 text-center space-y-12">
+          <div className="max-w-4xl mx-auto space-y-10 flex flex-col items-center">
+            
+            <div className="flex flex-col items-center gap-4 w-full">
+              {/* Enlace ubicado arriba del mapa */}
               <Link href="https://maps.app.goo.gl/WmYDHLed77yA8nT19" target="_blank" className="text-[#284D99] font-black uppercase tracking-widest text-sm hover:text-accent transition-colors animate-pulse">
                 ( visitanos )
               </Link>
@@ -270,7 +271,7 @@ export default function Home() {
                 />
               </div>
 
-              <div className="text-center pt-2">
+              <div className="text-center pt-4">
                 <Link href="https://maps.app.goo.gl/sWuRsU67txqw3Hpb8" target="_blank" className="group">
                   <h4 className="font-black text-[#284D99] uppercase text-sm tracking-widest mb-1 flex items-center justify-center gap-2 group-hover:text-accent transition-colors">
                     <MapPin className="h-4 w-4 text-accent" /> Sede Principal
@@ -280,7 +281,7 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div className="grid md:grid-cols-2 gap-12 items-center w-full">
               <div className="flex flex-col items-center gap-6">
                 <div className="p-6 bg-primary/5 rounded-[2.5rem] border-2 border-dashed border-primary/10">
                   <Phone className="h-10 w-10 text-primary" />
