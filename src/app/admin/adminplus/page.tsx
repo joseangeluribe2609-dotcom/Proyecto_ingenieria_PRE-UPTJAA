@@ -15,6 +15,7 @@ import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import { useFirestore, useCollection, useMemoFirebase, useDoc, useUser, setDocumentNonBlocking, deleteDocumentNonBlocking } from "@/firebase";
 import { collection, doc, query, getDocs } from "firebase/firestore";
+import { format } from "date-fns";
 import { es } from 'date-fns/locale';
 import { Calendar as CalendarUI } from "@/components/ui/calendar";
 import { 
@@ -326,6 +327,16 @@ export default function AdminPlusPage() {
               />
             </div>
           </div>
+
+          {/* Vista Previa de cómo se verá en el sistema */}
+          {dateRange?.from && dateRange?.to && (
+            <div className="max-w-2xl mx-auto bg-primary/5 border-2 border-dashed border-primary/20 p-8 rounded-[2rem] text-center animate-in fade-in zoom-in duration-500">
+              <p className="text-xs font-black text-muted-foreground uppercase tracking-widest mb-3">Vista previa del aviso institucional:</p>
+              <p className="text-3xl font-black text-primary tracking-tighter leading-tight">
+                de <span className="text-accent">{format(dateRange.from, "dd")}</span> al <span className="text-accent">{format(dateRange.to, "dd")}</span> de <span className="text-accent uppercase">{format(dateRange.to, "MMMM", { locale: es })}</span> del <span className="text-accent">{format(dateRange.to, "yyyy")}</span>
+              </p>
+            </div>
+          )}
 
           <div className="max-w-2xl mx-auto">
             <Button 
