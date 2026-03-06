@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState, useMemo } from "react";
@@ -75,7 +74,7 @@ export default function AdminDashboard() {
       const d = selectedRegistration.appointmentDate ? new Date(selectedRegistration.appointmentDate) : undefined;
       setAppointmentDate(d);
       if (d) setAppointmentMonth(d);
-      else setAppointmentMonth(new Date(2025, 8, 1));
+      else setAppointmentMonth(new Date());
     }
   }, [selectedRegistration]);
 

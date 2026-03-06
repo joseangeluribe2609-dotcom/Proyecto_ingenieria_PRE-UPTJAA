@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect, useMemo } from "react";
@@ -150,7 +149,7 @@ export default function Home() {
               variant="outline" 
               className="flex-1 h-16 text-lg font-black rounded-2xl border-2 border-primary/20 bg-white hover:bg-primary/5 transition-colors group"
             >
-              <span className="text-[#284D99] group-hover:text-[#284D99]">Ver Mi Estatus</span>
+              <span className="text-[#284D99] group-hover:text-[#284D99] font-black">Ver Mi Estatus</span>
             </Button>
           </div>
         </div>
@@ -268,7 +267,7 @@ export default function Home() {
             </div>
           </div>
           <div className="pt-10 border-t">
-            <p className="text-sm font-bold text-[#284D99]/40">&copy; {isClient ? new Date().getFullYear() : '2025'} Universidad Politécnica Territorial José Antonio Anzoátegui.</p>
+            <p className="text-sm font-bold text-[#284D99]/40">&copy; {new Date().getFullYear()} Universidad Politécnica Territorial José Antonio Anzoátegui.</p>
           </div>
         </div>
       </footer>
