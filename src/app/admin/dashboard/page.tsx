@@ -23,7 +23,7 @@ import { Calendar as CalendarUI } from "@/components/ui/calendar";
 import { cn } from "@/lib/utils";
 import { ADMIN_CEDULAS } from "@/lib/auth-constants";
 import { 
-  PieChart, Pie, Cell, ResponsiveContainer, Tooltip as RechartsTooltip, Legend,
+  PieChart, Pie, Cell, ResponsiveContainer, RechartsTooltip, Legend,
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, LabelList
 } from 'recharts';
 
@@ -240,7 +240,7 @@ export default function AdminDashboard() {
                 </TableHeader>
                 <TableBody>
                   {registrations?.map((item) => (
-                    <TableRow key={item.id} className="hover:bg-gray-50/50">
+                    <TableRow key={item.id} className="hover:bg-gray-50/50 transition-colors">
                       <TableCell 
                         className="px-8 py-5 cursor-pointer group/name" 
                         onClick={() => { setSelectedRegistration(item); setIsExpedienteOpen(true); }}
@@ -264,10 +264,15 @@ export default function AdminDashboard() {
                           item.status === 'Pendiente' ? 'bg-gray-100 text-gray-700' : 'bg-red-100 text-red-700'
                         )}>{item.status}</Badge>
                       </TableCell>
-                      <TableCell className="text-right px-8">
-                        <Button variant="ghost" size="icon" onClick={() => { setSelectedRegistration(item); setIsExpedienteOpen(true); }}>
-                          <Eye className="h-5 w-5 text-gray-400" />
-                        </Button>
+                      <TableCell 
+                        className="text-right px-8 cursor-pointer group/action" 
+                        onClick={() => { setSelectedRegistration(item); setIsExpedienteOpen(true); }}
+                      >
+                        <div className="flex justify-end">
+                          <Button variant="ghost" size="icon" className="group-hover/action:bg-blue-50">
+                            <Eye className="h-5 w-5 text-gray-400 group-hover/action:text-primary transition-colors" />
+                          </Button>
+                        </div>
                       </TableCell>
                     </TableRow>
                   ))}
@@ -306,7 +311,7 @@ export default function AdminDashboard() {
                           <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                         ))}
                       </Pie>
-                      <RechartsTooltip 
+                      <Tooltip 
                         contentStyle={{ borderRadius: '15px', border: 'none', boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.1)' }}
                       />
                       <Legend verticalAlign="bottom" iconType="circle" />
