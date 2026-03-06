@@ -167,13 +167,6 @@ export default function Home() {
           <div className="relative w-full aspect-[16/10] rounded-[3rem] overflow-hidden shadow-2xl border-4 border-white">
             <Image src={heroImage?.imageUrl || ""} alt="Hero" fill className="object-cover" priority />
           </div>
-          <Link 
-            href="https://maps.app.goo.gl/WmYDHLed77yA8nT19" 
-            target="_blank" 
-            className="text-red-600 font-black uppercase tracking-widest text-sm hover:text-red-700 transition-colors animate-pulse inline-block"
-          >
-            ( visitanos )
-          </Link>
         </div>
       </main>
 
