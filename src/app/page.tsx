@@ -178,7 +178,7 @@ export default function Home() {
                 <Image src={heroImage?.imageUrl || ""} alt="Hero" fill className="object-cover group-hover:scale-105 transition-transform duration-1000" priority />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#284D99]/40 to-transparent"></div>
               </div>
-              {/* Elementos decorativos flotantes ocultos en móviles muy pequeños */}
+              {/* Elementos decorativos flotantes */}
               <div className="absolute -top-6 -right-6 md:-top-10 md:-right-10 w-24 h-24 md:w-32 md:h-32 bg-[#4DCEE5] rounded-full blur-2xl md:blur-3xl opacity-30 animate-pulse"></div>
               <div className="absolute -bottom-6 -left-6 md:-bottom-10 md:-left-10 w-32 h-32 md:w-48 md:h-48 bg-[#284D99] rounded-full blur-2xl md:blur-3xl opacity-20"></div>
             </div>
