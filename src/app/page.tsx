@@ -274,8 +274,12 @@ export default function Home() {
         </DialogContent>
       </Dialog>
 
-      <footer className="py-16 md:py-24 bg-white border-t mt-12 md:mt-20">
+      <footer id="ubicanos" className="py-16 md:py-24 bg-white border-t mt-12 md:mt-20">
         <div className="container mx-auto px-4 md:px-6 text-center space-y-12 md:space-y-16">
+          <div className="text-center mb-8 md:mb-12 space-y-4">
+            <h2 className="text-3xl md:text-4xl font-black text-[#284D99] uppercase tracking-tighter">Ubícanos Aquí</h2>
+            <div className="h-2 w-16 md:w-24 bg-accent mx-auto rounded-full"></div>
+          </div>
           <div className="max-w-5xl mx-auto space-y-10 md:space-y-12 flex flex-col items-center">
             
             <div className="flex flex-col items-center gap-4 md:gap-6 w-full">
