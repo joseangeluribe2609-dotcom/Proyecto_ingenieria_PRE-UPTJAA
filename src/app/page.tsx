@@ -176,7 +176,7 @@ export default function Home() {
               <div className="inline-block px-4 md:px-6 py-2 bg-accent/10 rounded-full">
                 <p className="text-accent font-black uppercase tracking-[0.2em] md:tracking-[0.3em] text-[8px] md:text-[10px]">Portal Oficial de Ingreso</p>
               </div>
-              <h1 className="text-4xl md:text-6xl lg:text-8xl font-black text-[#284D99] tracking-tighter leading-[1] md:leading-[0.9]">
+              <h1 className="text-3xl md:text-5xl lg:text-6xl font-black text-[#284D99] tracking-tighter leading-[1] md:leading-[0.9]">
                 Forjando el futuro profesional
               </h1>
               <p className="text-lg md:text-xl lg:text-2xl text-[#284D99]/60 font-medium max-w-xl mx-auto lg:mx-0">
