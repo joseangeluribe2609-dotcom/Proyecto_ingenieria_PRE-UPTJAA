@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect, useMemo } from "react";
@@ -126,14 +127,14 @@ export default function Home() {
   return (
     <div className="flex flex-col min-h-screen bg-[#F8FAFC] overflow-x-hidden scroll-smooth">
       {/* HEADER DINÁMICO QUE SIGUE AL USUARIO */}
-      <header className="fixed top-0 left-0 right-0 z-50 w-full bg-white/90 backdrop-blur-xl border-b border-gray-100 shadow-lg transition-all duration-300">
+      <header className="fixed top-0 left-0 right-0 z-50 w-full bg-white/95 backdrop-blur-xl border-b border-gray-100 shadow-xl transition-all duration-300">
         <div className="container mx-auto px-4 md:px-6 py-4 flex justify-between items-center gap-4">
-          <Link href="/" className="flex items-center gap-2 md:gap-3 group">
-            <div className="relative w-10 h-10 md:w-12 md:h-12">
+          <Link href="/" className="flex items-center gap-2 md:gap-4 group">
+            <div className="relative w-10 h-10 md:w-14 md:h-14">
               <Image src={logoImage?.imageUrl || ""} alt="Logo" fill className="object-contain" priority />
             </div>
-            <span className="font-headline font-black text-lg md:text-2xl tracking-tighter text-[#284D99] whitespace-nowrap uppercase">
-              PREINSCRIPCIONES-<span className="text-transparent bg-clip-text bg-gradient-to-r from-[#4DCEE5] to-[#284D99]">UPTJAA</span>
+            <span className="font-headline font-black text-xl md:text-3xl lg:text-4xl tracking-tighter text-[#284D99] whitespace-nowrap uppercase">
+              PREINSCRIPCIONES-<span className="text-transparent bg-clip-text bg-gradient-to-r from-[#4DCEE5] to-[#284D99] drop-shadow-sm">UPTJAA</span>
             </span>
           </Link>
 
@@ -146,7 +147,7 @@ export default function Home() {
               Nuestra Institución
               <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#4DCEE5] transition-all group-hover:w-full"></span>
             </Link>
-            <Link href="#ubicanos" className="text-xs font-black text-[#284D99] uppercase tracking-widest hover:text-[#4DCEE5] transition-colors relative group">
+            <Link href="#ubicanos-aqui" className="text-xs font-black text-[#284D99] uppercase tracking-widest hover:text-[#4DCEE5] transition-colors relative group">
               Ubícanos Aquí
               <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#4DCEE5] transition-all group-hover:w-full"></span>
             </Link>
@@ -157,7 +158,7 @@ export default function Home() {
               Entrar
             </Link>
             <Link href="/register">
-              <Button className="bg-primary hover:bg-primary/90 rounded-xl px-4 md:px-6 h-10 md:h-12 text-xs md:text-sm font-black shadow-lg shadow-primary/10 uppercase tracking-widest">
+              <Button className="bg-primary hover:bg-primary/90 rounded-xl px-4 md:px-8 h-10 md:h-14 text-xs md:text-sm font-black shadow-lg shadow-primary/20 uppercase tracking-widest">
                 Registrarse
               </Button>
             </Link>
@@ -166,7 +167,7 @@ export default function Home() {
       </header>
 
       {/* Relleno para que el contenido no quede debajo del header fijo */}
-      <div className="h-20 md:h-24"></div>
+      <div className="h-24 md:h-28"></div>
 
       <main className="flex-1">
         {/* SECCIÓN INICIO - HERO EXPANDIDO Y RESPONSIVO */}
@@ -300,7 +301,7 @@ export default function Home() {
         </DialogContent>
       </Dialog>
 
-      <footer id="ubicanos" className="py-16 md:py-24 bg-white border-t mt-12 md:mt-20 scroll-mt-24">
+      <footer id="ubicanos-aqui" className="py-16 md:py-24 bg-white border-t mt-12 md:mt-20 scroll-mt-24">
         <div className="container mx-auto px-4 md:px-6 text-center space-y-12 md:space-y-16">
           <div className="text-center mb-8 md:mb-12 space-y-4">
             <h2 className="text-3xl md:text-4xl font-black text-[#284D99] uppercase tracking-tighter">Ubícanos Aquí</h2>
