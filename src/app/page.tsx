@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect, useMemo } from "react";
@@ -126,15 +125,14 @@ export default function Home() {
 
   return (
     <div className="flex flex-col min-h-screen bg-[#F8FAFC] overflow-x-hidden scroll-smooth">
-      {/* HEADER DINÁMICO QUE SIGUE AL USUARIO */}
       <header className="fixed top-0 left-0 right-0 z-50 w-full bg-white/95 backdrop-blur-xl border-b border-gray-100 shadow-xl transition-all duration-300">
         <div className="container mx-auto px-4 md:px-6 py-4 flex justify-between items-center gap-4">
           <Link href="/" className="flex items-center gap-2 md:gap-4 group">
-            <div className="relative w-10 h-10 md:w-14 md:h-14">
+            <div className="relative w-10 h-10 md:w-14 md:h-14 shrink-0">
               <Image src={logoImage?.imageUrl || ""} alt="Logo" fill className="object-contain" priority />
             </div>
-            <span className="font-headline font-black text-xl md:text-3xl lg:text-4xl tracking-tighter text-[#284D99] whitespace-nowrap uppercase">
-              PREINSCRIPCIONES-<span className="text-transparent bg-clip-text bg-gradient-to-r from-[#4DCEE5] to-[#284D99] drop-shadow-sm">UPTJAA</span>
+            <span className="font-headline font-black text-xl md:text-2xl lg:text-4xl tracking-tighter text-[#284D99] whitespace-nowrap uppercase drop-shadow-sm">
+              PREINSCRIPCIONES-<span className="text-transparent bg-clip-text bg-gradient-to-r from-[#4DCEE5] to-[#284D99] animate-pulse">UPTJAA</span>
             </span>
           </Link>
 
@@ -166,18 +164,16 @@ export default function Home() {
         </div>
       </header>
 
-      {/* Relleno para que el contenido no quede debajo del header fijo */}
       <div className="h-24 md:h-28"></div>
 
       <main className="flex-1">
-        {/* SECCIÓN INICIO - HERO EXPANDIDO Y RESPONSIVO */}
         <section id="inicio" className="min-h-[85vh] flex items-center bg-gradient-to-b from-white to-[#F8FAFC] pt-10 md:pt-0 scroll-mt-24">
           <div className="container mx-auto px-4 md:px-6 py-12 flex flex-col lg:flex-row items-center gap-12 lg:gap-24">
             <div className="w-full lg:max-w-2xl space-y-6 md:space-y-10 text-center lg:text-left animate-in fade-in slide-in-from-left-8 duration-1000">
               <div className="inline-block px-4 md:px-6 py-2 bg-accent/10 rounded-full">
                 <p className="text-accent font-black uppercase tracking-[0.2em] md:tracking-[0.3em] text-[8px] md:text-[10px]">Portal Oficial de Ingreso</p>
               </div>
-              <h1 className="text-3xl md:text-5xl lg:text-6xl font-black text-[#284D99] tracking-tighter leading-[1] md:leading-[0.9]">
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-[#284D99] tracking-tighter leading-[1.1] md:leading-[1]">
                 Forjando el futuro profesional
               </h1>
               <p className="text-lg md:text-xl lg:text-2xl text-[#284D99]/60 font-medium max-w-xl mx-auto lg:mx-0">
@@ -211,7 +207,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* SECCIÓN NUESTRA INSTITUCIÓN RESPONSIVA */}
         <section id="nuestra-institucion" className="py-20 md:py-32 container mx-auto px-4 md:px-6 scroll-mt-24">
           <div className="text-center mb-12 md:mb-20 space-y-4">
             <h2 className="text-3xl md:text-4xl font-black text-[#284D99] uppercase tracking-tighter">Nuestra Institución</h2>
@@ -245,7 +240,6 @@ export default function Home() {
         </section>
       </main>
 
-      {/* Modal de Estatus Responsivo */}
       <Dialog open={isStatusDialogOpen} onOpenChange={setIsStatusDialogOpen}>
         <DialogContent className="w-[95vw] max-w-2xl rounded-[2rem] md:rounded-[3rem] p-0 overflow-hidden border-none shadow-2xl">
           <div className="p-6 md:p-10 bg-primary text-white">
@@ -308,7 +302,6 @@ export default function Home() {
             <div className="h-2 w-16 md:w-24 bg-accent mx-auto rounded-full"></div>
           </div>
           <div className="max-w-5xl mx-auto space-y-10 md:space-y-12 flex flex-col items-center">
-            
             <div className="flex flex-col items-center gap-4 md:gap-6 w-full">
               <div className="w-full h-64 sm:h-80 md:h-[400px] rounded-[2rem] md:rounded-[4rem] overflow-hidden border-[6px] md:border-[10px] border-gray-50 shadow-xl md:shadow-2xl relative">
                 <iframe 
@@ -322,7 +315,6 @@ export default function Home() {
                   className="grayscale hover:grayscale-0 transition-all duration-1000"
                 />
               </div>
-              
               <div className="flex flex-col items-center gap-2">
                 <Link href="https://maps.app.goo.gl/F7Aoyrjg8mY5LUYd9" target="_blank" rel="noopener noreferrer" className="group">
                   <h4 className="font-black text-[#284D99] uppercase text-xs md:text-sm tracking-widest mb-1 flex items-center justify-center gap-2 group-hover:text-accent transition-colors">

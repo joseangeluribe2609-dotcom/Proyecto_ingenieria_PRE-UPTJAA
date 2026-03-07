@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -63,7 +62,7 @@ export function Navbar() {
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 w-full border-b bg-white/95 backdrop-blur-xl shadow-xl h-20 md:h-24">
       <div className="container mx-auto px-4 h-full flex items-center justify-between gap-4">
-        <Link href="/dashboard" className="flex items-center gap-2 md:gap-4 shrink-0">
+        <Link href="/dashboard" className="flex items-center gap-2 md:gap-4 shrink-0 group">
           <div className="relative w-10 h-10 md:w-14 md:h-14">
             <Image 
               src={logoImage?.imageUrl || ""} 
@@ -72,7 +71,7 @@ export function Navbar() {
               className="object-contain"
             />
           </div>
-          <span className="font-headline font-black text-xl md:text-3xl lg:text-4xl tracking-tighter text-primary whitespace-nowrap uppercase">
+          <span className="font-headline font-black text-xl md:text-2xl lg:text-3xl tracking-tighter text-primary whitespace-nowrap uppercase">
             PREINSCRIPCIONES-<span className="text-transparent bg-clip-text bg-gradient-to-r from-accent to-primary">UPTJAA</span>
           </span>
         </Link>
