@@ -35,7 +35,6 @@ import { format } from "date-fns";
 import { es } from "date-fns/locale";
 import { cn } from "@/lib/utils";
 
-// Definición estática fuera del componente para optimizar rendimiento
 const BENEFITS_DATA = [
   {
     icon: <History className="h-5 w-5 text-white" />,
@@ -143,57 +142,84 @@ export default function Home() {
         </div>
       </header>
 
-      <main className="flex-1 container mx-auto px-6 py-20 flex flex-col lg:flex-row items-center gap-20">
-        <div className="lg:max-w-xl space-y-8 text-center lg:text-left">
-          <h1 className="text-5xl md:text-7xl font-black text-[#284D99] tracking-tighter leading-none">Forjando el futuro profesional</h1>
-          <p className="text-xl text-[#284D99]/60 font-medium">Inicia tu preinscripción digital de forma rápida y segura en la universidad politécnica líder del estado.</p>
-          <div className="flex flex-col sm:flex-row gap-4 pt-4">
-            <Link href="/register" className="flex-1">
-              <Button size="lg" className="w-full h-16 text-lg font-black rounded-2xl bg-primary flex justify-between items-center px-8">
-                Comenzar Registro <ArrowRight className="h-6 w-6" />
-              </Button>
-            </Link>
-            <Button 
-              onClick={handleStatusCheck}
-              size="lg" 
-              variant="outline" 
-              className="flex-1 h-16 text-lg font-black rounded-2xl border-2 border-primary/20 bg-white hover:bg-primary/5 transition-colors group"
-            >
-              <span className="text-[#284D99] font-black">Ver Mi Estatus</span>
-            </Button>
-          </div>
-        </div>
+      <main className="flex-1">
+        {/* SECCIÓN INICIO - HERO EXPANDIDO */}
+        <section id="inicio" className="min-h-[85vh] flex items-center bg-gradient-to-b from-white to-[#F8FAFC]">
+          <div className="container mx-auto px-6 py-12 flex flex-col lg:flex-row items-center gap-16 md:gap-24">
+            <div className="lg:max-w-2xl space-y-10 text-center lg:text-left animate-in fade-in slide-in-from-left-8 duration-1000">
+              <div className="inline-block px-6 py-2 bg-accent/10 rounded-full">
+                <p className="text-accent font-black uppercase tracking-[0.3em] text-[10px]">Portal Oficial de Ingreso</p>
+              </div>
+              <h1 className="text-6xl md:text-8xl font-black text-[#284D99] tracking-tighter leading-[0.9]">
+                Forjando el futuro profesional
+              </h1>
+              <p className="text-xl md:text-2xl text-[#284D99]/60 font-medium max-w-xl">
+                Inicia tu preinscripción digital de forma rápida y segura en la universidad politécnica líder del estado Anzoátegui.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-6 pt-6">
+                <Link href="/register" className="flex-1">
+                  <Button size="lg" className="w-full h-20 text-xl font-black rounded-3xl bg-primary hover:scale-[1.02] transition-transform flex justify-between items-center px-10 shadow-2xl shadow-primary/20">
+                    Comenzar Registro <ArrowRight className="h-8 w-8" />
+                  </Button>
+                </Link>
+                <Button 
+                  onClick={handleStatusCheck}
+                  size="lg" 
+                  variant="outline" 
+                  className="flex-1 h-20 text-xl font-black rounded-3xl border-4 border-primary/10 bg-white hover:bg-primary/5 transition-all group hover:scale-[1.02] shadow-xl"
+                >
+                  <span className="text-[#284D99] font-black">Ver Mi Estatus</span>
+                </Button>
+              </div>
+            </div>
 
-        <div className="w-full lg:flex-1 flex flex-col items-center gap-4">
-          <div className="relative w-full aspect-[16/10] rounded-[3rem] overflow-hidden shadow-2xl border-4 border-white">
-            <Image src={heroImage?.imageUrl || ""} alt="Hero" fill className="object-cover" priority />
+            <div className="w-full lg:flex-1 relative animate-in fade-in slide-in-from-right-8 duration-1000 delay-200">
+              <div className="relative w-full aspect-[16/10] rounded-[4rem] overflow-hidden shadow-[0_50px_100px_-20px_rgba(40,77,153,0.3)] border-[12px] border-white group">
+                <Image src={heroImage?.imageUrl || ""} alt="Hero" fill className="object-cover group-hover:scale-105 transition-transform duration-1000" priority />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#284D99]/40 to-transparent"></div>
+              </div>
+              {/* Elementos decorativos flotantes */}
+              <div className="absolute -top-10 -right-10 w-32 h-32 bg-[#4DCEE5] rounded-full blur-3xl opacity-30 animate-pulse"></div>
+              <div className="absolute -bottom-10 -left-10 w-48 h-48 bg-[#284D99] rounded-full blur-3xl opacity-20"></div>
+            </div>
           </div>
-        </div>
+        </section>
+
+        {/* SECCIÓN DETALLES / BENEFICIOS */}
+        <section id="detalles" className="py-32 container mx-auto px-6">
+          <div className="text-center mb-20 space-y-4">
+            <h2 className="text-4xl font-black text-[#284D99] uppercase tracking-tighter">¿Por qué estudiar en la UPTJAA?</h2>
+            <div className="h-2 w-24 bg-accent mx-auto rounded-full"></div>
+          </div>
+          <div className="grid md:grid-cols-3 gap-10">
+            {BENEFITS_DATA.map((benefit, idx) => (
+              <Dialog key={idx}>
+                <DialogTrigger asChild>
+                  <div className="bg-white p-10 rounded-[3rem] border-2 border-transparent shadow-xl hover:shadow-2xl hover:border-accent/20 transition-all cursor-pointer group space-y-6">
+                    <div className={cn("p-5 rounded-[2rem] w-fit text-white shadow-lg group-hover:scale-110 transition-transform", benefit.color)}>{benefit.icon}</div>
+                    <h3 className="text-2xl font-black text-[#284D99] uppercase tracking-tighter">{benefit.title}</h3>
+                    <p className="text-[#284D99]/60 font-medium text-base leading-relaxed">{benefit.desc}</p>
+                    <div className="flex items-center gap-2 text-accent font-black text-xs uppercase tracking-widest pt-4">
+                      Saber más <ArrowRight className="h-4 w-4" />
+                    </div>
+                  </div>
+                </DialogTrigger>
+                <DialogContent className="max-w-md rounded-[3rem] p-10 border-none">
+                  <DialogHeader>
+                    <div className="flex items-center gap-4 mb-6">
+                      <div className={cn("p-4 rounded-2xl text-white shadow-md", benefit.color)}>{benefit.icon}</div>
+                      <DialogTitle className="text-3xl font-black text-[#284D99] tracking-tighter uppercase">{benefit.title}</DialogTitle>
+                    </div>
+                  </DialogHeader>
+                  <div className="bg-blue-50/50 p-8 rounded-[2.5rem] border-2 border-dashed border-blue-100">{benefit.modalContent}</div>
+                </DialogContent>
+              </Dialog>
+            ))}
+          </div>
+        </section>
       </main>
 
-      <section className="py-24 container mx-auto px-6 grid md:grid-cols-3 gap-8">
-        {BENEFITS_DATA.map((benefit, idx) => (
-          <Dialog key={idx}>
-            <DialogTrigger asChild>
-              <div className="bg-white p-8 rounded-[2.5rem] border shadow-md hover:shadow-xl transition-all cursor-pointer space-y-4">
-                <div className={cn("p-4 rounded-2xl w-fit text-white shadow-lg", benefit.color)}>{benefit.icon}</div>
-                <h3 className="text-xl font-black text-[#284D99] uppercase tracking-tighter">{benefit.title}</h3>
-                <p className="text-[#284D99]/60 font-medium text-sm">{benefit.desc}</p>
-              </div>
-            </DialogTrigger>
-            <DialogContent className="max-w-md rounded-[2.5rem] p-8">
-              <DialogHeader>
-                <div className="flex items-center gap-4 mb-4">
-                  <div className={cn("p-3 rounded-xl text-white shadow-md", benefit.color)}>{benefit.icon}</div>
-                  <DialogTitle className="text-2xl font-black text-[#284D99]">{benefit.title}</DialogTitle>
-                </div>
-              </DialogHeader>
-              <div className="bg-blue-50/30 p-6 rounded-3xl border-2 border-dashed border-blue-100">{benefit.modalContent}</div>
-            </DialogContent>
-          </Dialog>
-        ))}
-      </section>
-
+      {/* Modal de Estatus */}
       <Dialog open={isStatusDialogOpen} onOpenChange={setIsStatusDialogOpen}>
         <DialogContent className="max-w-2xl rounded-[3rem] p-0 overflow-hidden border-none shadow-2xl">
           <div className="p-10 bg-primary text-white">
@@ -249,12 +275,12 @@ export default function Home() {
         </DialogContent>
       </Dialog>
 
-      <footer className="py-16 bg-white border-t mt-20">
-        <div className="container mx-auto px-6 text-center space-y-12">
-          <div className="max-w-4xl mx-auto space-y-10 flex flex-col items-center">
+      <footer className="py-24 bg-white border-t mt-20">
+        <div className="container mx-auto px-6 text-center space-y-16">
+          <div className="max-w-5xl mx-auto space-y-12 flex flex-col items-center">
             
-            <div className="flex flex-col items-center gap-4 w-full">
-              <div className="w-full h-64 md:h-80 rounded-[3rem] overflow-hidden border-4 border-white shadow-2xl relative bg-blue-50">
+            <div className="flex flex-col items-center gap-6 w-full">
+              <div className="w-full h-80 md:h-[400px] rounded-[4rem] overflow-hidden border-[10px] border-gray-50 shadow-2xl relative">
                 <iframe 
                   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3946.064560410453!2d-64.13535942416187!3d8.873516591181825!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8c460f852e9e6f3d%3A0x6b77c5e9334586d0!2sUniversidad%20Polit%C3%A9cnica%20Territorial%20Jos%C3%A9%20Antonio%20Anzo%C3%A1tegui!5e0!3m2!1ses!2sve!4v1717000000000!5m2!1ses!2sve" 
                   width="100%" 
@@ -263,7 +289,7 @@ export default function Home() {
                   allowFullScreen={false} 
                   loading="lazy" 
                   referrerPolicy="no-referrer-when-downgrade"
-                  className="grayscale hover:grayscale-0 transition-all duration-700"
+                  className="grayscale hover:grayscale-0 transition-all duration-1000"
                 />
               </div>
               
@@ -277,46 +303,46 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="grid md:grid-cols-2 gap-12 items-center w-full">
-              <div className="flex flex-col items-center gap-6">
-                <div className="p-6 bg-primary/5 rounded-[2.5rem] border-2 border-dashed border-primary/10">
-                  <Phone className="h-10 w-10 text-primary" />
+            <div className="grid md:grid-cols-2 gap-16 items-center w-full">
+              <div className="flex flex-col items-center gap-6 p-10 bg-gray-50 rounded-[3rem] shadow-inner">
+                <div className="p-6 bg-primary text-white rounded-3xl shadow-lg">
+                  <Phone className="h-10 w-10" />
                 </div>
                 <div className="text-center">
-                  <h4 className="font-black text-[#284D99] uppercase text-sm tracking-widest mb-1">Atención</h4>
-                  <p className="text-2xl font-black text-primary">0412-312-9614</p>
+                  <h4 className="font-black text-[#284D99] uppercase text-sm tracking-widest mb-1">Centro de Atención</h4>
+                  <p className="text-3xl font-black text-primary">0412-312-9614</p>
                 </div>
               </div>
 
-              <div className="flex flex-col items-center gap-6">
-                <div className="flex gap-4">
+              <div className="flex flex-col items-center gap-8">
+                <div className="flex gap-6">
                   <Link href="https://www.instagram.com/uptjaa.oficial/" target="_blank" rel="noopener noreferrer">
-                    <div className="p-4 bg-primary/5 rounded-2xl hover:bg-primary hover:text-white transition-all cursor-pointer shadow-sm hover:shadow-lg">
-                      <Instagram className="h-7 w-7" />
+                    <div className="p-5 bg-gray-100 rounded-[1.5rem] hover:bg-primary hover:text-white transition-all cursor-pointer shadow-sm hover:shadow-xl hover:-translate-y-2">
+                      <Instagram className="h-8 w-8" />
                     </div>
                   </Link>
                   <Link href="https://x.com/uptjaa_oficial" target="_blank" rel="noopener noreferrer">
-                    <div className="p-4 bg-primary/5 rounded-2xl hover:bg-primary hover:text-white transition-all cursor-pointer shadow-sm hover:shadow-lg">
-                      <svg className="h-7 w-7" viewBox="0 0 24 24" fill="currentColor">
+                    <div className="p-5 bg-gray-100 rounded-[1.5rem] hover:bg-primary hover:text-white transition-all cursor-pointer shadow-sm hover:shadow-xl hover:-translate-y-2">
+                      <svg className="h-8 w-8" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932 6.064-6.933zm-1.292 19.49h2.039L6.486 3.24H4.298l13.311 17.403z" />
                       </svg>
                     </div>
                   </Link>
                   <Link href="https://www.facebook.com/groups/830081243678297/?ref=share&mibextid=NSMWBT" target="_blank" rel="noopener noreferrer">
-                    <div className="p-4 bg-primary/5 rounded-2xl hover:bg-primary hover:text-white transition-all cursor-pointer shadow-sm hover:shadow-lg">
-                      <Facebook className="h-7 w-7" />
+                    <div className="p-5 bg-gray-100 rounded-[1.5rem] hover:bg-primary hover:text-white transition-all cursor-pointer shadow-sm hover:shadow-xl hover:-translate-y-2">
+                      <Facebook className="h-8 w-8" />
                     </div>
                   </Link>
                 </div>
                 <div className="text-center">
-                  <h4 className="font-black text-[#284D99] uppercase text-sm tracking-widest mb-1">Redes Sociales</h4>
-                  <p className="text-muted-foreground font-medium text-sm">@UPTJAAOficial</p>
+                  <h4 className="font-black text-[#284D99] uppercase text-sm tracking-widest mb-1">Nuestra Comunidad</h4>
+                  <p className="text-muted-foreground font-bold text-sm">@UPTJAAOficial</p>
                 </div>
               </div>
             </div>
           </div>
           
-          <div className="pt-12 border-t">
+          <div className="pt-16 border-t">
             <p className="text-sm font-bold text-[#284D99]/40">&copy; {currentYear} Universidad Politécnica Territorial José Antonio Anzoátegui.</p>
           </div>
         </div>
