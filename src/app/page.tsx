@@ -125,14 +125,14 @@ export default function Home() {
 
   return (
     <div className="flex flex-col min-h-screen bg-[#F8FAFC] overflow-x-hidden scroll-smooth">
-      <header className="fixed top-0 left-0 right-0 z-50 w-full bg-white/95 backdrop-blur-xl border-b border-gray-100 shadow-xl transition-all duration-300">
+      <header className="fixed top-0 left-0 right-0 z-50 w-full bg-white/95 backdrop-blur-xl border-b border-gray-100 shadow-sm transition-all duration-300">
         <div className="container mx-auto px-4 md:px-6 py-4 flex justify-between items-center gap-4">
           <Link href="/" className="flex items-center gap-2 md:gap-4 group">
-            <div className="relative w-10 h-10 md:w-14 md:h-14 shrink-0">
+            <div className="relative w-10 h-10 md:w-12 md:h-12 shrink-0">
               <Image src={logoImage?.imageUrl || ""} alt="Logo" fill className="object-contain" priority />
             </div>
-            <span className="font-headline font-black text-xl md:text-2xl lg:text-4xl tracking-tighter text-[#284D99] whitespace-nowrap uppercase drop-shadow-sm">
-              PREINSCRIPCIONES-<span className="text-transparent bg-clip-text bg-gradient-to-r from-[#4DCEE5] to-[#284D99] animate-pulse">UPTJAA</span>
+            <span className="font-headline font-black text-xl md:text-2xl tracking-tighter text-[#284D99] uppercase">
+              UPTJAA
             </span>
           </Link>
 
@@ -156,7 +156,7 @@ export default function Home() {
               Entrar
             </Link>
             <Link href="/register">
-              <Button className="bg-primary hover:bg-primary/90 rounded-xl px-4 md:px-8 h-10 md:h-14 text-xs md:text-sm font-black shadow-lg shadow-primary/20 uppercase tracking-widest">
+              <Button className="bg-primary hover:bg-primary/90 rounded-xl px-4 md:px-8 h-10 md:h-12 text-xs md:text-sm font-black shadow-md uppercase tracking-widest">
                 Registrarse
               </Button>
             </Link>
@@ -168,20 +168,29 @@ export default function Home() {
 
       <main className="flex-1">
         <section id="inicio" className="min-h-[85vh] flex items-center bg-gradient-to-b from-white to-[#F8FAFC] pt-10 md:pt-0 scroll-mt-24">
-          <div className="container mx-auto px-4 md:px-6 py-12 flex flex-col lg:flex-row items-center gap-12 lg:gap-24">
-            <div className="w-full lg:max-w-2xl space-y-6 md:space-y-10 text-center lg:text-left animate-in fade-in slide-in-from-left-8 duration-1000">
-              <div className="inline-block px-4 md:px-6 py-2 bg-accent/10 rounded-full">
+          <div className="container mx-auto px-4 md:px-6 py-12 flex flex-col items-center text-center gap-12">
+            <div className="w-full max-w-4xl space-y-8 animate-in fade-in slide-in-from-bottom-8 duration-1000">
+              <div className="inline-block px-4 md:px-6 py-2 bg-accent/10 rounded-full mb-4">
                 <p className="text-accent font-black uppercase tracking-[0.2em] md:tracking-[0.3em] text-[8px] md:text-[10px]">Portal Oficial de Ingreso</p>
               </div>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-[#284D99] tracking-tighter leading-[1.1] md:leading-[1]">
-                Forjando el futuro profesional
-              </h1>
-              <p className="text-lg md:text-xl lg:text-2xl text-[#284D99]/60 font-medium max-w-xl mx-auto lg:mx-0">
+              
+              <div className="space-y-4">
+                <h1 className="text-5xl md:text-7xl lg:text-8xl font-black text-[#284D99] tracking-tighter leading-tight uppercase">
+                  PREINSCRIPCIONES<br/>
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#4DCEE5] to-[#284D99] animate-pulse">UPTJAA</span>
+                </h1>
+                <p className="text-xl md:text-3xl text-[#284D99]/40 font-black uppercase tracking-widest">
+                  Forjando el futuro profesional
+                </p>
+              </div>
+
+              <p className="text-lg md:text-xl text-[#284D99]/60 font-medium max-w-2xl mx-auto">
                 Inicia tu preinscripción digital de forma rápida y segura en la universidad politécnica líder del estado Anzoátegui.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4 md:gap-6 pt-4 md:pt-6">
-                <Link href="/register" className="w-full sm:flex-1">
-                  <Button size="lg" className="w-full h-16 md:h-20 text-lg md:text-xl font-black rounded-2xl md:rounded-3xl bg-primary hover:scale-[1.02] transition-transform flex justify-between items-center px-6 md:px-10 shadow-2xl shadow-primary/20">
+
+              <div className="flex flex-col sm:flex-row justify-center gap-4 md:gap-6 pt-4 md:pt-6">
+                <Link href="/register" className="w-full sm:w-auto min-w-[240px]">
+                  <Button size="lg" className="w-full h-16 md:h-20 text-lg md:text-xl font-black rounded-2xl md:rounded-3xl bg-primary hover:scale-[1.02] transition-transform flex justify-between items-center px-10 shadow-2xl shadow-primary/20">
                     Comenzar Registro <ArrowRight className="h-6 w-6 md:h-8 md:w-8" />
                   </Button>
                 </Link>
@@ -189,20 +198,20 @@ export default function Home() {
                   onClick={handleStatusCheck}
                   size="lg" 
                   variant="outline" 
-                  className="w-full sm:flex-1 h-16 md:h-20 text-lg md:text-xl font-black rounded-2xl md:rounded-3xl border-4 border-primary/10 bg-white hover:bg-primary/5 transition-all group hover:scale-[1.02] shadow-xl"
+                  className="w-full sm:w-auto min-w-[240px] h-16 md:h-20 text-lg md:text-xl font-black rounded-2xl md:rounded-3xl border-4 border-primary/10 bg-white hover:bg-primary/5 transition-all group hover:scale-[1.02] shadow-xl"
                 >
                   <span className="text-[#284D99] font-black">Ver Mi Estatus</span>
                 </Button>
               </div>
             </div>
 
-            <div className="w-full lg:flex-1 relative animate-in fade-in slide-in-from-right-8 duration-1000 delay-200">
-              <div className="relative w-full aspect-[16/10] xl:aspect-[16/9] rounded-[2rem] md:rounded-[4rem] overflow-hidden shadow-[0_30px_60px_-15px_rgba(40,77,153,0.3)] lg:shadow-[0_50px_100px_-20px_rgba(40,77,153,0.3)] border-[6px] md:border-[12px] border-white group">
+            <div className="w-full max-w-5xl relative animate-in fade-in zoom-in-95 duration-1000 delay-300 mt-8">
+              <div className="relative w-full aspect-[21/9] rounded-[2rem] md:rounded-[4rem] overflow-hidden shadow-[0_30px_60px_-15px_rgba(40,77,153,0.3)] border-[6px] md:border-[12px] border-white group">
                 <Image src={heroImage?.imageUrl || ""} alt="Hero" fill className="object-cover group-hover:scale-105 transition-transform duration-1000" priority />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#284D99]/40 to-transparent"></div>
               </div>
-              <div className="absolute -top-6 -right-6 md:-top-10 md:-right-10 w-24 h-24 md:w-32 md:h-32 bg-[#4DCEE5] rounded-full blur-2xl md:blur-3xl opacity-30 animate-pulse"></div>
-              <div className="absolute -bottom-6 -left-6 md:-bottom-10 md:-left-10 w-32 h-32 md:w-48 md:h-48 bg-[#284D99] rounded-full blur-2xl md:blur-3xl opacity-20"></div>
+              <div className="absolute -top-6 -right-6 w-24 h-24 bg-[#4DCEE5] rounded-full blur-2xl opacity-30 animate-pulse"></div>
+              <div className="absolute -bottom-6 -left-6 w-32 h-32 bg-[#284D99] rounded-full blur-2xl opacity-20"></div>
             </div>
           </div>
         </section>
