@@ -170,53 +170,53 @@ export default function Home() {
 
       <main className="flex-1">
         {/* Seccion Inicio con Logo y Titulo Central */}
-        <section id="inicio" className="min-h-[70vh] flex items-center bg-gradient-to-b from-white to-[#F8FAFC] pt-6 md:pt-0 scroll-mt-24">
-          <div className="container mx-auto px-4 md:px-6 py-6 flex flex-col items-center text-center gap-8">
-            <div className="w-full max-w-3xl space-y-6 animate-in fade-in slide-in-from-bottom-8 duration-1000">
-              <div className="space-y-4">
-                {/* Logo Estetico y Original - REDUCIDO AL 50% */}
-                <div className="relative w-20 h-20 md:w-28 md:h-28 mx-auto mb-2 animate-in fade-in zoom-in duration-1000">
+        <section id="inicio" className="min-h-[75vh] flex items-center bg-gradient-to-b from-white to-[#F8FAFC] pt-8 md:pt-0 scroll-mt-24">
+          <div className="container mx-auto px-4 md:px-6 py-6 flex flex-col items-center text-center gap-10">
+            <div className="w-full max-w-4xl space-y-8 animate-in fade-in slide-in-from-bottom-8 duration-1000">
+              <div className="space-y-6">
+                {/* Logo Estetico y Original - Ajustado +10% de la versión reducida */}
+                <div className="relative w-24 h-24 md:w-32 md:h-32 mx-auto mb-4 animate-in fade-in zoom-in duration-1000">
                   <Image src={logoImage?.imageUrl || ""} alt="Logo" fill className="object-contain" priority />
                 </div>
-                {/* Titulo Principal - REDUCIDO AL 50% */}
-                <h1 className="text-3xl md:text-5xl lg:text-6xl font-black text-[#284D99] tracking-tighter leading-tight uppercase">
+                {/* Titulo Principal - Ajustado +10% de la versión reducida */}
+                <h1 className="text-4xl md:text-6xl lg:text-7xl font-black text-[#284D99] tracking-tighter leading-tight uppercase">
                   PREINSCRIPCIONES<br/>
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#4DCEE5] to-[#284D99] animate-pulse">UPTJAA</span>
                 </h1>
-                <p className="text-sm md:text-lg text-[#284D99]/40 font-black uppercase tracking-widest">
+                <p className="text-base md:text-xl text-[#284D99]/40 font-black uppercase tracking-widest">
                   Forjando el futuro profesional
                 </p>
               </div>
 
-              <p className="text-sm md:text-base text-[#284D99]/60 font-medium max-w-lg mx-auto">
+              <p className="text-base md:text-lg text-[#284D99]/60 font-medium max-w-xl mx-auto">
                 Inicia tu preinscripción digital de forma rápida y segura en la universidad politécnica líder del estado Anzoátegui.
               </p>
 
-              <div className="flex flex-col sm:flex-row justify-center gap-4 pt-4">
+              <div className="flex flex-col sm:flex-row justify-center gap-6 pt-6">
                 <Link href="/register" className="w-full sm:w-auto">
-                  <Button size="lg" className="w-full h-12 md:h-14 text-sm md:text-base font-black rounded-2xl bg-primary hover:scale-[1.02] transition-transform flex justify-between items-center px-6 shadow-xl shadow-primary/20">
-                    Comenzar Registro <ArrowRight className="h-4 w-4 md:h-5 md:w-5" />
+                  <Button size="lg" className="w-full h-14 md:h-16 text-base md:text-lg font-black rounded-2xl bg-primary hover:scale-[1.02] transition-transform flex justify-between items-center px-8 shadow-xl shadow-primary/20">
+                    Comenzar Registro <ArrowRight className="h-5 w-5 md:h-6 md:w-6" />
                   </Button>
                 </Link>
                 <Button 
                   onClick={handleStatusCheck}
                   size="lg" 
                   variant="outline" 
-                  className="w-full sm:w-auto h-12 md:h-14 text-sm md:text-base font-black rounded-2xl border-2 border-primary/10 bg-white hover:bg-primary/5 transition-all group hover:scale-[1.02] shadow-lg"
+                  className="w-full sm:w-auto h-14 md:h-16 text-base md:text-lg font-black rounded-2xl border-2 border-primary/10 bg-white hover:bg-primary/5 transition-all group hover:scale-[1.02] shadow-lg"
                 >
                   <span className="text-[#284D99] font-black">Ver Mi Estatus</span>
                 </Button>
               </div>
             </div>
 
-            {/* Imagen Hero - REDUCIDO AL 50% */}
-            <div className="w-full max-w-3xl relative animate-in fade-in zoom-in-95 duration-1000 delay-300 mt-6">
-              <div className="relative w-full aspect-[21/9] rounded-[1.5rem] md:rounded-[2rem] overflow-hidden shadow-[0_20px_40px_-10px_rgba(40,77,153,0.2)] border-[4px] md:border-[8px] border-white group">
+            {/* Imagen Hero - Ajustada +10% de la versión reducida */}
+            <div className="w-full max-w-4xl relative animate-in fade-in zoom-in-95 duration-1000 delay-300 mt-8">
+              <div className="relative w-full aspect-[21/9] rounded-[2rem] overflow-hidden shadow-[0_25px_50px_-12px_rgba(40,77,153,0.3)] border-[6px] md:border-[10px] border-white group">
                 <Image src={heroImage?.imageUrl || ""} alt="Hero" fill className="object-cover group-hover:scale-105 transition-transform duration-1000" priority />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#284D99]/40 to-transparent"></div>
               </div>
-              <div className="absolute -top-4 -right-4 w-12 h-12 bg-[#4DCEE5] rounded-full blur-2xl opacity-30 animate-pulse"></div>
-              <div className="absolute -bottom-4 -left-4 w-16 h-16 bg-[#284D99] rounded-full blur-2xl opacity-20"></div>
+              <div className="absolute -top-6 -right-6 w-16 h-16 bg-[#4DCEE5] rounded-full blur-2xl opacity-30 animate-pulse"></div>
+              <div className="absolute -bottom-6 -left-6 w-20 h-20 bg-[#284D99] rounded-full blur-2xl opacity-20"></div>
             </div>
           </div>
         </section>
