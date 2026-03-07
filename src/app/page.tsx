@@ -172,14 +172,14 @@ export default function Home() {
         {/* Seccion Inicio con Logo y Titulo Central */}
         <section id="inicio" className="min-h-[85vh] flex items-center bg-gradient-to-b from-white to-[#F8FAFC] pt-10 md:pt-0 scroll-mt-24">
           <div className="container mx-auto px-4 md:px-6 py-12 flex flex-col items-center text-center gap-12">
-            <div className="w-full max-w-5xl space-y-10 animate-in fade-in slide-in-from-bottom-8 duration-1000">
+            <div className="w-full max-w-7xl space-y-10 animate-in fade-in slide-in-from-bottom-8 duration-1000">
               <div className="space-y-6">
                 {/* Logo Estetico y Original - MAS GRANDE */}
-                <div className="relative w-32 h-32 md:w-48 md:h-48 mx-auto mb-4 animate-in fade-in zoom-in duration-1000">
+                <div className="relative w-48 h-48 md:w-64 md:h-64 mx-auto mb-4 animate-in fade-in zoom-in duration-1000">
                   <Image src={logoImage?.imageUrl || ""} alt="Logo" fill className="object-contain" priority />
                 </div>
-                {/* Titulo Principal - MAS GRANDE */}
-                <h1 className="text-6xl md:text-8xl lg:text-[10rem] font-black text-[#284D99] tracking-tighter leading-tight uppercase">
+                {/* Titulo Principal - MAS GRANDE Y LLAMATIVO */}
+                <h1 className="text-7xl md:text-9xl lg:text-[12rem] font-black text-[#284D99] tracking-tighter leading-tight uppercase">
                   PREINSCRIPCIONES<br/>
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#4DCEE5] to-[#284D99] animate-pulse">UPTJAA</span>
                 </h1>
