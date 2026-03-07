@@ -132,7 +132,7 @@ export default function Home() {
             <Image src={logoImage?.imageUrl || ""} alt="Logo" fill className="object-contain" priority />
           </div>
           <span className="font-headline font-black text-headline text-3xl tracking-tighter text-[#284D99]">
-            PRE-<span className="text-[#4DCEE5]">UPTJAA</span>
+            PREINSCRIPCIONES-<span className="text-[#4DCEE5]">UPTJAA</span>
           </span>
         </div>
         <div className="flex items-center gap-8">

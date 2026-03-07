@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -73,7 +72,7 @@ export function Navbar() {
             />
           </div>
           <span className="font-headline font-black text-4xl tracking-tighter text-primary">
-            PRE-<span className="text-accent">UPTJAA</span>
+            PREINSCRIPCIONES-<span className="text-accent">UPTJAA</span>
           </span>
         </Link>
 
