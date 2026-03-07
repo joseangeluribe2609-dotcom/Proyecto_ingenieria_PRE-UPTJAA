@@ -125,33 +125,49 @@ export default function Home() {
 
   return (
     <div className="flex flex-col min-h-screen bg-[#F8FAFC] overflow-x-hidden scroll-smooth">
-      <header className="container mx-auto px-4 md:px-6 py-4 md:py-6 flex flex-col lg:flex-row justify-between items-center gap-6 relative z-50">
-        <div className="flex items-center gap-3 md:gap-4 group">
-          <div className="relative w-12 h-12 md:w-16 md:h-16">
-            <Image src={logoImage?.imageUrl || ""} alt="Logo" fill className="object-contain" priority />
-          </div>
-          <span className="font-headline font-black text-xl md:text-3xl tracking-tighter text-[#284D99] whitespace-nowrap uppercase">
-            PREINSCRIPCIONES-<span className="text-[#4DCEE5]">UPTJAA</span>
-          </span>
-        </div>
-
-        <nav className="hidden lg:flex items-center gap-8">
-          <Link href="#inicio" className="text-sm font-black text-[#284D99] uppercase tracking-widest hover:text-[#4DCEE5] transition-colors">Inicio</Link>
-          <Link href="#nuestra-institucion" className="text-sm font-black text-[#284D99] uppercase tracking-widest hover:text-[#4DCEE5] transition-colors">Nuestra Institución</Link>
-          <Link href="#ubicanos" className="text-sm font-black text-[#284D99] uppercase tracking-widest hover:text-[#4DCEE5] transition-colors">Ubícanos Aquí</Link>
-        </nav>
-
-        <div className="flex items-center gap-4 md:gap-8">
-          <Link href="/login" className="text-sm md:text-base font-bold text-[#284D99] hover:text-[#4DCEE5] transition-all">Iniciar Sesión</Link>
-          <Link href="/register">
-            <Button className="bg-primary hover:bg-primary/90 rounded-xl px-4 md:px-8 h-10 md:h-14 text-sm md:text-lg font-black shadow-xl">Registrarse</Button>
+      {/* HEADER STICKY E INTERACTIVO */}
+      <header className="sticky top-0 z-50 w-full bg-white/80 backdrop-blur-md border-b border-gray-100 shadow-sm transition-all duration-300">
+        <div className="container mx-auto px-4 md:px-6 py-4 flex justify-between items-center gap-4">
+          <Link href="/" className="flex items-center gap-2 md:gap-3 group">
+            <div className="relative w-10 h-10 md:w-12 md:h-12">
+              <Image src={logoImage?.imageUrl || ""} alt="Logo" fill className="object-contain" priority />
+            </div>
+            <span className="font-headline font-black text-lg md:text-2xl tracking-tighter text-[#284D99] whitespace-nowrap uppercase">
+              PREINSCRIPCIONES-<span className="text-[#4DCEE5]">UPTJAA</span>
+            </span>
           </Link>
+
+          <nav className="hidden lg:flex items-center gap-8">
+            <Link href="#inicio" className="text-xs font-black text-[#284D99] uppercase tracking-widest hover:text-[#4DCEE5] transition-colors relative group">
+              Inicio
+              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#4DCEE5] transition-all group-hover:w-full"></span>
+            </Link>
+            <Link href="#nuestra-institucion" className="text-xs font-black text-[#284D99] uppercase tracking-widest hover:text-[#4DCEE5] transition-colors relative group">
+              Nuestra Institución
+              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#4DCEE5] transition-all group-hover:w-full"></span>
+            </Link>
+            <Link href="#ubicanos" className="text-xs font-black text-[#284D99] uppercase tracking-widest hover:text-[#4DCEE5] transition-colors relative group">
+              Ubícanos Aquí
+              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#4DCEE5] transition-all group-hover:w-full"></span>
+            </Link>
+          </nav>
+
+          <div className="flex items-center gap-4 md:gap-6">
+            <Link href="/login" className="text-xs md:text-sm font-black uppercase tracking-widest text-[#284D99] hover:text-[#4DCEE5] transition-all hidden sm:block">
+              Entrar
+            </Link>
+            <Link href="/register">
+              <Button className="bg-primary hover:bg-primary/90 rounded-xl px-4 md:px-6 h-10 md:h-12 text-xs md:text-sm font-black shadow-lg shadow-primary/10 uppercase tracking-widest">
+                Registrarse
+              </Button>
+            </Link>
+          </div>
         </div>
       </header>
 
       <main className="flex-1">
         {/* SECCIÓN INICIO - HERO EXPANDIDO Y RESPONSIVO */}
-        <section id="inicio" className="min-h-[85vh] flex items-center bg-gradient-to-b from-white to-[#F8FAFC] pt-10 md:pt-0">
+        <section id="inicio" className="min-h-[85vh] flex items-center bg-gradient-to-b from-white to-[#F8FAFC] pt-10 md:pt-0 scroll-mt-24">
           <div className="container mx-auto px-4 md:px-6 py-12 flex flex-col lg:flex-row items-center gap-12 lg:gap-24">
             <div className="w-full lg:max-w-2xl space-y-6 md:space-y-10 text-center lg:text-left animate-in fade-in slide-in-from-left-8 duration-1000">
               <div className="inline-block px-4 md:px-6 py-2 bg-accent/10 rounded-full">
