@@ -124,8 +124,8 @@ export default function Home() {
   }
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#F8FAFC] overflow-x-hidden">
-      <header className="container mx-auto px-4 md:px-6 py-4 md:py-6 flex flex-col md:flex-row justify-between items-center gap-4 relative z-10">
+    <div className="flex flex-col min-h-screen bg-[#F8FAFC] overflow-x-hidden scroll-smooth">
+      <header className="container mx-auto px-4 md:px-6 py-4 md:py-6 flex flex-col lg:flex-row justify-between items-center gap-6 relative z-50">
         <div className="flex items-center gap-3 md:gap-4 group">
           <div className="relative w-12 h-12 md:w-16 md:h-16">
             <Image src={logoImage?.imageUrl || ""} alt="Logo" fill className="object-contain" priority />
@@ -134,6 +134,13 @@ export default function Home() {
             PREINSCRIPCIONES-<span className="text-[#4DCEE5]">UPTJAA</span>
           </span>
         </div>
+
+        <nav className="hidden lg:flex items-center gap-8">
+          <Link href="#inicio" className="text-sm font-black text-[#284D99] uppercase tracking-widest hover:text-[#4DCEE5] transition-colors">Inicio</Link>
+          <Link href="#nuestra-institucion" className="text-sm font-black text-[#284D99] uppercase tracking-widest hover:text-[#4DCEE5] transition-colors">Nuestra Institución</Link>
+          <Link href="#ubicanos" className="text-sm font-black text-[#284D99] uppercase tracking-widest hover:text-[#4DCEE5] transition-colors">Ubícanos Aquí</Link>
+        </nav>
+
         <div className="flex items-center gap-4 md:gap-8">
           <Link href="/login" className="text-sm md:text-base font-bold text-[#284D99] hover:text-[#4DCEE5] transition-all">Iniciar Sesión</Link>
           <Link href="/register">
@@ -144,7 +151,7 @@ export default function Home() {
 
       <main className="flex-1">
         {/* SECCIÓN INICIO - HERO EXPANDIDO Y RESPONSIVO */}
-        <section id="inicio" className="min-h-[85vh] flex items-center bg-gradient-to-b from-white to-[#F8FAFC]">
+        <section id="inicio" className="min-h-[85vh] flex items-center bg-gradient-to-b from-white to-[#F8FAFC] pt-10 md:pt-0">
           <div className="container mx-auto px-4 md:px-6 py-12 flex flex-col lg:flex-row items-center gap-12 lg:gap-24">
             <div className="w-full lg:max-w-2xl space-y-6 md:space-y-10 text-center lg:text-left animate-in fade-in slide-in-from-left-8 duration-1000">
               <div className="inline-block px-4 md:px-6 py-2 bg-accent/10 rounded-full">
@@ -174,7 +181,7 @@ export default function Home() {
             </div>
 
             <div className="w-full lg:flex-1 relative animate-in fade-in slide-in-from-right-8 duration-1000 delay-200">
-              <div className="relative w-full aspect-[16/10] rounded-[2rem] md:rounded-[4rem] overflow-hidden shadow-[0_30px_60px_-15px_rgba(40,77,153,0.3)] lg:shadow-[0_50px_100px_-20px_rgba(40,77,153,0.3)] border-[6px] md:border-[12px] border-white group">
+              <div className="relative w-full aspect-[16/10] xl:aspect-[16/9] rounded-[2rem] md:rounded-[4rem] overflow-hidden shadow-[0_30px_60px_-15px_rgba(40,77,153,0.3)] lg:shadow-[0_50px_100px_-20px_rgba(40,77,153,0.3)] border-[6px] md:border-[12px] border-white group">
                 <Image src={heroImage?.imageUrl || ""} alt="Hero" fill className="object-cover group-hover:scale-105 transition-transform duration-1000" priority />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#284D99]/40 to-transparent"></div>
               </div>
@@ -185,7 +192,7 @@ export default function Home() {
         </section>
 
         {/* SECCIÓN NUESTRA INSTITUCIÓN RESPONSIVA */}
-        <section id="nuestra-institucion" className="py-20 md:py-32 container mx-auto px-4 md:px-6">
+        <section id="nuestra-institucion" className="py-20 md:py-32 container mx-auto px-4 md:px-6 scroll-mt-24">
           <div className="text-center mb-12 md:mb-20 space-y-4">
             <h2 className="text-3xl md:text-4xl font-black text-[#284D99] uppercase tracking-tighter">Nuestra Institución</h2>
             <div className="h-2 w-16 md:w-24 bg-accent mx-auto rounded-full"></div>
@@ -274,7 +281,7 @@ export default function Home() {
         </DialogContent>
       </Dialog>
 
-      <footer id="ubicanos" className="py-16 md:py-24 bg-white border-t mt-12 md:mt-20">
+      <footer id="ubicanos" className="py-16 md:py-24 bg-white border-t mt-12 md:mt-20 scroll-mt-24">
         <div className="container mx-auto px-4 md:px-6 text-center space-y-12 md:space-y-16">
           <div className="text-center mb-8 md:mb-12 space-y-4">
             <h2 className="text-3xl md:text-4xl font-black text-[#284D99] uppercase tracking-tighter">Ubícanos Aquí</h2>
