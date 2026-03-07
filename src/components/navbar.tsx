@@ -72,7 +72,7 @@ export function Navbar() {
             />
           </div>
           <span className="font-headline font-black text-lg md:text-3xl lg:text-4xl tracking-tighter text-primary whitespace-nowrap">
-            PREINSCRIPCIONES-<span className="text-accent">UPTJAA</span>
+            PREINSCRIPCIONES-<span className="text-transparent bg-clip-text bg-gradient-to-r from-accent to-primary">UPTJAA</span>
           </span>
         </Link>
 
