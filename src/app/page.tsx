@@ -125,6 +125,7 @@ export default function Home() {
 
   return (
     <div className="flex flex-col min-h-screen bg-[#F8FAFC] overflow-x-hidden scroll-smooth">
+      {/* Menu de Navegacion Interactivo y Fijo */}
       <header className="fixed top-0 left-0 right-0 z-50 w-full bg-white/95 backdrop-blur-xl border-b border-gray-100 shadow-sm transition-all duration-300">
         <div className="container mx-auto px-4 md:px-6 py-4 flex justify-between items-center gap-4">
           <Link href="/" className="flex items-center gap-2 md:gap-4 group">
@@ -164,13 +165,16 @@ export default function Home() {
         </div>
       </header>
 
+      {/* Espaciador para el header fijo */}
       <div className="h-24 md:h-28"></div>
 
       <main className="flex-1">
+        {/* Seccion Inicio con Logo y Titulo Central */}
         <section id="inicio" className="min-h-[85vh] flex items-center bg-gradient-to-b from-white to-[#F8FAFC] pt-10 md:pt-0 scroll-mt-24">
           <div className="container mx-auto px-4 md:px-6 py-12 flex flex-col items-center text-center gap-12">
             <div className="w-full max-w-4xl space-y-8 animate-in fade-in slide-in-from-bottom-8 duration-1000">
               <div className="space-y-4">
+                {/* Logo Estetico y Original encima del titulo */}
                 <div className="relative w-24 h-24 md:w-32 md:h-32 mx-auto mb-2 animate-in fade-in zoom-in duration-1000">
                   <Image src={logoImage?.imageUrl || ""} alt="Logo" fill className="object-contain" priority />
                 </div>
@@ -204,6 +208,7 @@ export default function Home() {
               </div>
             </div>
 
+            {/* Imagen Hero Amplia y Clara */}
             <div className="w-full max-w-5xl relative animate-in fade-in zoom-in-95 duration-1000 delay-300 mt-8">
               <div className="relative w-full aspect-[21/9] rounded-[2rem] md:rounded-[4rem] overflow-hidden shadow-[0_30px_60px_-15px_rgba(40,77,153,0.3)] border-[6px] md:border-[12px] border-white group">
                 <Image src={heroImage?.imageUrl || ""} alt="Hero" fill className="object-cover group-hover:scale-105 transition-transform duration-1000" priority />
@@ -215,6 +220,7 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Seccion Nuestra Institucion */}
         <section id="nuestra-institucion" className="py-20 md:py-32 container mx-auto px-4 md:px-6 scroll-mt-24">
           <div className="text-center mb-12 md:mb-20 space-y-4">
             <h2 className="text-3xl md:text-4xl font-black text-[#284D99] uppercase tracking-tighter">Nuestra Institución</h2>
@@ -303,6 +309,7 @@ export default function Home() {
         </DialogContent>
       </Dialog>
 
+      {/* Seccion Ubicanos Aqui */}
       <footer id="ubicanos-aqui" className="py-16 md:py-24 bg-white border-t mt-12 md:mt-20 scroll-mt-24">
         <div className="container mx-auto px-4 md:px-6 text-center space-y-12 md:space-y-16">
           <div className="text-center mb-8 md:mb-12 space-y-4">
