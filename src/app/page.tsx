@@ -35,6 +35,54 @@ import { format } from "date-fns";
 import { es } from "date-fns/locale";
 import { cn } from "@/lib/utils";
 
+// Definición estática fuera del componente para optimizar rendimiento
+const BENEFITS_DATA = [
+  {
+    icon: <History className="h-5 w-5 text-white" />,
+    title: "Nuestra Historia",
+    desc: "La UPTJAA nace con la misión de transformar la educación técnica.",
+    color: "bg-gradient-to-br from-[#284D99] to-[#3b82f6]",
+    modalContent: (
+      <div className="space-y-4 text-sm text-[#284D99]/70 leading-relaxed font-medium">
+        <p>La Universidad Politécnica Territorial José Antonio Anzoátegui (UPTJAA) es una institución pública fundada originalmente en 1977.</p>
+        <p>Bajo la Misión Alma Mater, se consolidó como un eje educativo estratégico enfocado en el desarrollo territorial bajo el principio de "Aprender Haciendo".</p>
+      </div>
+    )
+  },
+  {
+    icon: <BookOpen className="h-5 w-5 text-white" />,
+    title: "PNFs Disponibles",
+    desc: "Consulta la oferta académica y nuestras carreras actuales.",
+    color: "bg-gradient-to-br from-[#4DCEE5] to-[#284D99]",
+    modalContent: (
+      <div className="space-y-4">
+        <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest border-b pb-2">Programas Nacionales</p>
+        <div className="grid gap-2">
+          {["Informática", "Administración", "Contaduría", "Turismo", "Educación Inicial"].map((name) => (
+            <div key={name} className="bg-blue-50/50 p-3 rounded-xl border border-blue-100 font-bold text-[#284D99]">{name}</div>
+          ))}
+        </div>
+      </div>
+    )
+  },
+  {
+    icon: <Users className="h-5 w-5 text-white" />,
+    title: "Nuestros Valores",
+    desc: "Formamos ciudadanos con consciencia social y ética profesional.",
+    color: "bg-gradient-to-br from-[#1e3a8a] to-[#4DCEE5]",
+    modalContent: (
+      <div className="space-y-4">
+        <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest border-b pb-2">Valores</p>
+        <div className="grid gap-2">
+          {["Aprender Haciendo", "Compromiso Social", "Ética", "Soberanía"].map((v) => (
+            <div key={v} className="bg-blue-50/50 p-3 rounded-xl border border-blue-100 font-bold text-[#284D99]">{v}</div>
+          ))}
+        </div>
+      </div>
+    )
+  }
+];
+
 export default function Home() {
   const router = useRouter();
   const [isClient, setIsClient] = useState(false);
@@ -58,53 +106,6 @@ export default function Home() {
 
   const heroImage = useMemo(() => PlaceHolderImages.find(img => img.id === "university-hero"), []);
   const logoImage = useMemo(() => PlaceHolderImages.find(img => img.id === "university-logo"), []);
-
-  const benefits = [
-    {
-      icon: <History className="h-5 w-5 text-white" />,
-      title: "Nuestra Historia",
-      desc: "La UPTJAA nace con la misión de transformar la educación técnica.",
-      color: "bg-gradient-to-br from-[#284D99] to-[#3b82f6]",
-      modalContent: (
-        <div className="space-y-4 text-sm text-[#284D99]/70 leading-relaxed font-medium">
-          <p>La Universidad Politécnica Territorial José Antonio Anzoátegui (UPTJAA) es una institution pública fundada originalmente en 1977.</p>
-          <p>Bajo la Misión Alma Mater, se consolidó como un eje educativo estratégico enfocado en el desarrollo territorial bajo el principio de "Aprender Haciendo".</p>
-        </div>
-      )
-    },
-    {
-      icon: <BookOpen className="h-5 w-5 text-white" />,
-      title: "PNFs Disponibles",
-      desc: "Consulta la oferta académica y nuestras carreras actuales.",
-      color: "bg-gradient-to-br from-[#4DCEE5] to-[#284D99]",
-      modalContent: (
-        <div className="space-y-4">
-          <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest border-b pb-2">Programas Nacionales</p>
-          <div className="grid gap-2">
-            {["Informática", "Administración", "Contaduría", "Turismo", "Educación Inicial"].map((name) => (
-              <div key={name} className="bg-blue-50/50 p-3 rounded-xl border border-blue-100 font-bold text-[#284D99]">{name}</div>
-            ))}
-          </div>
-        </div>
-      )
-    },
-    {
-      icon: <Users className="h-5 w-5 text-white" />,
-      title: "Nuestros Valores",
-      desc: "Formamos ciudadanos con consciencia social y ética profesional.",
-      color: "bg-gradient-to-br from-[#1e3a8a] to-[#4DCEE5]",
-      modalContent: (
-        <div className="space-y-4">
-          <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest border-b pb-2">Valores</p>
-          <div className="grid gap-2">
-            {["Aprender Haciendo", "Compromiso Social", "Ética", "Soberanía"].map((v) => (
-              <div key={v} className="bg-blue-50/50 p-3 rounded-xl border border-blue-100 font-bold text-[#284D99]">{v}</div>
-            ))}
-          </div>
-        </div>
-      )
-    }
-  ];
 
   const handleStatusCheck = () => {
     if (!user || user.isAnonymous) {
@@ -171,7 +172,7 @@ export default function Home() {
       </main>
 
       <section className="py-24 container mx-auto px-6 grid md:grid-cols-3 gap-8">
-        {benefits.map((benefit, idx) => (
+        {BENEFITS_DATA.map((benefit, idx) => (
           <Dialog key={idx}>
             <DialogTrigger asChild>
               <div className="bg-white p-8 rounded-[2.5rem] border shadow-md hover:shadow-xl transition-all cursor-pointer space-y-4">
@@ -267,7 +268,7 @@ export default function Home() {
               </div>
               
               <div className="flex flex-col items-center gap-2">
-                <Link href="https://maps.app.goo.gl/F7Aoyrjg8mY5LUYd9" target="_blank" className="group">
+                <Link href="https://maps.app.goo.gl/F7Aoyrjg8mY5LUYd9" target="_blank" rel="noopener noreferrer" className="group">
                   <h4 className="font-black text-[#284D99] uppercase text-sm tracking-widest mb-1 flex items-center justify-center gap-2 group-hover:text-accent transition-colors">
                     <MapPin className="h-4 w-4 text-accent" /> Sede Principal
                   </h4>
