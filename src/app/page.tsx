@@ -130,7 +130,7 @@ export default function Home() {
           <div className="relative w-12 h-12 md:w-16 md:h-16">
             <Image src={logoImage?.imageUrl || ""} alt="Logo" fill className="object-contain" priority />
           </div>
-          <span className="font-headline font-black text-xl md:text-3xl tracking-tighter text-[#284D99] whitespace-nowrap">
+          <span className="font-headline font-black text-xl md:text-3xl tracking-tighter text-[#284D99] whitespace-nowrap uppercase">
             PREINSCRIPCIONES-<span className="text-[#4DCEE5]">UPTJAA</span>
           </span>
         </div>
@@ -178,17 +178,16 @@ export default function Home() {
                 <Image src={heroImage?.imageUrl || ""} alt="Hero" fill className="object-cover group-hover:scale-105 transition-transform duration-1000" priority />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#284D99]/40 to-transparent"></div>
               </div>
-              {/* Elementos decorativos flotantes */}
               <div className="absolute -top-6 -right-6 md:-top-10 md:-right-10 w-24 h-24 md:w-32 md:h-32 bg-[#4DCEE5] rounded-full blur-2xl md:blur-3xl opacity-30 animate-pulse"></div>
               <div className="absolute -bottom-6 -left-6 md:-bottom-10 md:-left-10 w-32 h-32 md:w-48 md:h-48 bg-[#284D99] rounded-full blur-2xl md:blur-3xl opacity-20"></div>
             </div>
           </div>
         </section>
 
-        {/* SECCIÓN DETALLES / BENEFICIOS RESPONSIVA */}
-        <section id="detalles" className="py-20 md:py-32 container mx-auto px-4 md:px-6">
+        {/* SECCIÓN NUESTRA INSTITUCIÓN RESPONSIVA */}
+        <section id="nuestra-institucion" className="py-20 md:py-32 container mx-auto px-4 md:px-6">
           <div className="text-center mb-12 md:mb-20 space-y-4">
-            <h2 className="text-3xl md:text-4xl font-black text-[#284D99] uppercase tracking-tighter">¿Por qué estudiar en la UPTJAA?</h2>
+            <h2 className="text-3xl md:text-4xl font-black text-[#284D99] uppercase tracking-tighter">Nuestra Institución</h2>
             <div className="h-2 w-16 md:w-24 bg-accent mx-auto rounded-full"></div>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-10">
