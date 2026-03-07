@@ -170,10 +170,6 @@ export default function Home() {
         <section id="inicio" className="min-h-[85vh] flex items-center bg-gradient-to-b from-white to-[#F8FAFC] pt-10 md:pt-0 scroll-mt-24">
           <div className="container mx-auto px-4 md:px-6 py-12 flex flex-col items-center text-center gap-12">
             <div className="w-full max-w-4xl space-y-8 animate-in fade-in slide-in-from-bottom-8 duration-1000">
-              <div className="inline-block px-4 md:px-6 py-2 bg-accent/10 rounded-full mb-4">
-                <p className="text-accent font-black uppercase tracking-[0.2em] md:tracking-[0.3em] text-[8px] md:text-[10px]">Portal Oficial de Ingreso</p>
-              </div>
-              
               <div className="space-y-4">
                 <h1 className="text-5xl md:text-7xl lg:text-8xl font-black text-[#284D99] tracking-tighter leading-tight uppercase">
                   PREINSCRIPCIONES<br/>
