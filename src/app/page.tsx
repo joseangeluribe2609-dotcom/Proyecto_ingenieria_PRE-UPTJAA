@@ -171,6 +171,9 @@ export default function Home() {
           <div className="container mx-auto px-4 md:px-6 py-12 flex flex-col items-center text-center gap-12">
             <div className="w-full max-w-4xl space-y-8 animate-in fade-in slide-in-from-bottom-8 duration-1000">
               <div className="space-y-4">
+                <div className="relative w-24 h-24 md:w-32 md:h-32 mx-auto mb-2 animate-in fade-in zoom-in duration-1000">
+                  <Image src={logoImage?.imageUrl || ""} alt="Logo" fill className="object-contain" priority />
+                </div>
                 <h1 className="text-5xl md:text-7xl lg:text-8xl font-black text-[#284D99] tracking-tighter leading-tight uppercase">
                   PREINSCRIPCIONES<br/>
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#4DCEE5] to-[#284D99] animate-pulse">UPTJAA</span>
