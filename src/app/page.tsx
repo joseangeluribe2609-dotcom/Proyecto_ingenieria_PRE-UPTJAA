@@ -125,8 +125,8 @@ export default function Home() {
 
   return (
     <div className="flex flex-col min-h-screen bg-[#F8FAFC] overflow-x-hidden scroll-smooth">
-      {/* HEADER STICKY E INTERACTIVO */}
-      <header className="sticky top-0 z-50 w-full bg-white/80 backdrop-blur-md border-b border-gray-100 shadow-sm transition-all duration-300">
+      {/* HEADER DINÁMICO QUE SIGUE AL USUARIO */}
+      <header className="fixed top-0 left-0 right-0 z-50 w-full bg-white/90 backdrop-blur-xl border-b border-gray-100 shadow-lg transition-all duration-300">
         <div className="container mx-auto px-4 md:px-6 py-4 flex justify-between items-center gap-4">
           <Link href="/" className="flex items-center gap-2 md:gap-3 group">
             <div className="relative w-10 h-10 md:w-12 md:h-12">
@@ -164,6 +164,9 @@ export default function Home() {
           </div>
         </div>
       </header>
+
+      {/* Relleno para que el contenido no quede debajo del header fijo */}
+      <div className="h-20 md:h-24"></div>
 
       <main className="flex-1">
         {/* SECCIÓN INICIO - HERO EXPANDIDO Y RESPONSIVO */}

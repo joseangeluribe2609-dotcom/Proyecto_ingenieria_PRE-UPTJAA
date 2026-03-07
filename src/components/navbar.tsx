@@ -60,8 +60,8 @@ export function Navbar() {
   if (isAuthPage) return null;
 
   return (
-    <nav className="border-b bg-card sticky top-0 z-50 shadow-sm w-full">
-      <div className="container mx-auto px-4 h-20 md:h-24 flex items-center justify-between gap-4">
+    <nav className="fixed top-0 left-0 right-0 z-50 w-full border-b bg-white/90 backdrop-blur-xl shadow-md h-20 md:h-24">
+      <div className="container mx-auto px-4 h-full flex items-center justify-between gap-4">
         <Link href="/dashboard" className="flex items-center gap-2 md:gap-4 shrink-0">
           <div className="relative w-10 h-10 md:w-16 md:h-16">
             <Image 
