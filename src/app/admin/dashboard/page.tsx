@@ -4,9 +4,11 @@
 import { useEffect, useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { Navbar } from "@/components/navbar";
+import { PlaceHolderImages } from "@/lib/placeholder-images";
 import {
-  Users, FileText, Calendar as CalendarIcon, TrendingUp, Eye, User, MessageSquare, Loader2, BookOpen, RefreshCw, PieChart as PieChartIcon, BarChart3, MapPin, Mail, Phone, Home, ChevronDown, IdCard, Lock, Settings2
+  Users, FileText, Calendar as CalendarIcon, TrendingUp, Eye, User, MessageSquare, Loader2, BookOpen, RefreshCw, PieChart as PieChartIcon, BarChart3, MapPin, Mail, Phone, Home, ChevronDown, IdCard, Lock, Settings2, ExternalLink
 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -25,7 +27,7 @@ import { Calendar as CalendarUI } from "@/components/ui/calendar";
 import { cn } from "@/lib/utils";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { 
-  PieChart, Pie, Cell, ResponsiveContainer, Tooltip as ChartTooltip, Legend,
+  PieChart, Pie, Cell, ResponsiveContainer, ChartTooltip, Legend,
   BarChart, Bar, XAxis, YAxis, CartesianGrid, LabelList
 } from 'recharts';
 
@@ -448,6 +450,33 @@ export default function AdminDashboard() {
                         <div className="font-bold text-lg text-primary leading-tight">{selectedRegistration?.applicationAddress || "No registrada"}</div>
                       </div>
                     </div>
+                  </div>
+
+                  <div className="flex items-center gap-3 text-primary pt-4"><FileText className="h-6 w-6 text-accent" /><h4 className="font-black uppercase text-sm tracking-widest">Digitalización de Expediente</h4></div>
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    {[
+                      { label: "Notas Certificadas", url: selectedRegistration?.notasCertificadasUrl },
+                      { label: "Planilla OPSU", url: selectedRegistration?.opsuCertificateUrl },
+                      { label: "Comprobante Convenio", url: selectedRegistration?.convenioCertificateUrl },
+                      { label: "Comprobante Equivalencia", url: selectedRegistration?.equivalenciaCertificateUrl }
+                    ].map((docItem, i) => docItem.url ? (
+                      <Link 
+                        key={i} 
+                        href={docItem.url} 
+                        target="_blank" 
+                        className="group relative aspect-[3/4] rounded-2xl overflow-hidden border-2 border-dashed bg-gray-50 hover:border-accent hover:bg-white transition-all flex flex-col items-center justify-center p-4 text-center shadow-sm hover:shadow-xl"
+                      >
+                        <div className="absolute inset-0 opacity-10 group-hover:opacity-30 transition-opacity">
+                          <Image src={docItem.url} alt={docItem.label} fill className="object-cover" />
+                        </div>
+                        <div className="relative z-10 space-y-3">
+                          <div className="p-4 bg-white rounded-2xl shadow-lg text-primary mx-auto w-fit group-hover:scale-110 transition-transform border border-gray-100">
+                            <ExternalLink className="h-6 w-6" />
+                          </div>
+                          <p className="text-[10px] font-black uppercase text-primary tracking-tighter leading-tight">{docItem.label}</p>
+                        </div>
+                      </Link>
+                    ) : null)}
                   </div>
 
                   <div className="p-10 bg-gray-50 rounded-[3rem] border-2 border-dashed space-y-8 mt-10">
