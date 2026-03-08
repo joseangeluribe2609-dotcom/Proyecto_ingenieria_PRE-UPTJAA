@@ -1329,12 +1329,12 @@ export default function Home() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
               {[
-                { name: "Instagram", icon: <Instagram className="h-10 w-10" />, handle: "@uptjaa_oficial", color: "hover:bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7]" },
-                { name: "Facebook", icon: <Facebook className="h-10 w-10" />, handle: "UPTJAA Oficial", color: "hover:bg-[#1877F2]" },
-                { name: "Twitter / X", icon: <svg className="h-10 w-10" viewBox="0 0 24 24" fill="currentColor"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-9.56-6.638 9.56H.474l8.6-9.83L0 1.154h7.594l5.243 6.932 6.064-6.932zm-1.292 19.49h2.039L6.486 3.24H4.298l13.311 17.403z"/></svg>, handle: "@uptjaa", color: "hover:bg-black" },
-                { name: "YouTube", icon: <Youtube className="h-10 w-10" />, handle: "UPTJAA TV", color: "hover:bg-[#FF0000]" },
+                { name: "Instagram", icon: <Instagram className="h-10 w-10" />, handle: "@uptjaa.oficial", url: "https://www.instagram.com/uptjaa.oficial/", color: "hover:bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7]" },
+                { name: "Facebook", icon: <Facebook className="h-10 w-10" />, handle: "UPTJAA Oficial", url: "https://www.facebook.com/p/UPT-Jos%C3%A9-Antonio-Anzo%C3%A1tegui-Uptjaa-100064183145081/", color: "hover:bg-[#1877F2]" },
+                { name: "Twitter / X", icon: <svg className="h-10 w-10" viewBox="0 0 24 24" fill="currentColor"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-9.56-6.638 9.56H.474l8.6-9.83L0 1.154h7.594l5.243 6.932 6.064-6.932zm-1.292 19.49h2.039L6.486 3.24H4.298l13.311 17.403z"/></svg>, handle: "@UPTJAAOficial", url: "https://x.com/UPTJAAOficial", color: "hover:bg-black" },
+                { name: "YouTube", icon: <Youtube className="h-10 w-10" />, handle: "UPTJAA TV", url: "https://www.youtube.com/@uptjaaoficial5828", color: "hover:bg-[#FF0000]" },
               ].map((social, i) => (
-                <Link key={i} href="#" className={cn("group p-10 rounded-[3rem] bg-white/5 border border-white/10 backdrop-blur-xl transition-all duration-500 flex flex-col items-center justify-center gap-8 text-center", social.color)}>
+                <Link key={i} href={social.url} target="_blank" rel="noopener noreferrer" className={cn("group p-10 rounded-[3rem] bg-white/5 border border-white/10 backdrop-blur-xl transition-all duration-500 flex flex-col items-center justify-center gap-8 text-center", social.color)}>
                   <div className="p-6 rounded-[1.5rem] bg-white/10 group-hover:bg-white group-hover:text-primary transition-all duration-500 scale-110">
                     {social.icon}
                   </div>
@@ -1363,8 +1363,8 @@ export default function Home() {
               </div>
             </div>
             <div className="flex items-center gap-8">
-              <Link href="#" className="text-muted-foreground hover:text-accent transition-colors"><Instagram className="h-6 w-6" /></Link>
-              <Link href="#" className="text-muted-foreground hover:text-accent transition-colors"><Facebook className="h-6 w-6" /></Link>
+              <Link href="https://www.instagram.com/uptjaa.oficial/" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-accent transition-colors"><Instagram className="h-6 w-6" /></Link>
+              <Link href="https://www.facebook.com/p/UPT-Jos%C3%A9-Antonio-Anzo%C3%A1tegui-Uptjaa-100064183145081/" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-accent transition-colors"><Facebook className="h-6 w-6" /></Link>
               <Link href="#" className="text-muted-foreground hover:text-accent transition-colors text-xs font-black uppercase tracking-widest underline underline-offset-4">Portal de Ayuda</Link>
             </div>
           </div>
