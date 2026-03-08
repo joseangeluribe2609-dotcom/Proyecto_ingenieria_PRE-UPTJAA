@@ -272,7 +272,19 @@ export default function AdminPlusPage() {
                       <SelectItem value="E">E</SelectItem>
                     </SelectContent>
                   </Select>
-                  <Input required placeholder="31..." value={newAdmin.cedula} onChange={e => setNewAdmin({...newAdmin, cedula: e.target.value})} className="h-12 rounded-xl flex-1" />
+                  <Input 
+                    required 
+                    placeholder="31..." 
+                    value={newAdmin.cedula} 
+                    onChange={e => setNewAdmin({...newAdmin, cedula: e.target.value.replace(/[^0-9]/g, '').slice(0, 10)})} 
+                    className="h-12 rounded-xl flex-1" 
+                    maxLength={10}
+                    onKeyPress={(e) => {
+                      if (!/[0-9]/.test(e.key)) {
+                        e.preventDefault();
+                      }
+                    }}
+                  />
                 </div>
               </div>
               <div className="space-y-2 col-span-2">

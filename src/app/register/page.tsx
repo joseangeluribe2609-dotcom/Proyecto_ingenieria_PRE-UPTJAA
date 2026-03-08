@@ -133,7 +133,8 @@ export default function RegisterPage() {
     // Filtrar para que solo acepte números en teléfono y cédula
     if (id === 'phone' || id === 'cedula') {
       const numericValue = value.replace(/[^0-9]/g, '');
-      setFormData(prev => ({ ...prev, [id]: numericValue }));
+      const limit = id === 'phone' ? 13 : 10;
+      setFormData(prev => ({ ...prev, [id]: numericValue.slice(0, limit) }));
     } else {
       setFormData(prev => ({ ...prev, [id]: value }));
     }
@@ -212,7 +213,19 @@ export default function RegisterPage() {
                   </SelectContent>
                 </Select>
                 <div className="relative flex-1">
-                  <Input id="cedula" required className="pl-10 h-12 rounded-xl" value={formData.cedula} onChange={handleInputChange} />
+                  <Input 
+                    id="cedula" 
+                    required 
+                    className="pl-10 h-12 rounded-xl" 
+                    value={formData.cedula} 
+                    onChange={handleInputChange} 
+                    maxLength={10}
+                    onKeyPress={(e) => {
+                      if (!/[0-9]/.test(e.key)) {
+                        e.preventDefault();
+                      }
+                    }}
+                  />
                   <IdCard className="absolute left-3 top-3.5 h-5 w-5 text-muted-foreground" />
                 </div>
               </div>

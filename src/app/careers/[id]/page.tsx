@@ -309,7 +309,22 @@ export default function CareerDetailPage(props: { params: Promise<{ id: string }
                               </SelectContent>
                             </Select>
                             <div className="relative flex-1">
-                              <Input name="cedula" id="cedula" placeholder="27123456" required className="pl-9 h-11" maxLength={10} pattern="[0-9]*" />
+                              <Input 
+                                name="cedula" 
+                                id="cedula" 
+                                placeholder="27123456" 
+                                required 
+                                className="pl-9 h-11" 
+                                maxLength={10} 
+                                onKeyPress={(e) => {
+                                  if (!/[0-9]/.test(e.key)) {
+                                    e.preventDefault();
+                                  }
+                                }}
+                                onChange={(e) => {
+                                  e.target.value = e.target.value.replace(/[^0-9]/g, '').slice(0, 10);
+                                }}
+                              />
                               <IdCard className="absolute left-3 top-3.5 h-4 w-4 text-muted-foreground" />
                             </div>
                           </div>

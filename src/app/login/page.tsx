@@ -217,7 +217,13 @@ export default function LoginPage() {
                     required 
                     className="pl-10 h-12 rounded-xl" 
                     value={cedula}
-                    onChange={(e) => setCedula(e.target.value)}
+                    maxLength={10}
+                    onKeyPress={(e) => {
+                      if (!/[0-9]/.test(e.key)) {
+                        e.preventDefault();
+                      }
+                    }}
+                    onChange={(e) => setCedula(e.target.value.replace(/[^0-9]/g, '').slice(0, 10))}
                   />
                   <IdCard className="absolute left-3 top-3.5 h-5 w-5 text-muted-foreground" />
                 </div>
