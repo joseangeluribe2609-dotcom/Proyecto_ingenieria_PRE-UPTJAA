@@ -206,7 +206,7 @@ export default function Home() {
                 "https://i.postimg.cc/t4BgVLKx/Uptjaa_El_Tigre.jpg", 
                 "https://i.postimg.cc/PJCJtK3p/Airbrush_IMAGE_ENHANCER_1772923842050_1772923842051.jpg", 
                 "https://i.postimg.cc/50C9Tj6k/Adobe_Express_file_(1).jpg", 
-                "history-upt"
+                "https://i.postimg.cc/XJHXSt8M/Evbq_Nw_IXIAIRYEk.jpg"
               ].map((imgKey, i) => {
                 const isUrl = imgKey.startsWith('http');
                 const src = isUrl ? imgKey : getImgUrl(imgKey);
