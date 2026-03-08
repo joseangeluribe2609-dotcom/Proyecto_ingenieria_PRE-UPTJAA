@@ -19,7 +19,8 @@ import {
   Phone,
   Instagram,
   Facebook,
-  MessageSquare
+  MessageSquare,
+  Menu
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
@@ -30,6 +31,13 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 import { useUser, useFirestore, useCollection, useMemoFirebase } from "@/firebase";
 import { collection, query, where } from "firebase/firestore";
 import { format } from "date-fns";
@@ -124,54 +132,110 @@ export default function Home() {
     );
   }
 
+  const NavLinks = ({ mobile = false }: { mobile?: boolean }) => (
+    <>
+      <Link 
+        href="#inicio" 
+        className={cn(
+          "text-xs font-black text-[#284D99] uppercase tracking-widest hover:text-[#4DCEE5] transition-colors relative group",
+          mobile && "text-lg py-4 border-b w-full text-left"
+        )}
+      >
+        Inicio
+        {!mobile && <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#4DCEE5] transition-all group-hover:w-full"></span>}
+      </Link>
+      <Link 
+        href="#nuestra-institucion" 
+        className={cn(
+          "text-xs font-black text-[#284D99] uppercase tracking-widest hover:text-[#4DCEE5] transition-colors relative group",
+          mobile && "text-lg py-4 border-b w-full text-left"
+        )}
+      >
+        Nuestra Institución
+        {!mobile && <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#4DCEE5] transition-all group-hover:w-full"></span>}
+      </Link>
+      <Link 
+        href="#ubicanos-aqui" 
+        className={cn(
+          "text-xs font-black text-[#284D99] uppercase tracking-widest hover:text-[#4DCEE5] transition-colors relative group",
+          mobile && "text-lg py-4 border-b w-full text-left"
+        )}
+      >
+        Ubícanos Aquí
+        {!mobile && <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#4DCEE5] transition-all group-hover:w-full"></span>}
+      </Link>
+    </>
+  );
+
   return (
     <div className="flex flex-col min-h-screen bg-[#F8FAFC] overflow-x-hidden scroll-smooth">
       {/* Menu de Navegacion Interactivo y Fijo */}
-      <header className="fixed top-0 left-0 right-0 z-50 w-full h-16 md:h-20 bg-white/95 backdrop-blur-xl border-b border-gray-100 shadow-sm transition-all duration-300">
+      <header className="fixed top-0 left-0 right-0 z-50 w-full h-14 md:h-16 bg-white/95 backdrop-blur-xl border-b border-gray-100 shadow-sm transition-all duration-300">
         <div className="container mx-auto px-4 md:px-6 h-full flex justify-between items-center gap-4">
           <Link href="/" className="flex items-center gap-2 md:gap-4 group">
             <div className="relative w-8 h-8 md:w-10 md:h-10 shrink-0">
               <Image src={logoImage?.imageUrl || ""} alt="Logo" fill className="object-contain" priority />
             </div>
-            <span className="font-headline font-black text-lg md:text-xl tracking-tighter text-[#284D99] uppercase">
+            <span className="font-headline font-black text-base md:text-xl tracking-tighter text-[#284D99] uppercase">
               UPTJAA
             </span>
           </Link>
 
           <nav className="hidden lg:flex items-center gap-8">
-            <Link href="#inicio" className="text-xs font-black text-[#284D99] uppercase tracking-widest hover:text-[#4DCEE5] transition-colors relative group">
-              Inicio
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#4DCEE5] transition-all group-hover:w-full"></span>
-            </Link>
-            <Link href="#nuestra-institucion" className="text-xs font-black text-[#284D99] uppercase tracking-widest hover:text-[#4DCEE5] transition-colors relative group">
-              Nuestra Institución
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#4DCEE5] transition-all group-hover:w-full"></span>
-            </Link>
-            <Link href="#ubicanos-aqui" className="text-xs font-black text-[#284D99] uppercase tracking-widest hover:text-[#4DCEE5] transition-colors relative group">
-              Ubícanos Aquí
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#4DCEE5] transition-all group-hover:w-full"></span>
-            </Link>
+            <NavLinks />
           </nav>
 
-          <div className="flex items-center gap-4 md:gap-6">
-            <Link href="/login" className="text-xs md:text-sm font-black uppercase tracking-widest text-[#284D99] hover:text-[#4DCEE5] transition-all hidden sm:block">
-              Iniciar Sesión
-            </Link>
-            <Link href="/register">
-              <Button className="bg-primary hover:bg-primary/90 rounded-xl px-4 md:px-8 h-10 md:h-12 text-xs md:text-sm font-black shadow-md uppercase tracking-widest">
-                Registrarse
-              </Button>
-            </Link>
+          <div className="flex items-center gap-2 md:gap-6">
+            <div className="hidden sm:flex items-center gap-4 md:gap-6">
+              <Link href="/login" className="text-[10px] md:text-xs font-black uppercase tracking-widest text-[#284D99] hover:text-[#4DCEE5] transition-all">
+                Iniciar Sesión
+              </Link>
+              <Link href="/register">
+                <Button className="bg-primary hover:bg-primary/90 rounded-xl px-4 md:px-8 h-9 md:h-11 text-[10px] md:text-xs font-black shadow-md uppercase tracking-widest">
+                  Registrarse
+                </Button>
+              </Link>
+            </div>
+
+            {/* Mobile Navigation Trigger */}
+            <div className="lg:hidden">
+              <Sheet>
+                <SheetTrigger asChild>
+                  <Button variant="ghost" size="icon" className="text-[#284D99] hover:bg-[#284D99]/5">
+                    <Menu className="h-6 w-6" />
+                  </Button>
+                </SheetTrigger>
+                <SheetContent side="right" className="rounded-l-[2.5rem] p-8 border-none bg-white">
+                  <SheetHeader className="mb-8 text-left">
+                    <div className="relative w-12 h-12 mb-4">
+                      <Image src={logoImage?.imageUrl || ""} alt="Logo" fill className="object-contain" />
+                    </div>
+                    <SheetTitle className="text-2xl font-black text-[#284D99] uppercase tracking-tighter">Menu Institucional</SheetTitle>
+                  </SheetHeader>
+                  <nav className="flex flex-col items-start">
+                    <NavLinks mobile />
+                    <div className="pt-8 w-full space-y-4">
+                      <Link href="/login" className="block">
+                        <Button variant="outline" className="w-full h-14 rounded-2xl font-black text-[#284D99] border-primary/10">INICIAR SESIÓN</Button>
+                      </Link>
+                      <Link href="/register" className="block">
+                        <Button className="w-full h-14 rounded-2xl font-black bg-primary">REGISTRARSE</Button>
+                      </Link>
+                    </div>
+                  </nav>
+                </SheetContent>
+              </Sheet>
+            </div>
           </div>
         </div>
       </header>
 
       {/* Espaciador para el header fijo */}
-      <div className="h-16 md:h-20"></div>
+      <div className="h-14 md:h-16"></div>
 
       <main className="flex-1">
         {/* Seccion Inicio con Logo y Titulo Central */}
-        <section id="inicio" className="min-h-[75vh] flex items-center bg-gradient-to-b from-white to-[#F8FAFC] pt-8 md:pt-0 scroll-mt-24">
+        <section id="inicio" className="min-h-[70vh] flex items-center bg-gradient-to-b from-white to-[#F8FAFC] pt-4 md:pt-0 scroll-mt-24">
           <div className="container mx-auto px-4 md:px-6 py-6 flex flex-col items-center text-center gap-10">
             <div className="w-full max-w-4xl space-y-8 animate-in fade-in slide-in-from-bottom-8 duration-1000">
               <div className="space-y-6">
