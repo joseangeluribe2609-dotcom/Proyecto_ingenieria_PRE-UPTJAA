@@ -55,7 +55,7 @@ const BENEFITS_DATA = [
     title: "Nuestra Historia",
     desc: "Desde 1977 transformando el futuro técnico de la nación.",
     color: "from-[#284D99]/90 to-[#284D99]/40",
-    image: "https://picsum.photos/seed/uptjaa-history/800/1000",
+    image: "https://i.postimg.cc/05K3LcyB/fachada_uptjaa_jpg.jpg",
     imageHint: "university history",
     modalContent: (
       <div className="space-y-4 text-sm text-[#284D99]/70 leading-relaxed font-medium">
@@ -169,60 +169,60 @@ export default function Home() {
       <Link 
         href="#inicio" 
         className={cn(
-          "text-[11px] md:text-base font-black text-[#284D99] uppercase tracking-widest hover:text-[#4DCEE5] transition-all relative group flex items-center gap-2",
+          "text-[11px] md:text-lg font-black text-[#284D99] uppercase tracking-widest hover:text-[#4DCEE5] transition-all relative group flex items-center gap-2",
           mobile && "text-xl py-4 border-b w-full text-left"
         )}
       >
         Inicio
-        {!mobile && <span className="absolute -bottom-1 left-0 w-0 h-1 bg-[#4DCEE5] transition-all group-hover:w-full rounded-full"></span>}
+        {!mobile && <span className="absolute -bottom-1 left-0 w-0 h-1.5 bg-[#4DCEE5] transition-all group-hover:w-full rounded-full"></span>}
       </Link>
       <Link 
         href="#nuestra-institucion" 
         className={cn(
-          "text-[11px] md:text-base font-black text-[#284D99] uppercase tracking-widest hover:text-[#4DCEE5] transition-all relative group flex items-center gap-2",
+          "text-[11px] md:text-lg font-black text-[#284D99] uppercase tracking-widest hover:text-[#4DCEE5] transition-all relative group flex items-center gap-2",
           mobile && "text-xl py-4 border-b w-full text-left"
         )}
       >
         Nuestra Institución
-        {!mobile && <span className="absolute -bottom-1 left-0 w-0 h-1 bg-[#4DCEE5] transition-all group-hover:w-full rounded-full"></span>}
+        {!mobile && <span className="absolute -bottom-1 left-0 w-0 h-1.5 bg-[#4DCEE5] transition-all group-hover:w-full rounded-full"></span>}
       </Link>
       <Link 
         href="#ubicanos-aqui" 
         className={cn(
-          "text-[11px] md:text-base font-black text-[#284D99] uppercase tracking-widest hover:text-[#4DCEE5] transition-all relative group flex items-center gap-2",
+          "text-[11px] md:text-lg font-black text-[#284D99] uppercase tracking-widest hover:text-[#4DCEE5] transition-all relative group flex items-center gap-2",
           mobile && "text-xl py-4 border-b w-full text-left"
         )}
       >
         Ubícanos Aquí
-        {!mobile && <span className="absolute -bottom-1 left-0 w-0 h-1 bg-[#4DCEE5] transition-all group-hover:w-full rounded-full"></span>}
+        {!mobile && <span className="absolute -bottom-1 left-0 w-0 h-1.5 bg-[#4DCEE5] transition-all group-hover:w-full rounded-full"></span>}
       </Link>
     </>
   );
 
   return (
     <div className="flex flex-col min-h-screen bg-[#F8FAFC] overflow-x-hidden scroll-smooth">
-      <header className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-[1536px] h-16 md:h-20 bg-white/80 backdrop-blur-xl border border-gray-100 shadow-2xl rounded-full transition-all duration-500">
-        <div className="h-full px-6 md:px-12 flex justify-between items-center gap-12">
-          <Link href="/" className="flex items-center gap-1.5 md:gap-2 group md:ml-1">
-            <div className="relative w-12 h-12 md:w-14 md:h-14 shrink-0 transition-transform group-hover:scale-110 duration-500">
+      <header className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[98%] max-w-[1843px] h-20 md:h-24 bg-white/80 backdrop-blur-xl border border-gray-100 shadow-2xl rounded-full transition-all duration-500">
+        <div className="h-full px-5 md:px-10 flex justify-between items-center gap-10">
+          <Link href="/" className="flex items-center gap-1 md:gap-2 group md:ml-1">
+            <div className="relative w-15 h-15 md:w-17 md:h-17 shrink-0 transition-transform group-hover:scale-110 duration-500">
               <Image src={logoImage?.imageUrl || ""} alt="Logo" fill className="object-contain" priority />
             </div>
-            <span className="font-headline font-black text-sm md:text-lg tracking-tighter text-[#284D99] uppercase">
+            <span className="font-headline font-black text-base md:text-xl tracking-tighter text-[#284D99] uppercase">
               UPTJAA
             </span>
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-24">
+          <nav className="hidden lg:flex items-center gap-28">
             <NavLinks />
           </nav>
 
-          <div className="flex items-center gap-14 md:mr-1">
-            <div className="hidden sm:flex items-center gap-14">
-              <Link href="/login" className="text-[10px] md:text-[14px] font-black uppercase tracking-widest text-[#284D99] hover:text-[#4DCEE5] transition-all hover:scale-105">
+          <div className="flex items-center gap-16 md:mr-1">
+            <div className="hidden sm:flex items-center gap-16">
+              <Link href="/login" className="text-[12px] md:text-[17px] font-black uppercase tracking-widest text-[#284D99] hover:text-[#4DCEE5] transition-all hover:scale-105">
                 Iniciar Sesión
               </Link>
               <Link href="/register">
-                <Button className="bg-primary hover:bg-primary/90 rounded-full px-8 h-10 md:h-13 text-[10px] md:text-[14px] font-black shadow-xl shadow-primary/20 hover:scale-105 transition-all uppercase tracking-widest border-b-2 border-primary-foreground/10">
+                <Button className="bg-primary hover:bg-primary/90 rounded-full px-10 h-12 md:h-15 text-[12px] md:text-[17px] font-black shadow-xl shadow-primary/20 hover:scale-105 transition-all uppercase tracking-widest border-b-2 border-primary-foreground/10">
                   Registrarse
                 </Button>
               </Link>
@@ -231,25 +231,25 @@ export default function Home() {
             <div className="lg:hidden">
               <Sheet>
                 <SheetTrigger asChild>
-                  <Button variant="ghost" size="icon" className="text-[#284D99] hover:bg-[#284D99]/5 h-11 w-11 rounded-full">
-                    <Menu className="h-7 w-7" />
+                  <Button variant="ghost" size="icon" className="text-[#284D99] hover:bg-[#284D99]/5 h-13 w-13 rounded-full">
+                    <Menu className="h-8 w-8" />
                   </Button>
                 </SheetTrigger>
                 <SheetContent side="right" className="rounded-l-[2rem] p-8 border-none bg-white">
                   <SheetHeader className="mb-8 text-left">
-                    <div className="relative w-16 h-16 mb-4">
+                    <div className="relative w-19 h-19 mb-4">
                       <Image src={logoImage?.imageUrl || ""} alt="Logo" fill className="object-contain" />
                     </div>
                     <SheetTitle className="text-2xl font-black text-[#284D99] uppercase tracking-tighter">Portal Institucional</SheetTitle>
                   </SheetHeader>
-                  <nav className="flex flex-col items-start gap-3">
+                  <nav className="flex flex-col items-start gap-4">
                     <NavLinks mobile />
                     <div className="pt-8 w-full space-y-4">
                       <Link href="/login" className="block">
-                        <Button variant="outline" className="w-full h-13 rounded-xl font-black text-lg text-[#284D99] border-2 border-primary/10 hover:bg-primary/5 transition-all">INICIAR SESIÓN</Button>
+                        <Button variant="outline" className="w-full h-15 rounded-xl font-black text-xl text-[#284D99] border-2 border-primary/10 hover:bg-primary/5 transition-all">INICIAR SESIÓN</Button>
                       </Link>
                       <Link href="/register" className="block">
-                        <Button className="w-full h-13 rounded-xl font-black text-lg bg-primary shadow-2xl shadow-primary/20 hover:scale-[1.02] transition-all">REGISTRARSE</Button>
+                        <Button className="w-full h-15 rounded-xl font-black text-xl bg-primary shadow-2xl shadow-primary/20 hover:scale-[1.02] transition-all">REGISTRARSE</Button>
                       </Link>
                     </div>
                   </nav>
@@ -260,7 +260,7 @@ export default function Home() {
         </div>
       </header>
 
-      <div className="h-28 md:h-36 shrink-0"></div>
+      <div className="h-32 md:h-44 shrink-0"></div>
 
       <main className="flex-1">
         <section id="inicio" className="relative min-h-[90vh] flex items-center overflow-hidden bg-black">
@@ -285,14 +285,14 @@ export default function Home() {
                 />
               </div>
             ))}
-            <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent z-10" />
-            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/40 z-10" />
+            <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-black/20 to-transparent z-10" />
+            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/30 z-10" />
           </div>
 
           <div className="container mx-auto px-4 md:px-6 relative z-30">
             <div className="grid lg:grid-cols-5 gap-10 items-center w-full max-w-[1400px] mx-auto py-12 md:py-24">
               <div className="lg:col-span-3 space-y-8 flex flex-col items-center lg:items-start text-center lg:text-left animate-in fade-in slide-in-from-left-8 duration-1000">
-                <div className="space-y-4 bg-white/10 backdrop-blur-xl p-8 rounded-[3rem] border border-white/20 shadow-2xl inline-block">
+                <div className="space-y-4 bg-white/15 backdrop-blur-2xl p-8 rounded-[3rem] border border-white/20 shadow-2xl inline-block">
                   <div className="relative w-16 h-16 lg:w-20 lg:h-20 mx-auto lg:mx-0 mb-4">
                     <Image src={logoImage?.imageUrl || ""} alt="Logo" fill className="object-contain" priority />
                   </div>
@@ -305,7 +305,7 @@ export default function Home() {
                   </p>
                 </div>
 
-                <p className="text-base md:text-xl text-white/90 font-bold max-w-xl leading-relaxed bg-black/40 backdrop-blur-md p-8 rounded-[2.5rem] border border-white/10 shadow-2xl">
+                <p className="text-base md:text-xl text-white/90 font-bold max-w-xl leading-relaxed bg-black/30 backdrop-blur-xl p-8 rounded-[2.5rem] border border-white/10 shadow-2xl">
                   Bienvenido al sistema oficial de gestión de nuevos ingresos. Inicia tu trayectoria académica hoy mismo.
                 </p>
 
@@ -318,7 +318,7 @@ export default function Home() {
                   <Button 
                     onClick={handleStatusCheck}
                     size="lg" 
-                    className="w-full sm:w-auto h-16 md:h-18 text-lg font-black rounded-3xl border-2 border-white/30 bg-white/10 backdrop-blur-xl hover:bg-white/20 transition-all hover:scale-[1.05] shadow-2xl text-white uppercase tracking-widest"
+                    className="w-full sm:w-auto h-16 md:h-18 text-lg font-black rounded-3xl border-2 border-white/30 bg-white/20 backdrop-blur-2xl hover:bg-white/30 transition-all hover:scale-[1.05] shadow-2xl text-white hover:text-white uppercase tracking-widest"
                   >
                     Ver Mi Estatus
                   </Button>
@@ -352,7 +352,7 @@ export default function Home() {
                     </div>
                   </div>
                 ) : (
-                  <div className="bg-white/10 backdrop-blur-xl p-12 rounded-[4rem] border-4 border-dashed border-white/20 flex flex-col items-center gap-6 text-center aspect-square justify-center min-w-[320px] shadow-2xl">
+                  <div className="bg-white/15 backdrop-blur-2xl p-12 rounded-[4rem] border-4 border-dashed border-white/20 flex flex-col items-center gap-6 text-center aspect-square justify-center min-w-[320px] shadow-2xl">
                     <Clock className="h-20 w-20 text-white/30" />
                     <p className="font-black text-white/50 uppercase tracking-[0.4em] text-[12px]">Próximamente</p>
                     <p className="text-[12px] font-bold text-white/40 leading-tight">El calendario de admisiones será publicado oficialmente en este panel.</p>
@@ -515,8 +515,8 @@ export default function Home() {
                   <Phone className="h-10 w-10 md:h-14 md:w-14" />
                 </div>
                 <div className="text-center">
-                  <h4 className="font-black text-[#284D99] uppercase text-[12px] md:text-[14px] tracking-[0.4em] mb-3">Centro de Atención</h4>
-                  <p className="text-2xl md:text-4xl font-black text-primary tracking-tighter">0412-312-9614</p>
+                  <h4 className="font-black text-[#284D99] uppercase text-[10px] md:text-xs tracking-widest mb-1">Centro de Atención</h4>
+                  <p className="text-xl md:text-3xl font-black text-primary tracking-tighter">0412-312-9614</p>
                 </div>
               </div>
 
@@ -544,7 +544,7 @@ export default function Home() {
                   </Link>
                 </div>
                 <div className="text-center">
-                  <h4 className="font-black text-[#284D99] uppercase text-[12px] md:text-sm tracking-[0.4em] mb-2">Comunidad Digital</h4>
+                  <h4 className="font-black text-[#284D99] uppercase text-[12px] md:sm tracking-[0.4em] mb-2">Comunidad Digital</h4>
                   <p className="text-muted-foreground font-black text-lg md:text-xl tracking-tighter">@UPTJAAOficial</p>
                 </div>
               </div>
