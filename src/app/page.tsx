@@ -90,9 +90,17 @@ const BENEFITS_DATA = [
               Las clases iniciaron en 1977. Empezamos en instalaciones temporales, pero con una ambición infinita. Mientras los cimientos de nuestras sedes actuales se levantaban, ya estábamos forjando el futuro.
             </p>
           </div>
-          <div className="relative h-64 rounded-[3rem] overflow-hidden shadow-2xl order-1 md:order-2 border-4 border-white">
-            <Image src="https://i.postimg.cc/t4BgVLKx/Uptjaa-El-Tigre.jpg" alt="Historia" fill className="object-cover" />
-          </div>
+          <Dialog>
+            <DialogTrigger asChild>
+              <div className="relative h-64 rounded-[3rem] overflow-hidden shadow-2xl order-1 md:order-2 border-4 border-white cursor-zoom-in group">
+                <Image src="https://i.postimg.cc/t4BgVLKx/Uptjaa-El-Tigre.jpg" alt="Historia" fill className="object-cover group-hover:scale-105 transition-transform duration-700" />
+                <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors" />
+              </div>
+            </DialogTrigger>
+            <DialogContent className="max-w-[95vw] w-fit p-0 border-none bg-transparent shadow-none">
+              <Image src="https://i.postimg.cc/t4BgVLKx/Uptjaa-El-Tigre.jpg" alt="Zoom Historia" width={1200} height={800} className="max-h-[90vh] w-auto rounded-3xl shadow-2xl" />
+            </DialogContent>
+          </Dialog>
         </div>
 
         <div className="bg-primary p-10 rounded-[4rem] text-white relative overflow-hidden group">
@@ -136,15 +144,30 @@ const BENEFITS_DATA = [
               "https://i.postimg.cc/PJCJtK3p/Airbrush-IMAGE-ENHANCER-1772923842050-1772923842051.jpg",
               "https://i.postimg.cc/tTS7Q85x/Airbrush-IMAGE-ENHANCER-1772923763587-1772923763587.jpg"
             ].map((img, i) => (
-              <div key={i} className="relative rounded-3xl overflow-hidden border-2 border-primary/5 shadow-xl group cursor-crosshair">
-                <Image 
-                  src={img} 
-                  alt={`Historia UPTJAA ${i+1}`} 
-                  width={600}
-                  height={400}
-                  className="w-full h-auto group-hover:scale-105 transition-transform duration-700"
-                />
-              </div>
+              <Dialog key={i}>
+                <DialogTrigger asChild>
+                  <div className="relative rounded-3xl overflow-hidden border-2 border-primary/5 shadow-xl group cursor-zoom-in">
+                    <Image 
+                      src={img} 
+                      alt={`Historia UPTJAA ${i+1}`} 
+                      width={600}
+                      height={400}
+                      className="w-full h-auto group-hover:scale-105 transition-transform duration-700"
+                    />
+                  </div>
+                </DialogTrigger>
+                <DialogContent className="max-w-[95vw] w-fit p-0 border-none bg-transparent shadow-none flex items-center justify-center">
+                  <div className="relative animate-in zoom-in-95 duration-300">
+                    <Image 
+                      src={img} 
+                      alt="Zoom Legado" 
+                      width={1200} 
+                      height={800} 
+                      className="max-h-[90vh] w-auto rounded-[2rem] shadow-[0_0_50px_rgba(0,0,0,0.5)] border-4 border-white/10"
+                    />
+                  </div>
+                </DialogContent>
+              </Dialog>
             ))}
           </div>
         </div>
