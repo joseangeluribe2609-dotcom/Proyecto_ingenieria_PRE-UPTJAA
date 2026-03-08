@@ -230,7 +230,7 @@ export default function Home() {
       </header>
 
       {/* Espaciador para el header flotante */}
-      <div className="h-20 md:h-24"></div>
+      <div className="h-20 md:h-24 shrink-0"></div>
 
       <main className="flex-1">
         {/* Seccion Inicio con Logo y Titulo Central */}
@@ -256,8 +256,8 @@ export default function Home() {
                 Inicia tu preinscripción digital de forma rápida y segura en la universidad politécnica líder del estado Anzoátegui.
               </p>
 
-              <div className="flex flex-col sm:flex-row justify-center gap-4 pt-4 w-full max-w-lg">
-                <Link href="/register" className="w-full sm:w-auto">
+              <div className="flex flex-wrap justify-center gap-4 pt-4 w-full max-w-lg">
+                <Link href="/register" className="w-full sm:w-auto flex-1 sm:flex-none">
                   <Button size="lg" className="w-full h-12 md:h-14 text-sm md:text-base font-black rounded-xl bg-primary hover:scale-[1.05] transition-all flex justify-between items-center gap-3 px-6 shadow-xl shadow-primary/20 border-b-4 border-primary-foreground/10">
                     EMPEZAR PREINSCRIPCIÓN <ArrowRight className="h-4 w-4 md:h-5 md:w-5" />
                   </Button>
@@ -266,7 +266,7 @@ export default function Home() {
                   onClick={handleStatusCheck}
                   size="lg" 
                   variant="outline" 
-                  className="w-full sm:w-auto h-12 md:h-14 text-sm md:text-base font-black rounded-xl border-2 border-primary/10 bg-white hover:bg-primary/5 transition-all group hover:scale-[1.05] shadow-xl"
+                  className="w-full sm:w-auto h-12 md:h-14 flex-1 sm:flex-none text-sm md:text-base font-black rounded-xl border-2 border-primary/10 bg-white hover:bg-primary/5 transition-all group hover:scale-[1.05] shadow-xl"
                 >
                   <span className="text-[#284D99] font-black">Ver Mi Estatus</span>
                 </Button>
@@ -304,7 +304,7 @@ export default function Home() {
                     </div>
                   </div>
                 </DialogTrigger>
-                <DialogContent className="w-[90vw] max-w-lg rounded-[2rem] p-6 md:p-10 border-none shadow-2xl">
+                <DialogContent className="w-[90vw] max-w-lg rounded-[2rem] p-6 md:p-10 border-none shadow-2xl overflow-y-auto max-h-[90vh]">
                   <DialogHeader>
                     <div className="flex items-center gap-4 mb-6">
                       <div className={cn("p-3 md:p-4 rounded-[0.75rem] md:rounded-[1rem] text-white shadow-lg", benefit.color)}>{benefit.icon}</div>
@@ -320,15 +320,15 @@ export default function Home() {
       </main>
 
       <Dialog open={isStatusDialogOpen} onOpenChange={setIsStatusDialogOpen}>
-        <DialogContent className="w-[90vw] max-w-xl rounded-[2rem] p-0 overflow-hidden border-none shadow-2xl">
-          <div className="p-6 md:p-10 bg-primary text-white">
+        <DialogContent className="w-[90vw] max-w-xl rounded-[2rem] p-0 overflow-hidden border-none shadow-2xl max-h-[90vh] flex flex-col">
+          <div className="p-6 md:p-10 bg-primary text-white shrink-0">
             <div className="flex items-center gap-2 md:gap-3 text-accent mb-3">
               <ClipboardCheck className="h-4 w-4 md:h-6 md:w-6" />
               <span className="font-black uppercase tracking-widest text-[9px] md:text-[10px]">Expediente Digital</span>
             </div>
             <DialogTitle className="text-xl md:text-3xl font-black tracking-tighter uppercase">Mi Estatus Actual</DialogTitle>
           </div>
-          <div className="p-6 md:p-10 bg-white min-h-[250px]">
+          <div className="p-6 md:p-10 bg-white min-h-[250px] overflow-y-auto flex-1">
             {loadingRegs ? (
               <div className="flex flex-col items-center justify-center py-12 gap-3">
                 <Loader2 className="h-8 w-8 animate-spin text-primary" />
@@ -397,11 +397,11 @@ export default function Home() {
               </div>
               <div className="flex flex-col items-center gap-2">
                 <Link href="https://maps.app.goo.gl/F7Aoyrjg8mY5LUYd9" target="_blank" rel="noopener noreferrer" className="group">
-                  <h4 className="font-black text-[#284D99] uppercase text-sm md:text-base tracking-widest mb-0.5 flex items-center justify-center gap-2 group-hover:text-accent transition-all hover:scale-105">
+                  <h4 className="font-black text-[#284D99] uppercase text-sm md:text-base tracking-widest mb-0.5 flex items-center justify-center gap-2 group-hover:text-accent transition-all hover:scale-105 text-balance">
                     <MapPin className="h-4 w-4 md:h-6 md:w-6 text-accent" /> Sede San José de Guanipa
                   </h4>
                 </Link>
-                <p className="text-muted-foreground font-medium text-[10px] md:text-sm">Principal Avenida, Sector Los Potocos, Anzoátegui</p>
+                <p className="text-muted-foreground font-medium text-[10px] md:text-sm text-balance">Principal Avenida, Sector Los Potocos, Anzoátegui</p>
               </div>
             </div>
 
@@ -417,7 +417,7 @@ export default function Home() {
               </div>
 
               <div className="flex flex-col items-center gap-6 md:gap-10">
-                <div className="flex gap-4 md:gap-6">
+                <div className="flex flex-wrap justify-center gap-4 md:gap-6">
                   <Link href="https://www.instagram.com/uptjaa.oficial/" target="_blank" rel="noopener noreferrer">
                     <div className="p-4 md:p-5 bg-gray-100 rounded-xl md:rounded-[1rem] hover:bg-primary hover:text-white transition-all cursor-pointer shadow-md hover:-translate-y-1">
                       <span className="sr-only">Instagram</span>
