@@ -259,7 +259,7 @@ export default function Home() {
               <div className="flex flex-col sm:flex-row justify-center gap-8 pt-10">
                 <Link href="/register" className="w-full sm:w-auto">
                   <Button size="lg" className="w-full h-16 md:h-20 text-lg md:text-2xl font-black rounded-3xl bg-primary hover:scale-[1.05] transition-all flex justify-between items-center gap-6 px-10 shadow-2xl shadow-primary/30 border-b-8 border-primary-foreground/10">
-                    Comenzar Registro <ArrowRight className="h-6 w-6 md:h-8 md:w-8" />
+                    EMPEZAR PREINSCRIPCIÓN <ArrowRight className="h-6 w-6 md:h-8 md:w-8" />
                   </Button>
                 </Link>
                 <Button 
