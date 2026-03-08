@@ -196,19 +196,79 @@ const BENEFITS_DATA = [
     image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHxlfHxkZXZlbG9wbWVudCUyMHRlY2hub2xvZ3l8ZW58MHx8fHwxNzcyNTAyNDE1fDA&ixlib=rb-4.1.0&q=80&w=1080",
     imageHint: "technology education",
     modalContent: (
-      <div className="space-y-8 py-8">
-        <h4 className="text-4xl font-black text-primary uppercase tracking-tighter">Nuestra Oferta</h4>
-        <div className="grid gap-4">
+      <div className="space-y-12 py-8">
+        <div className="text-center space-y-4">
+          <h4 className="text-5xl md:text-7xl font-black text-primary uppercase tracking-tighter leading-none">
+            OFERTA <span className="text-accent italic">ACADÉMICA</span>
+          </h4>
+          <p className="text-xl font-bold text-muted-foreground max-w-2xl mx-auto">
+            Explora los Programas Nacionales de Formación diseñados bajo el modelo de vanguardia tecnológica de la UPTJAA.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-8">
           {[
-            { name: "Informática", desc: "Software, redes y ciberseguridad." },
-            { name: "Administración", desc: "Gestión estratégica y liderazgo." },
-            { name: "Contaduría", desc: "Finanzas y auditoría global." },
-            { name: "Turismo", desc: "Gestión sustentable y hotelería." },
-            { name: "Educación Inicial", desc: "Pedagogía para el futuro." }
+            { 
+              name: "Informática", 
+              desc: "Arquitectura de software, redes neuronales y transformación digital.", 
+              img: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=600",
+              hint: "cyber security"
+            },
+            { 
+              name: "Administración", 
+              desc: "Inteligencia de negocios, marketing exponencial y gerencia 4.0.", 
+              img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=600",
+              hint: "data analytics"
+            },
+            { 
+              name: "Contaduría", 
+              desc: "Blockchain aplicada, auditoría digital y finanzas algorítmicas.", 
+              img: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&q=80&w=600",
+              hint: "fintech"
+            },
+            { 
+              name: "Turismo", 
+              desc: "Ecoturismo de alta gama, gestión de cruceros y destinos inteligentes.", 
+              img: "https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&q=80&w=600",
+              hint: "luxury travel"
+            },
+            { 
+              name: "Educación Inicial", 
+              desc: "Neurodidáctica, entornos virtuales y pedagogía del siglo XXI.", 
+              img: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&q=80&w=600",
+              hint: "future school"
+            }
           ].map((pnf) => (
-            <div key={pnf.name} className="group bg-blue-50/50 p-6 rounded-3xl border-2 border-transparent hover:border-accent transition-all cursor-default">
-              <h5 className="text-xl font-black text-primary group-hover:text-accent transition-colors">{pnf.name}</h5>
-              <p className="text-muted-foreground font-medium">{pnf.desc}</p>
+            <div key={pnf.name} className="group relative rounded-[3rem] overflow-hidden bg-white border border-primary/5 shadow-2xl hover:scale-[1.02] transition-all duration-500">
+              <div className="relative h-60 w-full">
+                <Image 
+                  src={pnf.img} 
+                  alt={pnf.name} 
+                  fill 
+                  className="object-cover group-hover:scale-110 transition-transform duration-1000 grayscale group-hover:grayscale-0" 
+                  data-ai-hint={pnf.hint}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/20 to-transparent" />
+                <div className="absolute top-4 left-4">
+                  <span className="px-4 py-1.5 bg-accent text-white text-[10px] font-black uppercase tracking-widest rounded-full shadow-xl">PNF</span>
+                </div>
+                <div className="absolute bottom-6 left-8 right-8">
+                  <h5 className="text-3xl font-black text-white uppercase tracking-tighter leading-none mb-2">{pnf.name}</h5>
+                  <div className="h-1 w-12 bg-accent rounded-full group-hover:w-full transition-all duration-700"></div>
+                </div>
+              </div>
+              <div className="p-8 space-y-4">
+                <p className="text-primary/70 font-bold text-lg leading-tight">{pnf.desc}</p>
+                <div className="flex items-center justify-between">
+                  <div className="flex -space-x-2">
+                    {[1,2,3].map(n => (
+                      <div key={n} className="h-6 w-6 rounded-full border-2 border-white bg-gray-200" />
+                    ))}
+                    <span className="text-[10px] font-black text-muted-foreground ml-3 pt-1">+1200 Estudiantes</span>
+                  </div>
+                  <ArrowRight className="h-6 w-6 text-accent opacity-0 group-hover:opacity-100 group-hover:translate-x-2 transition-all" />
+                </div>
+              </div>
             </div>
           ))}
         </div>
