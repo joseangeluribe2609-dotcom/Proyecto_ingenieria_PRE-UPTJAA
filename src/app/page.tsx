@@ -31,7 +31,9 @@ import {
   Sparkles,
   Rocket,
   Flag,
-  ShieldCheck
+  ShieldCheck,
+  X,
+  Target
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PlaceHolderImages, ImagePlaceholder } from "@/lib/placeholder-images";
@@ -65,7 +67,6 @@ const BENEFITS_DATA = [
     imageHint: "university history",
     modalContent: (
       <div className="space-y-24 py-12">
-        {/* Sección 1976 - Titulo con efecto de fondo */}
         <div className="relative">
           <span className="absolute -top-16 -left-8 text-[150px] md:text-[250px] font-black text-primary/5 select-none pointer-events-none">1976</span>
           <div className="relative z-10 space-y-8">
@@ -80,7 +81,6 @@ const BENEFITS_DATA = [
           </div>
         </div>
 
-        {/* Sección 1977 - Primeros Pasos con Imagen Zoomable */}
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           <div className="space-y-8 order-2 lg:order-1">
             <div className="flex items-center gap-6">
@@ -110,7 +110,6 @@ const BENEFITS_DATA = [
           </Dialog>
         </div>
 
-        {/* Sección 80s & 90s - La Expansión */}
         <div className="bg-primary p-12 md:p-24 rounded-[5rem] text-white relative overflow-hidden group">
           <div className="absolute top-0 right-0 p-12 opacity-10 group-hover:scale-150 transition-transform duration-[2s]">
             <Rocket className="h-64 w-64" />
@@ -128,7 +127,6 @@ const BENEFITS_DATA = [
           </div>
         </div>
 
-        {/* Galería Interactiva con Zoom */}
         <div className="space-y-12">
           <h4 className="font-black text-primary uppercase text-sm md:text-lg tracking-[0.8em] flex items-center gap-4 justify-center">
             <ImageIcon className="h-6 w-6 text-accent" /> Álbum del Legado y otras sedes
@@ -183,13 +181,17 @@ const BENEFITS_DATA = [
     image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHxlfHxkZXZlbG9wbWVudCUyMHRlY2hub2xvZ3l8ZW58MHx8fHwxNzcyNTAyNDE1fDA&ixlib=rb-4.1.0&q=80&w=1080",
     imageHint: "technology education",
     modalContent: (
-      <div className="space-y-16 py-12">
-        <div className="text-center space-y-6">
-          <h4 className="text-6xl md:text-[10rem] font-black text-primary uppercase tracking-tighter leading-none mb-4">
-            OFERTA <span className="text-accent italic">ACADÉMICA</span>
+      <div className="space-y-24 py-12">
+        <div className="text-center space-y-8">
+          <div className="inline-flex items-center gap-3 px-6 py-2 bg-accent/10 rounded-full border border-accent/20 mb-4">
+            <Target className="h-5 w-5 text-accent" />
+            <span className="text-xs font-black text-accent uppercase tracking-widest">Nuestra Oferta Académica</span>
+          </div>
+          <h4 className="text-6xl md:text-[8rem] font-black text-primary uppercase tracking-tighter leading-none mb-4">
+            IMPULSO <span className="text-accent italic">FUTURISTA</span>
           </h4>
-          <p className="text-2xl md:text-4xl font-bold text-muted-foreground max-w-5xl mx-auto leading-tight italic">
-            Explora los Programas Nacionales de Formación diseñados bajo el modelo de vanguardia tecnológica de la UPTJAA.
+          <p className="text-xl md:text-3xl font-bold text-muted-foreground max-w-4xl mx-auto leading-tight italic">
+            Programas Nacionales de Formación (PNF) diseñados para liderar la transformación tecnológica y social de Venezuela.
           </p>
         </div>
 
@@ -226,8 +228,8 @@ const BENEFITS_DATA = [
               hint: "future school"
             }
           ].map((pnf) => (
-            <div key={pnf.name} className="group relative rounded-[4rem] overflow-hidden bg-white border-4 border-primary/5 shadow-2xl hover:scale-[1.03] transition-all duration-700">
-              <div className="relative h-80 w-full">
+            <div key={pnf.name} className="group relative rounded-[4rem] overflow-hidden bg-white border-4 border-primary/5 shadow-2xl hover:scale-[1.03] transition-all duration-700 flex flex-col">
+              <div className="relative h-80 w-full shrink-0">
                 <Image 
                   src={pnf.img} 
                   alt={pnf.name} 
@@ -240,20 +242,17 @@ const BENEFITS_DATA = [
                   <span className="px-6 py-2 bg-accent text-white text-xs font-black uppercase tracking-[0.3em] rounded-full shadow-2xl">PNF</span>
                 </div>
                 <div className="absolute bottom-8 left-10 right-10">
-                  <h5 className="text-4xl font-black text-white uppercase tracking-tighter leading-none mb-3">{pnf.name}</h5>
-                  <div className="h-1.5 w-16 bg-accent rounded-full group-hover:w-full transition-all duration-[1s]"></div>
+                  <h5 className="text-4xl font-black text-white uppercase tracking-tighter leading-none">{pnf.name}</h5>
                 </div>
               </div>
-              <div className="p-10 space-y-6">
+              <div className="p-10 space-y-8 flex-1 flex flex-col justify-between">
                 <p className="text-primary/70 font-bold text-xl leading-tight">{pnf.desc}</p>
-                <div className="flex items-center justify-between">
-                  <div className="flex -space-x-3">
-                    {[1,2,3].map(n => (
-                      <div key={n} className="h-10 w-10 rounded-full border-4 border-white bg-gray-200" />
-                    ))}
-                    <span className="text-xs font-black text-muted-foreground ml-4 pt-2">+1200 Estudiantes</span>
+                <div className="flex items-center justify-between border-t border-primary/10 pt-6">
+                  <div className="flex flex-col">
+                    <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Impacto Social</span>
+                    <span className="text-sm font-black text-primary uppercase">+1200 Estudiantes</span>
                   </div>
-                  <div className="p-4 bg-accent/10 rounded-2xl group-hover:bg-accent group-hover:text-white transition-all duration-500">
+                  <div className="p-4 bg-accent/10 rounded-2xl group-hover:bg-accent group-hover:text-white transition-all duration-500 shadow-xl shadow-accent/20">
                     <ArrowRight className="h-6 w-6" />
                   </div>
                 </div>
@@ -272,20 +271,23 @@ const BENEFITS_DATA = [
     image: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzdHVkZW50cyUyMGNvbGxhYm9yYXRpb258ZW58MHx8fHwxNzcyNTAyNDE1fDA&ixlib=rb-4.1.0&q=80&w=1080",
     imageHint: "students collaboration",
     modalContent: (
-      <div className="space-y-16 py-12">
-        <h4 className="text-6xl md:text-9xl font-black text-primary uppercase tracking-tighter leading-none">ADN <span className="text-accent">INSTITUCIONAL</span></h4>
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div className="space-y-24 py-12">
+        <div className="text-center space-y-6">
+          <h4 className="text-6xl md:text-9xl font-black text-primary uppercase tracking-tighter leading-none">ADN <span className="text-accent">UPTJAA</span></h4>
+          <p className="text-xl md:text-3xl font-bold text-muted-foreground italic">Los pilares que sostienen nuestra visión de futuro.</p>
+        </div>
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12">
           {[
-            { v: "Aprender Haciendo", icon: <Zap className="h-8 w-8" />, desc: "Vinculamos la teoría con la praxis real en cada PNF." },
-            { v: "Compromiso Social", icon: <Users className="h-8 w-8" />, desc: "Nuestra razón de ser es el desarrollo de la nación." },
-            { v: "Ética Integral", icon: <ShieldCheck className="h-8 w-8" />, desc: "Formamos ciudadanos íntegros para el mundo de hoy." },
-            { v: "Soberanía País", icon: <Flag className="h-8 w-8" />, desc: "Independencia tecnológica y conocimiento soberano." }
+            { v: "Aprender Haciendo", icon: <Zap className="h-10 w-10" />, desc: "Vinculamos la teoría con la praxis real en cada PNF." },
+            { v: "Compromiso Social", icon: <Users className="h-10 w-10" />, desc: "Nuestra razón de ser es el desarrollo de la nación." },
+            { v: "Ética Integral", icon: <ShieldCheck className="h-10 w-10" />, desc: "Formamos ciudadanos íntegros para el mundo de hoy." },
+            { v: "Soberanía País", icon: <Flag className="h-10 w-10" />, desc: "Independencia tecnológica y conocimiento soberano." }
           ].map((item) => (
-            <div key={item.v} className="bg-primary p-12 rounded-[4rem] text-white flex flex-col gap-6 items-center text-center hover:bg-accent transition-all duration-500 hover:-translate-y-4 shadow-2xl">
-              <div className="p-6 bg-white/10 backdrop-blur-2xl rounded-3xl border border-white/20">{item.icon}</div>
-              <div className="space-y-2">
-                <span className="font-black uppercase tracking-tighter text-2xl leading-none block">{item.v}</span>
-                <p className="text-white/60 font-medium text-sm leading-tight">{item.desc}</p>
+            <div key={item.v} className="bg-primary p-12 rounded-[5rem] text-white flex flex-col gap-8 items-center text-center hover:bg-accent transition-all duration-500 hover:-translate-y-4 shadow-2xl group border-4 border-transparent hover:border-white/20">
+              <div className="p-8 bg-white/10 backdrop-blur-3xl rounded-[2.5rem] border border-white/20 group-hover:rotate-12 transition-transform shadow-2xl">{item.icon}</div>
+              <div className="space-y-4">
+                <span className="font-black uppercase tracking-tighter text-3xl leading-none block">{item.v}</span>
+                <p className="text-white/60 font-medium text-base leading-snug">{item.desc}</p>
               </div>
             </div>
           ))}
@@ -566,7 +568,7 @@ export default function Home() {
             {BENEFITS_DATA.map((benefit, idx) => (
               <Dialog key={idx}>
                 <DialogTrigger asChild>
-                  <div className="group relative h-[450px] md:h-[650px] overflow-hidden cursor-pointer transition-all duration-700">
+                  <div className="group relative h-[500px] md:h-[750px] overflow-hidden cursor-pointer transition-all duration-700">
                     <div className="absolute inset-0 z-0">
                       <Image 
                         src={benefit.image} 
@@ -594,9 +596,9 @@ export default function Home() {
                     </div>
                   </div>
                 </DialogTrigger>
-                <DialogContent className="w-screen h-screen max-w-none rounded-none p-0 overflow-hidden border-none shadow-none flex flex-col fixed inset-0 z-[100]">
+                <DialogContent className="w-screen h-screen max-w-none rounded-none p-0 overflow-hidden border-none shadow-none flex flex-col fixed inset-0 z-[100] bg-[#0A0F1E]">
                   <div className={cn("p-12 md:p-20 bg-gradient-to-br text-white shrink-0 relative", benefit.color)}>
-                    <div className="flex items-center gap-8 mb-10">
+                    <div className="flex items-center gap-8">
                       <div className="p-6 bg-white/10 backdrop-blur-2xl rounded-[2rem] border border-white/20 shadow-2xl">
                         {benefit.icon}
                       </div>
@@ -608,8 +610,8 @@ export default function Home() {
                       </div>
                     </div>
                   </div>
-                  <div className="p-8 md:p-20 bg-white overflow-y-auto flex-1">
-                    <div className="max-w-7xl mx-auto">
+                  <div className="flex-1 overflow-y-auto bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/10 via-background to-background">
+                    <div className="max-w-7xl mx-auto p-8 md:p-20">
                       {benefit.modalContent}
                     </div>
                   </div>
