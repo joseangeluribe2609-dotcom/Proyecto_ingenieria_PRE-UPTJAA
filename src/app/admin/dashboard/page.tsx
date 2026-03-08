@@ -176,22 +176,12 @@ export default function AdminDashboard() {
 
   const handleSystemReset = () => {
     toast({
-      title: "Reiniciando Sistema...",
-      description: "Restableciendo conexión con los servidores de la UPTJAA.",
+      title: "Sincronizando y Reiniciando...",
+      description: "Restableciendo conexión total con los servidores de la UPTJAA.",
     });
     setTimeout(() => {
       window.location.reload();
     }, 800);
-  };
-
-  const handleSyncData = () => {
-    toast({
-      title: "Sincronizando...",
-      description: "Actualizando datos del panel administrativo.",
-    });
-    setTimeout(() => {
-      window.location.reload();
-    }, 500);
   };
 
   if (!isClient || isUserLoading || loadingRole || loadingStudent || (isAuthorized && loadingRegs)) {
@@ -211,31 +201,15 @@ export default function AdminDashboard() {
             <Tooltip>
               <TooltipTrigger asChild>
                 <Button 
-                  onClick={handleSyncData}
-                  className="bg-accent text-white font-black h-14 px-8 rounded-xl shadow-xl flex items-center gap-3 border-b-4 border-accent-foreground/20 hover:scale-105 transition-all"
-                >
-                  <RefreshCw className="h-6 w-6" />
-                  SINCRONIZAR SISTEMA
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent className="bg-primary text-white font-bold p-4 rounded-xl border-none shadow-2xl max-w-xs text-center">
-                <p>Actualiza instantáneamente los datos de este panel conectando con el servidor.</p>
-              </TooltipContent>
-            </Tooltip>
-            
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Button 
-                  variant="outline"
                   onClick={handleSystemReset}
-                  className="border-2 border-accent text-accent font-black h-14 px-8 rounded-xl shadow-xl flex items-center gap-3 hover:bg-accent hover:text-white transition-all group"
+                  className="bg-accent text-white font-black h-14 px-8 rounded-xl shadow-xl flex items-center gap-3 border-b-4 border-accent-foreground/20 hover:scale-105 transition-all group"
                 >
                   <RefreshCw className="h-6 w-6 group-hover:rotate-180 transition-transform duration-500" />
                   REINICIAR SISTEMA
                 </Button>
               </TooltipTrigger>
               <TooltipContent className="bg-primary text-white font-bold p-4 rounded-xl border-none shadow-2xl max-w-xs text-center">
-                <p>Sincroniza el panel con la base de datos y resuelve errores temporales recargando la aplicación.</p>
+                <p>Sincroniza los datos con el servidor y reinicia el portal para resolver errores temporales.</p>
               </TooltipContent>
             </Tooltip>
           </div>
