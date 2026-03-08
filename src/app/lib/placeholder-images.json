@@ -3,105 +3,141 @@
   "placeholderImages": [
     {
       "id": "university-logo",
-      "description": "Logo institucional UPTJAA",
-      "imageUrl": "https://picsum.photos/seed/uptjaa-logo/400/400",
+      "description": "Logo institucional pre-UPJAA",
+      "imageUrl": "https://i.postimg.cc/Pf3tX6W4/Gemini-Generated-Image-xf25esxf25esxf25.png",
       "imageHint": "university logo"
     },
     {
       "id": "university-hero",
-      "description": "Fachada principal de la universidad",
-      "imageUrl": "https://picsum.photos/seed/uptjaa-main/1200/800",
-      "imageHint": "university building"
+      "description": "Fachada real de la UPTJAA",
+      "imageUrl": "https://i.postimg.cc/05K3LcyB/fachada_uptjaa_jpg.jpg",
+      "imageHint": "university building facade"
     },
     {
       "id": "informatica",
       "description": "Desarrollo de software y tecnología",
-      "imageUrl": "https://picsum.photos/seed/it-pnf/1080/720",
+      "imageUrl": "https://images.unsplash.com/photo-1610563166150-b34df4f3bcd6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "software development"
     },
     {
       "id": "contaduria",
-      "description": "Contabilidad y finanzas",
-      "imageUrl": "https://picsum.photos/seed/accounting-pnf/1080/720",
+      "description": "Contabilidad y finanzas corporativas",
+      "imageUrl": "https://images.unsplash.com/photo-1621378864046-0122e4a415a5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "accounting finance"
     },
     {
       "id": "turismo",
       "description": "Gestión turística y hotelera",
-      "imageUrl": "https://picsum.photos/seed/tourism-pnf/1080/720",
+      "imageUrl": "https://images.unsplash.com/photo-1718799338718-79010975db20?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "travel tourism"
     },
     {
       "id": "administracion",
-      "description": "Administración y procesos",
-      "imageUrl": "https://picsum.photos/seed/admin-pnf/1080/720",
+      "description": "Administración y gestión de procesos",
+      "imageUrl": "https://images.unsplash.com/photo-1568992687947-868a62a9f521?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "office management"
     },
     {
       "id": "educacion-inicial",
-      "description": "Educación infantil",
-      "imageUrl": "https://picsum.photos/seed/edu-pnf/1080/720",
+      "description": "Educación y pedagogía infantil",
+      "imageUrl": "https://images.unsplash.com/photo-1564429238817-393bd4286b2d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "kindergarten school"
     },
     {
       "id": "history-1976",
-      "description": "Imagen histórica fundación",
-      "imageUrl": "https://picsum.photos/seed/history-1/800/600",
-      "imageHint": "old university"
-    },
-    {
-      "id": "history-expand",
-      "description": "Expansión regional sedes",
-      "imageUrl": "https://picsum.photos/seed/history-2/800/600",
-      "imageHint": "campus expansion"
-    },
-    {
-      "id": "history-upt",
-      "description": "Transformación a UPT",
-      "imageUrl": "https://picsum.photos/seed/history-3/800/600",
-      "imageHint": "modern university"
+      "description": "Fachada Principal UPTJAA",
+      "imageUrl": "https://i.postimg.cc/05K3LcyB/fachada_uptjaa_jpg.jpg",
+      "imageHint": "university building facade"
     },
     {
       "id": "gallery-1",
       "description": "Sede El Tigre",
-      "imageUrl": "https://picsum.photos/seed/campus-tigre/800/600",
+      "imageUrl": "https://picsum.photos/seed/campus1/1200/800",
       "imageHint": "modern campus"
     },
     {
       "id": "gallery-2",
       "description": "Sede Barcelona",
-      "imageUrl": "https://picsum.photos/seed/campus-bna/800/600",
+      "imageUrl": "https://picsum.photos/seed/campus2/1200/800",
       "imageHint": "university architecture"
     },
     {
       "id": "gallery-3",
-      "description": "Laboratorios Tecnológicos",
-      "imageUrl": "https://picsum.photos/seed/labs/800/600",
-      "imageHint": "computer lab"
+      "description": "Laboratorios",
+      "imageUrl": "https://picsum.photos/seed/labs1/1200/800",
+      "imageHint": "tech lab"
+    },
+    {
+      "id": "history-expand",
+      "description": "Expansión Regional",
+      "imageUrl": "https://picsum.photos/seed/history2/1200/800",
+      "imageHint": "campus expansion"
+    },
+    {
+      "id": "history-upt",
+      "description": "Transformación UPT",
+      "imageUrl": "https://picsum.photos/seed/history3/1200/800",
+      "imageHint": "modern university"
     },
     {
       "id": "pnf-info-hero",
-      "description": "Informatica Hero",
-      "imageUrl": "https://picsum.photos/seed/info-tech/1400/800",
-      "imageHint": "cyber security"
+      "description": "Tecnología de Vanguardia",
+      "imageUrl": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cybersecurity"
     },
     {
       "id": "pnf-admin-hero",
-      "description": "Administracion Hero",
-      "imageUrl": "https://picsum.photos/seed/admin-biz/1400/800",
-      "imageHint": "business meeting"
+      "description": "Gestión Moderna",
+      "imageUrl": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "business management"
     },
     {
       "id": "pnf-cont-hero",
-      "description": "Contaduria Hero",
-      "imageUrl": "https://picsum.photos/seed/finance-hero/1400/800",
-      "imageHint": "financial data"
+      "description": "Finanzas Digitales",
+      "imageUrl": "https://images.unsplash.com/photo-1554224155-6726b3ff858f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "financial accounting"
     },
     {
       "id": "pnf-tur-hero",
-      "description": "Turismo Hero",
-      "imageUrl": "https://picsum.photos/seed/tourism-hero/1400/800",
+      "description": "Turismo Global",
+      "imageUrl": "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "luxury travel"
+    },
+    {
+      "id": "tech-software",
+      "description": "Desarrollo de Software Avanzado",
+      "imageUrl": "https://picsum.photos/seed/software-tech/800/600",
+      "imageHint": "software coding"
+    },
+    {
+      "id": "tech-vr",
+      "description": "Realidad Virtual e Inmersiva",
+      "imageUrl": "https://picsum.photos/seed/vr-tech/800/600",
+      "imageHint": "virtual reality"
+    },
+    {
+      "id": "tech-pc",
+      "description": "Estaciones de Trabajo de Alto Nivel",
+      "imageUrl": "https://picsum.photos/seed/pc-tech/800/600",
+      "imageHint": "gaming computer"
+    },
+    {
+      "id": "tech-ai",
+      "description": "Inteligencia Artificial y Redes",
+      "imageUrl": "https://picsum.photos/seed/ai-tech/800/600",
+      "imageHint": "artificial intelligence"
+    },
+    {
+      "id": "tech-networking",
+      "description": "Redes y Servidores",
+      "imageUrl": "https://picsum.photos/seed/network-tech/800/600",
+      "imageHint": "server room"
+    },
+    {
+      "id": "tech-cyber",
+      "description": "Seguridad Informática",
+      "imageUrl": "https://picsum.photos/seed/cyber-tech/800/600",
+      "imageHint": "cyber security"
     }
   ]
 }

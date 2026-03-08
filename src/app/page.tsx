@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect, useMemo } from "react";
@@ -294,11 +295,11 @@ export default function Home() {
                       <section className="space-y-8">
                         <h5 className="text-3xl font-black text-primary uppercase tracking-tighter flex items-center gap-3"><ImageIcon className="h-8 w-8 text-accent" /> Galería Tecnológica</h5>
                         <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-                          {[getImgUrl("gallery-3"), getImgUrl("history-upt"), getImgUrl("pnf-info-hero"), getImgUrl("history-expand"), getImgUrl("gallery-1"), getImgUrl("gallery-2")].map((img, i) => (
+                          {[getImgUrl("tech-software"), getImgUrl("tech-vr"), getImgUrl("tech-pc"), getImgUrl("tech-ai"), getImgUrl("tech-networking"), getImgUrl("tech-cyber")].map((img, i) => (
                             <Dialog key={i}>
                               <DialogTrigger asChild>
                                 <div className="relative aspect-square rounded-3xl overflow-hidden border-4 border-white shadow-lg cursor-zoom-in group">
-                                  <Image src={img} alt="Lab" fill className="object-cover group-hover:scale-110 transition-transform duration-700" />
+                                  <Image src={img} alt="Tech Gallery" fill className="object-cover group-hover:scale-110 transition-transform duration-700" />
                                   <div className="absolute inset-0 bg-accent/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"><Sparkles className="text-white h-8 w-8 animate-pulse" /></div>
                                 </div>
                               </DialogTrigger>
