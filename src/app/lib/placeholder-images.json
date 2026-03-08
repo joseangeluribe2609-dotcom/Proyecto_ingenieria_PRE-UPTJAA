@@ -38,6 +38,12 @@
       "imageHint": "office management"
     },
     {
+      "id": "administracion-empresas",
+      "description": "Gestión estratégica empresarial",
+      "imageUrl": "https://i.postimg.cc/wTDXS8Mf/1.webp",
+      "imageHint": "business administration"
+    },
+    {
       "id": "educacion-inicial",
       "description": "Educación y pedagogía infantil",
       "imageUrl": "https://images.unsplash.com/photo-1564429238817-393bd4286b2d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixlib=rb-4.1.0&q=80&w=1080",
@@ -46,31 +52,31 @@
     {
       "id": "history-1976",
       "description": "Fachada Principal UPTJAA",
-      "imageUrl": "https://i.postimg.cc/05K3LcyB/fachada_uptjaa_jpg.jpg",
+      "imageUrl": "https://i.postimg.cc/tTS7Q85x/Airbrush_IMAGE_ENHANCER_1772923763587_1772923763587.jpg",
       "imageHint": "university building facade"
     },
     {
       "id": "gallery-1",
       "description": "Sede El Tigre",
-      "imageUrl": "https://picsum.photos/seed/campus1/1200/800",
+      "imageUrl": "https://i.postimg.cc/t4BgVLKx/Uptjaa_El_Tigre.jpg",
       "imageHint": "modern campus"
     },
     {
       "id": "gallery-2",
       "description": "Sede Barcelona",
-      "imageUrl": "https://picsum.photos/seed/campus2/1200/800",
+      "imageUrl": "https://i.postimg.cc/PJCJtK3p/Airbrush_IMAGE_ENHANCER_1772923842050_1772923842051.jpg",
       "imageHint": "university architecture"
     },
     {
       "id": "gallery-3",
       "description": "Laboratorios",
-      "imageUrl": "https://picsum.photos/seed/labs1/1200/800",
+      "imageUrl": "https://i.postimg.cc/50C9Tj6k/Adobe_Express_file_(1).jpg",
       "imageHint": "tech lab"
     },
     {
       "id": "history-expand",
       "description": "Expansión Regional",
-      "imageUrl": "https://picsum.photos/seed/history2/1200/800",
+      "imageUrl": "https://i.postimg.cc/XJHXSt8M/Evbq_Nw_IXIAIRYEk.jpg",
       "imageHint": "campus expansion"
     },
     {
