@@ -51,6 +51,7 @@ export default function RegisterPage() {
     e.preventDefault();
     if (!db || !auth) return;
     
+    // Saneamiento de datos: eliminar espacios en blanco accidentales
     const email = formData.email.trim();
     const password = formData.password.trim();
 
@@ -119,12 +120,15 @@ export default function RegisterPage() {
       console.error("Registration error:", error);
       let message = "Hubo un problema al crear tu cuenta.";
       
+      // Manejo específico de errores de Firebase para mejorar la UX
       if (error.code === 'auth/email-already-in-use') {
         message = "Este correo electrónico ya está en uso.";
       } else if (error.code === 'auth/invalid-email') {
-        message = "El formato del correo electrónico no es válido.";
+        message = "El formato del correo electrónico no es válido. Verifica que no existan espacios.";
       } else if (error.code === 'auth/weak-password') {
-        message = "La contraseña elegida es muy débil.";
+        message = "La contraseña elegida es muy débil (mínimo 6 caracteres).";
+      } else if (error.code === 'auth/network-request-failed') {
+        message = "Error de conexión. Verifica tu internet e intenta de nuevo.";
       }
       
       toast({
