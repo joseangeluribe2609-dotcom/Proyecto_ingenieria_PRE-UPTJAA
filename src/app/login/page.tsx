@@ -74,13 +74,17 @@ export default function LoginPage() {
           // Si el admin existe en DB pero no en Auth, creamos la cuenta
           if (authError.code === 'auth/user-not-found' || authError.code === 'auth/invalid-credential') {
             if (cleanPassword.length < 6) {
-              throw new Error("La contraseña administrativa debe tener al menos 6 caracteres.");
+              toast({ variant: "destructive", title: "Contraseña Corta", description: "La contraseña administrativa debe tener al menos 6 caracteres." });
+              setLoading(false);
+              return;
             }
             try {
               await createUserWithEmailAndPassword(auth, emailToUse, cleanPassword);
             } catch (createError: any) {
               if (createError.code === 'auth/email-already-in-use') {
-                throw new Error("Contraseña incorrecta para esta cuenta administrativa.");
+                toast({ variant: "destructive", title: "Error de Acceso", description: "Contraseña incorrecta para esta cuenta administrativa." });
+                setLoading(false);
+                return;
               }
               throw createError;
             }
@@ -132,17 +136,23 @@ export default function LoginPage() {
             
             // Validación preventiva de longitud (auth/weak-password)
             if (cleanPassword.length < 6) {
-              throw new Error("La contraseña debe tener al menos 6 caracteres para activar tu cuenta de seguridad.");
+              toast({ variant: "destructive", title: "Seguridad", description: "La contraseña debe tener al menos 6 caracteres para activar tu cuenta de seguridad." });
+              setLoading(false);
+              return;
             }
 
             try {
               await createUserWithEmailAndPassword(auth, studentEmail, cleanPassword);
             } catch (createError: any) {
               if (createError.code === 'auth/email-already-in-use') {
-                throw new Error("Contraseña incorrecta.");
+                toast({ variant: "destructive", title: "Contraseña Incorrecta", description: "La contraseña ingresada es incorrecta." });
+                setLoading(false);
+                return;
               }
               if (createError.code === 'auth/weak-password') {
-                throw new Error("Contraseña muy débil. Debe tener al menos 6 caracteres.");
+                toast({ variant: "destructive", title: "Contraseña Débil", description: "Contraseña muy débil. Debe tener al menos 6 caracteres." });
+                setLoading(false);
+                return;
               }
               throw createError;
             }
@@ -162,9 +172,11 @@ export default function LoginPage() {
 
     } catch (error: any) {
       console.error("Login Error:", error);
-      let msg = error.message || "Cédula o contraseña incorrectas.";
+      let msg = "Cédula o contraseña incorrectas.";
       if (error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
         msg = "La contraseña ingresada es incorrecta.";
+      } else if (error.message) {
+        msg = error.message;
       }
       toast({ variant: "destructive", title: "Error de Acceso", description: msg });
     } finally {
