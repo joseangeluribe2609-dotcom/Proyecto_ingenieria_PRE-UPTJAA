@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect, useMemo } from "react";
@@ -98,6 +99,7 @@ const BENEFITS_DATA = [
               </div>
             </DialogTrigger>
             <DialogContent className="max-w-[95vw] w-fit p-0 border-none bg-transparent shadow-none">
+              <DialogTitle className="sr-only">Vista ampliada de la historia</DialogTitle>
               <Image src="https://i.postimg.cc/t4BgVLKx/Uptjaa-El-Tigre.jpg" alt="Zoom Historia" width={1200} height={800} className="max-h-[90vh] w-auto rounded-3xl shadow-2xl" />
             </DialogContent>
           </Dialog>
@@ -157,6 +159,7 @@ const BENEFITS_DATA = [
                   </div>
                 </DialogTrigger>
                 <DialogContent className="max-w-[95vw] w-fit p-0 border-none bg-transparent shadow-none flex items-center justify-center">
+                  <DialogTitle className="sr-only">Detalle de galería institucional {i + 1}</DialogTitle>
                   <div className="relative animate-in zoom-in-95 duration-300">
                     <Image 
                       src={img} 
@@ -685,3 +688,4 @@ export default function Home() {
     </div>
   );
 }
+
