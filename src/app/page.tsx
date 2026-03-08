@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect, useMemo } from "react";
@@ -172,7 +171,7 @@ export default function Home() {
       {/* Menu de Navegacion Interactivo y Fijo */}
       <header className="fixed top-0 left-0 right-0 z-50 w-full h-16 md:h-20 bg-white/95 backdrop-blur-xl border-b border-gray-100 shadow-md transition-all duration-300">
         <div className="container mx-auto px-4 md:px-6 h-full flex justify-between items-center gap-4">
-          <Link href="/" className="flex items-center gap-3 md:gap-5 group">
+          <Link href="/" className="flex items-center gap-3 md:gap-5 group pl-4 md:pl-10">
             <div className="relative w-10 h-10 md:w-14 md:h-14 shrink-0 transition-transform group-hover:scale-110 duration-500">
               <Image src={logoImage?.imageUrl || ""} alt="Logo" fill className="object-contain" priority />
             </div>
