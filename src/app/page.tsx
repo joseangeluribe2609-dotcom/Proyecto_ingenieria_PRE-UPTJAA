@@ -23,24 +23,15 @@ import {
   Clock,
   CalendarDays,
   ChevronLeft,
-  ChevronRight,
   Globe,
-  Award,
-  Zap,
   ImageIcon,
   Sparkles,
-  Rocket,
   Flag,
   ShieldCheck,
-  X,
   Target,
   Code2,
-  Cpu,
-  Server,
-  Database,
   BrainCircuit,
   Lock as LockIcon,
-  ChevronDown,
   Briefcase,
   TrendingUp,
   BarChart3,
@@ -53,7 +44,9 @@ import {
   Palmtree,
   Utensils,
   Plane,
-  Camera
+  Server,
+  Database,
+  Zap
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
@@ -181,7 +174,6 @@ export default function Home() {
             </Dialog>
           </div>
 
-          {/* Sección de Expansión Dorada - Sin fondos adicionales, solo la imagen del usuario */}
           <div className="relative p-8 md:p-12 rounded-[3rem] text-white overflow-hidden group shadow-2xl min-h-[400px] flex flex-col justify-center">
             <Image 
               src="https://i.postimg.cc/6QS5MC5x/descarga_(1).jpg" 
@@ -189,10 +181,9 @@ export default function Home() {
               fill 
               className="object-cover transition-transform duration-[2s] group-hover:scale-105"
             />
-            {/* Overlay sutil para legibilidad de texto sobre cualquier imagen */}
-            <div className="absolute inset-0 bg-black/30 z-0" />
+            <div className="absolute inset-0 bg-black/20 z-0" />
             
-            <div className="relative z-10 space-y-6">
+            <div className="relative z-10 space-y-6 bg-black/60 backdrop-blur-xl p-8 md:p-12 rounded-[2.5rem] border border-white/10 w-fit max-w-full">
               <h4 className="text-3xl md:text-5xl font-black uppercase tracking-tighter leading-none drop-shadow-2xl">
                 La Expansión <br/><span className="text-accent">Dorada</span>
               </h4>
@@ -645,7 +636,6 @@ export default function Home() {
                         fill 
                         className="object-cover group-hover:scale-110 transition-transform duration-[3000ms]" 
                       />
-                      {/* Sin overlays de colores adicionales, solo un degradado oscuro transparente para legibilidad */}
                       <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent z-20" />
                     </div>
                     <div className="relative z-30 h-full p-10 flex flex-col justify-end">
