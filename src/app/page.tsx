@@ -136,8 +136,8 @@ export default function Home() {
       <Link 
         href="#inicio" 
         className={cn(
-          "text-sm font-black text-[#284D99] uppercase tracking-widest hover:text-[#4DCEE5] transition-all relative group flex items-center gap-2",
-          mobile && "text-xl py-5 border-b w-full text-left"
+          "text-lg font-black text-[#284D99] uppercase tracking-widest hover:text-[#4DCEE5] transition-all relative group flex items-center gap-2",
+          mobile && "text-2xl py-6 border-b w-full text-left"
         )}
       >
         Inicio
@@ -146,8 +146,8 @@ export default function Home() {
       <Link 
         href="#nuestra-institucion" 
         className={cn(
-          "text-sm font-black text-[#284D99] uppercase tracking-widest hover:text-[#4DCEE5] transition-all relative group flex items-center gap-2",
-          mobile && "text-xl py-5 border-b w-full text-left"
+          "text-lg font-black text-[#284D99] uppercase tracking-widest hover:text-[#4DCEE5] transition-all relative group flex items-center gap-2",
+          mobile && "text-2xl py-6 border-b w-full text-left"
         )}
       >
         Nuestra Institución
@@ -156,8 +156,8 @@ export default function Home() {
       <Link 
         href="#ubicanos-aqui" 
         className={cn(
-          "text-sm font-black text-[#284D99] uppercase tracking-widest hover:text-[#4DCEE5] transition-all relative group flex items-center gap-2",
-          mobile && "text-xl py-5 border-b w-full text-left"
+          "text-lg font-black text-[#284D99] uppercase tracking-widest hover:text-[#4DCEE5] transition-all relative group flex items-center gap-2",
+          mobile && "text-2xl py-6 border-b w-full text-left"
         )}
       >
         Ubícanos Aquí
@@ -169,28 +169,28 @@ export default function Home() {
   return (
     <div className="flex flex-col min-h-screen bg-[#F8FAFC] overflow-x-hidden scroll-smooth">
       {/* Menu de Navegacion Interactivo y Fijo Circular Flotante */}
-      <header className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-7xl h-16 md:h-20 bg-white/90 backdrop-blur-xl border border-gray-100 shadow-2xl rounded-full transition-all duration-500">
+      <header className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-7xl h-20 md:h-24 bg-white/90 backdrop-blur-xl border border-gray-100 shadow-2xl rounded-full transition-all duration-500">
         <div className="h-full px-6 md:px-12 flex justify-between items-center gap-4">
           <Link href="/" className="flex items-center gap-3 md:gap-5 group md:ml-4">
-            <div className="relative w-10 h-10 md:w-12 md:h-12 shrink-0 transition-transform group-hover:scale-110 duration-500">
+            <div className="relative w-12 h-12 md:w-14 md:h-14 shrink-0 transition-transform group-hover:scale-110 duration-500">
               <Image src={logoImage?.imageUrl || ""} alt="Logo" fill className="object-contain" priority />
             </div>
-            <span className="font-headline font-black text-xl md:text-2xl tracking-tighter text-[#284D99] uppercase">
+            <span className="font-headline font-black text-2xl md:text-3xl tracking-tighter text-[#284D99] uppercase">
               UPTJAA
             </span>
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-10">
+          <nav className="hidden lg:flex items-center gap-12">
             <NavLinks />
           </nav>
 
-          <div className="flex items-center gap-4 md:gap-6 md:mr-6">
-            <div className="hidden sm:flex items-center gap-6">
-              <Link href="/login" className="text-xs font-black uppercase tracking-widest text-[#284D99] hover:text-[#4DCEE5] transition-all hover:scale-105">
+          <div className="flex items-center gap-6 md:gap-8 md:mr-6">
+            <div className="hidden sm:flex items-center gap-8">
+              <Link href="/login" className="text-sm font-black uppercase tracking-widest text-[#284D99] hover:text-[#4DCEE5] transition-all hover:scale-105">
                 Iniciar Sesión
               </Link>
               <Link href="/register">
-                <Button className="bg-primary hover:bg-primary/90 rounded-full px-6 md:px-10 h-10 md:h-12 text-xs font-black shadow-xl shadow-primary/20 hover:scale-105 transition-all uppercase tracking-widest border-b-4 border-primary-foreground/10">
+                <Button className="bg-primary hover:bg-primary/90 rounded-full px-8 md:px-12 h-12 md:h-14 text-sm font-black shadow-xl shadow-primary/20 hover:scale-105 transition-all uppercase tracking-widest border-b-4 border-primary-foreground/10">
                   Registrarse
                 </Button>
               </Link>
@@ -200,25 +200,25 @@ export default function Home() {
             <div className="lg:hidden">
               <Sheet>
                 <SheetTrigger asChild>
-                  <Button variant="ghost" size="icon" className="text-[#284D99] hover:bg-[#284D99]/5 h-10 w-10 rounded-full">
-                    <Menu className="h-6 w-6" />
+                  <Button variant="ghost" size="icon" className="text-[#284D99] hover:bg-[#284D99]/5 h-12 w-12 rounded-full">
+                    <Menu className="h-8 w-8" />
                   </Button>
                 </SheetTrigger>
                 <SheetContent side="right" className="rounded-l-[3rem] p-10 border-none bg-white">
                   <SheetHeader className="mb-12 text-left">
-                    <div className="relative w-16 h-16 mb-6">
+                    <div className="relative w-20 h-20 mb-6">
                       <Image src={logoImage?.imageUrl || ""} alt="Logo" fill className="object-contain" />
                     </div>
-                    <SheetTitle className="text-3xl font-black text-[#284D99] uppercase tracking-tighter">Portal Institucional</SheetTitle>
+                    <SheetTitle className="text-4xl font-black text-[#284D99] uppercase tracking-tighter">Portal Institucional</SheetTitle>
                   </SheetHeader>
                   <nav className="flex flex-col items-start gap-2">
                     <NavLinks mobile />
                     <div className="pt-10 w-full space-y-6">
                       <Link href="/login" className="block">
-                        <Button variant="outline" className="w-full h-16 rounded-[1.5rem] font-black text-lg text-[#284D99] border-2 border-primary/10 hover:bg-primary/5 transition-all">INICIAR SESIÓN</Button>
+                        <Button variant="outline" className="w-full h-18 rounded-[1.5rem] font-black text-xl text-[#284D99] border-2 border-primary/10 hover:bg-primary/5 transition-all">INICIAR SESIÓN</Button>
                       </Link>
                       <Link href="/register" className="block">
-                        <Button className="w-full h-16 rounded-[1.5rem] font-black text-lg bg-primary shadow-xl shadow-primary/20 hover:scale-[1.02] transition-all">REGISTRARSE</Button>
+                        <Button className="w-full h-18 rounded-[1.5rem] font-black text-xl bg-primary shadow-xl shadow-primary/20 hover:scale-[1.02] transition-all">REGISTRARSE</Button>
                       </Link>
                     </div>
                   </nav>
@@ -230,7 +230,7 @@ export default function Home() {
       </header>
 
       {/* Espaciador para el header flotante */}
-      <div className="h-24 md:h-32"></div>
+      <div className="h-28 md:h-36"></div>
 
       <main className="flex-1">
         {/* Seccion Inicio con Logo y Titulo Central */}
