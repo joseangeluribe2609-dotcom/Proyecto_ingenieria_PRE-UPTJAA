@@ -184,6 +184,16 @@ export default function AdminDashboard() {
     }, 800);
   };
 
+  const handleSyncData = () => {
+    toast({
+      title: "Sincronizando...",
+      description: "Actualizando datos del panel administrativo.",
+    });
+    setTimeout(() => {
+      window.location.reload();
+    }, 500);
+  };
+
   if (!isClient || isUserLoading || loadingRole || loadingStudent || (isAuthorized && loadingRegs)) {
     return <div className="min-h-screen flex items-center justify-center bg-white"><Loader2 className="h-12 w-12 animate-spin text-primary" /></div>;
   }
@@ -198,13 +208,20 @@ export default function AdminDashboard() {
             <p className="text-primary/60 font-medium italic">Gestión Institucional UPTJAA</p>
           </div>
           <div className="flex items-center gap-4">
-            <Button 
-              onClick={() => window.location.reload()}
-              className="bg-accent text-white font-black h-14 px-8 rounded-xl shadow-xl flex items-center gap-3 border-b-4 border-accent-foreground/20 hover:scale-105 transition-all"
-            >
-              <RefreshCw className="h-6 w-6" />
-              SINCRONIZAR SISTEMA
-            </Button>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button 
+                  onClick={handleSyncData}
+                  className="bg-accent text-white font-black h-14 px-8 rounded-xl shadow-xl flex items-center gap-3 border-b-4 border-accent-foreground/20 hover:scale-105 transition-all"
+                >
+                  <RefreshCw className="h-6 w-6" />
+                  SINCRONIZAR SISTEMA
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent className="bg-primary text-white font-bold p-4 rounded-xl border-none shadow-2xl max-w-xs text-center">
+                <p>Actualiza instantáneamente los datos de este panel conectando con el servidor.</p>
+              </TooltipContent>
+            </Tooltip>
             
             <Tooltip>
               <TooltipTrigger asChild>
