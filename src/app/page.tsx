@@ -171,7 +171,7 @@ export default function Home() {
       {/* Menu de Navegacion Interactivo y Fijo Circular Flotante */}
       <header className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-7xl h-16 md:h-20 bg-white/90 backdrop-blur-xl border border-gray-100 shadow-2xl rounded-full transition-all duration-500">
         <div className="h-full px-6 md:px-12 flex justify-between items-center gap-4">
-          <Link href="/" className="flex items-center gap-3 md:gap-5 group md:ml-10">
+          <Link href="/" className="flex items-center gap-3 md:gap-5 group md:ml-4">
             <div className="relative w-10 h-10 md:w-12 md:h-12 shrink-0 transition-transform group-hover:scale-110 duration-500">
               <Image src={logoImage?.imageUrl || ""} alt="Logo" fill className="object-contain" priority />
             </div>
@@ -422,11 +422,13 @@ export default function Home() {
                 <div className="flex gap-6 md:gap-10">
                   <Link href="https://www.instagram.com/uptjaa.oficial/" target="_blank" rel="noopener noreferrer">
                     <div className="p-6 md:p-8 bg-gray-100 rounded-3xl md:rounded-[2rem] hover:bg-primary hover:text-white transition-all cursor-pointer shadow-xl hover:-translate-y-3">
+                      <span className="sr-only">Instagram</span>
                       <Instagram className="h-8 w-8 md:h-12 md:w-12" />
                     </div>
                   </Link>
                   <Link href="https://x.com/uptjaa_oficial" target="_blank" rel="noopener noreferrer">
                     <div className="p-6 md:p-8 bg-gray-100 rounded-3xl md:rounded-[2rem] hover:bg-primary hover:text-white transition-all cursor-pointer shadow-xl hover:-translate-y-3">
+                      <span className="sr-only">X (Twitter)</span>
                       <svg className="h-8 w-8 md:h-12 md:w-12" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932 6.064-6.933zm-1.292 19.49h2.039L6.486 3.24H4.298l13.311 17.403z" />
                       </svg>
@@ -434,6 +436,7 @@ export default function Home() {
                   </Link>
                   <Link href="https://www.facebook.com/groups/830081243678297/?ref=share&mibextid=NSMWBT" target="_blank" rel="noopener noreferrer">
                     <div className="p-6 md:p-8 bg-gray-100 rounded-3xl md:rounded-[2rem] hover:bg-primary hover:text-white transition-all cursor-pointer shadow-xl hover:-translate-y-3">
+                      <span className="sr-only">Facebook</span>
                       <Facebook className="h-8 w-8 md:h-12 md:w-12" />
                     </div>
                   </Link>
