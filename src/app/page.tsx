@@ -131,7 +131,7 @@ export default function Home() {
       icon: <History className="h-8 w-8 text-white" />,
       title: "Nuestra Historia",
       desc: "Desde 1977 transformando el futuro técnico de la nación.",
-      color: "from-[#284D99] via-[#4DCEE5] to-[#284D99]",
+      color: "from-slate-900 to-slate-800",
       image: "https://i.postimg.cc/05K3LcyB/fachada_uptjaa_jpg.jpg",
       imageHint: "university history",
       modalContent: (
@@ -181,14 +181,14 @@ export default function Home() {
             </Dialog>
           </div>
 
-          <div className="relative bg-primary p-8 md:p-12 rounded-[3rem] text-white overflow-hidden group shadow-2xl">
+          <div className="relative bg-slate-900 p-8 md:p-12 rounded-[3rem] text-white overflow-hidden group shadow-2xl">
             <Image 
               src="https://i.postimg.cc/6QS5MC5x/descarga_(1).jpg" 
               alt="Fondo Expansión" 
               fill 
-              className="object-cover opacity-40 group-hover:scale-110 transition-transform duration-[2s]"
+              className="object-cover opacity-50 group-hover:scale-110 transition-transform duration-[2s]"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/60 to-transparent z-0" />
+            <div className="absolute inset-0 bg-gradient-to-r from-black via-black/40 to-transparent z-0" />
             <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:scale-125 transition-transform duration-1000 z-10">
               <Rocket className="h-40 w-40" />
             </div>
@@ -252,7 +252,7 @@ export default function Home() {
       icon: <Globe className="h-8 w-8 text-white" />,
       title: "PNFs Disponibles",
       desc: "Carreras innovadoras diseñadas para el mercado global actual.",
-      color: "from-[#4DCEE5] to-[#284D99]",
+      color: "from-slate-900 to-slate-800",
       image: getImgUrl("informatica"),
       imageHint: "technology education",
       modalContent: (
@@ -267,7 +267,7 @@ export default function Home() {
                 <div className="space-y-12">
                   <div className="relative h-[300px] md:h-[500px] rounded-[3.5rem] overflow-hidden shadow-2xl border-[10px] border-white group">
                     <Image src={getImgUrl("pnf-info-hero")} alt="Hero PNF Informática" fill className="object-cover group-hover:scale-105 transition-transform duration-[5s]" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#284D99] via-[#284D99]/40 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
                     <div className="absolute bottom-10 left-10 space-y-4">
                       <div className="p-4 bg-accent rounded-2xl w-fit shadow-2xl"><Code2 className="h-10 w-10 text-white" /></div>
                       <h4 className="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter leading-none">PNF EN <br/> <span className="text-[#4DCEE5] italic">INFORMÁTICA</span></h4>
@@ -311,7 +311,7 @@ export default function Home() {
                       </section>
                     </div>
                     <div className="space-y-8">
-                      <div className="p-8 bg-primary rounded-[3rem] text-white space-y-6 shadow-2xl sticky top-8">
+                      <div className="p-8 bg-slate-900 rounded-[3rem] text-white space-y-6 shadow-2xl sticky top-8">
                         <h5 className="text-2xl font-black uppercase tracking-tighter border-b border-white/20 pb-4">Habilidades Maestras</h5>
                         <ul className="space-y-4">
                           {["Algoritmia Avanzada", "Ingeniería de Software", "Gestión de Redes", "Bases de Datos", "Seguridad de Datos", "IA y Big Data"].map((item, i) => (
@@ -329,7 +329,7 @@ export default function Home() {
                 <div className="space-y-12">
                   <div className="relative h-[300px] md:h-[500px] rounded-[3.5rem] overflow-hidden shadow-2xl border-[10px] border-white group">
                     <Image src={getImgUrl("pnf-admin-hero")} alt="Hero PNF Administración" fill className="object-cover group-hover:scale-105 transition-transform duration-[5s]" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/40 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
                     <div className="absolute bottom-10 left-10 space-y-4">
                       <div className="p-4 bg-accent rounded-2xl w-fit shadow-2xl"><Briefcase className="h-10 w-10 text-white" /></div>
                       <h4 className="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter leading-none">PNF EN <br/> <span className="text-accent italic">ADMINISTRACIÓN</span></h4>
@@ -357,7 +357,7 @@ export default function Home() {
                       </section>
                     </div>
                     <div className="space-y-8">
-                      <div className="p-8 bg-primary rounded-[3rem] text-white space-y-6 shadow-2xl sticky top-8">
+                      <div className="p-8 bg-slate-900 rounded-[3rem] text-white space-y-6 shadow-2xl sticky top-8">
                         <h5 className="text-2xl font-black uppercase tracking-tighter border-b border-white/20 pb-4">Plan de Carrera</h5>
                         <ul className="space-y-4">
                           {["Planificación Estratégica", "Marketing Digital", "Derecho Mercantil", "Gestión de Proyectos", "Economía Digital", "Auditoría Administrativa"].map((item, i) => (
@@ -375,7 +375,7 @@ export default function Home() {
                 <div className="space-y-12">
                   <div className="relative h-[300px] md:h-[500px] rounded-[3.5rem] overflow-hidden shadow-2xl border-[10px] border-white group">
                     <Image src={getImgUrl("pnf-cont-hero")} alt="Hero PNF Contaduría" fill className="object-cover group-hover:scale-105 transition-transform duration-[5s]" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/40 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
                     <div className="absolute bottom-10 left-10 space-y-4">
                       <div className="p-4 bg-accent rounded-2xl w-fit shadow-2xl"><Calculator className="h-10 w-10 text-white" /></div>
                       <h4 className="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter leading-none">PNF EN <br/> <span className="text-accent italic">CONTADURÍA</span></h4>
@@ -403,7 +403,7 @@ export default function Home() {
                       </section>
                     </div>
                     <div className="space-y-8">
-                      <div className="p-8 bg-primary rounded-[3rem] text-white space-y-6 shadow-2xl sticky top-8">
+                      <div className="p-8 bg-slate-900 rounded-[3rem] text-white space-y-6 shadow-2xl sticky top-8">
                         <h5 className="text-2xl font-black uppercase tracking-tighter border-b border-white/20 pb-4">Competencias</h5>
                         <ul className="space-y-4">
                           {["Contabilidad Superior", "Sistemas Tributarios", "Finanzas Públicas", "Ética Profesional", "Normas NIFF/NIC", "Presupuesto Nacional"].map((item, i) => (
@@ -421,7 +421,7 @@ export default function Home() {
                 <div className="space-y-12">
                   <div className="relative h-[300px] md:h-[500px] rounded-[3.5rem] overflow-hidden shadow-2xl border-[10px] border-white group">
                     <Image src={getImgUrl("pnf-tur-hero")} alt="Hero PNF Turismo" fill className="object-cover group-hover:scale-105 transition-transform duration-[5s]" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/40 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
                     <div className="absolute bottom-10 left-10 space-y-4">
                       <div className="p-4 bg-accent rounded-2xl w-fit shadow-2xl"><Palmtree className="h-10 w-10 text-white" /></div>
                       <h4 className="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter leading-none">PNF EN <br/> <span className="text-accent italic">TURISMO</span></h4>
@@ -449,7 +449,7 @@ export default function Home() {
                       </section>
                     </div>
                     <div className="space-y-8">
-                      <div className="p-8 bg-primary rounded-[3rem] text-white space-y-6 shadow-2xl sticky top-8">
+                      <div className="p-8 bg-slate-900 rounded-[3rem] text-white space-y-6 shadow-2xl sticky top-8">
                         <h5 className="text-2xl font-black uppercase tracking-tighter border-b border-white/20 pb-4">Perfil Profesional</h5>
                         <ul className="space-y-4">
                           {["Idiomas Modernos", "Gestión Hotelera", "Ecoturismo", "Marketing de Destinos", "Agencia de Viajes", "Legislación Turística"].map((item, i) => (
@@ -484,7 +484,7 @@ export default function Home() {
                   <div key={pnf.id} onClick={() => setSelectedPNF(pnf.id)} className="group relative rounded-[2.5rem] overflow-hidden bg-white border-2 border-primary/5 shadow-xl hover:scale-[1.02] transition-all duration-500 cursor-pointer">
                     <div className="relative h-56 w-full">
                       <Image src={pnf.img} alt={pnf.name} fill className="object-cover group-hover:scale-105 transition-transform duration-1000" />
-                      <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/40 to-transparent" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
                       <div className="absolute bottom-6 left-8">
                         <span className="px-3 py-1 bg-accent text-white text-[10px] font-black uppercase rounded-full mb-2 inline-block">PNF</span>
                         <h5 className="text-3xl font-black text-white uppercase tracking-tighter">{pnf.name}</h5>
@@ -510,7 +510,7 @@ export default function Home() {
       icon: <Zap className="h-8 w-8 text-white" />,
       title: "Nuestros Valores",
       desc: "Ética, compromiso social y excelencia en cada proyecto.",
-      color: "from-[#1e3a8a] to-[#4DCEE5]",
+      color: "from-slate-900 to-slate-800",
       image: getImgUrl("contaduria"),
       imageHint: "students collaboration",
       modalContent: (
