@@ -19,7 +19,8 @@ import {
   Instagram,
   Facebook,
   MessageSquare,
-  Menu
+  Menu,
+  Clock
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
@@ -37,8 +38,8 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { useUser, useFirestore, useCollection, useMemoFirebase } from "@/firebase";
-import { collection, query, where } from "firebase/firestore";
+import { useUser, useFirestore, useCollection, useMemoFirebase, useDoc } from "@/firebase";
+import { collection, query, where, doc } from "firebase/firestore";
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
 import { cn } from "@/lib/utils";
@@ -103,6 +104,10 @@ export default function Home() {
   }, []);
 
   const [isStatusDialogOpen, setIsStatusDialogOpen] = useState(false);
+
+  // Cargar configuraciones globales (fechas)
+  const settingsRef = useMemoFirebase(() => db ? doc(db, "appSettings", "enrollment") : null, [db]);
+  const { data: globalSettings } = useDoc(settingsRef);
 
   const myRegistrationsQuery = useMemoFirebase(() => {
     if (!user || user.isAnonymous || !db) return null;
@@ -234,7 +239,7 @@ export default function Home() {
 
       <main className="flex-1">
         {/* Seccion Inicio con Logo y Titulo Central */}
-        <section id="inicio" className="min-h-[60vh] flex items-center bg-gradient-to-b from-white to-[#F8FAFC] pt-4 md:pt-0 scroll-mt-24 text-center">
+        <section id="inicio" className="min-h-[70vh] flex items-center bg-gradient-to-b from-white to-[#F8FAFC] pt-4 md:pt-0 scroll-mt-24 text-center">
           <div className="container mx-auto px-4 md:px-6 py-4 flex flex-col items-center gap-8">
             <div className="w-full max-w-4xl space-y-8 animate-in fade-in slide-in-from-bottom-8 duration-1000 flex flex-col items-center">
               <div className="space-y-4 w-full text-center">
@@ -242,12 +247,30 @@ export default function Home() {
                 <div className="relative w-16 h-16 md:w-20 md:h-20 mx-auto mb-2 animate-in fade-in zoom-in duration-1000">
                   <Image src={logoImage?.imageUrl || ""} alt="Logo" fill className="object-contain" priority />
                 </div>
-                {/* Titulo Principal - Resized and Centered */}
+                {/* Titulo Principal */}
                 <h1 className="text-3xl md:text-5xl lg:text-6xl font-black text-[#284D99] tracking-tighter leading-tight uppercase text-center mx-auto">
                   PREINSCRIPCIONES<br/>
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#4DCEE5] to-[#284D99] animate-pulse">UPTJAA</span>
                 </h1>
-                <p className="text-xs md:text-sm text-[#284D99]/40 font-black uppercase tracking-[0.3em] mb-3 text-center">
+                
+                {/* NUEVO: Visualización de Fechas de Inscripción */}
+                {globalSettings?.startDate && globalSettings?.endDate && (
+                  <div className="mt-6 animate-in fade-in slide-in-from-top-4 duration-1000 delay-300">
+                    <div className="bg-white/50 backdrop-blur shadow-xl border-2 border-accent/20 rounded-2xl px-8 py-4 inline-flex items-center gap-4 hover:border-accent transition-colors">
+                      <div className="p-2 bg-accent/10 rounded-xl">
+                        <CalendarRange className="h-6 w-6 text-accent" />
+                      </div>
+                      <div className="text-left">
+                        <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest leading-none mb-1">Periodo de Inscripciones</p>
+                        <p className="text-lg md:text-xl font-black text-[#284D99] tracking-tighter">
+                          del <span className="text-accent">{format(new Date(globalSettings.startDate), 'dd')}</span> al <span className="text-accent">{format(new Date(globalSettings.endDate), 'dd')}</span> de <span className="text-accent uppercase">{format(new Date(globalSettings.endDate), 'MMMM', {locale: es})}</span>
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                <p className="text-xs md:text-sm text-[#284D99]/40 font-black uppercase tracking-[0.3em] mt-6 text-center">
                   Forjando el futuro profesional
                 </p>
               </div>
