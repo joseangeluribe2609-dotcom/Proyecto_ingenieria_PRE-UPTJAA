@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect, useMemo } from "react";
@@ -127,7 +126,7 @@ const BENEFITS_DATA = [
 
         <div className="space-y-6">
           <h4 className="font-black text-primary uppercase text-xs tracking-[0.5em] flex items-center gap-2 justify-center">
-            <ImageIcon className="h-4 w-4 text-accent" /> Álbum del Legado
+            <ImageIcon className="h-4 w-4 text-accent" /> Álbum del Legado y otras sedes
           </h4>
           <div className="columns-2 md:columns-3 gap-4 space-y-4">
             {[
