@@ -169,28 +169,28 @@ export default function Home() {
   return (
     <div className="flex flex-col min-h-screen bg-[#F8FAFC] overflow-x-hidden scroll-smooth">
       {/* Menu de Navegacion Interactivo y Fijo */}
-      <header className="fixed top-0 left-0 right-0 z-50 w-full h-16 md:h-20 bg-white/95 backdrop-blur-xl border-b border-gray-100 shadow-md transition-all duration-300">
+      <header className="fixed top-0 left-0 right-0 z-50 w-full h-14 md:h-16 bg-white/95 backdrop-blur-xl border-b border-gray-100 shadow-md transition-all duration-300">
         <div className="container mx-auto px-4 md:px-6 h-full flex justify-between items-center gap-4">
-          <Link href="/" className="flex items-center gap-3 md:gap-5 group pl-4 md:pl-10">
-            <div className="relative w-10 h-10 md:w-14 md:h-14 shrink-0 transition-transform group-hover:scale-110 duration-500">
+          <Link href="/" className="flex items-center gap-3 md:gap-5 group pl-10 md:pl-32">
+            <div className="relative w-10 h-10 md:w-12 md:h-12 shrink-0 transition-transform group-hover:scale-110 duration-500">
               <Image src={logoImage?.imageUrl || ""} alt="Logo" fill className="object-contain" priority />
             </div>
-            <span className="font-headline font-black text-xl md:text-3xl tracking-tighter text-[#284D99] uppercase">
+            <span className="font-headline font-black text-xl md:text-2xl tracking-tighter text-[#284D99] uppercase">
               UPTJAA
             </span>
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-10">
+          <nav className="hidden lg:flex items-center gap-12 lg:ml-20">
             <NavLinks />
           </nav>
 
-          <div className="flex items-center gap-4 md:gap-8">
-            <div className="hidden sm:flex items-center gap-6 md:gap-10">
+          <div className="flex items-center gap-4 md:gap-8 pr-4 md:pr-10">
+            <div className="hidden sm:flex items-center gap-6 md:gap-8">
               <Link href="/login" className="text-sm font-black uppercase tracking-widest text-[#284D99] hover:text-[#4DCEE5] transition-all hover:scale-105">
                 Iniciar Sesión
               </Link>
               <Link href="/register">
-                <Button className="bg-primary hover:bg-primary/90 rounded-2xl px-6 md:px-10 h-12 md:h-14 text-sm font-black shadow-xl shadow-primary/20 hover:scale-105 transition-all uppercase tracking-widest border-b-4 border-primary-foreground/10">
+                <Button className="bg-primary hover:bg-primary/90 rounded-2xl px-6 md:px-8 h-10 md:h-12 text-xs font-black shadow-xl shadow-primary/20 hover:scale-105 transition-all uppercase tracking-widest border-b-4 border-primary-foreground/10">
                   Registrarse
                 </Button>
               </Link>
@@ -200,8 +200,8 @@ export default function Home() {
             <div className="lg:hidden">
               <Sheet>
                 <SheetTrigger asChild>
-                  <Button variant="ghost" size="icon" className="text-[#284D99] hover:bg-[#284D99]/5 h-12 w-12 rounded-2xl">
-                    <Menu className="h-8 w-8" />
+                  <Button variant="ghost" size="icon" className="text-[#284D99] hover:bg-[#284D99]/5 h-10 w-10 rounded-xl">
+                    <Menu className="h-6 w-6" />
                   </Button>
                 </SheetTrigger>
                 <SheetContent side="right" className="rounded-l-[3rem] p-10 border-none bg-white">
@@ -230,7 +230,7 @@ export default function Home() {
       </header>
 
       {/* Espaciador para el header fijo */}
-      <div className="h-16 md:h-20"></div>
+      <div className="h-14 md:h-16"></div>
 
       <main className="flex-1">
         {/* Seccion Inicio con Logo y Titulo Central */}
@@ -239,20 +239,20 @@ export default function Home() {
             <div className="w-full max-w-4xl space-y-10 animate-in fade-in slide-in-from-bottom-8 duration-1000">
               <div className="space-y-8">
                 {/* Logo Estetico y Original */}
-                <div className="relative w-28 h-28 md:w-36 md:h-36 mx-auto mb-6 animate-in fade-in zoom-in duration-1000">
+                <div className="relative w-32 h-32 md:w-40 md:h-40 mx-auto mb-6 animate-in fade-in zoom-in duration-1000">
                   <Image src={logoImage?.imageUrl || ""} alt="Logo" fill className="object-contain" priority />
                 </div>
                 {/* Titulo Principal */}
-                <h1 className="text-5xl md:text-7xl lg:text-8xl font-black text-[#284D99] tracking-tighter leading-tight uppercase">
+                <h1 className="text-6xl md:text-8xl lg:text-9xl font-black text-[#284D99] tracking-tighter leading-tight uppercase">
                   PREINSCRIPCIONES<br/>
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#4DCEE5] to-[#284D99] animate-pulse">UPTJAA</span>
                 </h1>
-                <p className="text-lg md:text-2xl text-[#284D99]/40 font-black uppercase tracking-[0.3em] mb-4">
+                <p className="text-xl md:text-3xl text-[#284D99]/40 font-black uppercase tracking-[0.3em] mb-4">
                   Forjando el futuro profesional
                 </p>
               </div>
 
-              <p className="text-lg md:text-2xl text-[#284D99]/60 font-medium max-w-2xl mx-auto leading-relaxed">
+              <p className="text-xl md:text-3xl text-[#284D99]/60 font-medium max-w-3xl mx-auto leading-relaxed">
                 Inicia tu preinscripción digital de forma rápida y segura en la universidad politécnica líder del estado Anzoátegui.
               </p>
 
