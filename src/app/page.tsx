@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect, useMemo } from "react";
@@ -137,32 +136,32 @@ export default function Home() {
       <Link 
         href="#inicio" 
         className={cn(
-          "text-xs font-black text-[#284D99] uppercase tracking-widest hover:text-[#4DCEE5] transition-all relative group flex items-center gap-2",
-          mobile && "text-xl py-4 border-b w-full text-left"
+          "text-[10px] md:text-xs font-black text-[#284D99] uppercase tracking-widest hover:text-[#4DCEE5] transition-all relative group flex items-center gap-2",
+          mobile && "text-lg py-3 border-b w-full text-left"
         )}
       >
         Inicio
-        {!mobile && <span className="absolute -bottom-1 left-0 w-0 h-1 bg-[#4DCEE5] transition-all group-hover:w-full rounded-full"></span>}
+        {!mobile && <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#4DCEE5] transition-all group-hover:w-full rounded-full"></span>}
       </Link>
       <Link 
         href="#nuestra-institucion" 
         className={cn(
-          "text-xs font-black text-[#284D99] uppercase tracking-widest hover:text-[#4DCEE5] transition-all relative group flex items-center gap-2",
-          mobile && "text-xl py-4 border-b w-full text-left"
+          "text-[10px] md:text-xs font-black text-[#284D99] uppercase tracking-widest hover:text-[#4DCEE5] transition-all relative group flex items-center gap-2",
+          mobile && "text-lg py-3 border-b w-full text-left"
         )}
       >
         Nuestra Institución
-        {!mobile && <span className="absolute -bottom-1 left-0 w-0 h-1 bg-[#4DCEE5] transition-all group-hover:w-full rounded-full"></span>}
+        {!mobile && <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#4DCEE5] transition-all group-hover:w-full rounded-full"></span>}
       </Link>
       <Link 
         href="#ubicanos-aqui" 
         className={cn(
-          "text-xs font-black text-[#284D99] uppercase tracking-widest hover:text-[#4DCEE5] transition-all relative group flex items-center gap-2",
-          mobile && "text-xl py-4 border-b w-full text-left"
+          "text-[10px] md:text-xs font-black text-[#284D99] uppercase tracking-widest hover:text-[#4DCEE5] transition-all relative group flex items-center gap-2",
+          mobile && "text-lg py-3 border-b w-full text-left"
         )}
       >
         Ubícanos Aquí
-        {!mobile && <span className="absolute -bottom-1 left-0 w-0 h-1 bg-[#4DCEE5] transition-all group-hover:w-full rounded-full"></span>}
+        {!mobile && <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#4DCEE5] transition-all group-hover:w-full rounded-full"></span>}
       </Link>
     </>
   );
@@ -170,28 +169,28 @@ export default function Home() {
   return (
     <div className="flex flex-col min-h-screen bg-[#F8FAFC] overflow-x-hidden scroll-smooth">
       {/* Menu de Navegacion Interactivo y Fijo Circular Flotante */}
-      <header className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-6xl h-14 md:h-16 bg-white/90 backdrop-blur-xl border border-gray-100 shadow-2xl rounded-full transition-all duration-500">
+      <header className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-5xl h-12 md:h-14 bg-white/80 backdrop-blur-xl border border-gray-100 shadow-2xl rounded-full transition-all duration-500">
         <div className="h-full px-4 md:px-8 flex justify-between items-center gap-4">
           <Link href="/" className="flex items-center gap-2 md:gap-3 group md:ml-2">
-            <div className="relative w-8 h-8 md:w-10 md:h-10 shrink-0 transition-transform group-hover:scale-110 duration-500">
+            <div className="relative w-6 h-6 md:w-8 md:h-8 shrink-0 transition-transform group-hover:scale-110 duration-500">
               <Image src={logoImage?.imageUrl || ""} alt="Logo" fill className="object-contain" priority />
             </div>
-            <span className="font-headline font-black text-lg md:text-xl tracking-tighter text-[#284D99] uppercase">
+            <span className="font-headline font-black text-sm md:text-base tracking-tighter text-[#284D99] uppercase">
               UPTJAA
             </span>
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-6">
+          <nav className="hidden lg:flex items-center gap-4">
             <NavLinks />
           </nav>
 
-          <div className="flex items-center gap-3 md:gap-4 md:mr-2">
-            <div className="hidden sm:flex items-center gap-4">
-              <Link href="/login" className="text-[10px] font-black uppercase tracking-widest text-[#284D99] hover:text-[#4DCEE5] transition-all hover:scale-105">
+          <div className="flex items-center gap-2 md:gap-3 md:mr-2">
+            <div className="hidden sm:flex items-center gap-3">
+              <Link href="/login" className="text-[9px] md:text-[10px] font-black uppercase tracking-widest text-[#284D99] hover:text-[#4DCEE5] transition-all hover:scale-105">
                 Iniciar Sesión
               </Link>
               <Link href="/register">
-                <Button className="bg-primary hover:bg-primary/90 rounded-full px-5 h-9 md:h-10 text-[10px] font-black shadow-lg shadow-primary/20 hover:scale-105 transition-all uppercase tracking-widest border-b-2 border-primary-foreground/10">
+                <Button className="bg-primary hover:bg-primary/90 rounded-full px-4 h-8 md:h-9 text-[9px] md:text-[10px] font-black shadow-lg shadow-primary/20 hover:scale-105 transition-all uppercase tracking-widest border-b-2 border-primary-foreground/10">
                   Registrarse
                 </Button>
               </Link>
@@ -201,25 +200,25 @@ export default function Home() {
             <div className="lg:hidden">
               <Sheet>
                 <SheetTrigger asChild>
-                  <Button variant="ghost" size="icon" className="text-[#284D99] hover:bg-[#284D99]/5 h-9 w-9 rounded-full">
-                    <Menu className="h-5 w-5" />
+                  <Button variant="ghost" size="icon" className="text-[#284D99] hover:bg-[#284D99]/5 h-8 w-8 rounded-full">
+                    <Menu className="h-4 w-4" />
                   </Button>
                 </SheetTrigger>
-                <SheetContent side="right" className="rounded-l-[2rem] p-8 border-none bg-white">
-                  <SheetHeader className="mb-8 text-left">
-                    <div className="relative w-16 h-16 mb-4">
+                <SheetContent side="right" className="rounded-l-[1.5rem] p-6 border-none bg-white">
+                  <SheetHeader className="mb-6 text-left">
+                    <div className="relative w-12 h-12 mb-3">
                       <Image src={logoImage?.imageUrl || ""} alt="Logo" fill className="object-contain" />
                     </div>
-                    <SheetTitle className="text-2xl font-black text-[#284D99] uppercase tracking-tighter">Portal Institucional</SheetTitle>
+                    <SheetTitle className="text-xl font-black text-[#284D99] uppercase tracking-tighter">Portal Institucional</SheetTitle>
                   </SheetHeader>
-                  <nav className="flex flex-col items-start gap-1">
+                  <nav className="flex flex-col items-start gap-0.5">
                     <NavLinks mobile />
-                    <div className="pt-8 w-full space-y-4">
+                    <div className="pt-6 w-full space-y-3">
                       <Link href="/login" className="block">
-                        <Button variant="outline" className="w-full h-14 rounded-[1rem] font-black text-lg text-[#284D99] border-2 border-primary/10 hover:bg-primary/5 transition-all">INICIAR SESIÓN</Button>
+                        <Button variant="outline" className="w-full h-12 rounded-[0.75rem] font-black text-base text-[#284D99] border-2 border-primary/10 hover:bg-primary/5 transition-all">INICIAR SESIÓN</Button>
                       </Link>
                       <Link href="/register" className="block">
-                        <Button className="w-full h-14 rounded-[1rem] font-black text-lg bg-primary shadow-xl shadow-primary/20 hover:scale-[1.02] transition-all">REGISTRARSE</Button>
+                        <Button className="w-full h-12 rounded-[0.75rem] font-black text-base bg-primary shadow-xl shadow-primary/20 hover:scale-[1.02] transition-all">REGISTRARSE</Button>
                       </Link>
                     </div>
                   </nav>
@@ -231,43 +230,43 @@ export default function Home() {
       </header>
 
       {/* Espaciador para el header flotante */}
-      <div className="h-24 md:h-28"></div>
+      <div className="h-20 md:h-24"></div>
 
       <main className="flex-1">
         {/* Seccion Inicio con Logo y Titulo Central */}
-        <section id="inicio" className="min-h-[70vh] flex items-center bg-gradient-to-b from-white to-[#F8FAFC] pt-6 md:pt-0 scroll-mt-32 text-center">
-          <div className="container mx-auto px-4 md:px-6 py-6 flex flex-col items-center gap-10">
-            <div className="w-full max-w-5xl space-y-10 animate-in fade-in slide-in-from-bottom-8 duration-1000 flex flex-col items-center">
-              <div className="space-y-6 w-full text-center">
+        <section id="inicio" className="min-h-[60vh] flex items-center bg-gradient-to-b from-white to-[#F8FAFC] pt-4 md:pt-0 scroll-mt-24 text-center">
+          <div className="container mx-auto px-4 md:px-6 py-4 flex flex-col items-center gap-8">
+            <div className="w-full max-w-4xl space-y-8 animate-in fade-in slide-in-from-bottom-8 duration-1000 flex flex-col items-center">
+              <div className="space-y-4 w-full text-center">
                 {/* Logo Estetico */}
-                <div className="relative w-24 h-24 md:w-32 md:h-32 mx-auto mb-4 animate-in fade-in zoom-in duration-1000">
+                <div className="relative w-16 h-16 md:w-20 md:h-20 mx-auto mb-2 animate-in fade-in zoom-in duration-1000">
                   <Image src={logoImage?.imageUrl || ""} alt="Logo" fill className="object-contain" priority />
                 </div>
-                {/* Titulo Principal - Centrado y más pequeño */}
-                <h1 className="text-4xl md:text-6xl lg:text-7xl font-black text-[#284D99] tracking-tighter leading-tight uppercase text-center mx-auto">
+                {/* Titulo Principal - Resized and Centered */}
+                <h1 className="text-3xl md:text-5xl lg:text-6xl font-black text-[#284D99] tracking-tighter leading-tight uppercase text-center mx-auto">
                   PREINSCRIPCIONES<br/>
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#4DCEE5] to-[#284D99] animate-pulse">UPTJAA</span>
                 </h1>
-                <p className="text-lg md:text-2xl text-[#284D99]/40 font-black uppercase tracking-[0.3em] mb-4 text-center">
+                <p className="text-xs md:text-sm text-[#284D99]/40 font-black uppercase tracking-[0.3em] mb-3 text-center">
                   Forjando el futuro profesional
                 </p>
               </div>
 
-              <p className="text-lg md:text-2xl text-[#284D99]/60 font-medium max-w-2xl mx-auto leading-relaxed text-center">
+              <p className="text-base md:text-lg text-[#284D99]/60 font-medium max-w-xl mx-auto leading-relaxed text-center">
                 Inicia tu preinscripción digital de forma rápida y segura en la universidad politécnica líder del estado Anzoátegui.
               </p>
 
-              <div className="flex flex-col sm:flex-row justify-center gap-6 pt-8 w-full max-w-xl">
+              <div className="flex flex-col sm:flex-row justify-center gap-4 pt-4 w-full max-w-lg">
                 <Link href="/register" className="w-full sm:w-auto">
-                  <Button size="lg" className="w-full h-14 md:h-16 text-base md:text-xl font-black rounded-2xl bg-primary hover:scale-[1.05] transition-all flex justify-between items-center gap-4 px-8 shadow-xl shadow-primary/20 border-b-6 border-primary-foreground/10">
-                    EMPEZAR PREINSCRIPCIÓN <ArrowRight className="h-5 w-5 md:h-6 md:w-6" />
+                  <Button size="lg" className="w-full h-12 md:h-14 text-sm md:text-base font-black rounded-xl bg-primary hover:scale-[1.05] transition-all flex justify-between items-center gap-3 px-6 shadow-xl shadow-primary/20 border-b-4 border-primary-foreground/10">
+                    EMPEZAR PREINSCRIPCIÓN <ArrowRight className="h-4 w-4 md:h-5 md:w-5" />
                   </Button>
                 </Link>
                 <Button 
                   onClick={handleStatusCheck}
                   size="lg" 
                   variant="outline" 
-                  className="w-full sm:w-auto h-14 md:h-16 text-base md:text-xl font-black rounded-2xl border-4 border-primary/10 bg-white hover:bg-primary/5 transition-all group hover:scale-[1.05] shadow-xl"
+                  className="w-full sm:w-auto h-12 md:h-14 text-sm md:text-base font-black rounded-xl border-2 border-primary/10 bg-white hover:bg-primary/5 transition-all group hover:scale-[1.05] shadow-xl"
                 >
                   <span className="text-[#284D99] font-black">Ver Mi Estatus</span>
                 </Button>
@@ -275,8 +274,8 @@ export default function Home() {
             </div>
 
             {/* Imagen Hero */}
-            <div className="w-full max-w-4xl relative animate-in fade-in zoom-in-95 duration-1000 delay-300 mt-8 mx-auto">
-              <div className="relative w-full aspect-[21/9] rounded-[2.5rem] overflow-hidden shadow-[0_30px_60px_-15px_rgba(40,77,153,0.3)] border-[6px] md:border-[10px] border-white group">
+            <div className="w-full max-w-3xl relative animate-in fade-in zoom-in-95 duration-1000 delay-300 mt-4 mx-auto">
+              <div className="relative w-full aspect-[21/9] rounded-[1.5rem] md:rounded-[2rem] overflow-hidden shadow-[0_20px_40px_-10px_rgba(40,77,153,0.2)] border-[4px] md:border-[6px] border-white group">
                 <Image src={heroImage?.imageUrl || ""} alt="Hero" fill className="object-cover group-hover:scale-110 transition-transform duration-1000" priority />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#284D99]/50 via-transparent to-transparent"></div>
               </div>
@@ -285,34 +284,34 @@ export default function Home() {
         </section>
 
         {/* Seccion Nuestra Institucion */}
-        <section id="nuestra-institucion" className="py-20 md:py-32 container mx-auto px-4 md:px-6 scroll-mt-32">
-          <div className="text-center mb-12 md:mb-20 space-y-4">
-            <h2 className="text-3xl md:text-5xl font-black text-[#284D99] uppercase tracking-tighter">Nuestra Institución</h2>
-            <div className="h-2 w-20 md:w-28 bg-accent mx-auto rounded-full"></div>
+        <section id="nuestra-institucion" className="py-16 md:py-24 container mx-auto px-4 md:px-6 scroll-mt-24">
+          <div className="text-center mb-10 md:mb-16 space-y-3">
+            <h2 className="text-2xl md:text-4xl font-black text-[#284D99] uppercase tracking-tighter">Nuestra Institución</h2>
+            <div className="h-1.5 w-16 md:w-20 bg-accent mx-auto rounded-full"></div>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
             {BENEFITS_DATA.map((benefit, idx) => (
               <Dialog key={idx}>
                 <DialogTrigger asChild>
-                  <div className="bg-white p-8 md:p-10 rounded-[2rem] md:rounded-[3rem] border-2 border-transparent shadow-lg md:shadow-xl hover:shadow-2xl hover:border-accent/20 transition-all cursor-pointer group space-y-6 md:space-y-8">
-                    <div className={cn("p-5 md:p-6 rounded-[1.2rem] md:rounded-[2rem] w-fit text-white shadow-xl group-hover:rotate-6 transition-all duration-500", benefit.color)}>{benefit.icon}</div>
-                    <div className="space-y-3">
-                      <h3 className="text-xl md:text-3xl font-black text-[#284D99] uppercase tracking-tighter">{benefit.title}</h3>
-                      <p className="text-[#284D99]/60 font-medium text-base md:text-lg leading-relaxed">{benefit.desc}</p>
+                  <div className="bg-white p-6 md:p-8 rounded-[1.5rem] md:rounded-[2rem] border-2 border-transparent shadow-lg hover:shadow-xl hover:border-accent/20 transition-all cursor-pointer group space-y-4 md:space-y-6">
+                    <div className={cn("p-4 md:p-5 rounded-[0.8rem] md:rounded-[1rem] w-fit text-white shadow-lg group-hover:rotate-6 transition-all duration-500", benefit.color)}>{benefit.icon}</div>
+                    <div className="space-y-2">
+                      <h3 className="text-lg md:text-2xl font-black text-[#284D99] uppercase tracking-tighter">{benefit.title}</h3>
+                      <p className="text-[#284D99]/60 font-medium text-sm md:text-base leading-relaxed">{benefit.desc}</p>
                     </div>
-                    <div className="flex items-center gap-2 text-accent font-black text-[10px] md:text-xs uppercase tracking-[0.2em] pt-4 group-hover:gap-4 transition-all">
-                      Saber más <ArrowRight className="h-4 w-4 md:h-5 md:w-5" />
+                    <div className="flex items-center gap-2 text-accent font-black text-[9px] md:text-[10px] uppercase tracking-[0.2em] pt-3 group-hover:gap-3 transition-all">
+                      Saber más <ArrowRight className="h-3 w-3 md:h-4 md:w-4" />
                     </div>
                   </div>
                 </DialogTrigger>
-                <DialogContent className="w-[95vw] max-w-xl rounded-[2.5rem] md:rounded-[3.5rem] p-8 md:p-12 border-none shadow-3xl">
+                <DialogContent className="w-[90vw] max-w-lg rounded-[2rem] p-6 md:p-10 border-none shadow-2xl">
                   <DialogHeader>
-                    <div className="flex items-center gap-5 mb-8">
-                      <div className={cn("p-4 md:p-5 rounded-[1rem] md:rounded-[1.5rem] text-white shadow-xl", benefit.color)}>{benefit.icon}</div>
-                      <DialogTitle className="text-2xl md:text-3xl font-black text-[#284D99] tracking-tighter uppercase">{benefit.title}</DialogTitle>
+                    <div className="flex items-center gap-4 mb-6">
+                      <div className={cn("p-3 md:p-4 rounded-[0.75rem] md:rounded-[1rem] text-white shadow-lg", benefit.color)}>{benefit.icon}</div>
+                      <DialogTitle className="text-xl md:text-2xl font-black text-[#284D99] tracking-tighter uppercase">{benefit.title}</DialogTitle>
                     </div>
                   </DialogHeader>
-                  <div className="bg-blue-50/50 p-6 md:p-10 rounded-[1.5rem] md:rounded-[3rem] border-2 border-dashed border-blue-100 text-base md:text-lg">{benefit.modalContent}</div>
+                  <div className="bg-blue-50/50 p-5 md:p-8 rounded-[1rem] md:rounded-[1.5rem] border-2 border-dashed border-blue-100 text-sm md:text-base">{benefit.modalContent}</div>
                 </DialogContent>
               </Dialog>
             ))}
@@ -321,42 +320,42 @@ export default function Home() {
       </main>
 
       <Dialog open={isStatusDialogOpen} onOpenChange={setIsStatusDialogOpen}>
-        <DialogContent className="w-[95vw] max-w-2xl rounded-[2.5rem] md:rounded-[3.5rem] p-0 overflow-hidden border-none shadow-3xl">
-          <div className="p-8 md:p-12 bg-primary text-white">
-            <div className="flex items-center gap-3 md:gap-4 text-accent mb-4">
-              <ClipboardCheck className="h-5 w-5 md:h-7 md:w-7" />
-              <span className="font-black uppercase tracking-widest text-[10px] md:text-xs">Expediente Digital</span>
+        <DialogContent className="w-[90vw] max-w-xl rounded-[2rem] p-0 overflow-hidden border-none shadow-2xl">
+          <div className="p-6 md:p-10 bg-primary text-white">
+            <div className="flex items-center gap-2 md:gap-3 text-accent mb-3">
+              <ClipboardCheck className="h-4 w-4 md:h-6 md:w-6" />
+              <span className="font-black uppercase tracking-widest text-[9px] md:text-[10px]">Expediente Digital</span>
             </div>
-            <DialogTitle className="text-2xl md:text-4xl font-black tracking-tighter uppercase">Mi Estatus Actual</DialogTitle>
+            <DialogTitle className="text-xl md:text-3xl font-black tracking-tighter uppercase">Mi Estatus Actual</DialogTitle>
           </div>
-          <div className="p-8 md:p-12 bg-white min-h-[300px]">
+          <div className="p-6 md:p-10 bg-white min-h-[250px]">
             {loadingRegs ? (
-              <div className="flex flex-col items-center justify-center py-16 gap-4">
-                <Loader2 className="h-10 w-10 animate-spin text-primary" />
-                <p className="font-bold text-primary italic text-base">Sincronizando con Firestore Cloud...</p>
+              <div className="flex flex-col items-center justify-center py-12 gap-3">
+                <Loader2 className="h-8 w-8 animate-spin text-primary" />
+                <p className="font-bold text-primary italic text-sm">Sincronizando con Firestore Cloud...</p>
               </div>
             ) : myRegistrations && myRegistrations.length > 0 ? (
-              <div className="space-y-6 md:space-y-8">
+              <div className="space-y-4 md:space-y-6">
                 {myRegistrations.map((reg) => (
-                  <div key={reg.id} className="p-6 md:p-10 bg-gray-50 rounded-[1.5rem] md:rounded-[3rem] border-4 border-dashed border-gray-200">
-                    <div className="flex flex-col sm:flex-row justify-between items-start gap-4 mb-6">
+                  <div key={reg.id} className="p-5 md:p-8 bg-gray-50 rounded-[1rem] md:rounded-[2rem] border-2 border-dashed border-gray-200">
+                    <div className="flex flex-col sm:flex-row justify-between items-start gap-3 mb-4">
                       <div>
-                        <p className="text-[10px] font-black uppercase text-muted-foreground tracking-widest mb-1">Programa Nacional</p>
-                        <h4 className="text-xl md:text-3xl font-black text-primary">{reg.careerName}</h4>
+                        <p className="text-[9px] font-black uppercase text-muted-foreground tracking-widest mb-0.5">Programa Nacional</p>
+                        <h4 className="text-lg md:text-2xl font-black text-primary">{reg.careerName}</h4>
                       </div>
                       <div className={cn(
-                        "px-6 py-2 md:py-3 rounded-full text-[10px] md:text-xs font-black uppercase tracking-widest w-full sm:w-auto text-center shadow-md",
+                        "px-4 py-1.5 md:py-2 rounded-full text-[9px] md:text-[10px] font-black uppercase tracking-widest w-full sm:w-auto text-center shadow-sm",
                         reg.status === 'Aprobado' ? 'bg-blue-100 text-blue-700' : 
                         reg.status === 'Rechazado' ? 'bg-red-100 text-red-700' : 'bg-gray-200 text-gray-700'
                       )}>{reg.status}</div>
                     </div>
                     {reg.appointmentDate && (
-                      <div className="bg-blue-100/50 p-4 md:p-8 rounded-xl md:rounded-[2rem] border-2 border-blue-200 flex items-center justify-between shadow-inner">
-                        <div className="flex items-center gap-4">
-                          <CalendarRange className="h-6 w-6 md:h-8 md:w-8 text-blue-600" />
+                      <div className="bg-blue-100/50 p-3 md:p-6 rounded-lg md:rounded-[1.5rem] border-2 border-blue-200 flex items-center justify-between shadow-inner">
+                        <div className="flex items-center gap-3">
+                          <CalendarRange className="h-5 w-5 md:h-7 md:w-7 text-blue-600" />
                           <div>
-                            <p className="text-[10px] font-black text-blue-800 uppercase tracking-widest">Cita de Inscripción</p>
-                            <p className="text-lg md:text-2xl font-black text-primary">{format(new Date(reg.appointmentDate), 'dd/MM/yyyy')}</p>
+                            <p className="text-[9px] font-black text-blue-800 uppercase tracking-widest">Cita de Inscripción</p>
+                            <p className="text-base md:text-xl font-black text-primary">{format(new Date(reg.appointmentDate), 'dd/MM/yyyy')}</p>
                           </div>
                         </div>
                       </div>
@@ -365,10 +364,10 @@ export default function Home() {
                 ))}
               </div>
             ) : (
-              <div className="text-center py-16 space-y-8">
-                <AlertCircle className="h-16 w-16 md:h-24 md:w-24 text-muted-foreground/20 mx-auto" />
-                <p className="text-muted-foreground font-bold italic text-lg md:text-xl">No se encontró una preinscripción activa.</p>
-                <Button onClick={() => router.push("/dashboard")} className="bg-accent font-black rounded-xl h-14 md:h-16 px-10 text-lg">Ir al Catálogo</Button>
+              <div className="text-center py-12 space-y-6">
+                <AlertCircle className="h-12 w-12 md:h-16 md:w-16 text-muted-foreground/20 mx-auto" />
+                <p className="text-muted-foreground font-bold italic text-base md:text-lg">No se encontró una preinscripción activa.</p>
+                <Button onClick={() => router.push("/dashboard")} className="bg-accent font-black rounded-lg h-12 md:h-14 px-8 text-base">Ir al Catálogo</Button>
               </div>
             )}
           </div>
@@ -376,15 +375,15 @@ export default function Home() {
       </Dialog>
 
       {/* Seccion Ubicanos Aqui */}
-      <footer id="ubicanos-aqui" className="py-20 md:py-32 bg-white border-t mt-12 md:mt-20 scroll-mt-32">
-        <div className="container mx-auto px-4 md:px-6 text-center space-y-12 md:space-y-20">
-          <div className="text-center mb-10 md:mb-16 space-y-4">
-            <h2 className="text-3xl md:text-5xl font-black text-[#284D99] uppercase tracking-tighter">Ubícanos Aquí</h2>
-            <div className="h-2 w-20 md:w-28 bg-accent mx-auto rounded-full"></div>
+      <footer id="ubicanos-aqui" className="py-16 md:py-24 bg-white border-t mt-10 md:mt-16 scroll-mt-24">
+        <div className="container mx-auto px-4 md:px-6 text-center space-y-10 md:space-y-16">
+          <div className="text-center mb-8 md:mb-12 space-y-3">
+            <h2 className="text-2xl md:text-4xl font-black text-[#284D99] uppercase tracking-tighter">Ubícanos Aquí</h2>
+            <div className="h-1.5 w-16 md:w-20 bg-accent mx-auto rounded-full"></div>
           </div>
-          <div className="max-w-5xl mx-auto space-y-10 md:space-y-16 flex flex-col items-center">
-            <div className="flex flex-col items-center gap-6 md:gap-10 w-full">
-              <div className="w-full h-64 sm:h-[400px] md:h-[500px] rounded-[2rem] md:rounded-[4rem] overflow-hidden border-[8px] md:border-[12px] border-gray-50 shadow-2xl relative">
+          <div className="max-w-4xl mx-auto space-y-8 md:space-y-12 flex flex-col items-center">
+            <div className="flex flex-col items-center gap-4 md:gap-8 w-full">
+              <div className="w-full h-56 sm:h-[300px] md:h-[400px] rounded-[1.5rem] md:rounded-[2rem] overflow-hidden border-[6px] md:border-[10px] border-gray-50 shadow-2xl relative">
                 <iframe 
                   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3946.064560410453!2d-64.13535942416187!3d8.873516591181825!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8c460f852e9e6f3d%3A0x6b77c5e9334586d0!2sUniversidad%20Polit%C3%A9cnica%20Territorial%20Jos%C3%A9%20Antonio%20Anzo%C3%A1tegui!5e0!3m2!1ses!2sve!4v1717000000000!5m2!1ses!2sve" 
                   width="100%" 
@@ -396,60 +395,60 @@ export default function Home() {
                   className="grayscale hover:grayscale-0 transition-all duration-1000"
                 />
               </div>
-              <div className="flex flex-col items-center gap-3">
+              <div className="flex flex-col items-center gap-2">
                 <Link href="https://maps.app.goo.gl/F7Aoyrjg8mY5LUYd9" target="_blank" rel="noopener noreferrer" className="group">
-                  <h4 className="font-black text-[#284D99] uppercase text-xs md:text-lg tracking-widest mb-1 flex items-center justify-center gap-3 group-hover:text-accent transition-all hover:scale-105">
-                    <MapPin className="h-5 w-5 md:h-7 md:w-7 text-accent" /> Sede San José de Guanipa
+                  <h4 className="font-black text-[#284D99] uppercase text-sm md:text-base tracking-widest mb-0.5 flex items-center justify-center gap-2 group-hover:text-accent transition-all hover:scale-105">
+                    <MapPin className="h-4 w-4 md:h-6 md:w-6 text-accent" /> Sede San José de Guanipa
                   </h4>
                 </Link>
-                <p className="text-muted-foreground font-medium text-xs md:text-base">Principal Avenida, Sector Los Potocos, Anzoátegui</p>
+                <p className="text-muted-foreground font-medium text-[10px] md:text-sm">Principal Avenida, Sector Los Potocos, Anzoátegui</p>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20 items-center w-full">
-              <div className="flex flex-col items-center gap-6 md:gap-10 p-8 md:p-12 bg-gray-50 rounded-[2rem] md:rounded-[4rem] shadow-inner border-2 border-dashed">
-                <div className="p-5 md:p-8 bg-primary text-white rounded-2xl md:rounded-[2.5rem] shadow-xl hover:rotate-12 transition-all">
-                  <Phone className="h-8 w-8 md:h-12 md:w-12" />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-center w-full">
+              <div className="flex flex-col items-center gap-4 md:gap-8 p-6 md:p-10 bg-gray-50 rounded-[1.5rem] md:rounded-[2rem] shadow-inner border-2 border-dashed">
+                <div className="p-4 md:p-6 bg-primary text-white rounded-xl md:rounded-[1.5rem] shadow-lg hover:rotate-12 transition-all">
+                  <Phone className="h-6 w-6 md:h-10 md:w-10" />
                 </div>
                 <div className="text-center">
-                  <h4 className="font-black text-[#284D99] uppercase text-[10px] md:text-base tracking-widest mb-1">Centro de Atención</h4>
-                  <p className="text-2xl md:text-4xl font-black text-primary">0412-312-9614</p>
+                  <h4 className="font-black text-[#284D99] uppercase text-[9px] md:text-sm tracking-widest mb-0.5">Centro de Atención</h4>
+                  <p className="text-xl md:text-3xl font-black text-primary">0412-312-9614</p>
                 </div>
               </div>
 
-              <div className="flex flex-col items-center gap-8 md:gap-12">
-                <div className="flex gap-4 md:gap-8">
+              <div className="flex flex-col items-center gap-6 md:gap-10">
+                <div className="flex gap-4 md:gap-6">
                   <Link href="https://www.instagram.com/uptjaa.oficial/" target="_blank" rel="noopener noreferrer">
-                    <div className="p-5 md:p-6 bg-gray-100 rounded-2xl md:rounded-[1.5rem] hover:bg-primary hover:text-white transition-all cursor-pointer shadow-lg hover:-translate-y-2">
+                    <div className="p-4 md:p-5 bg-gray-100 rounded-xl md:rounded-[1rem] hover:bg-primary hover:text-white transition-all cursor-pointer shadow-md hover:-translate-y-1">
                       <span className="sr-only">Instagram</span>
-                      <Instagram className="h-6 w-6 md:h-10 md:w-10" />
+                      <Instagram className="h-5 w-5 md:h-8 md:w-8" />
                     </div>
                   </Link>
                   <Link href="https://x.com/uptjaa_oficial" target="_blank" rel="noopener noreferrer">
-                    <div className="p-5 md:p-6 bg-gray-100 rounded-2xl md:rounded-[1.5rem] hover:bg-primary hover:text-white transition-all cursor-pointer shadow-lg hover:-translate-y-2">
+                    <div className="p-4 md:p-5 bg-gray-100 rounded-xl md:rounded-[1rem] hover:bg-primary hover:text-white transition-all cursor-pointer shadow-md hover:-translate-y-1">
                       <span className="sr-only">X (Twitter)</span>
-                      <svg className="h-6 w-6 md:h-10 md:w-10" viewBox="0 0 24 24" fill="currentColor">
+                      <svg className="h-5 w-5 md:h-8 md:w-8" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932 6.064-6.933zm-1.292 19.49h2.039L6.486 3.24H4.298l13.311 17.403z" />
                       </svg>
                     </div>
                   </Link>
                   <Link href="https://www.facebook.com/groups/830081243678297/?ref=share&mibextid=NSMWBT" target="_blank" rel="noopener noreferrer">
-                    <div className="p-5 md:p-6 bg-gray-100 rounded-2xl md:rounded-[1.5rem] hover:bg-primary hover:text-white transition-all cursor-pointer shadow-lg hover:-translate-y-2">
+                    <div className="p-4 md:p-5 bg-gray-100 rounded-xl md:rounded-[1rem] hover:bg-primary hover:text-white transition-all cursor-pointer shadow-md hover:-translate-y-1">
                       <span className="sr-only">Facebook</span>
-                      <Facebook className="h-6 w-6 md:h-10 md:w-10" />
+                      <Facebook className="h-5 w-5 md:h-8 md:w-8" />
                     </div>
                   </Link>
                 </div>
                 <div className="text-center">
-                  <h4 className="font-black text-[#284D99] uppercase text-[10px] md:text-base tracking-widest mb-1">Comunidad Digital</h4>
-                  <p className="text-muted-foreground font-bold text-xs md:text-base">@UPTJAAOficial</p>
+                  <h4 className="font-black text-[#284D99] uppercase text-[9px] md:text-sm tracking-widest mb-0.5">Comunidad Digital</h4>
+                  <p className="text-muted-foreground font-bold text-[10px] md:text-sm">@UPTJAAOficial</p>
                 </div>
               </div>
             </div>
           </div>
           
-          <div className="pt-12 md:pt-20 border-t-2 border-dashed mx-auto text-center">
-            <p className="text-[10px] md:text-base font-bold text-[#284D99]/40">&copy; {currentYear} Universidad Politécnica Territorial José Antonio Anzoátegui. Todos los derechos reservados.</p>
+          <div className="pt-10 md:pt-16 border-t-2 border-dashed mx-auto text-center">
+            <p className="text-[9px] md:text-sm font-bold text-[#284D99]/40">&copy; {currentYear} Universidad Politécnica Territorial José Antonio Anzoátegui. Todos los derechos reservados.</p>
           </div>
         </div>
       </footer>
