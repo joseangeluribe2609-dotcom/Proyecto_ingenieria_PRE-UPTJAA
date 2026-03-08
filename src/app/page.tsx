@@ -405,18 +405,18 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="nuestra-institucion" className="py-20 md:py-32 max-w-[1400px] mx-auto px-4 md:px-6 scroll-mt-24">
-          <div className="text-center mb-12 space-y-3 animate-in fade-in slide-in-from-bottom-4 duration-1000">
+        <section id="nuestra-institucion" className="py-20 md:py-32 bg-white scroll-mt-24 overflow-hidden">
+          <div className="container mx-auto px-6 mb-16 text-center space-y-3 animate-in fade-in slide-in-from-bottom-4 duration-1000">
             <span className="text-[10px] font-black text-accent uppercase tracking-[0.5em]">Excelencia Académica</span>
             <h2 className="text-3xl md:text-5xl font-black text-[#284D99] uppercase tracking-tighter leading-none">Nuestra Institución</h2>
-            <div className="h-1.5 w-24 bg-accent mx-auto rounded-full"></div>
+            <div className="h-1.5 w-24 bg-accent mx-auto rounded-full shadow-lg shadow-accent/20"></div>
           </div>
           
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-10">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-0 divide-y-2 lg:divide-y-0 lg:divide-x-2 divide-white border-y-2 border-white shadow-2xl w-full">
             {BENEFITS_DATA.map((benefit, idx) => (
               <Dialog key={idx}>
                 <DialogTrigger asChild>
-                  <div className="group relative h-[400px] md:h-[500px] rounded-[3rem] overflow-hidden shadow-2xl cursor-pointer hover:-translate-y-4 transition-all duration-700">
+                  <div className="group relative h-[450px] md:h-[650px] overflow-hidden cursor-pointer transition-all duration-700">
                     <div className="absolute inset-0 z-0">
                       <Image 
                         src={benefit.image} 
@@ -429,15 +429,15 @@ export default function Home() {
                       <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent z-20" />
                     </div>
                     
-                    <div className="relative z-30 h-full p-8 flex flex-col justify-end">
+                    <div className="relative z-30 h-full p-10 flex flex-col justify-end">
                       <div className="p-4 bg-white/10 backdrop-blur-xl rounded-[1.2rem] w-fit border border-white/20 shadow-2xl mb-4 group-hover:rotate-12 transition-all duration-500">
                         {benefit.icon}
                       </div>
                       
                       <div className="space-y-3">
-                        <h3 className="text-2xl md:text-3xl font-black text-white uppercase tracking-tighter leading-tight drop-shadow-2xl">{benefit.title}</h3>
-                        <p className="text-white/90 font-bold text-base leading-relaxed">{benefit.desc}</p>
-                        <div className="flex items-center gap-2 text-[#4DCEE5] font-black text-[9px] uppercase tracking-[0.4em] pt-3 group-hover:gap-4 transition-all">
+                        <h3 className="text-2xl md:text-4xl font-black text-white uppercase tracking-tighter leading-tight drop-shadow-2xl">{benefit.title}</h3>
+                        <p className="text-white/90 font-bold text-lg leading-relaxed">{benefit.desc}</p>
+                        <div className="flex items-center gap-2 text-[#4DCEE5] font-black text-[10px] uppercase tracking-[0.4em] pt-3 group-hover:gap-4 transition-all">
                           Explorar más <ArrowRight className="h-4 w-4" />
                         </div>
                       </div>
