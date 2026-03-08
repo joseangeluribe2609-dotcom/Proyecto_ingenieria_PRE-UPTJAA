@@ -124,7 +124,7 @@ export default function Home() {
       title: "Nuestra Historia",
       desc: "Desde 1977 transformando el futuro técnico de la nación.",
       color: "from-slate-950 to-black",
-      image: "https://i.postimg.cc/PJCJtK3p/Airbrush_IMAGE_ENHANCER_1772923842050_1772923842051.jpg",
+      image: "https://i.postimg.cc/tTS7Q85x/Airbrush_IMAGE_ENHANCER_1772923763587_1772923763587.jpg",
       imageHint: "university history",
       modalContent: (
         <div className="space-y-16">
@@ -157,7 +157,7 @@ export default function Home() {
             <Dialog>
               <DialogTrigger asChild>
                 <div className="relative h-[300px] md:h-[400px] rounded-[3rem] overflow-hidden shadow-2xl border-[6px] border-white cursor-zoom-in group">
-                  <Image src="https://i.postimg.cc/PJCJtK3p/Airbrush_IMAGE_ENHANCER_1772923842050_1772923842051.jpg" alt="Fachada Principal" fill className="object-cover group-hover:scale-110 transition-transform duration-[1s]" />
+                  <Image src="https://i.postimg.cc/tTS7Q85x/Airbrush_IMAGE_ENHANCER_1772923763587_1772923763587.jpg" alt="Fachada Principal" fill className="object-cover group-hover:scale-110 transition-transform duration-[1s]" />
                   <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors" />
                   <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                     <Sparkles className="h-12 w-12 text-white animate-pulse" />
@@ -167,7 +167,7 @@ export default function Home() {
               <DialogContent className="max-w-[90vw] w-fit p-0 border-none bg-transparent shadow-none">
                 <DialogTitle className="sr-only">Ampliación Fachada Principal</DialogTitle>
                 <div className="relative overflow-hidden rounded-[2rem] shadow-2xl">
-                  <Image src="https://i.postimg.cc/PJCJtK3p/Airbrush_IMAGE_ENHANCER_1772923842050_1772923842051.jpg" alt="Zoom Fachada" width={1200} height={800} className="max-h-[85vh] w-auto border-4 border-white/20" />
+                  <Image src="https://i.postimg.cc/tTS7Q85x/Airbrush_IMAGE_ENHANCER_1772923763587_1772923763587.jpg" alt="Zoom Fachada" width={1200} height={800} className="max-h-[85vh] w-auto border-4 border-white/20" />
                 </div>
               </DialogContent>
             </Dialog>
@@ -202,7 +202,7 @@ export default function Home() {
             </h4>
             <div className="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6">
               {[
-                "https://i.postimg.cc/PJCJtK3p/Airbrush_IMAGE_ENHANCER_1772923842050_1772923842051.jpg", 
+                "https://i.postimg.cc/tTS7Q85x/Airbrush_IMAGE_ENHANCER_1772923763587_1772923763587.jpg", 
                 "gallery-2", "gallery-3", "history-expand", "history-upt"
               ].map((imgKey, i) => {
                 const isUrl = imgKey.startsWith('http');
