@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect, useMemo } from "react";
@@ -40,7 +39,12 @@ import {
   Database,
   BrainCircuit,
   Lock as LockIcon,
-  ChevronDown
+  ChevronDown,
+  Briefcase,
+  TrendingUp,
+  BarChart3,
+  PieChart,
+  Globe2
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PlaceHolderImages, ImagePlaceholder } from "@/lib/placeholder-images";
@@ -352,6 +356,109 @@ export default function Home() {
                 </div>
               </div>
             </div>
+          ) : selectedPNF === "administracion" ? (
+            <div className="animate-in fade-in slide-in-from-right-8 duration-500 space-y-12">
+              <Button 
+                variant="ghost" 
+                onClick={() => setSelectedPNF(null)}
+                className="group flex items-center gap-2 text-primary font-black uppercase text-xs tracking-widest hover:bg-primary/5"
+              >
+                <ChevronLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" /> Volver al catálogo
+              </Button>
+
+              <div className="relative h-[300px] md:h-[500px] rounded-[3.5rem] overflow-hidden shadow-2xl border-[10px] border-white">
+                <Image 
+                  src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=1400" 
+                  alt="Administración Moderna" 
+                  fill 
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/20 to-transparent" />
+                <div className="absolute bottom-10 left-10 space-y-4">
+                  <div className="p-4 bg-accent rounded-2xl w-fit shadow-2xl"><Briefcase className="h-10 w-10 text-white" /></div>
+                  <h4 className="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter leading-none">
+                    PNF EN <br/> <span className="text-accent italic">ADMINISTRACIÓN</span>
+                  </h4>
+                </div>
+              </div>
+
+              <div className="grid lg:grid-cols-3 gap-10">
+                <div className="lg:col-span-2 space-y-10">
+                  <section className="space-y-6">
+                    <h5 className="text-3xl font-black text-primary uppercase tracking-tighter flex items-center gap-3">
+                      <TrendingUp className="h-8 w-8 text-accent" /> Liderazgo Estratégico
+                    </h5>
+                    <p className="text-xl font-bold text-muted-foreground leading-relaxed">
+                      El Programa Nacional de Formación en Administración forma líderes capaces de gestionar organizaciones con una visión sistémica y sostenible. Enfocamos el aprendizaje en la optimización de procesos, la toma de decisiones basada en datos y el desarrollo de estrategias competitivas en el entorno empresarial 4.0.
+                    </p>
+                  </section>
+
+                  <section className="grid sm:grid-cols-2 gap-6">
+                    {[
+                      { icon: <BarChart3 />, title: "Gerencia 4.0", desc: "Liderazgo disruptivo y toma de decisiones estratégicas." },
+                      { icon: <PieChart />, title: "Finanzas", desc: "Gestión de recursos y análisis de viabilidad económica." },
+                      { icon: <Globe2 />, title: "Marketing", desc: "Expansión de mercados y branding institucional." },
+                      { icon: <Users />, title: "Talento Humano", desc: "Cultura organizacional y desarrollo de equipos de alto nivel." }
+                    ].map((item, i) => (
+                      <div key={i} className="p-8 bg-primary/5 rounded-[2.5rem] border-2 border-primary/5 hover:border-accent transition-all group">
+                        <div className="p-4 bg-primary/10 rounded-2xl w-fit text-primary mb-4 group-hover:bg-accent group-hover:text-white transition-all">
+                          {item.icon}
+                        </div>
+                        <h6 className="text-xl font-black text-primary uppercase tracking-tighter mb-2">{item.title}</h6>
+                        <p className="text-muted-foreground font-bold text-sm leading-tight">{item.desc}</p>
+                      </div>
+                    ))}
+                  </section>
+
+                  <section className="bg-primary p-10 rounded-[3rem] text-white space-y-6">
+                    <h5 className="text-3xl font-black uppercase tracking-tighter">¿Qué vas a aprender?</h5>
+                    <div className="grid gap-4">
+                      {[
+                        "Planificación estratégica y eficiencia operativa.",
+                        "Gestión de Proyectos mediante herramientas digitales.",
+                        "Investigación de mercados y comportamiento del consumidor.",
+                        "Derecho Mercantil y Ética en los negocios.",
+                        "Comercio Exterior y Logística Internacional."
+                      ].map((item, i) => (
+                        <div key={i} className="flex items-center gap-4 text-lg font-bold">
+                          <CheckCircle2 className="h-6 w-6 text-accent shrink-0" />
+                          <span>{item}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+                </div>
+
+                <div className="space-y-8">
+                  <div className="bg-white rounded-[2.5rem] border-4 border-gray-50 p-8 shadow-xl space-y-6 sticky top-8">
+                    <h5 className="text-2xl font-black text-primary uppercase tracking-tighter">Impacto Profesional</h5>
+                    <div className="space-y-6">
+                      <div className="flex justify-between items-end border-b-2 border-dashed pb-4">
+                        <span className="text-muted-foreground font-black uppercase text-[10px]">Tasa de Empleo</span>
+                        <span className="text-3xl font-black text-accent">95%</span>
+                      </div>
+                      <div className="flex justify-between items-end border-b-2 border-dashed pb-4">
+                        <span className="text-muted-foreground font-black uppercase text-[10px]">Alianzas Corp.</span>
+                        <span className="text-3xl font-black text-primary">15+</span>
+                      </div>
+                      <div className="flex justify-between items-end border-b-2 border-dashed pb-4">
+                        <span className="text-muted-foreground font-black uppercase text-[10px]">Proyectos I+D</span>
+                        <span className="text-3xl font-black text-accent">8</span>
+                      </div>
+                    </div>
+                    <div className="pt-4">
+                      <Image 
+                        src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&q=80&w=600" 
+                        alt="Business Strategy" 
+                        width={400} 
+                        height={300} 
+                        className="rounded-2xl shadow-lg border-2 border-primary/5"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           ) : (
             <>
               <div className="text-center space-y-4">
@@ -407,7 +514,7 @@ export default function Home() {
                 ].map((pnf) => (
                   <div 
                     key={pnf.id} 
-                    onClick={() => pnf.id === "informatica" && setSelectedPNF("informatica")}
+                    onClick={() => (pnf.id === "informatica" || pnf.id === "administracion") && setSelectedPNF(pnf.id)}
                     className="group relative rounded-[2.5rem] overflow-hidden bg-white border-2 border-primary/5 shadow-xl hover:scale-[1.02] transition-all duration-500 cursor-pointer"
                   >
                     <div className="relative h-56 w-full">
@@ -432,7 +539,7 @@ export default function Home() {
                           <span className="text-[10px] font-black text-primary uppercase">+1200 Estudiantes</span>
                         </div>
                         <div className="flex items-center gap-2 text-accent font-black text-xs uppercase tracking-widest group-hover:gap-4 transition-all">
-                          {pnf.id === "informatica" ? "Ver Detalles" : "Próximamente"} <ArrowRight className="h-4 w-4" />
+                          {(pnf.id === "informatica" || pnf.id === "administracion") ? "Ver Detalles" : "Próximamente"} <ArrowRight className="h-4 w-4" />
                         </div>
                       </div>
                     </div>
