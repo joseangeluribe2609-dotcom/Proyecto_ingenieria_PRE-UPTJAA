@@ -125,8 +125,6 @@ export default function Home() {
   
   const { data: myRegistrations, isLoading: loadingRegs } = useCollection(myRegistrationsQuery);
 
-  const logoUrl = getImgUrl("university-logo");
-
   const pnfImages = {
     administracion: "https://i.postimg.cc/GhYkDw1G/descarga.jpg",
     contaduria: "https://images.unsplash.com/photo-1621378864046-0122e4a415a5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixlib=rb-4.1.0&q=80&w=1080",
@@ -303,7 +301,7 @@ export default function Home() {
                           "En la UPTJAA no solo enseñamos a programar; formamos a los arquitectos que construyen el mundo del mañana a través del código y la inteligencia."
                         </p>
                         <p className="text-lg font-medium text-primary/80 leading-relaxed bg-gray-50 p-8 rounded-[2.5rem] border-l-[10px] border-accent">
-                          El Programa Nacional de Formación en Informática es la punta de lanza tecnológica de nuestra institución. Aquí, los estudiantes dominan desde la algoritmia básica hasta los sistemas complejos de IA, preparándose para liderar la transformación digital del país con un enfoque ético, innovador y de soberanía tecnológica.
+                          El Programa Nacional de Formación en Informática es la punta de lanza tecnológica de nuestra institución. Aquí, los estudiantes dominan desde la algoritmia básica hasta los sistemas complejos de IA, preparándose para liderar la transformation digital del país con un enfoque ético, innovador y de soberanía tecnológica.
                         </p>
                       </section>
 
@@ -1145,25 +1143,41 @@ export default function Home() {
 
   return (
     <div className="flex flex-col min-h-screen bg-[#F8FAFC] overflow-x-hidden scroll-smooth">
-      <header className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-[1000px] h-14 md:h-16 bg-white/90 backdrop-blur-xl border border-gray-100 shadow-xl rounded-full transition-all duration-500">
-        <div className="h-full px-5 md:px-8 flex justify-between items-center gap-4">
-          <Link href="/" className="flex items-center gap-1.5 group">
-            <div className="relative w-8 h-8 md:w-10 md:h-10 shrink-0 transition-transform group-hover:scale-110 duration-500">
-              <Image src={logoUrl} alt="Logo" fill className="object-contain" priority />
-            </div>
-            <span className="font-headline font-black text-base md:text-lg tracking-tighter text-[#284D99] uppercase">UPTJAA</span>
-          </Link>
-          <nav className="hidden lg:flex items-center gap-6 md:gap-8"><NavLinks /></nav>
-          <div className="flex items-center gap-4 md:gap-8">
-            <div className="hidden sm:flex items-center gap-4 md:gap-6">
+      <header className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-[1100px] h-14 md:h-16 bg-white/95 backdrop-blur-2xl border border-gray-100 shadow-2xl rounded-full transition-all duration-500">
+        <div className="h-full px-8 md:px-12 grid grid-cols-3 items-center">
+          {/* Logo Section */}
+          <div className="flex justify-start">
+            <Link href="/" className="flex items-center group">
+              <span className="font-headline font-black text-lg md:text-xl tracking-tighter text-[#284D99] uppercase hover:text-[#4DCEE5] transition-colors">UPTJAA</span>
+            </Link>
+          </div>
+
+          {/* Nav Section */}
+          <nav className="hidden lg:flex items-center justify-center gap-10 xl:gap-14">
+            <NavLinks />
+          </nav>
+
+          {/* Auth Section */}
+          <div className="flex justify-end items-center gap-6">
+            <div className="hidden sm:flex items-center gap-8">
               <Link href="/login" className="text-[10px] md:text-xs font-black uppercase tracking-widest text-[#284D99] hover:text-[#4DCEE5] transition-all">Iniciar Sesión</Link>
-              <Link href="/register"><Button className="bg-primary hover:bg-primary/90 rounded-full px-6 h-9 md:h-10 text-[10px] md:text-xs font-black shadow-lg shadow-primary/20 transition-all uppercase tracking-widest">Registrarse</Button></Link>
+              <Link href="/register">
+                <Button className="bg-primary hover:bg-primary/90 rounded-full px-8 h-10 text-[10px] md:text-xs font-black shadow-lg shadow-primary/20 transition-all uppercase tracking-widest">
+                  Registrarse
+                </Button>
+              </Link>
             </div>
             <div className="lg:hidden">
               <Sheet>
-                <SheetTrigger asChild><Button variant="ghost" size="icon" className="text-[#284D99] h-9 w-9 rounded-full"><Menu className="h-6 w-6" /></Button></SheetTrigger>
+                <SheetTrigger asChild>
+                  <Button variant="ghost" size="icon" className="text-[#284D99] h-10 w-10 rounded-full hover:bg-gray-100">
+                    <Menu className="h-6 w-6" />
+                  </Button>
+                </SheetTrigger>
                 <SheetContent side="right" className="rounded-l-[2rem] p-8 border-none bg-white">
-                  <SheetHeader className="mb-8 text-left"><div className="relative w-12 h-12 mb-2"><Image src={logoUrl} alt="Logo" fill className="object-contain" /></div><SheetTitle className="text-xl font-black text-[#284D99] uppercase tracking-tighter">Portal Institucional</SheetTitle></SheetHeader>
+                  <SheetHeader className="mb-8 text-left">
+                    <SheetTitle className="text-xl font-black text-[#284D99] uppercase tracking-tighter">Menú de Navegación</SheetTitle>
+                  </SheetHeader>
                   <nav className="flex flex-col items-start gap-2">
                     <NavLinks mobile />
                     <div className="pt-8 w-full space-y-3">
@@ -1194,7 +1208,6 @@ export default function Home() {
             <div className="grid lg:grid-cols-5 gap-6 md:gap-10 items-center w-full max-w-[1000px] mx-auto py-6 md:py-10">
               <div className="lg:col-span-3 space-y-4 flex flex-col items-center lg:items-start text-center lg:text-left">
                 <div className="space-y-2 bg-white/10 backdrop-blur-2xl p-6 md:p-8 rounded-[2rem] border border-white/20 shadow-2xl inline-block">
-                  <div className="relative w-10 h-10 lg:w-12 lg:h-12 mx-auto lg:mx-0 mb-2"><Image src={logoUrl} alt="Logo" fill className="object-contain" priority /></div>
                   <h1 className="text-3xl md:text-[40px] font-black text-white tracking-tighter leading-none uppercase">PORTAL DE<br/><span className="text-[#4DCEE5]">PREINSCRIPCIÓN</span></h1>
                   <p className="text-[8px] md:text-[10px] text-white/95 font-black uppercase tracking-[0.4em] mt-2">Universidad Politécnica Territorial José Antonio Anzoátegui</p>
                 </div>
@@ -1356,7 +1369,6 @@ export default function Home() {
         <div className="container mx-auto px-6">
           <div className="flex flex-col md:flex-row justify-between items-center gap-10 border-b border-dashed pb-10 mb-10">
             <div className="flex items-center gap-3">
-              <div className="relative w-12 h-12"><Image src={logoUrl} alt="Logo" fill className="object-contain" /></div>
               <div className="space-y-0.5">
                 <h4 className="font-black text-primary uppercase tracking-tighter leading-none">UPTJAA</h4>
                 <p className="text-[8px] font-bold text-muted-foreground uppercase tracking-widest">Excelencia Tecnológica</p>
