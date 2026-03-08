@@ -78,24 +78,6 @@ export function Navbar() {
         </Link>
 
         <div className="flex items-center gap-2 md:gap-4">
-          <Button 
-            variant="outline" 
-            onClick={handleRefresh} 
-            className="hidden lg:flex items-center gap-2 font-black border-2 border-accent text-accent hover:bg-accent hover:text-white transition-all h-10 md:h-12 px-4 md:px-6 rounded-xl shadow-sm"
-          >
-            <RefreshCw className="h-4 w-4 animate-spin-slow" />
-            REINICIAR SISTEMA
-          </Button>
-
-          <Button 
-            variant="ghost" 
-            size="icon" 
-            onClick={handleRefresh} 
-            className="lg:hidden text-accent h-9 w-9"
-          >
-            <RefreshCw className="h-4 w-4" />
-          </Button>
-
           <div className="flex items-center gap-1 md:gap-2">
             {!isAdminPath ? (
               <>
@@ -115,6 +97,24 @@ export function Navbar() {
                 )}
               </>
             ) : null}
+
+            <Button 
+              variant="outline" 
+              onClick={handleRefresh} 
+              className="hidden lg:flex items-center gap-2 font-black border-2 border-accent text-accent hover:bg-accent hover:text-white transition-all h-10 md:h-12 px-4 md:px-6 rounded-xl shadow-sm"
+            >
+              <RefreshCw className="h-4 w-4 animate-spin-slow" />
+              REINICIAR SISTEMA
+            </Button>
+
+            <Button 
+              variant="ghost" 
+              size="icon" 
+              onClick={handleRefresh} 
+              className="lg:hidden text-accent h-9 w-9"
+            >
+              <RefreshCw className="h-4 w-4" />
+            </Button>
 
             <Button variant="ghost" size="icon" onClick={handleLogout} className="text-destructive h-9 w-9 md:h-10 md:w-10">
               <LogOut className="h-4 w-4 md:h-5 md:w-5" />
