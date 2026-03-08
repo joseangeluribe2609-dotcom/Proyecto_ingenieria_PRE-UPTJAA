@@ -687,7 +687,7 @@ export default function Home() {
                   { id: "turismo", name: "Turismo", desc: "Ecoturismo de alta gama, gestión de cruceros y destinos inteligentes.", img: pnfImages.turismo },
                   { id: "educacion-inicial", name: "Educación Inicial", desc: "Neurodidáctica, entornos virtuales y pedagogía del siglo XXI.", img: pnfImages.educacionInicial }
                 ].map((pnf) => (
-                  <div key={pfn.id} onClick={() => setSelectedPNF(pnf.id)} className="group relative rounded-[2rem] overflow-hidden bg-white border-2 border-primary/5 shadow-lg hover:scale-[1.02] transition-all duration-500 cursor-pointer">
+                  <div key={pnf.id} onClick={() => setSelectedPNF(pnf.id)} className="group relative rounded-[2rem] overflow-hidden bg-white border-2 border-primary/5 shadow-lg hover:scale-[1.02] transition-all duration-500 cursor-pointer">
                     <div className="relative h-48 w-full">
                       <Image src={pnf.img} alt={pnf.name} fill className="object-cover group-hover:scale-105 transition-transform duration-1000" />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
