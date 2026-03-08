@@ -1148,6 +1148,14 @@ export default function Home() {
           {/* Logo Section */}
           <div className="flex justify-start">
             <Link href="/" className="flex items-center gap-3 shrink-0 group">
+              <div className="relative w-10 h-10">
+                <Image 
+                  src="https://i.postimg.cc/Pf3tX6W4/Gemini-Generated-Image-xf25esxf25esxf25.png" 
+                  alt="Logo UPTJAA" 
+                  fill 
+                  className="object-contain"
+                />
+              </div>
               <span className="font-headline font-black text-lg md:text-xl tracking-tighter text-[#284D99] uppercase hover:text-[#4DCEE5] transition-colors">UPTJAA</span>
             </Link>
           </div>
