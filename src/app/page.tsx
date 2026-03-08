@@ -132,7 +132,7 @@ export default function Home() {
       title: "Nuestra Historia",
       desc: "Desde 1977 transformando el futuro técnico de la nación.",
       color: "from-[#284D99] via-[#4DCEE5] to-[#284D99]",
-      image: getImgUrl("history-1976"),
+      image: "https://i.postimg.cc/05K3LcyB/fachada_uptjaa_jpg.jpg",
       imageHint: "university history",
       modalContent: (
         <div className="space-y-16">
@@ -165,7 +165,7 @@ export default function Home() {
             <Dialog>
               <DialogTrigger asChild>
                 <div className="relative h-[300px] md:h-[400px] rounded-[3rem] overflow-hidden shadow-2xl border-[6px] border-white cursor-zoom-in group">
-                  <Image src={getImgUrl("history-1976")} alt="Fachada Principal" fill className="object-cover group-hover:scale-110 transition-transform duration-[1s]" />
+                  <Image src="https://i.postimg.cc/05K3LcyB/fachada_uptjaa_jpg.jpg" alt="Fachada Principal" fill className="object-cover group-hover:scale-110 transition-transform duration-[1s]" />
                   <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors" />
                   <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                     <Sparkles className="h-12 w-12 text-white animate-pulse" />
@@ -175,14 +175,21 @@ export default function Home() {
               <DialogContent className="max-w-[90vw] w-fit p-0 border-none bg-transparent shadow-none">
                 <DialogTitle className="sr-only">Ampliación Fachada Principal</DialogTitle>
                 <div className="relative overflow-hidden rounded-[2rem] shadow-2xl">
-                  <Image src={getImgUrl("history-1976")} alt="Zoom Fachada" width={1200} height={800} className="max-h-[85vh] w-auto border-4 border-white/20" />
+                  <Image src="https://i.postimg.cc/05K3LcyB/fachada_uptjaa_jpg.jpg" alt="Zoom Fachada" width={1200} height={800} className="max-h-[85vh] w-auto border-4 border-white/20" />
                 </div>
               </DialogContent>
             </Dialog>
           </div>
 
-          <div className="bg-primary p-8 md:p-12 rounded-[3rem] text-white relative overflow-hidden group">
-            <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:scale-125 transition-transform duration-1000">
+          <div className="relative bg-primary p-8 md:p-12 rounded-[3rem] text-white overflow-hidden group shadow-2xl">
+            <Image 
+              src="https://i.postimg.cc/6QS5MC5x/descarga_(1).jpg" 
+              alt="Fondo Expansión" 
+              fill 
+              className="object-cover opacity-40 group-hover:scale-110 transition-transform duration-[2s]"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/60 to-transparent z-0" />
+            <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:scale-125 transition-transform duration-1000 z-10">
               <Rocket className="h-40 w-40" />
             </div>
             <div className="relative z-10 space-y-6">
@@ -256,7 +263,6 @@ export default function Home() {
                 <ChevronLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" /> Volver al catálogo
               </Button>
               
-              {/* Contenido dinámico según el PNF seleccionado */}
               {selectedPNF === "informatica" && (
                 <div className="space-y-12">
                   <div className="relative h-[300px] md:h-[500px] rounded-[3.5rem] overflow-hidden shadow-2xl border-[10px] border-white group">
@@ -271,14 +277,14 @@ export default function Home() {
                     <div className="lg:col-span-2 space-y-12">
                       <section className="space-y-6">
                         <h5 className="text-4xl font-black text-primary uppercase tracking-tighter">Soberanía y <span className="text-accent">Vanguardia</span></h5>
-                        <p className="text-xl font-bold text-muted-foreground leading-relaxed">Formamos profesionales capaces de desarrollar sistemas complejos, gestionar infraestructuras críticas y liderar la innovación tecnológica en Venezuela y el mundo.</p>
+                        <p className="text-xl font-bold text-muted-foreground leading-relaxed">Formamos profesionales integrales capaces de desarrollar software de alto rendimiento, gestionar ciberseguridad y liderar la innovación en Inteligencia Artificial para el desarrollo soberano de la nación.</p>
                       </section>
                       <section className="grid sm:grid-cols-2 gap-8">
                         {[
-                          { icon: <Code2 />, title: "Desarrollo Full-Stack", desc: "Domina lenguajes modernos y frameworks de alto rendimiento." },
-                          { icon: <BrainCircuit />, title: "Inteligencia Artificial", desc: "Crea modelos predictivos y soluciones basadas en Deep Learning." },
-                          { icon: <LockIcon />, title: "Ciberseguridad", desc: "Protege datos y sistemas contra amenazas digitales globales." },
-                          { icon: <Server />, title: "Infraestructura Cloud", desc: "Gestiona servidores y redes de gran escala con DevOps." }
+                          { icon: <Code2 />, title: "Desarrollo Full-Stack", desc: "Domina lenguajes modernos para crear aplicaciones robustas y escalables." },
+                          { icon: <BrainCircuit />, title: "Inteligencia Artificial", desc: "Crea modelos predictivos y soluciones basadas en aprendizaje automático." },
+                          { icon: <LockIcon />, title: "Ciberseguridad Pro", desc: "Protege infraestructuras críticas contra amenazas digitales globales." },
+                          { icon: <Server />, title: "Arquitectura Cloud", desc: "Gestiona servicios en la nube y DevOps de clase mundial." }
                         ].map((item, i) => (
                           <div key={i} className="p-8 bg-primary/5 rounded-[2.5rem] border-2 border-primary/5 hover:border-accent transition-all group">
                             <div className="p-4 bg-primary/10 rounded-2xl w-fit text-primary mb-4 group-hover:bg-accent group-hover:text-white transition-all">{item.icon}</div>
@@ -290,15 +296,15 @@ export default function Home() {
                       <section className="space-y-8">
                         <h5 className="text-3xl font-black text-primary uppercase tracking-tighter flex items-center gap-3"><ImageIcon className="h-8 w-8 text-accent" /> Galería Tecnológica</h5>
                         <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-                          {["info-lab-1", "info-lab-2", "info-lab-3", "info-lab-4", "info-lab-5", "pnf-info-hero"].map((img, i) => (
+                          {[getImgUrl("gallery-3"), getImgUrl("history-upt"), getImgUrl("pnf-info-hero"), getImgUrl("history-expand"), getImgUrl("gallery-1"), getImgUrl("gallery-2")].map((img, i) => (
                             <Dialog key={i}>
                               <DialogTrigger asChild>
                                 <div className="relative aspect-square rounded-3xl overflow-hidden border-4 border-white shadow-lg cursor-zoom-in group">
-                                  <Image src={getImgUrl(img)} alt="Lab" fill className="object-cover group-hover:scale-110 transition-transform duration-700" />
+                                  <Image src={img} alt="Lab" fill className="object-cover group-hover:scale-110 transition-transform duration-700" />
                                   <div className="absolute inset-0 bg-accent/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"><Sparkles className="text-white h-8 w-8 animate-pulse" /></div>
                                 </div>
                               </DialogTrigger>
-                              <DialogContent className="max-w-[90vw] w-fit p-0 border-none bg-transparent shadow-none"><DialogTitle className="sr-only">Zoom Imagen</DialogTitle><div className="relative overflow-hidden rounded-[2rem] shadow-2xl"><Image src={getImgUrl(img)} alt="Zoom" width={1200} height={800} className="max-h-[85vh] w-auto" /></div></DialogContent>
+                              <DialogContent className="max-w-[90vw] w-fit p-0 border-none bg-transparent shadow-none"><DialogTitle className="sr-only">Zoom Imagen</DialogTitle><div className="relative overflow-hidden rounded-[2rem] shadow-2xl"><Image src={img} alt="Zoom" width={1200} height={800} className="max-h-[85vh] w-auto" /></div></DialogContent>
                             </Dialog>
                           ))}
                         </div>
@@ -306,9 +312,9 @@ export default function Home() {
                     </div>
                     <div className="space-y-8">
                       <div className="p-8 bg-primary rounded-[3rem] text-white space-y-6 shadow-2xl sticky top-8">
-                        <h5 className="text-2xl font-black uppercase tracking-tighter border-b border-white/20 pb-4">Lo que aprenderás</h5>
+                        <h5 className="text-2xl font-black uppercase tracking-tighter border-b border-white/20 pb-4">Habilidades Maestras</h5>
                         <ul className="space-y-4">
-                          {["Algoritmia Pro", "Ingeniería de Software", "Bases de Datos SQL/NoSQL", "Redes y Telecomunicaciones", "Seguridad Informática", "Inteligencia Artificial"].map((item, i) => (
+                          {["Algoritmia Avanzada", "Ingeniería de Software", "Gestión de Redes", "Bases de Datos", "Seguridad de Datos", "IA y Big Data"].map((item, i) => (
                             <li key={i} className="flex items-center gap-3 font-bold text-sm"><div className="h-2 w-2 rounded-full bg-[#4DCEE5]" />{item}</li>
                           ))}
                         </ul>
@@ -332,15 +338,15 @@ export default function Home() {
                   <div className="grid lg:grid-cols-3 gap-12">
                     <div className="lg:col-span-2 space-y-12">
                       <section className="space-y-6">
-                        <h5 className="text-4xl font-black text-primary uppercase tracking-tighter">Gestión de <span className="text-accent">Alto Nivel</span></h5>
-                        <p className="text-xl font-bold text-muted-foreground leading-relaxed">Formamos gerentes estratégicos capaces de optimizar procesos organizacionales con visión global, ética y eficiencia en el manejo de recursos.</p>
+                        <h5 className="text-4xl font-black text-primary uppercase tracking-tighter">Gerencia <span className="text-accent">Estratégica</span></h5>
+                        <p className="text-xl font-bold text-muted-foreground leading-relaxed">Formamos líderes capaces de transformar organizaciones mediante la gestión eficiente de recursos, innovación en procesos y toma de decisiones basadas en Business Intelligence.</p>
                       </section>
                       <section className="grid sm:grid-cols-2 gap-8">
                         {[
-                          { icon: <TrendingUp />, title: "Gerencia 4.0", desc: "Liderazgo disruptivo para organizaciones modernas." },
-                          { icon: <BarChart3 />, title: "Business Intelligence", desc: "Toma de decisiones basadas en análisis de datos." },
-                          { icon: <PieChart />, title: "Marketing Digital", desc: "Posicionamiento de marcas en el ecosistema global." },
-                          { icon: <Globe2 />, title: "Logística Internacional", desc: "Gestión de cadenas de suministro a gran escala." }
+                          { icon: <TrendingUp />, title: "Business Intelligence", desc: "Usa datos masivos para optimizar la rentabilidad organizacional." },
+                          { icon: <BarChart3 />, title: "Finanzas Corporativas", desc: "Gestiona presupuestos y planes de inversión de alto nivel." },
+                          { icon: <Globe2 />, title: "Logística Global", desc: "Domina las cadenas de suministro internacionales." },
+                          { icon: <Users />, title: "Talento Humano 4.0", desc: "Lidera equipos multidisciplinarios en entornos digitales." }
                         ].map((item, i) => (
                           <div key={i} className="p-8 bg-primary/5 rounded-[2.5rem] border-2 border-primary/5 hover:border-accent transition-all group">
                             <div className="p-4 bg-primary/10 rounded-2xl w-fit text-primary mb-4 group-hover:bg-accent group-hover:text-white transition-all">{item.icon}</div>
@@ -352,9 +358,9 @@ export default function Home() {
                     </div>
                     <div className="space-y-8">
                       <div className="p-8 bg-primary rounded-[3rem] text-white space-y-6 shadow-2xl sticky top-8">
-                        <h5 className="text-2xl font-black uppercase tracking-tighter border-b border-white/20 pb-4">Ejes de Formación</h5>
+                        <h5 className="text-2xl font-black uppercase tracking-tighter border-b border-white/20 pb-4">Plan de Carrera</h5>
                         <ul className="space-y-4">
-                          {["Planificación Estratégica", "Finanzas Corporativas", "Talento Humano", "Marketing y Ventas", "Producción y Calidad", "Derecho Mercantil"].map((item, i) => (
+                          {["Planificación Estratégica", "Marketing Digital", "Derecho Mercantil", "Gestión de Proyectos", "Economía Digital", "Auditoría Administrativa"].map((item, i) => (
                             <li key={i} className="flex items-center gap-3 font-bold text-sm"><div className="h-2 w-2 rounded-full bg-accent" />{item}</li>
                           ))}
                         </ul>
@@ -378,15 +384,15 @@ export default function Home() {
                   <div className="grid lg:grid-cols-3 gap-12">
                     <div className="lg:col-span-2 space-y-12">
                       <section className="space-y-6">
-                        <h5 className="text-4xl font-black text-primary uppercase tracking-tighter">Transparencia y <span className="text-accent">Finanzas</span></h5>
-                        <p className="text-xl font-bold text-muted-foreground leading-relaxed">Formamos expertos en el registro, control y análisis de información financiera con dominio de normativas internacionales y auditoría digital.</p>
+                        <h5 className="text-4xl font-black text-primary uppercase tracking-tighter">Finanzas y <span className="text-accent">Transparencia</span></h5>
+                        <p className="text-xl font-bold text-muted-foreground leading-relaxed">Expertos en la gestión contable integral, auditoría forense y cumplimiento tributario bajo estándares internacionales (NIFF) en la era digital.</p>
                       </section>
                       <section className="grid sm:grid-cols-2 gap-8">
                         {[
-                          { icon: <FileText />, title: "Auditoría Forense", desc: "Detección y prevención de fraudes financieros." },
-                          { icon: <Database />, title: "Contabilidad Digital", desc: "Uso de sistemas ERP y Blockchain para finanzas." },
-                          { icon: <Scale />, title: "Gestión Tributaria", desc: "Dominio de leyes y normativas de impuestos." },
-                          { icon: <Zap />, title: "Finanzas Estratégicas", desc: "Optimización de capital y análisis de inversión." }
+                          { icon: <FileText />, title: "Auditoría Digital", desc: "Usa software avanzado para certificar estados financieros." },
+                          { icon: <Scale />, title: "Gestión Tributaria", desc: "Domina las normativas legales y fiscales nacionales." },
+                          { icon: <Database />, title: "Blockchain Contable", desc: "Explora el futuro de los registros financieros inmutables." },
+                          { icon: <Calculator />, title: "Costos Estratégicos", desc: "Optimiza la producción mediante análisis financiero." }
                         ].map((item, i) => (
                           <div key={i} className="p-8 bg-primary/5 rounded-[2.5rem] border-2 border-primary/5 hover:border-accent transition-all group">
                             <div className="p-4 bg-primary/10 rounded-2xl w-fit text-primary mb-4 group-hover:bg-accent group-hover:text-white transition-all">{item.icon}</div>
@@ -398,9 +404,9 @@ export default function Home() {
                     </div>
                     <div className="space-y-8">
                       <div className="p-8 bg-primary rounded-[3rem] text-white space-y-6 shadow-2xl sticky top-8">
-                        <h5 className="text-2xl font-black uppercase tracking-tighter border-b border-white/20 pb-4">Habilidades Clave</h5>
+                        <h5 className="text-2xl font-black uppercase tracking-tighter border-b border-white/20 pb-4">Competencias</h5>
                         <ul className="space-y-4">
-                          {["Contabilidad Gubernamental", "Costos y Presupuestos", "Auditoría de Sistemas", "Finanzas Corporativas", "Ética Profesional", "NIFF y Normas Locales"].map((item, i) => (
+                          {["Contabilidad Superior", "Sistemas Tributarios", "Finanzas Públicas", "Ética Profesional", "Normas NIFF/NIC", "Presupuesto Nacional"].map((item, i) => (
                             <li key={i} className="flex items-center gap-3 font-bold text-sm"><div className="h-2 w-2 rounded-full bg-accent" />{item}</li>
                           ))}
                         </ul>
@@ -424,15 +430,15 @@ export default function Home() {
                   <div className="grid lg:grid-cols-3 gap-12">
                     <div className="lg:col-span-2 space-y-12">
                       <section className="space-y-6">
-                        <h5 className="text-4xl font-black text-primary uppercase tracking-tighter">Experiencias y <span className="text-accent">Sustentabilidad</span></h5>
-                        <p className="text-xl font-bold text-muted-foreground leading-relaxed">Formamos gestores de destinos capaces de potenciar el patrimonio nacional con innovación, calidad de servicio y visión global sustentable.</p>
+                        <h5 className="text-4xl font-black text-primary uppercase tracking-tighter">Gestión de <span className="text-accent">Experiencias</span></h5>
+                        <p className="text-xl font-bold text-muted-foreground leading-relaxed">Formamos gestores de destinos capaces de potenciar el patrimonio nacional con innovación, sostenibilidad y excelencia en el servicio global.</p>
                       </section>
                       <section className="grid sm:grid-cols-2 gap-8">
                         {[
-                          { icon: <Compass />, title: "Gestión de Destinos", desc: "Planificación de rutas y polos turísticos." },
-                          { icon: <Utensils />, title: "Gastronomía Pro", desc: "Identidad culinaria y gestión de alimentos." },
-                          { icon: <Plane />, title: "Turismo de Aventura", desc: "Ecoturismo y deportes en espacios naturales." },
-                          { icon: <Users />, title: "Hospitalidad de Lujo", desc: "Gestión hotelera y atención al cliente premium." }
+                          { icon: <Compass />, title: "Planificación de Rutas", desc: "Crea destinos turísticos inteligentes y sustentables." },
+                          { icon: <Utensils />, title: "Gastronomía Internacional", desc: "Gestión de servicios de alta cocina y restauración." },
+                          { icon: <Plane />, title: "Hospitalidad Pro", desc: "Domina la gestión hotelera y de cruceros de lujo." },
+                          { icon: <Globe />, title: "Patrimonio Cultural", desc: "Preserva y promociona la identidad nacional." }
                         ].map((item, i) => (
                           <div key={i} className="p-8 bg-primary/5 rounded-[2.5rem] border-2 border-primary/5 hover:border-accent transition-all group">
                             <div className="p-4 bg-primary/10 rounded-2xl w-fit text-primary mb-4 group-hover:bg-accent group-hover:text-white transition-all">{item.icon}</div>
@@ -446,7 +452,7 @@ export default function Home() {
                       <div className="p-8 bg-primary rounded-[3rem] text-white space-y-6 shadow-2xl sticky top-8">
                         <h5 className="text-2xl font-black uppercase tracking-tighter border-b border-white/20 pb-4">Perfil Profesional</h5>
                         <ul className="space-y-4">
-                          {["Planificación Turística", "Patrimonio Cultural", "Idiomas Modernos", "Gestión Hotelera", "Ecoturismo Sustentable", "Marketing de Destinos"].map((item, i) => (
+                          {["Idiomas Modernos", "Gestión Hotelera", "Ecoturismo", "Marketing de Destinos", "Agencia de Viajes", "Legislación Turística"].map((item, i) => (
                             <li key={i} className="flex items-center gap-3 font-bold text-sm"><div className="h-2 w-2 rounded-full bg-accent" />{item}</li>
                           ))}
                         </ul>
@@ -465,15 +471,15 @@ export default function Home() {
                   <span className="text-[10px] font-black text-accent uppercase tracking-widest">OFERTA ACADÉMICA</span>
                 </div>
                 <h4 className="text-4xl md:text-6xl font-black text-primary uppercase tracking-tighter leading-none">VANGUARDIA <span className="text-accent italic">TECNOLÓGICA</span></h4>
-                <p className="text-muted-foreground font-bold text-lg max-w-2xl mx-auto italic">Explora los Programas Nacionales de Formación diseñados bajo el modelo de excelencia de la UPTJAA.</p>
+                <p className="text-muted-foreground font-bold text-lg max-w-2xl mx-auto italic">Explora los Programas Nacionales de Formación diseñados bajo el modelo de vanguardia tecnológica de la UPTJAA.</p>
               </div>
               <div className="grid md:grid-cols-2 gap-8">
                 {[
-                  { id: "informatica", name: "Informática", desc: "Software, redes neuronales y transformación digital.", img: getImgUrl("informatica") },
-                  { id: "administracion", name: "Administración", desc: "Business Intelligence, marketing exponencial y gerencia 4.0.", img: getImgUrl("administracion") },
+                  { id: "informatica", name: "Informática", desc: "Arquitectura de software, redes neuronales y transformación digital.", img: getImgUrl("informatica") },
+                  { id: "administracion", name: "Administración", desc: "Inteligencia de negocios, marketing exponencial y gerencia 4.0.", img: getImgUrl("administracion") },
                   { id: "contaduria", name: "Contaduría", desc: "Blockchain aplicada, auditoría digital y finanzas algorítmicas.", img: getImgUrl("contaduria") },
-                  { id: "turismo", name: "Turismo", desc: "Ecoturismo de alta gama y gestión de destinos inteligentes.", img: getImgUrl("turismo") },
-                  { id: "educacion-inicial", name: "Educación Inicial", desc: "Neurodidáctica y pedagogía del siglo XXI.", img: getImgUrl("educacion-inicial") }
+                  { id: "turismo", name: "Turismo", desc: "Ecoturismo de alta gama, gestión de cruceros y destinos inteligentes.", img: getImgUrl("turismo") },
+                  { id: "educacion-inicial", name: "Educación Inicial", desc: "Neurodidáctica, entornos virtuales y pedagogía del siglo XXI.", img: getImgUrl("educacion-inicial") }
                 ].map((pnf) => (
                   <div key={pnf.id} onClick={() => setSelectedPNF(pnf.id)} className="group relative rounded-[2.5rem] overflow-hidden bg-white border-2 border-primary/5 shadow-xl hover:scale-[1.02] transition-all duration-500 cursor-pointer">
                     <div className="relative h-56 w-full">
@@ -632,7 +638,7 @@ export default function Home() {
                   <div className="group relative h-[500px] md:h-[750px] overflow-hidden cursor-pointer">
                     <div className="absolute inset-0 z-0">
                       <Image 
-                        src={benefit.image || "https://picsum.photos/seed/institutional/800/600"} 
+                        src={benefit.image} 
                         alt={benefit.title} 
                         fill 
                         className="object-cover group-hover:scale-110 transition-transform duration-[3000ms]" 
