@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect, useMemo, useCallback } from "react";
@@ -121,7 +120,7 @@ export default function Home() {
   useEffect(() => {
     const timer = setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % sliderImages.length);
-    }, 6000);
+    }, 7000);
     return () => clearInterval(timer);
   }, [sliderImages.length]);
 
@@ -200,7 +199,6 @@ export default function Home() {
 
   return (
     <div className="flex flex-col min-h-screen bg-[#F8FAFC] overflow-x-hidden scroll-smooth">
-      {/* Menu de Navegacion Interactivo y Fijo Circular Flotante */}
       <header className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-6xl h-11 md:h-13 bg-white/80 backdrop-blur-xl border border-gray-100 shadow-2xl rounded-full transition-all duration-500">
         <div className="h-full px-5 md:px-10 flex justify-between items-center gap-8 md:gap-12">
           <Link href="/" className="flex items-center gap-2 md:gap-4 group md:ml-1">
@@ -228,7 +226,6 @@ export default function Home() {
               </Link>
             </div>
 
-            {/* Mobile Navigation Trigger */}
             <div className="lg:hidden">
               <Sheet>
                 <SheetTrigger asChild>
@@ -261,20 +258,17 @@ export default function Home() {
         </div>
       </header>
 
-      {/* Espaciador para el header flotante */}
       <div className="h-20 md:h-24 shrink-0"></div>
 
       <main className="flex-1">
-        {/* Seccion Inicio - Hero Section con Carrusel de Fondo Full-Width */}
-        <section id="inicio" className="relative min-h-[85vh] flex items-center overflow-hidden bg-black">
-          {/* Slideshow Container */}
+        <section id="inicio" className="relative min-h-[85vh] flex items-center overflow-hidden bg-white">
           <div className="absolute inset-0 z-0">
             {sliderImages.map((img, index) => (
               <div 
                 key={img.id}
                 className={cn(
                   "absolute inset-0 transition-opacity duration-1000 ease-in-out",
-                  activeSlide === index ? "opacity-40" : "opacity-0"
+                  activeSlide === index ? "opacity-70" : "opacity-0"
                 )}
               >
                 <Image 
@@ -282,25 +276,23 @@ export default function Home() {
                   alt={img.description} 
                   fill 
                   className={cn(
-                    "object-cover transition-transform duration-[6000ms] ease-linear",
-                    activeSlide === index ? "scale-110" : "scale-100"
+                    "object-cover transition-transform duration-[7000ms] ease-linear",
+                    activeSlide === index ? "scale-105" : "scale-100"
                   )} 
                   priority={index === 0}
                 />
               </div>
             ))}
             
-            {/* Overlay y Gradientes */}
-            <div className="absolute inset-0 bg-gradient-to-r from-white via-white/80 to-transparent z-10" />
-            <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-[#F8FAFC] z-10" />
+            <div className="absolute inset-0 bg-gradient-to-r from-white/70 via-white/40 to-transparent z-10" />
+            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#F8FAFC] z-10" />
             
-            {/* Controles del Carrusel (Flechas) */}
             <div className="absolute inset-0 z-20 flex items-center justify-between px-4 md:px-10 pointer-events-none">
               <Button 
                 variant="ghost" 
                 size="icon" 
                 onClick={handlePrevSlide}
-                className="pointer-events-auto h-12 w-12 rounded-full bg-white/10 backdrop-blur-md text-white hover:bg-white/20 border border-white/20 transition-all opacity-0 group-hover:opacity-100 lg:opacity-100"
+                className="pointer-events-auto h-12 w-12 rounded-full bg-white/20 backdrop-blur-md text-primary hover:bg-white/40 border border-white/40 transition-all"
               >
                 <ChevronLeft className="h-6 w-6" />
               </Button>
@@ -308,13 +300,12 @@ export default function Home() {
                 variant="ghost" 
                 size="icon" 
                 onClick={handleNextSlide}
-                className="pointer-events-auto h-12 w-12 rounded-full bg-white/10 backdrop-blur-md text-white hover:bg-white/20 border border-white/20 transition-all opacity-0 group-hover:opacity-100 lg:opacity-100"
+                className="pointer-events-auto h-12 w-12 rounded-full bg-white/20 backdrop-blur-md text-primary hover:bg-white/40 border border-white/40 transition-all"
               >
                 <ChevronRight className="h-6 w-6" />
               </Button>
             </div>
 
-            {/* Indicadores (Dots) */}
             <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex gap-2">
               {sliderImages.map((_, index) => (
                 <button
@@ -322,7 +313,7 @@ export default function Home() {
                   onClick={() => setActiveSlide(index)}
                   className={cn(
                     "h-1.5 transition-all duration-300 rounded-full",
-                    activeSlide === index ? "w-8 bg-accent" : "w-2 bg-white/40"
+                    activeSlide === index ? "w-8 bg-accent" : "w-2 bg-primary/20"
                   )}
                 />
               ))}
@@ -331,82 +322,76 @@ export default function Home() {
 
           <div className="container mx-auto px-4 md:px-6 relative z-30">
             <div className="grid lg:grid-cols-5 gap-10 items-center w-full max-w-6xl mx-auto py-12 md:py-20">
-              {/* Columna Izquierda: Información Principal */}
               <div className="lg:col-span-3 space-y-6 flex flex-col items-center lg:items-start text-center lg:text-left animate-in fade-in slide-in-from-left-8 duration-1000">
-                <div className="space-y-3">
-                  <div className="relative w-16 h-16 lg:w-20 lg:h-20 mx-auto lg:mx-0 mb-3">
+                <div className="space-y-3 bg-white/40 backdrop-blur-md p-6 rounded-[2rem] border border-white/60 shadow-xl inline-block">
+                  <div className="relative w-14 h-14 lg:w-16 lg:h-16 mx-auto lg:mx-0 mb-2">
                     <Image src={logoImage?.imageUrl || ""} alt="Logo" fill className="object-contain" priority />
                   </div>
-                  <h1 className="text-4xl md:text-6xl font-black text-[#284D99] tracking-tighter leading-tight uppercase">
+                  <h1 className="text-3xl md:text-5xl font-black text-[#284D99] tracking-tighter leading-tight uppercase">
                     PREINSCRIPCIONES<br/>
-                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#4DCEE5] to-[#284D99]">UPTJAA</span>
+                    <span className="text-accent">UPTJAA</span>
                   </h1>
-                  <p className="text-xs md:text-sm text-[#284D99]/50 font-black uppercase tracking-[0.4em]">
+                  <p className="text-[10px] md:text-xs text-[#284D99]/60 font-black uppercase tracking-[0.4em]">
                     Forjando el futuro profesional
                   </p>
                 </div>
 
-                <p className="text-base md:text-lg text-[#284D99]/80 font-medium max-w-lg leading-relaxed bg-white/80 backdrop-blur-xl p-6 rounded-3xl border border-white shadow-2xl">
+                <p className="text-sm md:text-base text-[#284D99] font-bold max-w-lg leading-relaxed bg-white/60 backdrop-blur-lg p-6 rounded-3xl border border-white/80 shadow-2xl">
                   Inicia tu preinscripción digital de forma rápida y segura en la universidad politécnica líder del estado Anzoátegui.
                 </p>
 
                 <div className="flex flex-wrap justify-center lg:justify-start gap-4 pt-3 w-full">
                   <Link href="/register" className="w-full sm:w-auto">
-                    <Button size="lg" className="w-full h-14 md:h-16 text-sm font-black rounded-2xl bg-primary hover:scale-[1.05] transition-all flex justify-between items-center gap-6 px-10 shadow-2xl shadow-primary/30 border-b-4 border-primary-foreground/10">
-                      EMPEZAR PREINSCRIPCIÓN <ArrowRight className="h-5 w-5" />
+                    <Button size="lg" className="w-full h-14 md:h-15 text-sm font-black rounded-2xl bg-primary hover:scale-[1.05] transition-all flex justify-between items-center gap-6 px-10 shadow-2xl shadow-primary/30">
+                      EMPEZAR <ArrowRight className="h-5 w-5" />
                     </Button>
                   </Link>
                   <Button 
                     onClick={handleStatusCheck}
                     size="lg" 
                     variant="outline" 
-                    className="w-full sm:w-auto h-14 md:h-16 text-sm font-black rounded-2xl border-2 border-primary/10 bg-white/80 backdrop-blur-md hover:bg-primary/5 transition-all hover:scale-[1.05] shadow-xl text-[#284D99] hover:text-[#284D99] active:text-[#284D99]"
+                    className="w-full sm:w-auto h-14 md:h-15 text-sm font-black rounded-2xl border-2 border-primary/20 bg-white/60 backdrop-blur-md hover:bg-white/80 transition-all hover:scale-[1.05] shadow-xl text-[#284D99]"
                   >
                     Ver Mi Estatus
                   </Button>
                 </div>
               </div>
 
-              {/* Columna Derecha: Recuadro de Fechas Llamativo */}
               <div className="lg:col-span-2 flex justify-center lg:justify-end animate-in fade-in slide-in-from-right-8 duration-1000 delay-300">
                 {globalSettings?.startDate && globalSettings?.endDate ? (
                   <div className="relative group">
-                    <div className="absolute -inset-2 bg-gradient-to-r from-[#4DCEE5] to-[#284D99] rounded-[3rem] blur-xl opacity-20 group-hover:opacity-40 transition duration-1000"></div>
+                    <div className="absolute -inset-2 bg-accent/20 rounded-[3rem] blur-xl opacity-40 group-hover:opacity-60 transition duration-1000"></div>
                     
-                    <div className="relative bg-white/90 backdrop-blur-xl p-8 md:p-12 rounded-[2.5rem] shadow-2xl border-t-[12px] border-accent flex flex-col items-center text-center gap-6 min-w-[300px] aspect-square justify-center overflow-hidden">
-                      <div className="p-5 bg-accent/10 rounded-2xl animate-bounce">
-                        <CalendarDays className="h-10 w-10 text-accent" />
+                    <div className="relative bg-white/80 backdrop-blur-xl p-8 md:p-10 rounded-[2.5rem] shadow-2xl border-t-[10px] border-accent flex flex-col items-center text-center gap-5 min-w-[280px] aspect-square justify-center overflow-hidden">
+                      <div className="p-4 bg-accent/10 rounded-2xl animate-bounce">
+                        <CalendarDays className="h-8 w-8 text-accent" />
                       </div>
                       
                       <div className="space-y-1">
-                        <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">Periodo Académico</p>
-                        <h2 className="text-xl font-black text-primary uppercase tracking-tighter">Inscripciones Abiertas</h2>
+                        <p className="text-[9px] font-black text-muted-foreground uppercase tracking-widest">Periodo Académico</p>
+                        <h2 className="text-lg font-black text-primary uppercase tracking-tighter">Inscripciones Abiertas</h2>
                       </div>
 
-                      <div className="w-full h-px bg-gradient-to-r from-transparent via-gray-200 to-transparent"></div>
+                      <div className="w-full h-px bg-gradient-to-r from-transparent via-accent/20 to-transparent"></div>
 
                       <div className="space-y-1">
                         <p className="text-4xl md:text-5xl font-black text-[#284D99] tracking-tighter">
-                          {format(new Date(globalSettings.startDate), 'dd')} <span className="text-accent text-xl font-bold uppercase">AL</span> {format(new Date(globalSettings.endDate), 'dd')}
+                          {format(new Date(globalSettings.startDate), 'dd')} <span className="text-accent text-lg font-bold">AL</span> {format(new Date(globalSettings.endDate), 'dd')}
                         </p>
-                        <p className="text-lg font-black text-accent uppercase tracking-widest">
+                        <p className="text-base font-black text-accent uppercase tracking-widest">
                           {format(new Date(globalSettings.endDate), 'MMMM', {locale: es})}
                         </p>
-                        <p className="text-xs font-bold text-muted-foreground mt-1">
+                        <p className="text-[10px] font-black text-primary/60 mt-1 uppercase">
                           Año Escolar {format(new Date(globalSettings.endDate), 'yyyy')}
                         </p>
-                      </div>
-
-                      <div className="absolute bottom-4 right-6 opacity-10 rotate-12">
-                        <CalendarRange className="h-24 w-24 text-primary" />
                       </div>
                     </div>
                   </div>
                 ) : (
-                  <div className="bg-white/60 backdrop-blur-xl p-10 rounded-[3rem] border-4 border-dashed border-gray-200 flex flex-col items-center gap-4 text-center grayscale opacity-60 aspect-square justify-center min-w-[300px]">
-                    <Clock className="h-16 w-16 text-gray-400" />
-                    <p className="font-black text-gray-500 uppercase tracking-widest text-xs">Próximamente</p>
-                    <p className="text-xs font-medium text-gray-400">Las fechas serán publicadas pronto.</p>
+                  <div className="bg-white/40 backdrop-blur-md p-10 rounded-[3rem] border-4 border-dashed border-gray-300 flex flex-col items-center gap-4 text-center aspect-square justify-center min-w-[280px]">
+                    <Clock className="h-14 w-14 text-gray-400" />
+                    <p className="font-black text-gray-500 uppercase tracking-widest text-[10px]">Próximamente</p>
+                    <p className="text-[10px] font-bold text-gray-400">Las fechas serán publicadas pronto.</p>
                   </div>
                 )}
               </div>
@@ -414,7 +399,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Seccion Nuestra Institucion */}
         <section id="nuestra-institucion" className="py-20 md:py-32 container mx-auto px-4 md:px-6 scroll-mt-24">
           <div className="text-center mb-12 md:mb-20 space-y-4">
             <h2 className="text-3xl md:text-5xl font-black text-[#284D99] uppercase tracking-tighter">Nuestra Institución</h2>
@@ -450,7 +434,6 @@ export default function Home() {
         </section>
       </main>
 
-      {/* Modal de Estatus */}
       <Dialog open={isStatusDialogOpen} onOpenChange={setIsStatusDialogOpen}>
         <DialogContent className="w-[90vw] max-w-xl rounded-[2.5rem] p-0 overflow-hidden border-none shadow-2xl max-h-[90vh] flex flex-col">
           <div className="p-8 md:p-12 bg-primary text-white shrink-0">
@@ -506,7 +489,6 @@ export default function Home() {
         </DialogContent>
       </Dialog>
 
-      {/* Footer / Ubícanos */}
       <footer id="ubicanos-aqui" className="py-20 md:py-32 bg-white border-t mt-12 scroll-mt-24">
         <div className="container mx-auto px-4 md:px-6 text-center space-y-16">
           <div className="text-center mb-12 space-y-4">
@@ -543,8 +525,8 @@ export default function Home() {
                   <Phone className="h-8 w-8 md:h-12 md:w-12" />
                 </div>
                 <div className="text-center">
-                  <h4 className="font-black text-[#284D99] uppercase text-[11px] md:text-sm tracking-widest mb-2">Centro de Atención</h4>
-                  <p className="text-2xl md:text-4xl font-black text-primary">0412-312-9614</p>
+                  <h4 className="font-black text-[#284D99] uppercase text-[10px] md:text-xs tracking-widest mb-1">Centro de Atención</h4>
+                  <p className="text-xl md:text-3xl font-black text-primary">0412-312-9614</p>
                 </div>
               </div>
 
