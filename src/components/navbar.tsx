@@ -122,12 +122,6 @@ export function Navbar() {
                     Registros
                   </Button>
                 </Link>
-                <Link href="/admin/adminplus" className="hidden lg:block">
-                  <Button variant="ghost" className={cn("flex items-center gap-2 font-bold text-sm md:text-base", pathname === "/admin/adminplus" && "text-accent font-black")}>
-                    <Settings2 className="h-4 w-4" />
-                    Admin+
-                  </Button>
-                </Link>
               </>
             )}
 
