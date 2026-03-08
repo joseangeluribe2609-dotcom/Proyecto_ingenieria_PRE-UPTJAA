@@ -23,8 +23,9 @@ import { isToday } from 'date-fns';
 import { es } from 'date-fns/locale';
 import { Calendar as CalendarUI } from "@/components/ui/calendar";
 import { cn } from "@/lib/utils";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { 
-  PieChart, Pie, Cell, ResponsiveContainer, Tooltip as RechartsTooltip, Legend,
+  PieChart, Pie, Cell, ResponsiveContainer, Tooltip as ChartTooltip, Legend,
   BarChart, Bar, XAxis, YAxis, CartesianGrid, LabelList
 } from 'recharts';
 
@@ -204,14 +205,22 @@ export default function AdminDashboard() {
               <RefreshCw className="h-6 w-6" />
               SINCRONIZAR SISTEMA
             </Button>
-            <Button 
-              variant="outline"
-              onClick={handleSystemReset}
-              className="border-2 border-accent text-accent font-black h-14 px-8 rounded-xl shadow-xl flex items-center gap-3 hover:bg-accent hover:text-white transition-all group"
-            >
-              <RefreshCw className="h-6 w-6 group-hover:rotate-180 transition-transform duration-500" />
-              REINICIAR SISTEMA
-            </Button>
+            
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button 
+                  variant="outline"
+                  onClick={handleSystemReset}
+                  className="border-2 border-accent text-accent font-black h-14 px-8 rounded-xl shadow-xl flex items-center gap-3 hover:bg-accent hover:text-white transition-all group"
+                >
+                  <RefreshCw className="h-6 w-6 group-hover:rotate-180 transition-transform duration-500" />
+                  REINICIAR SISTEMA
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent className="bg-primary text-white font-bold p-4 rounded-xl border-none shadow-2xl max-w-xs text-center">
+                <p>Sincroniza el panel con la base de datos y resuelve errores temporales recargando la aplicación.</p>
+              </TooltipContent>
+            </Tooltip>
           </div>
         </div>
 
@@ -329,7 +338,7 @@ export default function AdminDashboard() {
                           <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                         ))}
                       </Pie>
-                      <RechartsTooltip />
+                      <ChartTooltip />
                       <Legend verticalAlign="bottom" />
                     </PieChart>
                   </ResponsiveContainer>
@@ -350,7 +359,7 @@ export default function AdminDashboard() {
                       <CartesianGrid strokeDasharray="3 3" horizontal={true} vertical={false} />
                       <XAxis type="number" hide />
                       <YAxis dataKey="name" type="category" axisLine={false} tickLine={false} tick={{ fill: '#6B7280', fontSize: 11, fontWeight: 700 }} width={100} />
-                      <RechartsTooltip />
+                      <ChartTooltip />
                       <Bar dataKey="total" fill="#284D99" radius={[0, 10, 10, 0]}>
                         <LabelList dataKey="total" position="right" formatter={(v: number) => `${v} (${stats.total > 0 ? ((v/stats.total)*100).toFixed(1) : 0}%)`} style={{ fill: '#284D99', fontSize: 11, fontWeight: 'bold' }} />
                       </Bar>
@@ -372,7 +381,7 @@ export default function AdminDashboard() {
                       <CartesianGrid strokeDasharray="3 3" vertical={false} />
                       <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fontSize: 11, fontWeight: 700 }} />
                       <YAxis axisLine={false} tickLine={false} />
-                      <RechartsTooltip />
+                      <ChartTooltip />
                       <Bar dataKey="total" fill="#4DCEE5" radius={[10, 10, 0, 0]}>
                         <LabelList dataKey="total" position="top" style={{ fontSize: 12, fontWeight: 'bold' }} />
                       </Bar>
