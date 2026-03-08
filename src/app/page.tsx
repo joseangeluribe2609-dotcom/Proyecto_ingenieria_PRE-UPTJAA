@@ -301,7 +301,7 @@ export default function Home() {
                           "En la UPTJAA no solo enseñamos a programar; formamos a los arquitectos que construyen el mundo del mañana a través del código y la inteligencia."
                         </p>
                         <p className="text-lg font-medium text-primary/80 leading-relaxed bg-gray-50 p-8 rounded-[2.5rem] border-l-[10px] border-accent">
-                          El Programa Nacional de Formación en Informática es la punta de lanza tecnológica de nuestra institución. Aquí, los estudiantes dominan desde la algoritmia básica hasta los sistemas complejos de IA, preparándose para liderar la transformation digital del país con un enfoque ético, innovador y de soberanía tecnológica.
+                          El Programa Nacional de Formación en Informática es la punta de lanza tecnológica de nuestra institution. Aquí, los estudiantes dominan desde la algoritmia básica hasta los sistemas complejos de IA, preparándose para liderar la transformación digital del país con un enfoque ético, innovador y de soberanía tecnológica.
                         </p>
                       </section>
 
@@ -1144,21 +1144,21 @@ export default function Home() {
   return (
     <div className="flex flex-col min-h-screen bg-[#F8FAFC] overflow-x-hidden scroll-smooth">
       <header className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-[1100px] h-14 md:h-16 bg-white/95 backdrop-blur-2xl border border-gray-100 shadow-2xl rounded-full transition-all duration-500">
-        <div className="h-full px-8 md:px-12 grid grid-cols-3 items-center">
+        <div className="h-full px-5 md:px-8 flex justify-between items-center gap-4">
           {/* Logo Section */}
           <div className="flex justify-start">
-            <Link href="/" className="flex items-center group">
+            <Link href="/" className="flex items-center gap-3 shrink-0 group">
               <span className="font-headline font-black text-lg md:text-xl tracking-tighter text-[#284D99] uppercase hover:text-[#4DCEE5] transition-colors">UPTJAA</span>
             </Link>
           </div>
 
           {/* Nav Section */}
-          <nav className="hidden lg:flex items-center justify-center gap-10 xl:gap-14">
+          <nav className="hidden lg:flex items-center gap-8 xl:gap-12">
             <NavLinks />
           </nav>
 
           {/* Auth Section */}
-          <div className="flex justify-end items-center gap-6">
+          <div className="flex items-center gap-4">
             <div className="hidden sm:flex items-center gap-8">
               <Link href="/login" className="text-[10px] md:text-xs font-black uppercase tracking-widest text-[#284D99] hover:text-[#4DCEE5] transition-all">Iniciar Sesión</Link>
               <Link href="/register">
