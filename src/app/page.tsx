@@ -301,7 +301,7 @@ export default function Home() {
                           "En la UPTJAA no solo enseñamos a programar; formamos a los arquitectos que construyen el mundo del mañana a través del código y la inteligencia."
                         </p>
                         <p className="text-lg font-medium text-primary/80 leading-relaxed bg-gray-50 p-8 rounded-[2.5rem] border-l-[10px] border-accent">
-                          El Programa Nacional de Formación en Informática es la punta de lanza tecnológica de nuestra institution. Aquí, los estudiantes dominan desde la algoritmia básica hasta los sistemas complejos de IA, preparándose para liderar la transformación digital del país con un enfoque ético, innovador y de soberanía tecnológica.
+                          El Programa Nacional de Formación en Informática es la punta de lanza tecnológica de nuestra institución. Aquí, los estudiantes dominan desde la algoritmia básica hasta los sistemas complejos de IA, preparándose para liderar la transformación digital del país con un enfoque ético, innovador y de soberanía tecnológica.
                         </p>
                       </section>
 
@@ -1148,14 +1148,6 @@ export default function Home() {
           {/* Logo Section */}
           <div className="flex justify-start">
             <Link href="/" className="flex items-center gap-3 shrink-0 group">
-              <div className="relative w-10 h-10">
-                <Image 
-                  src="https://i.postimg.cc/Pf3tX6W4/Gemini-Generated-Image-xf25esxf25esxf25.png" 
-                  alt="Logo UPTJAA" 
-                  fill 
-                  className="object-contain"
-                />
-              </div>
               <span className="font-headline font-black text-lg md:text-xl tracking-tighter text-[#284D99] uppercase hover:text-[#4DCEE5] transition-colors">UPTJAA</span>
             </Link>
           </div>
@@ -1383,7 +1375,6 @@ export default function Home() {
               </div>
             </div>
             <div className="flex items-center gap-8">
-              <Link href="https://www.facebook.com/p/UPT-Jos%C3%A9-Antonio-Anzo%C3%A1tegui-Uptjaa-100064183145081/" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-accent transition-colors"><Facebook className="h-6 w-6" /></Link>
               <Link href="#" className="text-muted-foreground hover:text-accent transition-colors text-xs font-black uppercase tracking-widest underline underline-offset-4">Portal de Ayuda</Link>
             </div>
           </div>
