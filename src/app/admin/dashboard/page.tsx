@@ -3,9 +3,10 @@
 
 import { useEffect, useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { Navbar } from "@/components/navbar";
 import {
-  Users, FileText, Calendar as CalendarIcon, TrendingUp, Eye, User, MessageSquare, Loader2, BookOpen, RefreshCw, PieChart as PieChartIcon, BarChart3, MapPin, Mail, Phone, Home, ChevronDown, IdCard, Lock
+  Users, FileText, Calendar as CalendarIcon, TrendingUp, Eye, User, MessageSquare, Loader2, BookOpen, RefreshCw, PieChart as PieChartIcon, BarChart3, MapPin, Mail, Phone, Home, ChevronDown, IdCard, Lock, Settings2
 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -210,14 +211,26 @@ export default function AdminDashboard() {
         </div>
 
         <Tabs defaultValue="list" className="space-y-10">
-          <TabsList className="bg-white/50 backdrop-blur p-1 rounded-2xl border w-fit">
-            <TabsTrigger value="list" className="rounded-xl px-8 font-bold flex items-center gap-2">
-              <Users className="h-4 w-4" /> Listado Aspirantes
-            </TabsTrigger>
-            <TabsTrigger value="analytics" className="rounded-xl px-8 font-bold flex items-center gap-2">
-              <TrendingUp className="h-4 w-4" /> Análisis de Datos
-            </TabsTrigger>
-          </TabsList>
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <TabsList className="bg-white/50 backdrop-blur p-1 rounded-2xl border w-fit">
+              <TabsTrigger value="list" className="rounded-xl px-8 font-bold flex items-center gap-2">
+                <Users className="h-4 w-4" /> Listado Aspirantes
+              </TabsTrigger>
+              <TabsTrigger value="analytics" className="rounded-xl px-8 font-bold flex items-center gap-2">
+                <TrendingUp className="h-4 w-4" /> Análisis de Datos
+              </TabsTrigger>
+            </TabsList>
+
+            <Link href="/admin/adminplus">
+              <Button 
+                variant="outline" 
+                className="rounded-2xl px-8 h-12 font-black flex items-center gap-2 bg-white border-accent/20 text-accent hover:bg-accent hover:text-white transition-all shadow-xl group"
+              >
+                <Settings2 className="h-5 w-5 group-hover:rotate-90 transition-transform duration-500" />
+                CONFIGURACIÓN ADMIN+
+              </Button>
+            </Link>
+          </div>
 
           <TabsContent value="list">
             <Card className="border-none shadow-2xl rounded-[2.5rem] bg-white overflow-hidden">
