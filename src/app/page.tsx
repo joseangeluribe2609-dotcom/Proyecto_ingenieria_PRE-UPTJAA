@@ -1383,7 +1383,6 @@ export default function Home() {
               </div>
             </div>
             <div className="flex items-center gap-8">
-              <Link href="https://www.instagram.com/uptjaa.oficial/" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-accent transition-colors"><Instagram className="h-6 w-6" /></Link>
               <Link href="https://www.facebook.com/p/UPT-Jos%C3%A9-Antonio-Anzo%C3%A1tegui-Uptjaa-100064183145081/" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-accent transition-colors"><Facebook className="h-6 w-6" /></Link>
               <Link href="#" className="text-muted-foreground hover:text-accent transition-colors text-xs font-black uppercase tracking-widest underline underline-offset-4">Portal de Ayuda</Link>
             </div>
