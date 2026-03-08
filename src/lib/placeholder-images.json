@@ -125,6 +125,30 @@
       "description": "Inteligencia y Redes",
       "imageUrl": "https://i.postimg.cc/6qYMJrjj/istockphoto_1543131173_640x640.jpg",
       "imageHint": "cyber tech"
+    },
+    {
+      "id": "admin-tech-1",
+      "description": "Gestión Administrativa Moderna",
+      "imageUrl": "https://i.postimg.cc/wTDXS8Mf/1.webp",
+      "imageHint": "modern office"
+    },
+    {
+      "id": "admin-tech-2",
+      "description": "Planificación Corporativa",
+      "imageUrl": "https://i.postimg.cc/RVw7j5hG/descarga.jpg",
+      "imageHint": "corporate meeting"
+    },
+    {
+      "id": "admin-tech-3",
+      "description": "Servicios Administrativos Premium",
+      "imageUrl": "https://i.postimg.cc/hPVLHWvZ/desktop_wallpaper_best_4_administrative_services_backgrounds_on_hip_administration.jpg",
+      "imageHint": "business district"
+    },
+    {
+      "id": "admin-tech-4",
+      "description": "Entorno Profesional",
+      "imageUrl": "https://i.postimg.cc/YCk67nLT/premium_photo_1661490222612_f6702049e9d1.avif",
+      "imageHint": "professional workspace"
     }
   ]
 }

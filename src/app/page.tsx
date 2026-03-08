@@ -359,6 +359,27 @@ export default function Home() {
                           </div>
                         ))}
                       </section>
+                      <section className="space-y-8">
+                        <h5 className="text-3xl font-black text-primary uppercase tracking-tighter flex items-center gap-3"><ImageIcon className="h-8 w-8 text-accent" /> Galería Tecnológica</h5>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                          {[getImgUrl("admin-tech-1"), getImgUrl("admin-tech-2"), getImgUrl("admin-tech-3"), getImgUrl("admin-tech-4")].map((img, i) => (
+                            <Dialog key={i}>
+                              <DialogTrigger asChild>
+                                <div className="relative aspect-video rounded-[2rem] overflow-hidden border-4 border-white shadow-xl cursor-zoom-in group">
+                                  <Image src={img} alt="Admin Tech Gallery" fill className="object-cover group-hover:scale-110 transition-transform duration-700" />
+                                  <div className="absolute inset-0 bg-accent/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"><Sparkles className="text-white h-10 w-10 animate-pulse" /></div>
+                                </div>
+                              </DialogTrigger>
+                              <DialogContent className="max-w-[90vw] w-fit p-0 border-none bg-transparent shadow-none">
+                                <DialogTitle className="sr-only">Zoom Imagen Administrativa</DialogTitle>
+                                <div className="relative overflow-hidden rounded-[2rem] shadow-2xl">
+                                  <Image src={img} alt="Zoom Admin" width={1200} height={800} className="max-h-[85vh] w-auto border-4 border-white/20" />
+                                </div>
+                              </DialogContent>
+                            </Dialog>
+                          ))}
+                        </div>
+                      </section>
                     </div>
                     <div className="space-y-8">
                       <div className="p-8 bg-slate-900 rounded-[3rem] text-white space-y-6 shadow-2xl sticky top-8">
