@@ -242,24 +242,24 @@ export default function Home() {
         <section id="inicio" className="relative min-h-[75vh] flex items-center py-10 scroll-mt-24 overflow-hidden">
           {/* Capas de Fondo Estilizadas y Profesionales */}
           <div className="absolute inset-0 z-0">
-            {/* Imagen Universitaria de Fondo con Visibilidad Mejorada */}
+            {/* Imagen Universitaria de Fondo con Visibilidad Sutil */}
             <div className="absolute inset-0">
               <Image 
                 src={heroImage?.imageUrl || ""} 
                 alt="Fachada Institucional UPTJAA" 
                 fill 
-                className="object-cover opacity-40 scale-105" 
+                className="object-cover opacity-10 scale-105" 
                 priority
               />
             </div>
 
-            {/* Gradientes de Claridad y Enfoque - Ajustados para que se vea más el fondo */}
-            <div className="absolute inset-0 bg-gradient-to-r from-white/90 via-white/50 to-transparent" />
+            {/* Gradientes de Claridad y Enfoque */}
+            <div className="absolute inset-0 bg-gradient-to-r from-white via-white/80 to-transparent" />
             <div className="absolute inset-0 bg-gradient-to-b from-white/20 via-transparent to-[#F8FAFC]" />
             
             {/* Capa de Refinado Tecnológico (Cuadrícula Sutil) */}
             <div 
-              className="absolute inset-0 opacity-[0.05]"
+              className="absolute inset-0 opacity-[0.03]"
               style={{
                 backgroundImage: `radial-gradient(#284D99 0.8px, transparent 0.8px)`,
                 backgroundSize: '32px 32px'
