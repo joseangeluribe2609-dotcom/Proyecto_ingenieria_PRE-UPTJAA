@@ -175,7 +175,7 @@ export default function Home() {
     <div className="flex flex-col min-h-screen bg-[#F8FAFC] overflow-x-hidden scroll-smooth">
       {/* Menu de Navegacion Interactivo y Fijo Circular Flotante */}
       <header className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-6xl h-11 md:h-13 bg-white/80 backdrop-blur-xl border border-gray-100 shadow-2xl rounded-full transition-all duration-500">
-        <div className="h-full px-5 md:px-10 flex justify-between items-center gap-3">
+        <div className="h-full px-5 md:px-10 flex justify-between items-center gap-8 md:gap-12">
           <Link href="/" className="flex items-center gap-2 md:gap-4 group md:ml-1">
             <div className="relative w-7 h-7 md:w-9 md:h-9 shrink-0 transition-transform group-hover:scale-110 duration-500">
               <Image src={logoImage?.imageUrl || ""} alt="Logo" fill className="object-contain" priority />
@@ -185,12 +185,12 @@ export default function Home() {
             </span>
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-6">
+          <nav className="hidden lg:flex items-center gap-10 md:gap-16">
             <NavLinks />
           </nav>
 
-          <div className="flex items-center gap-3 md:gap-4 md:mr-1">
-            <div className="hidden sm:flex items-center gap-5">
+          <div className="flex items-center gap-5 md:gap-10 md:mr-1">
+            <div className="hidden sm:flex items-center gap-6 md:gap-10">
               <Link href="/login" className="text-[9px] md:text-[11px] font-black uppercase tracking-widest text-[#284D99] hover:text-[#4DCEE5] transition-all hover:scale-105">
                 Iniciar Sesión
               </Link>

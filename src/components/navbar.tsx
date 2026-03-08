@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import Link from "next/navigation";
 import Image from "next/image";
 import { LogOut, LayoutDashboard, Settings, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -60,7 +60,7 @@ export function Navbar() {
 
   return (
     <nav className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-6xl border bg-white/90 backdrop-blur-xl shadow-2xl h-16 rounded-full transition-all">
-      <div className="container mx-auto px-4 h-full flex items-center justify-between gap-4 overflow-hidden">
+      <div className="container mx-auto px-4 h-full flex items-center justify-between gap-8 md:gap-12 overflow-hidden">
         <Link href="/dashboard" className="flex items-center gap-2 md:gap-3 shrink-0 group">
           <div className="relative w-8 h-8 md:w-10 md:h-10">
             <Image 
@@ -76,8 +76,8 @@ export function Navbar() {
           <span className="font-headline font-black text-lg tracking-tighter text-primary sm:hidden">UPTJAA</span>
         </Link>
 
-        <div className="flex items-center gap-1 md:gap-4 overflow-x-auto no-scrollbar">
-          <div className="flex items-center gap-1 md:gap-3 whitespace-nowrap">
+        <div className="flex items-center gap-2 md:gap-6 overflow-x-auto no-scrollbar">
+          <div className="flex items-center gap-2 md:gap-5 whitespace-nowrap">
             {!isAdminPath ? (
               <>
                 <Link href="/dashboard" className="hidden xs:block">
