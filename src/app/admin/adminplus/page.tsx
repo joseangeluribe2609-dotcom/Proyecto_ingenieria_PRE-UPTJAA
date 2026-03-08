@@ -212,7 +212,7 @@ export default function AdminPlusPage() {
   return (
     <div className="min-h-screen bg-[#F0F4F8]">
       <Navbar />
-      <main className="container mx-auto px-6 py-10 space-y-10">
+      <main className="container mx-auto px-6 pt-24 pb-10 space-y-10">
         <div className="flex justify-between items-center">
           <div>
             <h1 className="text-4xl font-black text-primary tracking-tight uppercase flex items-center gap-3">

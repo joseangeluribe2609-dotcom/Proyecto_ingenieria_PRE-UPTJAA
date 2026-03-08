@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -60,10 +61,10 @@ export function Navbar() {
   if (isAuthPage) return null;
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 w-full border-b bg-white/95 backdrop-blur-xl shadow-xl h-20 md:h-24">
+    <nav className="fixed top-0 left-0 right-0 z-50 w-full border-b bg-white/95 backdrop-blur-xl shadow-md h-16 md:h-20">
       <div className="container mx-auto px-4 h-full flex items-center justify-between gap-4">
-        <Link href="/dashboard" className="flex items-center gap-2 md:gap-4 shrink-0 group">
-          <div className="relative w-10 h-10 md:w-14 md:h-14">
+        <Link href="/dashboard" className="flex items-center gap-2 md:gap-3 shrink-0 group">
+          <div className="relative w-8 h-8 md:w-10 md:h-10">
             <Image 
               src={logoImage?.imageUrl || ""} 
               alt="Logo" 
@@ -71,7 +72,7 @@ export function Navbar() {
               className="object-contain"
             />
           </div>
-          <span className="font-headline font-black text-xl md:text-2xl lg:text-3xl tracking-tighter text-primary whitespace-nowrap uppercase">
+          <span className="font-headline font-black text-lg md:text-xl tracking-tighter text-primary whitespace-nowrap uppercase">
             PREINSCRIPCIONES-<span className="text-transparent bg-clip-text bg-gradient-to-r from-accent to-primary">UPTJAA</span>
           </span>
         </Link>
@@ -80,9 +81,9 @@ export function Navbar() {
           <Button 
             variant="outline" 
             onClick={handleRefresh} 
-            className="hidden lg:flex items-center gap-2 font-black border-2 border-accent text-accent hover:bg-accent hover:text-white transition-all h-10 md:h-14 px-4 md:px-8 rounded-xl shadow-lg"
+            className="hidden lg:flex items-center gap-2 font-black border-2 border-accent text-accent hover:bg-accent hover:text-white transition-all h-10 md:h-12 px-4 md:px-6 rounded-xl shadow-sm"
           >
-            <RefreshCw className="h-4 w-4 md:h-5 md:w-5 animate-spin-slow" />
+            <RefreshCw className="h-4 w-4 animate-spin-slow" />
             REINICIAR SISTEMA
           </Button>
 
@@ -90,24 +91,24 @@ export function Navbar() {
             variant="ghost" 
             size="icon" 
             onClick={handleRefresh} 
-            className="lg:hidden text-accent h-10 w-10"
+            className="lg:hidden text-accent h-9 w-9"
           >
-            <RefreshCw className="h-5 w-5" />
+            <RefreshCw className="h-4 w-4" />
           </Button>
 
           <div className="flex items-center gap-1 md:gap-2">
             {!isAdminPath ? (
               <>
                 <Link href="/dashboard" className="hidden sm:block">
-                  <Button variant="ghost" className="flex items-center gap-2 font-bold text-sm md:text-lg">
-                    <LayoutDashboard className="h-4 w-4 md:h-5 md:w-5" />
+                  <Button variant="ghost" className="flex items-center gap-2 font-bold text-sm md:text-base">
+                    <LayoutDashboard className="h-4 w-4" />
                     Catálogo
                   </Button>
                 </Link>
                 {isAdminUser && (
                   <Link href="/admin/dashboard" className="hidden sm:block">
-                    <Button variant="outline" className="flex items-center gap-2 font-bold text-sm md:text-lg border-accent text-accent">
-                      <Settings className="h-4 w-4 md:h-5 md:w-5" />
+                    <Button variant="outline" className="flex items-center gap-2 font-bold text-sm md:text-base border-accent text-accent">
+                      <Settings className="h-4 w-4" />
                       Admin
                     </Button>
                   </Link>
@@ -116,22 +117,22 @@ export function Navbar() {
             ) : (
               <>
                 <Link href="/admin/dashboard" className="hidden md:block">
-                  <Button variant="ghost" className={cn("flex items-center gap-2 font-bold text-sm md:text-lg", pathname === "/admin/dashboard" && "text-accent font-black")}>
-                    <LayoutDashboard className="h-4 w-4 md:h-5 md:w-5" />
+                  <Button variant="ghost" className={cn("flex items-center gap-2 font-bold text-sm md:text-base", pathname === "/admin/dashboard" && "text-accent font-black")}>
+                    <LayoutDashboard className="h-4 w-4" />
                     Dashboard
                   </Button>
                 </Link>
                 <Link href="/admin/adminplus" className="hidden lg:block">
-                  <Button variant="ghost" className={cn("flex items-center gap-2 font-bold text-sm md:text-lg", pathname === "/admin/adminplus" && "text-accent font-black")}>
-                    <Settings2 className="h-4 w-4 md:h-5 md:w-5" />
+                  <Button variant="ghost" className={cn("flex items-center gap-2 font-bold text-sm md:text-base", pathname === "/admin/adminplus" && "text-accent font-black")}>
+                    <Settings2 className="h-4 w-4" />
                     Admin+
                   </Button>
                 </Link>
               </>
             )}
 
-            <Button variant="ghost" size="icon" onClick={handleLogout} className="text-destructive h-10 w-10 md:h-12 md:w-12">
-              <LogOut className="h-5 w-5 md:h-6 md:w-6" />
+            <Button variant="ghost" size="icon" onClick={handleLogout} className="text-destructive h-9 w-9 md:h-10 md:w-10">
+              <LogOut className="h-4 w-4 md:h-5 md:w-5" />
             </Button>
           </div>
         </div>

@@ -1,3 +1,4 @@
+
 "use client";
 
 import * as React from "react";
@@ -191,7 +192,7 @@ export default function CareerDetailPage(props: { params: Promise<{ id: string }
     <div className="min-h-screen bg-background">
       <Navbar />
       
-      <main className="container mx-auto px-4 py-8 max-w-6xl">
+      <main className="container mx-auto px-4 pt-24 pb-8 max-w-6xl">
         <Link href="/dashboard" className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary mb-8 transition-colors">
           <ArrowLeft className="h-4 w-4" />
           Volver al catálogo

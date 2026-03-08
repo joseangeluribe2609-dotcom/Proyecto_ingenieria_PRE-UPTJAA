@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from "next/image";
@@ -120,7 +121,7 @@ function DashboardContent() {
     <div className="min-h-screen flex flex-col bg-background overflow-x-hidden">
       <Navbar />
       
-      <main className="flex-1 container mx-auto px-4 py-8">
+      <main className="flex-1 container mx-auto px-4 pt-24 pb-8">
         {myRegistrations && myRegistrations.length > 0 && (
           <div className="mb-12 animate-in slide-in-from-top-4 duration-1000">
             <h2 className="text-xl md:text-2xl font-black text-primary mb-6 flex items-center gap-3">

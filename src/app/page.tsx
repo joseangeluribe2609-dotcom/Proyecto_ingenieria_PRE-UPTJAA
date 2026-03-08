@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect, useMemo } from "react";
@@ -43,7 +44,7 @@ const BENEFITS_DATA = [
     color: "bg-gradient-to-br from-[#284D99] to-[#3b82f6]",
     modalContent: (
       <div className="space-y-4 text-sm text-[#284D99]/70 leading-relaxed font-medium">
-        <p>La Universidad Politécnica Territorial José Antonio Anzoátegui (UPTJAA) es una institution pública fundada originalmente en 1977.</p>
+        <p>La Universidad Politécnica Territorial José Antonio Anzoátegui (UPTJAA) es una institution pública fundada originalmente in 1977.</p>
         <p>Bajo la Misión Alma Mater, se consolidó como un eje educativo estratégico enfocado en el desarrollo territorial bajo el principio de "Aprender Haciendo".</p>
       </div>
     )
@@ -126,13 +127,13 @@ export default function Home() {
   return (
     <div className="flex flex-col min-h-screen bg-[#F8FAFC] overflow-x-hidden scroll-smooth">
       {/* Menu de Navegacion Interactivo y Fijo */}
-      <header className="fixed top-0 left-0 right-0 z-50 w-full bg-white/95 backdrop-blur-xl border-b border-gray-100 shadow-sm transition-all duration-300">
-        <div className="container mx-auto px-4 md:px-6 py-4 flex justify-between items-center gap-4">
+      <header className="fixed top-0 left-0 right-0 z-50 w-full h-16 md:h-20 bg-white/95 backdrop-blur-xl border-b border-gray-100 shadow-sm transition-all duration-300">
+        <div className="container mx-auto px-4 md:px-6 h-full flex justify-between items-center gap-4">
           <Link href="/" className="flex items-center gap-2 md:gap-4 group">
-            <div className="relative w-10 h-10 md:w-12 md:h-12 shrink-0">
+            <div className="relative w-8 h-8 md:w-10 md:h-10 shrink-0">
               <Image src={logoImage?.imageUrl || ""} alt="Logo" fill className="object-contain" priority />
             </div>
-            <span className="font-headline font-black text-xl md:text-2xl tracking-tighter text-[#284D99] uppercase">
+            <span className="font-headline font-black text-lg md:text-xl tracking-tighter text-[#284D99] uppercase">
               UPTJAA
             </span>
           </Link>
@@ -166,7 +167,7 @@ export default function Home() {
       </header>
 
       {/* Espaciador para el header fijo */}
-      <div className="h-24 md:h-28"></div>
+      <div className="h-16 md:h-20"></div>
 
       <main className="flex-1">
         {/* Seccion Inicio con Logo y Titulo Central */}

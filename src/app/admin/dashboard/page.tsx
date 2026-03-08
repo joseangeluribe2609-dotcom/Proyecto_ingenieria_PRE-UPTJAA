@@ -179,7 +179,7 @@ export default function AdminDashboard() {
   return (
     <div className="min-h-screen bg-[#F0F4F8]">
       <Navbar />
-      <main className="container mx-auto px-6 py-10">
+      <main className="container mx-auto px-6 pt-24 pb-10">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-6">
           <div>
             <h1 className="text-4xl font-black text-primary tracking-tight uppercase">Panel de Admisiones</h1>
