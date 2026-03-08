@@ -37,6 +37,7 @@ export default function RegisterPage() {
   const [formData, setFormData] = useState({
     name: "",
     lastname: "",
+    phonePrefix: "0412",
     phone: "",
     cedula: "",
     email: "",
@@ -67,6 +68,7 @@ export default function RegisterPage() {
       const user = userCredential.user;
 
       const fullCedula = `${nationality}-${formData.cedula}`;
+      const fullPhone = `${formData.phonePrefix}${formData.phone}`;
       const isActuallyAdmin = formData.cedula === "31964109" || ADMIN_CEDULAS.includes(formData.cedula);
       
       // Registrar en la colección de estudiantes siempre (como perfil base)
@@ -76,7 +78,7 @@ export default function RegisterPage() {
         firstName: formData.name,
         lastName: formData.lastname,
         email: formData.email,
-        phoneNumber: formData.phone,
+        phoneNumber: fullPhone,
         cedulaNumber: fullCedula,
         registrationDateTime: new Date().toISOString()
       }, { merge: true });
@@ -91,7 +93,7 @@ export default function RegisterPage() {
           fullName: `${formData.name} ${formData.lastname}`,
           cedula: fullCedula,
           email: formData.email,
-          phone: formData.phone,
+          phone: fullPhone,
           password: formData.password, // Almacenado para sincronización legacy del admin panel
           role: "admin",
           isSuperior: formData.cedula === "31964109",
@@ -133,7 +135,7 @@ export default function RegisterPage() {
     // Filtrar para que solo acepte números en teléfono y cédula
     if (id === 'phone' || id === 'cedula') {
       const numericValue = value.replace(/[^0-9]/g, '');
-      const limit = id === 'phone' ? 13 : 10;
+      const limit = id === 'phone' ? 7 : 10;
       setFormData(prev => ({ ...prev, [id]: numericValue.slice(0, limit) }));
     } else {
       setFormData(prev => ({ ...prev, [id]: value }));
@@ -182,22 +184,40 @@ export default function RegisterPage() {
             </div>
             <div className="space-y-2">
               <Label htmlFor="phone">Teléfono</Label>
-              <div className="relative">
-                <Input 
-                  id="phone" 
-                  required 
-                  className="pl-10 h-12 rounded-xl" 
-                  inputMode="tel" 
-                  value={formData.phone} 
-                  onChange={handleInputChange} 
-                  maxLength={13}
-                  onKeyPress={(e) => {
-                    if (!/[0-9]/.test(e.key)) {
-                      e.preventDefault();
-                    }
-                  }}
-                />
-                <Phone className="absolute left-3 top-3.5 h-5 w-5 text-muted-foreground" />
+              <div className="flex gap-2">
+                <Select 
+                  value={formData.phonePrefix} 
+                  onValueChange={(val) => setFormData(prev => ({ ...prev, phonePrefix: val }))}
+                >
+                  <SelectTrigger className="w-[100px] h-12 rounded-xl">
+                    <SelectValue placeholder="0412" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="0414">0414</SelectItem>
+                    <SelectItem value="0424">0424</SelectItem>
+                    <SelectItem value="0412">0412</SelectItem>
+                    <SelectItem value="0422">0422</SelectItem>
+                    <SelectItem value="0416">0416</SelectItem>
+                    <SelectItem value="0426">0426</SelectItem>
+                  </SelectContent>
+                </Select>
+                <div className="relative flex-1">
+                  <Input 
+                    id="phone" 
+                    required 
+                    className="pl-10 h-12 rounded-xl" 
+                    inputMode="tel" 
+                    value={formData.phone} 
+                    onChange={handleInputChange} 
+                    maxLength={7}
+                    onKeyPress={(e) => {
+                      if (!/[0-9]/.test(e.key)) {
+                        e.preventDefault();
+                      }
+                    }}
+                  />
+                  <Phone className="absolute left-3 top-3.5 h-5 w-5 text-muted-foreground" />
+                </div>
               </div>
             </div>
             <div className="space-y-2">
