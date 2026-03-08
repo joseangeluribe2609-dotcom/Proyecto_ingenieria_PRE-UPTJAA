@@ -38,13 +38,18 @@ export function Navbar() {
     }
   }, [adminRole]);
 
-  const handleLogout = async () => {
-    try {
-      await signOut(auth);
-      router.push("/");
-    } catch (error) {
-      console.error("Logout error:", error);
-    }
+  const handleLogout = () => {
+    if (!auth) return;
+    
+    signOut(auth)
+      .then(() => {
+        // Redireccionamiento directo y forzado al inicio para evitar desvíos
+        window.location.href = "/";
+      })
+      .catch((error) => {
+        console.error("Logout error:", error);
+        window.location.href = "/";
+      });
   };
 
   const handleRefresh = () => {
