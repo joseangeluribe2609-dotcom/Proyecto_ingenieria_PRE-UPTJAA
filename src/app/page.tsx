@@ -295,7 +295,7 @@ export default function Home() {
                   <div className="relative w-10 h-10 lg:w-12 lg:h-12 mx-auto lg:mx-0 mb-2">
                     <Image src={logoImage?.imageUrl || ""} alt="Logo" fill className="object-contain" priority />
                   </div>
-                  <h1 className="text-2xl md:text-4xl font-black text-white tracking-tighter leading-none uppercase drop-shadow-lg">
+                  <h1 className="text-3xl md:text-[40px] font-black text-white tracking-tighter leading-none uppercase drop-shadow-lg">
                     PORTAL DE<br/>
                     <span className="text-[#4DCEE5]">PREINSCRIPCIÓN</span>
                   </h1>
@@ -514,8 +514,8 @@ export default function Home() {
                   <Phone className="h-8 w-8 md:h-10 md:w-10" />
                 </div>
                 <div className="text-center">
-                  <h4 className="font-black text-[#284D99] uppercase text-[9px] md:text-[10px] tracking-widest mb-1">Centro de Atención</h4>
-                  <p className="text-lg md:text-2xl font-black text-primary">0412-312-9614</p>
+                  <h4 className="font-black text-[#284D99] uppercase text-[10px] md:text-xs tracking-widest mb-1">Centro de Atención</h4>
+                  <p className="text-xl md:text-3xl font-black text-primary">0412-312-9614</p>
                 </div>
               </div>
 
