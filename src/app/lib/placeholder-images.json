@@ -150,6 +150,30 @@
       "description": "Entorno Profesional",
       "imageUrl": "https://i.postimg.cc/YCk67nLT/premium_photo_1661490222612_f6702049e9d1.avif",
       "imageHint": "professional workspace"
+    },
+    {
+      "id": "cont-tech-1",
+      "description": "Análisis Contable Digital",
+      "imageUrl": "https://i.postimg.cc/W1JBR4rW/accounting_background_b5jiod0mfbngcb7w.jpg",
+      "imageHint": "accounting analysis"
+    },
+    {
+      "id": "cont-tech-2",
+      "description": "Gestión Financiera Moderna",
+      "imageUrl": "https://i.postimg.cc/MpjCkGR3/accounting_background_cibmy7pqe7f66nkf.jpg",
+      "imageHint": "financial management"
+    },
+    {
+      "id": "cont-tech-3",
+      "description": "Auditoría de Datos",
+      "imageUrl": "https://i.postimg.cc/Cxf3yKDJ/c91e5488aa82ea043390cb1462c20f3a.jpg",
+      "imageHint": "data audit"
+    },
+    {
+      "id": "cont-tech-4",
+      "description": "Contabilidad Estratégica",
+      "imageUrl": "https://i.postimg.cc/zGRsmfW0/pngtree_d_render_illustrating_concepts_of_accounting_and_financial_management_in_business_image_3737.jpg",
+      "imageHint": "strategic accounting"
     }
   ]
 }
