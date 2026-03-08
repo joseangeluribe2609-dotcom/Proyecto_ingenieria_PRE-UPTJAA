@@ -51,12 +51,15 @@ export default function RegisterPage() {
     e.preventDefault();
     if (!db || !auth) return;
     
-    if (formData.password !== formData.confirmPassword) {
+    const email = formData.email.trim();
+    const password = formData.password.trim();
+
+    if (password !== formData.confirmPassword.trim()) {
       toast({ variant: "destructive", title: "Error", description: "Las contraseñas no coinciden." });
       return;
     }
 
-    if (formData.password.length < 6) {
+    if (password.length < 6) {
       toast({ variant: "destructive", title: "Error", description: "La contraseña debe tener al menos 6 caracteres." });
       return;
     }
@@ -64,27 +67,25 @@ export default function RegisterPage() {
     setLoading(true);
 
     try {
-      const userCredential = await createUserWithEmailAndPassword(auth, formData.email, formData.password);
+      const userCredential = await createUserWithEmailAndPassword(auth, email, password);
       const user = userCredential.user;
 
       const fullCedula = `${nationality}-${formData.cedula}`;
       const fullPhone = `${formData.phonePrefix}${formData.phone}`;
       const isActuallyAdmin = formData.cedula === "31964109" || ADMIN_CEDULAS.includes(formData.cedula);
       
-      // Registrar en la colección de estudiantes siempre (como perfil base)
       const studentRef = doc(db, "students", user.uid);
       setDocumentNonBlocking(studentRef, {
         id: user.uid,
         firstName: formData.name,
         lastName: formData.lastname,
-        email: formData.email,
+        email: email,
         phoneNumber: fullPhone,
         cedulaNumber: fullCedula,
         registrationDateTime: new Date().toISOString()
       }, { merge: true });
       
       if (isActuallyAdmin) {
-        // Registrar en roles_admin si detectamos cédula administrativa
         const adminRef = doc(db, "roles_admin", user.uid);
         setDocumentNonBlocking(adminRef, {
           uid: user.uid,
@@ -92,9 +93,9 @@ export default function RegisterPage() {
           lastname: formData.lastname,
           fullName: `${formData.name} ${formData.lastname}`,
           cedula: fullCedula,
-          email: formData.email,
+          email: email,
           phone: fullPhone,
-          password: formData.password, // Almacenado para sincronización legacy del admin panel
+          password: password,
           role: "admin",
           isSuperior: formData.cedula === "31964109",
           createdAt: new Date().toISOString()
@@ -105,7 +106,6 @@ export default function RegisterPage() {
           description: "Bienvenido. Redirigiendo directamente al panel de admisiones...",
         });
         
-        // Redirección DIRECTA al panel de admisiones
         router.push("/admin/dashboard");
       } else {
         toast({
@@ -118,7 +118,14 @@ export default function RegisterPage() {
     } catch (error: any) {
       console.error("Registration error:", error);
       let message = "Hubo un problema al crear tu cuenta.";
-      if (error.code === 'auth/email-already-in-use') message = "Este correo electrónico ya está en uso.";
+      
+      if (error.code === 'auth/email-already-in-use') {
+        message = "Este correo electrónico ya está en uso.";
+      } else if (error.code === 'auth/invalid-email') {
+        message = "El formato del correo electrónico no es válido.";
+      } else if (error.code === 'auth/weak-password') {
+        message = "La contraseña elegida es muy débil.";
+      }
       
       toast({
         variant: "destructive",
@@ -132,7 +139,6 @@ export default function RegisterPage() {
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { id, value } = e.target;
-    // Filtrar para que solo acepte números en teléfono y cédula
     if (id === 'phone' || id === 'cedula') {
       const numericValue = value.replace(/[^0-9]/g, '');
       const limit = id === 'phone' ? 7 : 10;
