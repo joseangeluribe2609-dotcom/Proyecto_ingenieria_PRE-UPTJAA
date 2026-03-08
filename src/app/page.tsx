@@ -33,7 +33,14 @@ import {
   Flag,
   ShieldCheck,
   X,
-  Target
+  Target,
+  Code2,
+  Cpu,
+  Server,
+  Database,
+  BrainCircuit,
+  Lock as LockIcon,
+  ChevronDown
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PlaceHolderImages, ImagePlaceholder } from "@/lib/placeholder-images";
@@ -57,243 +64,20 @@ import { format } from "date-fns";
 import { es } from "date-fns/locale";
 import { cn } from "@/lib/utils";
 
-const BENEFITS_DATA = [
-  {
-    icon: <History className="h-8 w-8 text-white" />,
-    title: "Nuestra Historia",
-    desc: "Desde 1977 transformando el futuro técnico de la nación.",
-    color: "from-[#284D99] via-[#4DCEE5] to-[#284D99]",
-    image: "https://i.postimg.cc/05K3LcyB/fachada_uptjaa_jpg.jpg",
-    imageHint: "university history",
-    modalContent: (
-      <div className="space-y-16">
-        <div className="relative">
-          <span className="absolute -top-10 -left-4 text-[120px] font-black text-primary/5 select-none pointer-events-none">1976</span>
-          <div className="relative z-10 space-y-6">
-            <h4 className="text-4xl md:text-7xl font-black text-primary uppercase tracking-tighter leading-none">
-              EL ORIGEN DE <br/> <span className="text-accent italic">UNA LEYENDA</span>
-            </h4>
-            <div className="max-w-3xl bg-gradient-to-r from-primary/5 to-transparent p-6 md:p-8 rounded-[2rem] border-l-[8px] border-accent">
-              <p className="text-lg md:text-2xl font-bold text-primary/80 leading-tight">
-                Todo comenzó el <span className="text-accent">22 de abril de 1976</span>. Por Decreto Presidencial del presidente Carlos Andrés Pérez, nació un sueño para honrar a nuestro prócer <span className="underline decoration-accent decoration-[4px]">José Antonio Anzoátegui</span>.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          <div className="space-y-6 order-2 lg:order-1">
-            <div className="flex items-center gap-4">
-              <div className="h-16 w-16 rounded-2xl bg-accent flex items-center justify-center text-white shadow-xl rotate-6">
-                <Flag className="h-8 w-8" />
-              </div>
-              <span className="text-2xl md:text-4xl font-black text-primary uppercase tracking-tighter">Primeros Pasos (1977)</span>
-            </div>
-            <p className="text-lg md:text-xl font-medium text-muted-foreground leading-relaxed">
-              Las clases iniciaron en 1977 en instalaciones temporales. Mientras los cimientos de nuestras sedes se levantaban, ya estábamos forjando el futuro.
-            </p>
-          </div>
-          <Dialog>
-            <DialogTrigger asChild>
-              <div className="relative h-[300px] md:h-[400px] rounded-[3rem] overflow-hidden shadow-2xl border-[6px] border-white cursor-zoom-in group">
-                <Image src="https://i.postimg.cc/t4BgVLKx/Uptjaa-El-Tigre.jpg" alt="Sede El Tigre" fill className="object-cover group-hover:scale-110 transition-transform duration-[1s]" />
-                <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors" />
-                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                  <Sparkles className="h-12 w-12 text-white animate-pulse" />
-                </div>
-              </div>
-            </DialogTrigger>
-            <DialogContent className="max-w-[90vw] w-fit p-0 border-none bg-transparent shadow-none">
-              <DialogTitle className="sr-only">Sede El Tigre - Vista Histórica</DialogTitle>
-              <Image src="https://i.postimg.cc/t4BgVLKx/Uptjaa-El-Tigre.jpg" alt="Zoom Sede" width={1200} height={800} className="max-h-[85vh] w-auto rounded-[2rem] shadow-2xl" />
-            </DialogContent>
-          </Dialog>
-        </div>
-
-        <div className="bg-primary p-8 md:p-12 rounded-[3rem] text-white relative overflow-hidden group">
-          <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:scale-125 transition-transform duration-1000">
-            <Rocket className="h-40 w-40" />
-          </div>
-          <div className="relative z-10 space-y-6">
-            <h4 className="text-3xl md:text-5xl font-black uppercase tracking-tighter leading-none">La Expansión <br/><span className="text-accent">Dorada</span></h4>
-            <p className="text-xl md:text-2xl font-bold text-white/80 max-w-2xl leading-tight">
-              En los 80s y 90s, el campus de El Tigre fue el epicentro. Nos expandimos a Barcelona, Pariaguán, Clarines y Anaco.
-            </p>
-          </div>
-        </div>
-
-        <div className="space-y-8">
-          <h4 className="font-black text-primary uppercase text-[10px] tracking-[0.5em] flex items-center gap-3 justify-center">
-            <ImageIcon className="h-5 w-5 text-accent" /> ÁLBUM DEL LEGADO Y OTRAS SEDES
-          </h4>
-          <div className="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6">
-            {[
-              "https://i.postimg.cc/t4BgVLKx/Uptjaa-El-Tigre.jpg",
-              "https://i.postimg.cc/6QS5MC5x/descarga-(1).jpg",
-              "https://i.postimg.cc/50C9Tj6k/Adobe-Express-file-(1).jpg",
-              "https://i.postimg.cc/PJCJtK3p/Airbrush-IMAGE-ENHANCER-1772923842050-1772923842051.jpg",
-              "https://i.postimg.cc/tTS7Q85x/Airbrush-IMAGE-ENHANCER-1772923763587-1772923763587.jpg"
-            ].map((img, i) => (
-              <Dialog key={i}>
-                <DialogTrigger asChild>
-                  <div className="relative rounded-[2rem] overflow-hidden border-2 border-primary/5 shadow-xl group cursor-zoom-in hover:rotate-1 transition-all">
-                    <Image 
-                      src={img} 
-                      alt={`Historia UPTJAA ${i+1}`} 
-                      width={600}
-                      height={400}
-                      className="w-full h-auto group-hover:scale-105 transition-transform"
-                    />
-                    <div className="absolute inset-0 bg-black/10 group-hover:bg-black/40 transition-colors flex items-center justify-center opacity-0 group-hover:opacity-100">
-                      <Sparkles className="text-white h-10 w-10 animate-pulse" />
-                    </div>
-                  </div>
-                </DialogTrigger>
-                <DialogContent className="max-w-[90vw] w-fit p-0 border-none bg-transparent shadow-none flex items-center justify-center">
-                  <DialogTitle className="sr-only">Galería Histórica {i + 1}</DialogTitle>
-                  <Image 
-                    src={img} 
-                    alt="Detalle" 
-                    width={1400} 
-                    height={900} 
-                    className="max-h-[85vh] w-auto rounded-[2rem] shadow-2xl border-4 border-white/20"
-                  />
-                </DialogContent>
-              </Dialog>
-            ))}
-          </div>
-        </div>
-      </div>
-    )
-  },
-  {
-    icon: <Globe className="h-8 w-8 text-white" />,
-    title: "PNFs Disponibles",
-    desc: "Carreras innovadoras diseñadas para el mercado global actual.",
-    color: "from-[#4DCEE5] to-[#284D99]",
-    image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=1080",
-    imageHint: "technology education",
-    modalContent: (
-      <div className="space-y-12">
-        <div className="text-center space-y-4">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-accent/10 rounded-full border border-accent/20">
-            <Target className="h-4 w-4 text-accent" />
-            <span className="text-[10px] font-black text-accent uppercase tracking-widest">Nuestra Oferta Académica</span>
-          </div>
-          <h4 className="text-4xl md:text-6xl font-black text-primary uppercase tracking-tighter leading-none">
-            IMPULSO <span className="text-accent italic">FUTURISTA</span>
-          </h4>
-        </div>
-
-        <div className="grid md:grid-cols-2 gap-8">
-          {[
-            { 
-              name: "Informática", 
-              desc: "Arquitectura de software, redes neuronales y transformación digital.", 
-              img: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=800",
-              hint: "cyber security"
-            },
-            { 
-              name: "Administración", 
-              desc: "Inteligencia de negocios, marketing exponencial y gerencia 4.0.", 
-              img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=800",
-              hint: "data analytics"
-            },
-            { 
-              name: "Contaduría", 
-              desc: "Blockchain aplicada, auditoría digital y finanzas algorítmicas.", 
-              img: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&q=80&w=800",
-              hint: "fintech"
-            },
-            { 
-              name: "Turismo", 
-              desc: "Ecoturismo de alta gama, gestión de cruceros y destinos inteligentes.", 
-              img: "https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&q=80&w=800",
-              hint: "luxury travel"
-            },
-            { 
-              name: "Educación Inicial", 
-              desc: "Neurodidáctica, entornos virtuales y pedagogía del siglo XXI.", 
-              img: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&q=80&w=800",
-              hint: "future school"
-            }
-          ].map((pnf) => (
-            <div key={pnf.name} className="group relative rounded-[2.5rem] overflow-hidden bg-white border-2 border-primary/5 shadow-xl hover:scale-[1.02] transition-all duration-500">
-              <div className="relative h-48 w-full">
-                <Image 
-                  src={pnf.img} 
-                  alt={pnf.name} 
-                  fill 
-                  className="object-cover group-hover:scale-105 transition-transform duration-1000" 
-                  data-ai-hint={pnf.hint}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent" />
-                <div className="absolute bottom-4 left-6">
-                  <h5 className="text-2xl font-black text-white uppercase tracking-tighter">{pnf.name}</h5>
-                </div>
-              </div>
-              <div className="p-6 space-y-4">
-                <p className="text-primary/70 font-bold leading-tight">{pnf.desc}</p>
-                <div className="flex items-center justify-between border-t border-primary/10 pt-4">
-                  <span className="text-[10px] font-black text-primary uppercase">+1200 Estudiantes</span>
-                  <div className="p-2 bg-accent/10 rounded-lg group-hover:bg-accent group-hover:text-white transition-all">
-                    <ArrowRight className="h-4 w-4" />
-                  </div>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    )
-  },
-  {
-    icon: <Zap className="h-8 w-8 text-white" />,
-    title: "Nuestros Valores",
-    desc: "Ética, compromiso social y excelencia en cada proyecto.",
-    color: "from-[#1e3a8a] to-[#4DCEE5]",
-    image: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&q=80&w=1080",
-    imageHint: "students collaboration",
-    modalContent: (
-      <div className="space-y-12">
-        <div className="text-center space-y-4">
-          <h4 className="text-4xl md:text-6xl font-black text-primary uppercase tracking-tighter leading-none">ADN <span className="text-accent">UPTJAA</span></h4>
-          <p className="text-lg md:text-xl font-bold text-muted-foreground italic">Los pilares que sostienen nuestra visión.</p>
-        </div>
-        <div className="grid sm:grid-cols-2 gap-6">
-          {[
-            { v: "Aprender Haciendo", icon: <Zap className="h-6 w-6" />, desc: "Teoría vinculada a la praxis real." },
-            { v: "Compromiso Social", icon: <Users className="h-6 w-6" />, desc: "Desarrollo estratégico de la nación." },
-            { v: "Ética Integral", icon: <ShieldCheck className="h-6 w-6" />, desc: "Formación de ciudadanos íntegros." },
-            { v: "Soberanía País", icon: <Flag className="h-6 w-6" />, desc: "Independencia y conocimiento soberano." }
-          ].map((item) => (
-            <div key={item.v} className="bg-primary/5 p-8 rounded-[2rem] flex flex-col gap-4 items-center text-center hover:bg-primary hover:text-white transition-all duration-500 group">
-              <div className="p-4 bg-primary/10 rounded-xl group-hover:bg-white/20 transition-all">{item.icon}</div>
-              <div className="space-y-1">
-                <span className="font-black uppercase tracking-tighter text-xl leading-none block">{item.v}</span>
-                <p className="text-muted-foreground group-hover:text-white/70 font-medium text-xs">{item.desc}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    )
-  }
-];
-
 export default function Home() {
   const router = useRouter();
   const [isClient, setIsClient] = useState(false);
   const [currentYear, setCurrentYear] = useState(2025);
   const { user, isUserLoading } = useUser();
   const db = useFirestore();
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [isStatusDialogOpen, setIsStatusDialogOpen] = useState(false);
+  const [selectedPNF, setSelectedPNF] = useState<string | null>(null);
 
   useEffect(() => {
     setIsClient(true);
     setCurrentYear(new Date().getFullYear());
   }, []);
-
-  const [isStatusDialogOpen, setIsStatusDialogOpen] = useState(false);
 
   const sliderImages = useMemo(() => [
     { id: "img-1", imageUrl: "https://i.postimg.cc/05K3LcyB/fachada_uptjaa_jpg.jpg", description: "Fachada UPTJAA" },
@@ -304,8 +88,6 @@ export default function Home() {
     { id: "img-6", imageUrl: "https://images.unsplash.com/photo-1564429238817-393bd4286b2d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080", description: "Educación Inicial" },
     { id: "img-7", imageUrl: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080", description: "Gestión Estratégica" },
   ], []);
-
-  const [activeSlide, setActiveSlide] = useState(0);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -325,6 +107,377 @@ export default function Home() {
   const { data: myRegistrations, isLoading: loadingRegs } = useCollection(myRegistrationsQuery);
 
   const logoImage = useMemo(() => PlaceHolderImages.find(img => img.id === "university-logo"), []);
+
+  const BENEFITS_DATA = [
+    {
+      id: "historia",
+      icon: <History className="h-8 w-8 text-white" />,
+      title: "Nuestra Historia",
+      desc: "Desde 1977 transformando el futuro técnico de la nación.",
+      color: "from-[#284D99] via-[#4DCEE5] to-[#284D99]",
+      image: "https://i.postimg.cc/05K3LcyB/fachada_uptjaa_jpg.jpg",
+      imageHint: "university history",
+      modalContent: (
+        <div className="space-y-16">
+          <div className="relative">
+            <span className="absolute -top-10 -left-4 text-[120px] font-black text-primary/5 select-none pointer-events-none">1976</span>
+            <div className="relative z-10 space-y-6">
+              <h4 className="text-4xl md:text-7xl font-black text-primary uppercase tracking-tighter leading-none">
+                EL ORIGEN DE <br/> <span className="text-accent italic">UNA LEYENDA</span>
+              </h4>
+              <div className="max-w-3xl bg-gradient-to-r from-primary/5 to-transparent p-6 md:p-8 rounded-[2rem] border-l-[8px] border-accent">
+                <p className="text-lg md:text-2xl font-bold text-primary/80 leading-tight">
+                  Todo comenzó el <span className="text-accent">22 de abril de 1976</span>. Por Decreto Presidencial del presidente Carlos Andrés Pérez, nació un sueño para honrar a nuestro prócer <span className="underline decoration-accent decoration-[4px]">José Antonio Anzoátegui</span>.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div className="space-y-6 order-2 lg:order-1">
+              <div className="flex items-center gap-4">
+                <div className="h-16 w-16 rounded-2xl bg-accent flex items-center justify-center text-white shadow-xl rotate-6">
+                  <Flag className="h-8 w-8" />
+                </div>
+                <span className="text-2xl md:text-4xl font-black text-primary uppercase tracking-tighter">Primeros Pasos (1977)</span>
+              </div>
+              <p className="text-lg md:text-xl font-medium text-muted-foreground leading-relaxed">
+                Las clases iniciaron en 1977. Empezamos en instalaciones temporales, pero con una ambición infinita. Mientras los cimientos de nuestras sedes actuales se levantaban, ya estábamos forjando el futuro.
+              </p>
+            </div>
+            <Dialog>
+              <DialogTrigger asChild>
+                <div className="relative h-[300px] md:h-[400px] rounded-[3rem] overflow-hidden shadow-2xl border-[6px] border-white cursor-zoom-in group">
+                  <Image src="https://i.postimg.cc/t4BgVLKx/Uptjaa-El-Tigre.jpg" alt="Sede El Tigre" fill className="object-cover group-hover:scale-110 transition-transform duration-[1s]" />
+                  <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors" />
+                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                    <Sparkles className="h-12 w-12 text-white animate-pulse" />
+                  </div>
+                </div>
+              </DialogTrigger>
+              <DialogContent className="max-w-[90vw] w-fit p-0 border-none bg-transparent shadow-none">
+                <DialogTitle className="sr-only">Sede El Tigre - Vista Histórica</DialogTitle>
+                <div className="relative overflow-hidden rounded-[2rem] shadow-2xl">
+                  <Image src="https://i.postimg.cc/t4BgVLKx/Uptjaa-El-Tigre.jpg" alt="Zoom Sede" width={1200} height={800} className="max-h-[85vh] w-auto" />
+                </div>
+              </DialogContent>
+            </Dialog>
+          </div>
+
+          <div className="bg-primary p-8 md:p-12 rounded-[3rem] text-white relative overflow-hidden group">
+            <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:scale-125 transition-transform duration-1000">
+              <Rocket className="h-40 w-40" />
+            </div>
+            <div className="relative z-10 space-y-6">
+              <h4 className="text-3xl md:text-5xl font-black uppercase tracking-tighter leading-none">La Expansión <br/><span className="text-accent">Dorada</span></h4>
+              <p className="text-xl md:text-2xl font-bold text-white/80 max-w-2xl leading-tight">
+                En los 80s y 90s, el campus de El Tigre se convirtió en el epicentro. Nos expandimos a Barcelona, Pariaguán, Clarines y Anaco, creando una red imparable de conocimiento.
+              </p>
+              <div className="flex flex-wrap gap-3">
+                {["Masterías", "Doctorados", "Investigación", "Soberanía"].map(tag => (
+                  <span key={tag} className="px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs font-black uppercase tracking-widest">{tag}</span>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="space-y-12">
+            <div className="relative flex items-center gap-6">
+              <div className="h-20 w-20 md:h-32 md:w-32 rounded-full bg-accent flex items-center justify-center text-white text-2xl md:text-4xl font-black shadow-2xl shrink-0">2013</div>
+              <div className="space-y-2">
+                <h4 className="text-2xl md:text-4xl font-black text-primary uppercase tracking-tighter">Hito Histórico: UPT</h4>
+                <p className="text-lg md:text-2xl font-bold text-muted-foreground italic leading-none">
+                  "Elevamos nuestro nivel. De instituto a Universidad Politécnica Territorial. Ingeniería, Licenciatura y el poder del 'Aprender Haciendo' para toda la nación."
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="space-y-8">
+            <h4 className="font-black text-primary uppercase text-xs tracking-[0.5em] flex items-center gap-2 justify-center">
+              <ImageIcon className="h-5 w-5 text-accent" /> Álbum del Legado y otras sedes
+            </h4>
+            <div className="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6">
+              {[
+                "https://i.postimg.cc/t4BgVLKx/Uptjaa-El-Tigre.jpg",
+                "https://i.postimg.cc/6QS5MC5x/descarga-(1).jpg",
+                "https://i.postimg.cc/50C9Tj6k/Adobe-Express-file-(1).jpg",
+                "https://i.postimg.cc/PJCJtK3p/Airbrush-IMAGE-ENHANCER-1772923842050-1772923842051.jpg",
+                "https://i.postimg.cc/tTS7Q85x/Airbrush-IMAGE-ENHANCER-1772923763587-1772923763587.jpg"
+              ].map((img, i) => (
+                <Dialog key={i}>
+                  <DialogTrigger asChild>
+                    <div className="relative rounded-[2rem] overflow-hidden border-2 border-primary/5 shadow-xl group cursor-zoom-in hover:rotate-1 transition-all">
+                      <Image 
+                        src={img} 
+                        alt={`Historia UPTJAA ${i+1}`} 
+                        width={600}
+                        height={400}
+                        className="w-full h-auto group-hover:scale-105 transition-transform"
+                      />
+                      <div className="absolute inset-0 bg-black/10 group-hover:bg-black/40 transition-colors flex items-center justify-center opacity-0 group-hover:opacity-100">
+                        <Sparkles className="text-white h-10 w-10 animate-pulse" />
+                      </div>
+                    </div>
+                  </DialogTrigger>
+                  <DialogContent className="max-w-[90vw] w-fit p-0 border-none bg-transparent shadow-none flex items-center justify-center">
+                    <DialogTitle className="sr-only">Imagen Histórica {i + 1}</DialogTitle>
+                    <div className="relative overflow-hidden rounded-[2rem] shadow-2xl">
+                      <Image 
+                        src={img} 
+                        alt="Detalle" 
+                        width={1400} 
+                        height={900} 
+                        className="max-h-[85vh] w-auto border-4 border-white/20"
+                      />
+                    </div>
+                  </DialogContent>
+                </Dialog>
+              ))}
+            </div>
+          </div>
+        </div>
+      )
+    },
+    {
+      id: "pnfs",
+      icon: <Globe className="h-8 w-8 text-white" />,
+      title: "PNFs Disponibles",
+      desc: "Carreras innovadoras diseñadas para el mercado global actual.",
+      color: "from-[#4DCEE5] to-[#284D99]",
+      image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=1080",
+      imageHint: "technology education",
+      modalContent: (
+        <div className="space-y-12">
+          {selectedPNF === "informatica" ? (
+            <div className="animate-in fade-in slide-in-from-right-8 duration-500 space-y-12">
+              <Button 
+                variant="ghost" 
+                onClick={() => setSelectedPNF(null)}
+                className="group flex items-center gap-2 text-primary font-black uppercase text-xs tracking-widest hover:bg-primary/5"
+              >
+                <ChevronLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" /> Volver al catálogo
+              </Button>
+
+              <div className="relative h-[300px] md:h-[500px] rounded-[3.5rem] overflow-hidden shadow-2xl border-[10px] border-white">
+                <Image 
+                  src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=1400" 
+                  alt="Informática High-Tech" 
+                  fill 
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/20 to-transparent" />
+                <div className="absolute bottom-10 left-10 space-y-4">
+                  <div className="p-4 bg-accent rounded-2xl w-fit shadow-2xl"><Code2 className="h-10 w-10 text-white" /></div>
+                  <h4 className="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter leading-none">
+                    PNF EN <br/> <span className="text-accent italic">INFORMÁTICA</span>
+                  </h4>
+                </div>
+              </div>
+
+              <div className="grid lg:grid-cols-3 gap-10">
+                <div className="lg:col-span-2 space-y-10">
+                  <section className="space-y-6">
+                    <h5 className="text-3xl font-black text-primary uppercase tracking-tighter flex items-center gap-3">
+                      <Target className="h-8 w-8 text-accent" /> Resumen de Carrera
+                    </h5>
+                    <p className="text-xl font-bold text-muted-foreground leading-relaxed">
+                      El Programa Nacional de Formación en Informática es el pilar de la transformación digital institucional. Formamos profesionales integrales capaces de diseñar, desarrollar y gestionar soluciones tecnológicas soberanas, integrando software de vanguardia con infraestructura de red segura.
+                    </p>
+                  </section>
+
+                  <section className="grid sm:grid-cols-2 gap-6">
+                    {[
+                      { icon: <Cpu />, title: "Arquitectura", desc: "Hardware y sistemas operativos de alto rendimiento." },
+                      { icon: <Database />, title: "Data Core", desc: "Gestión avanzada de bases de datos y Big Data." },
+                      { icon: <BrainCircuit />, title: "IA & ML", desc: "Redes neuronales y algoritmos inteligentes." },
+                      { icon: <LockIcon />, title: "Ciberseguridad", desc: "Defensa táctica y protección de datos críticos." }
+                    ].map((item, i) => (
+                      <div key={i} className="p-8 bg-primary/5 rounded-[2.5rem] border-2 border-primary/5 hover:border-accent transition-all group">
+                        <div className="p-4 bg-primary/10 rounded-2xl w-fit text-primary mb-4 group-hover:bg-accent group-hover:text-white transition-all">
+                          {item.icon}
+                        </div>
+                        <h6 className="text-xl font-black text-primary uppercase tracking-tighter mb-2">{item.title}</h6>
+                        <p className="text-muted-foreground font-bold text-sm leading-tight">{item.desc}</p>
+                      </div>
+                    ))}
+                  </section>
+
+                  <section className="bg-primary p-10 rounded-[3rem] text-white space-y-6">
+                    <h5 className="text-3xl font-black uppercase tracking-tighter">¿Qué vas a aprender?</h5>
+                    <div className="grid gap-4">
+                      {[
+                        "Programación en múltiples paradigmas (Python, JS, C++, Java).",
+                        "Desarrollo de Aplicaciones Móviles y Web Progresivas.",
+                        "Administración de Redes y Servidores Linux/Unix.",
+                        "Gestión de Proyectos bajo metodologías ágiles (Scrum/Kanban).",
+                        "Auditoría de Sistemas y Seguridad Perimetral."
+                      ].map((item, i) => (
+                        <div key={i} className="flex items-center gap-4 text-lg font-bold">
+                          <CheckCircle2 className="h-6 w-6 text-accent shrink-0" />
+                          <span>{item}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+                </div>
+
+                <div className="space-y-8">
+                  <div className="bg-white rounded-[2.5rem] border-4 border-gray-50 p-8 shadow-xl space-y-6 sticky top-8">
+                    <h5 className="text-2xl font-black text-primary uppercase tracking-tighter">Estadísticas Clave</h5>
+                    <div className="space-y-6">
+                      <div className="flex justify-between items-end border-b-2 border-dashed pb-4">
+                        <span className="text-muted-foreground font-black uppercase text-[10px]">Demanda Laboral</span>
+                        <span className="text-3xl font-black text-accent">98%</span>
+                      </div>
+                      <div className="flex justify-between items-end border-b-2 border-dashed pb-4">
+                        <span className="text-muted-foreground font-black uppercase text-[10px]">Duración (Ing)</span>
+                        <span className="text-3xl font-black text-primary">4 Años</span>
+                      </div>
+                      <div className="flex justify-between items-end border-b-2 border-dashed pb-4">
+                        <span className="text-muted-foreground font-black uppercase text-[10px]">Labs Propios</span>
+                        <span className="text-3xl font-black text-accent">6</span>
+                      </div>
+                    </div>
+                    <div className="pt-4">
+                      <Image 
+                        src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=600" 
+                        alt="Code View" 
+                        width={400} 
+                        height={300} 
+                        className="rounded-2xl shadow-lg border-2 border-primary/5"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <>
+              <div className="text-center space-y-4">
+                <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-accent/10 rounded-full border border-accent/20">
+                  <Target className="h-4 w-4 text-accent" />
+                  <span className="text-[10px] font-black text-accent uppercase tracking-widest">Oferta Académica</span>
+                </div>
+                <h4 className="text-4xl md:text-6xl font-black text-primary uppercase tracking-tighter leading-none">
+                  IMPULSO <span className="text-accent italic">FUTURISTA</span>
+                </h4>
+                <p className="text-muted-foreground font-bold text-lg max-w-2xl mx-auto italic">
+                  Explora los Programas Nacionales de Formación diseñados bajo el modelo de vanguardia tecnológica de la UPTJAA.
+                </p>
+              </div>
+
+              <div className="grid md:grid-cols-2 gap-8">
+                {[
+                  { 
+                    id: "informatica",
+                    name: "Informática", 
+                    desc: "Arquitectura de software, redes neuronales y transformación digital.", 
+                    img: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=800",
+                    hint: "cyber security"
+                  },
+                  { 
+                    id: "administracion",
+                    name: "Administración", 
+                    desc: "Inteligencia de negocios, marketing exponencial y gerencia 4.0.", 
+                    img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=800",
+                    hint: "data analytics"
+                  },
+                  { 
+                    id: "contaduria",
+                    name: "Contaduría", 
+                    desc: "Blockchain aplicada, auditoría digital y finanzas algorítmicas.", 
+                    img: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&q=80&w=800",
+                    hint: "fintech"
+                  },
+                  { 
+                    id: "turismo",
+                    name: "Turismo", 
+                    desc: "Ecoturismo de alta gama, gestión de cruceros y destinos inteligentes.", 
+                    img: "https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&q=80&w=800",
+                    hint: "luxury travel"
+                  },
+                  { 
+                    id: "educacion-inicial",
+                    name: "Educación Inicial", 
+                    desc: "Neurodidáctica, entornos virtuales y pedagogía del siglo XXI.", 
+                    img: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&q=80&w=800",
+                    hint: "future school"
+                  }
+                ].map((pnf) => (
+                  <div 
+                    key={pnf.id} 
+                    onClick={() => pnf.id === "informatica" && setSelectedPNF("informatica")}
+                    className="group relative rounded-[2.5rem] overflow-hidden bg-white border-2 border-primary/5 shadow-xl hover:scale-[1.02] transition-all duration-500 cursor-pointer"
+                  >
+                    <div className="relative h-56 w-full">
+                      <Image 
+                        src={pnf.img} 
+                        alt={pnf.name} 
+                        fill 
+                        className="object-cover group-hover:scale-105 transition-transform duration-1000" 
+                        data-ai-hint={pnf.hint}
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/40 to-transparent" />
+                      <div className="absolute bottom-6 left-8">
+                        <span className="px-3 py-1 bg-accent text-white text-[10px] font-black uppercase rounded-full mb-2 inline-block">PNF</span>
+                        <h5 className="text-3xl font-black text-white uppercase tracking-tighter">{pnf.name}</h5>
+                      </div>
+                    </div>
+                    <div className="p-8 space-y-6">
+                      <p className="text-primary/70 font-bold leading-tight text-lg">{pnf.desc}</p>
+                      <div className="flex items-center justify-between border-t border-primary/10 pt-6">
+                        <div className="flex items-center gap-2">
+                          <Users className="h-4 w-4 text-accent" />
+                          <span className="text-[10px] font-black text-primary uppercase">+1200 Estudiantes</span>
+                        </div>
+                        <div className="flex items-center gap-2 text-accent font-black text-xs uppercase tracking-widest group-hover:gap-4 transition-all">
+                          {pnf.id === "informatica" ? "Ver Detalles" : "Próximamente"} <ArrowRight className="h-4 w-4" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
+        </div>
+      )
+    },
+    {
+      id: "valores",
+      icon: <Zap className="h-8 w-8 text-white" />,
+      title: "Nuestros Valores",
+      desc: "Ética, compromiso social y excelencia en cada proyecto.",
+      color: "from-[#1e3a8a] to-[#4DCEE5]",
+      image: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&q=80&w=1080",
+      imageHint: "students collaboration",
+      modalContent: (
+        <div className="space-y-12">
+          <div className="text-center space-y-4">
+            <h4 className="text-4xl md:text-6xl font-black text-primary uppercase tracking-tighter leading-none">ADN <span className="text-accent">UPTJAA</span></h4>
+            <p className="text-lg md:text-xl font-bold text-muted-foreground italic">Los pilares que sostienen nuestra visión.</p>
+          </div>
+          <div className="grid sm:grid-cols-2 gap-6">
+            {[
+              { v: "Aprender Haciendo", icon: <Zap className="h-6 w-6" />, desc: "Teoría vinculada a la praxis real." },
+              { v: "Compromiso Social", icon: <Users className="h-6 w-6" />, desc: "Desarrollo estratégico de la nación." },
+              { v: "Ética Integral", icon: <ShieldCheck className="h-6 w-6" />, desc: "Formación de ciudadanos íntegros." },
+              { v: "Soberanía País", icon: <Flag className="h-6 w-6" />, desc: "Independencia y conocimiento soberano." }
+            ].map((item) => (
+              <div key={item.v} className="bg-primary/5 p-8 rounded-[2rem] flex flex-col gap-4 items-center text-center hover:bg-primary hover:text-white transition-all duration-500 group">
+                <div className="p-4 bg-primary/10 rounded-xl group-hover:bg-white/20 transition-all">{item.icon}</div>
+                <div className="space-y-1">
+                  <span className="font-black uppercase tracking-tighter text-xl leading-none block">{item.v}</span>
+                  <p className="text-muted-foreground group-hover:text-white/70 font-medium text-xs">{item.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )
+    }
+  ];
 
   const handleStatusCheck = () => {
     if (!user || user.isAnonymous) {
@@ -550,7 +703,7 @@ export default function Home() {
           
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-0 divide-y-2 lg:divide-y-0 lg:divide-x-2 divide-white border-y-2 border-white shadow-2xl w-full">
             {BENEFITS_DATA.map((benefit, idx) => (
-              <Dialog key={idx}>
+              <Dialog key={idx} onOpenChange={(open) => !open && setSelectedPNF(null)}>
                 <DialogTrigger asChild>
                   <div className="group relative h-[500px] md:h-[750px] overflow-hidden cursor-pointer transition-all duration-700">
                     <div className="absolute inset-0 z-0">
