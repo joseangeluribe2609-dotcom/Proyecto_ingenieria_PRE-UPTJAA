@@ -244,7 +244,23 @@ export default function AdminPlusPage() {
               </div>
               <div className="space-y-2">
                 <Label className="font-bold text-xs uppercase tracking-widest text-muted-foreground">Teléfono</Label>
-                <Input required placeholder="0412..." value={newAdmin.phone} onChange={e => setNewAdmin({...newAdmin, phone: e.target.value})} className="h-12 rounded-xl" />
+                <Input 
+                  required 
+                  placeholder="0412..." 
+                  value={newAdmin.phone} 
+                  onChange={e => {
+                    const val = e.target.value.replace(/[^0-9]/g, '');
+                    setNewAdmin({...newAdmin, phone: val.slice(0, 13)});
+                  }} 
+                  className="h-12 rounded-xl"
+                  inputMode="tel"
+                  maxLength={13}
+                  onKeyPress={(e) => {
+                    if (!/[0-9]/.test(e.key)) {
+                      e.preventDefault();
+                    }
+                  }}
+                />
               </div>
               <div className="space-y-2">
                 <Label className="font-bold text-xs uppercase tracking-widest text-muted-foreground">Cédula</Label>

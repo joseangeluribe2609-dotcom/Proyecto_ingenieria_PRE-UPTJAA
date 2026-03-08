@@ -377,13 +377,16 @@ export default function CareerDetailPage(props: { params: Promise<{ id: string }
                               required 
                               placeholder="1234567" 
                               className="h-11" 
-                              maxLength={7} 
+                              maxLength={9} 
                               pattern="[0-9]*"
                               inputMode="tel"
                               onKeyPress={(e) => {
                                 if (!/[0-9]/.test(e.key)) {
                                   e.preventDefault();
                                 }
+                              }}
+                              onChange={(e) => {
+                                e.target.value = e.target.value.replace(/[^0-9]/g, '');
                               }}
                             />
                           </div>

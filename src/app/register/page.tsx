@@ -130,7 +130,13 @@ export default function RegisterPage() {
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { id, value } = e.target;
-    setFormData(prev => ({ ...prev, [id]: value }));
+    // Filtrar para que solo acepte números en teléfono y cédula
+    if (id === 'phone' || id === 'cedula') {
+      const numericValue = value.replace(/[^0-9]/g, '');
+      setFormData(prev => ({ ...prev, [id]: numericValue }));
+    } else {
+      setFormData(prev => ({ ...prev, [id]: value }));
+    }
   };
 
   return (
@@ -176,7 +182,20 @@ export default function RegisterPage() {
             <div className="space-y-2">
               <Label htmlFor="phone">Teléfono</Label>
               <div className="relative">
-                <Input id="phone" required className="pl-10 h-12 rounded-xl" inputMode="tel" value={formData.phone} onChange={handleInputChange} />
+                <Input 
+                  id="phone" 
+                  required 
+                  className="pl-10 h-12 rounded-xl" 
+                  inputMode="tel" 
+                  value={formData.phone} 
+                  onChange={handleInputChange} 
+                  maxLength={13}
+                  onKeyPress={(e) => {
+                    if (!/[0-9]/.test(e.key)) {
+                      e.preventDefault();
+                    }
+                  }}
+                />
                 <Phone className="absolute left-3 top-3.5 h-5 w-5 text-muted-foreground" />
               </div>
             </div>
