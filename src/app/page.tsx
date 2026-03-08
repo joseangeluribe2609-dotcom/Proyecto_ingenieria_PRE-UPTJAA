@@ -52,7 +52,8 @@ import {
   Compass,
   Palmtree,
   Utensils,
-  Plane
+  Plane,
+  Camera
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
@@ -199,7 +200,7 @@ export default function Home() {
 
           <div className="space-y-8">
             <h4 className="font-black text-primary uppercase text-xs tracking-[0.5em] flex items-center gap-2 justify-center text-center">
-              <ImageIcon className="h-5 w-5 text-accent" /> Álbum del Legado y otras sedes pon aqui
+              <ImageIcon className="h-5 w-5 text-accent" /> Álbum del Legado y otras sedes de la universidad
             </h4>
             <div className="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6">
               {[
@@ -262,6 +263,7 @@ export default function Home() {
                     {selectedPNF === "informatica" ? <Code2 className="h-10 w-10 text-white" /> : 
                      selectedPNF === "administracion" ? <Briefcase className="h-10 w-10 text-white" /> :
                      selectedPNF === "contaduria" ? <Calculator className="h-10 w-10 text-white" /> :
+                     selectedPNF === "turismo" ? <Palmtree className="h-10 w-10 text-white" /> :
                      <Compass className="h-10 w-10 text-white" />}
                   </div>
                   <h4 className="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter leading-none">
@@ -277,11 +279,23 @@ export default function Home() {
                       {selectedPNF === "informatica" ? "Formamos profesionales integrales capaces de diseñar, desarrollar y gestionar soluciones tecnológicas soberanas." :
                        selectedPNF === "administracion" ? "Líderes estratégicos capaces de gestionar organizaciones en entornos de alta competitividad y cambio constante." :
                        selectedPNF === "contaduria" ? "Expertos en transparencia financiera, auditoría digital y gestión estratégica de recursos económicos." :
-                       "Gestores de destinos turísticos sustentables, capaces de potenciar el patrimonio con innovación y calidad de servicio."}
+                       selectedPNF === "turismo" ? "Formamos gestores de destinos turísticos sustentables, capaces de potenciar el patrimonio con innovación, calidad de servicio y visión global." :
+                       "Formación de excelencia bajo el modelo de universidad politécnica territorial."}
                     </p>
                   </section>
                   <section className="grid sm:grid-cols-2 gap-6">
-                    {[
+                    {selectedPNF === "turismo" ? [
+                      { icon: <Palmtree />, title: "Ecoturismo", desc: "Preservación y lujo sustentable." },
+                      { icon: <Utensils />, title: "Gastronomía", desc: "Identidad y arte culinario." },
+                      { icon: <Plane />, title: "Gestión de Destinos", desc: "Planificación inteligente." },
+                      { icon: <Compass />, title: "Cruceros", desc: "Logística internacional." }
+                    ].map((item, i) => (
+                      <div key={i} className="p-8 bg-primary/5 rounded-[2.5rem] border-2 border-primary/5 hover:border-accent transition-all group">
+                        <div className="p-4 bg-primary/10 rounded-2xl w-fit text-primary mb-4 group-hover:bg-accent group-hover:text-white transition-all">{item.icon}</div>
+                        <h6 className="text-xl font-black text-primary uppercase tracking-tighter mb-2">{item.title}</h6>
+                        <p className="text-muted-foreground font-bold text-sm leading-tight">{item.desc}</p>
+                      </div>
+                    )) : [
                       { icon: <Cpu />, title: "Arquitectura", desc: "Sistemas de alta complejidad." },
                       { icon: <Database />, title: "Data Core", desc: "Gestión de datos masivos." },
                       { icon: <BrainCircuit />, title: "IA & ML", desc: "Algoritmos del futuro." },
@@ -315,7 +329,7 @@ export default function Home() {
                   { id: "turismo", name: "Turismo", desc: "Ecoturismo de alta gama y gestión de destinos inteligentes.", img: getImgUrl("turismo") },
                   { id: "educacion-inicial", name: "Educación Inicial", desc: "Neurodidáctica y pedagogía del siglo XXI.", img: getImgUrl("educacion-inicial") }
                 ].map((pnf) => (
-                  <div key={pnf.id} onClick={() => (pnf.id !== "educacion-inicial") && setSelectedPNF(pnf.id)} className="group relative rounded-[2.5rem] overflow-hidden bg-white border-2 border-primary/5 shadow-xl hover:scale-[1.02] transition-all duration-500 cursor-pointer">
+                  <div key={pnf.id} onClick={() => setSelectedPNF(pnf.id)} className="group relative rounded-[2.5rem] overflow-hidden bg-white border-2 border-primary/5 shadow-xl hover:scale-[1.02] transition-all duration-500 cursor-pointer">
                     <div className="relative h-56 w-full">
                       <Image src={pnf.img} alt={pnf.name} fill className="object-cover group-hover:scale-105 transition-transform duration-1000" />
                       <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/40 to-transparent" />
@@ -329,7 +343,7 @@ export default function Home() {
                       <div className="flex items-center justify-between border-t border-primary/10 pt-6">
                         <div className="flex items-center gap-2"><Users className="h-4 w-4 text-accent" /><span className="text-[10px] font-black text-primary uppercase">+1200 Estudiantes</span></div>
                         <div className="flex items-center gap-2 text-accent font-black text-xs uppercase tracking-widest group-hover:gap-4 transition-all">
-                          {pnf.id !== "educacion-inicial" ? "Ver Detalles" : "Próximamente"} <ArrowRight className="h-4 w-4" />
+                          Ver Detalles <ArrowRight className="h-4 w-4" />
                         </div>
                       </div>
                     </div>
