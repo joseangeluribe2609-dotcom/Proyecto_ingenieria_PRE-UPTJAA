@@ -30,7 +30,8 @@ import {
   ImageIcon,
   Sparkles,
   Rocket,
-  Flag
+  Flag,
+  ShieldCheck
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PlaceHolderImages, ImagePlaceholder } from "@/lib/placeholder-images";
