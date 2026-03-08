@@ -114,16 +114,7 @@ export function Navbar() {
                   </Link>
                 )}
               </>
-            ) : (
-              <>
-                <Link href="/admin/dashboard" className="hidden md:block">
-                  <Button variant="ghost" className={cn("flex items-center gap-2 font-bold text-sm md:text-base", pathname === "/admin/dashboard" && "text-accent font-black")}>
-                    <LayoutDashboard className="h-4 w-4" />
-                    Registros
-                  </Button>
-                </Link>
-              </>
-            )}
+            ) : null}
 
             <Button variant="ghost" size="icon" onClick={handleLogout} className="text-destructive h-9 w-9 md:h-10 md:w-10">
               <LogOut className="h-4 w-4 md:h-5 md:w-5" />
