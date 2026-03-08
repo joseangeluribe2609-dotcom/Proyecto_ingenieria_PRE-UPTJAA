@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect, useMemo } from "react";
@@ -1015,26 +1014,135 @@ export default function Home() {
       image: getImgUrl("contaduria"),
       imageHint: "students collaboration",
       modalContent: (
-        <div className="space-y-12">
-          <div className="text-center space-y-4">
-            <h4 className="text-4xl md:text-6xl font-black text-primary uppercase tracking-tighter leading-none">ADN <span className="text-accent">UPTJAA</span></h4>
-            <p className="text-lg md:text-xl font-bold text-muted-foreground italic">Los pilares que sostienen nuestra visión.</p>
+        <div className="space-y-20 pb-20">
+          <div className="relative text-center space-y-6">
+            <span className="absolute -top-12 left-1/2 -translate-x-1/2 text-[100px] md:text-[180px] font-black text-primary/5 select-none pointer-events-none tracking-tighter uppercase">HONOR</span>
+            <div className="relative z-10 space-y-4">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-accent/10 rounded-full border border-accent/20">
+                <ShieldCheck className="h-4 w-4 text-accent" />
+                <span className="text-[10px] font-black text-accent uppercase tracking-[0.3em]">NUESTRO CÓDIGO</span>
+              </div>
+              <h4 className="text-5xl md:text-8xl font-black text-primary uppercase tracking-tighter leading-none">EL ADN DE LA <br/> <span className="text-accent italic">EXCELENCIA</span></h4>
+              <p className="text-xl md:text-3xl font-bold text-muted-foreground max-w-3xl mx-auto leading-tight">
+                No solo formamos profesionales; forjamos los cimientos del desarrollo nacional con principios inquebrantables.
+              </p>
+            </div>
           </div>
-          <div className="grid sm:grid-cols-2 gap-6">
+
+          <div className="grid md:grid-cols-2 gap-8 md:gap-12">
             {[
-              { v: "Aprender Haciendo", icon: <Zap />, desc: "Teoría vinculada a la praxis real." },
-              { v: "Compromiso Social", icon: <Users />, desc: "Desarrollo estratégico de la nación." },
-              { v: "Ética Integral", icon: <ShieldCheck />, desc: "Formación de ciudadanos íntegros." },
-              { v: "Soberanía País", icon: <Flag />, desc: "Independencia y conocimiento soberano." }
-            ].map((item) => (
-              <div key={item.v} className="bg-primary/5 p-8 rounded-[2rem] flex flex-col gap-4 items-center text-center hover:bg-primary hover:text-white transition-all duration-500 group">
-                <div className="p-4 bg-primary/10 rounded-xl group-hover:bg-white/20 transition-all">{item.icon}</div>
-                <div className="space-y-1">
-                  <span className="font-black uppercase tracking-tighter text-xl leading-none block">{item.v}</span>
-                  <p className="text-muted-foreground group-hover:text-white/70 font-medium text-xs">{item.desc}</p>
+              { 
+                v: "Aprender Haciendo", 
+                icon: <Zap className="h-10 w-10" />, 
+                keyword: "PRAXIS",
+                desc: "Nuestra metodología rompe las barreras del aula. Aquí, el conocimiento se valida en la acción, transformando la teoría en soluciones tangibles para el mundo real.",
+                color: "bg-blue-600"
+              },
+              { 
+                v: "Compromiso Social", 
+                icon: <Users className="h-10 w-10" />, 
+                keyword: "UNIÓN",
+                desc: "Nuestra ciencia está al servicio del pueblo. Cada proyecto, cada investigación y cada egresado lleva consigo el mandato de mejorar la calidad de vida de su comunidad.",
+                color: "bg-accent"
+              },
+              { 
+                v: "Ética Integral", 
+                icon: <ShieldCheck className="h-10 w-10" />, 
+                keyword: "VALOR",
+                desc: "La honestidad y la transparencia no son opciones, son nuestro motor. Formamos ciudadanos cuya integridad es tan sólida como su conocimiento técnico.",
+                color: "bg-primary"
+              },
+              { 
+                v: "Soberanía País", 
+                icon: <Flag className="h-10 w-10" />, 
+                keyword: "LIBERTAD",
+                desc: "Buscamos la independencia tecnológica y el pensamiento crítico. Educamos para que nuestra nación sea dueña de su propio destino a través del saber.",
+                color: "bg-slate-900"
+              }
+            ].map((item, i) => (
+              <div key={i} className="group relative p-10 md:p-12 rounded-[3.5rem] bg-white border-2 border-primary/5 shadow-xl hover:shadow-2xl transition-all duration-500 overflow-hidden">
+                <div className={cn("absolute top-0 right-0 w-32 h-32 opacity-5 transition-transform duration-700 group-hover:scale-150 group-hover:rotate-12 flex items-center justify-center", item.color)}>
+                   {item.icon}
+                </div>
+                
+                <div className="relative z-10 space-y-6">
+                  <div className={cn("p-5 rounded-2xl w-fit text-white shadow-xl transition-transform group-hover:scale-110 group-hover:rotate-3", item.color)}>
+                    {item.icon}
+                  </div>
+                  
+                  <div className="space-y-2">
+                    <span className="text-[10px] font-black uppercase tracking-[0.4em] text-accent">{item.keyword}</span>
+                    <h5 className="text-3xl md:text-4xl font-black text-primary uppercase tracking-tighter leading-none">{item.v}</h5>
+                  </div>
+                  
+                  <p className="text-muted-foreground font-bold text-lg leading-relaxed">{item.desc}</p>
+                  
+                  <div className="pt-4 flex items-center gap-2">
+                    <div className="h-1 flex-1 bg-gray-100 rounded-full overflow-hidden">
+                      <div className={cn("h-full w-0 group-hover:w-full transition-all duration-1000", item.color)} />
+                    </div>
+                  </div>
                 </div>
               </div>
             ))}
+          </div>
+
+          <div className="relative p-12 md:p-20 rounded-[4rem] bg-primary text-white overflow-hidden shadow-2xl">
+            <Image 
+              src={getImgUrl("university-hero")} 
+              alt="Misión Vision" 
+              fill 
+              className="object-cover opacity-20 scale-110"
+            />
+            <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary/80 to-transparent" />
+            
+            <div className="relative z-10 grid lg:grid-cols-2 gap-12 items-center">
+              <div className="space-y-8">
+                <h4 className="text-4xl md:text-6xl font-black uppercase tracking-tighter leading-none">NUESTRA <br/><span className="text-accent italic">PROMESA</span></h4>
+                <p className="text-xl md:text-2xl font-bold leading-tight text-white/90">
+                  "En la UPTJAA, no solo entregamos un título; entregamos una antorcha de conocimiento que iluminará el camino hacia una Venezuela potencia, productiva y soberana."
+                </p>
+                <div className="flex flex-wrap gap-4">
+                  {[
+                    { label: "Excelencia", icon: <Target className="h-5 w-5" /> },
+                    { label: "Innovación", icon: <Rocket className="h-5 w-5" /> },
+                    { label: "Humanismo", icon: <Heart className="h-5 w-5" /> }
+                  ].map(badge => (
+                    <div key={badge.label} className="flex items-center gap-2 px-6 py-3 bg-white/10 backdrop-blur-md rounded-full border border-white/20">
+                      <span className="text-accent">{badge.icon}</span>
+                      <span className="text-sm font-black uppercase tracking-widest">{badge.label}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              
+              <div className="bg-white/5 backdrop-blur-xl p-8 md:p-12 rounded-[3rem] border border-white/10 space-y-8">
+                <div className="flex items-center gap-4 border-b border-white/10 pb-6">
+                  <div className="h-16 w-16 rounded-full bg-accent flex items-center justify-center font-black text-2xl shadow-2xl text-white">25</div>
+                  <div>
+                    <p className="text-xs font-black uppercase tracking-widest text-accent">Años de Visión</p>
+                    <p className="text-xl font-bold">Consolidando el modelo PNF</p>
+                  </div>
+                </div>
+                
+                <div className="space-y-6">
+                  <p className="text-lg font-medium italic text-white/80">
+                    "La educación es el arma más poderosa para cambiar el mundo, y en Anzoátegui, nosotros somos el arsenal de esa transformación."
+                  </p>
+                  <div className="flex items-center gap-3">
+                    <div className="h-1 w-12 bg-accent rounded-full" />
+                    <span className="text-[10px] font-black uppercase tracking-[0.5em]">Gestión Rectoral</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="text-center pt-10">
+            <h4 className="text-2xl font-black text-primary uppercase tracking-[0.3em] mb-8">Únete a la Revolución Académica</h4>
+            <Button onClick={() => router.push("/register")} className="h-24 px-16 bg-accent text-white font-black text-3xl rounded-[2.5rem] shadow-2xl hover:scale-105 transition-all group border-b-[8px] border-black/20">
+              SOLICITAR INGRESO <ArrowRight className="ml-4 h-8 w-8 group-hover:translate-x-2 transition-transform" />
+            </Button>
           </div>
         </div>
       )
