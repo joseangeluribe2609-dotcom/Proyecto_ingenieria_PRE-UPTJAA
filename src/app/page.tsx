@@ -20,7 +20,9 @@ import {
   Facebook,
   Menu,
   Clock,
-  CalendarDays
+  CalendarDays,
+  ChevronLeft,
+  ChevronRight
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PlaceHolderImages, ImagePlaceholder } from "@/lib/placeholder-images";
@@ -105,7 +107,7 @@ export default function Home() {
 
   const [isStatusDialogOpen, setIsStatusDialogOpen] = useState(false);
 
-  // Carrusel de fondo
+  // Carrusel de fondo - Full Width Slideshow
   const sliderImages = useMemo(() => [
     PlaceHolderImages.find(img => img.id === "university-hero"),
     PlaceHolderImages.find(img => img.id === "informatica"),
@@ -118,9 +120,17 @@ export default function Home() {
   useEffect(() => {
     const timer = setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % sliderImages.length);
-    }, 7000);
+    }, 8000);
     return () => clearInterval(timer);
   }, [sliderImages.length]);
+
+  const handlePrevSlide = () => {
+    setActiveSlide((prev) => (prev === 0 ? sliderImages.length - 1 : prev - 1));
+  };
+
+  const handleNextSlide = () => {
+    setActiveSlide((prev) => (prev + 1) % sliderImages.length);
+  };
 
   // Cargar configuraciones globales (fechas)
   const settingsRef = useMemoFirebase(() => db ? doc(db, "appSettings", "enrollment") : null, [db]);
@@ -190,7 +200,7 @@ export default function Home() {
   return (
     <div className="flex flex-col min-h-screen bg-[#F8FAFC] overflow-x-hidden scroll-smooth">
       <header className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-6xl h-11 md:h-13 bg-white/80 backdrop-blur-xl border border-gray-100 shadow-2xl rounded-full transition-all duration-500">
-        <div className="h-full px-5 md:px-10 flex justify-between items-center gap-8 md:gap-12">
+        <div className="h-full px-5 md:px-10 flex justify-between items-center gap-10">
           <Link href="/" className="flex items-center gap-2 md:gap-4 group md:ml-1">
             <div className="relative w-7 h-7 md:w-9 md:h-9 shrink-0 transition-transform group-hover:scale-110 duration-500">
               <Image src={logoImage?.imageUrl || ""} alt="Logo" fill className="object-contain" priority />
@@ -200,12 +210,12 @@ export default function Home() {
             </span>
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-10 md:gap-16">
+          <nav className="hidden lg:flex items-center gap-16">
             <NavLinks />
           </nav>
 
-          <div className="flex items-center gap-5 md:gap-10 md:mr-1">
-            <div className="hidden sm:flex items-center gap-6 md:gap-10">
+          <div className="flex items-center gap-10 md:mr-1">
+            <div className="hidden sm:flex items-center gap-10">
               <Link href="/login" className="text-[9px] md:text-[11px] font-black uppercase tracking-widest text-[#284D99] hover:text-[#4DCEE5] transition-all hover:scale-105">
                 Iniciar Sesión
               </Link>
@@ -251,14 +261,16 @@ export default function Home() {
       <div className="h-20 md:h-24 shrink-0"></div>
 
       <main className="flex-1">
-        <section id="inicio" className="relative min-h-[85vh] flex items-center overflow-hidden bg-white">
+        {/* Hero Section with Full Width Background Slideshow */}
+        <section id="inicio" className="relative min-h-[85vh] flex items-center overflow-hidden bg-black">
+          {/* Slideshow Background */}
           <div className="absolute inset-0 z-0">
             {sliderImages.map((img, index) => (
               <div 
                 key={img.id}
                 className={cn(
-                  "absolute inset-0 transition-opacity duration-1000 ease-in-out",
-                  activeSlide === index ? "opacity-70" : "opacity-0"
+                  "absolute inset-0 transition-opacity duration-[1500ms] ease-in-out",
+                  activeSlide === index ? "opacity-90" : "opacity-0"
                 )}
               >
                 <Image 
@@ -266,48 +278,38 @@ export default function Home() {
                   alt={img.description} 
                   fill 
                   className={cn(
-                    "object-cover transition-transform duration-[7000ms] ease-linear",
-                    activeSlide === index ? "scale-105" : "scale-100"
+                    "object-cover transition-transform duration-[8000ms] ease-linear",
+                    activeSlide === index ? "scale-110" : "scale-100"
                   )} 
                   priority={index === 0}
                 />
               </div>
             ))}
             
-            <div className="absolute inset-0 bg-gradient-to-r from-white/70 via-white/40 to-transparent z-10" />
-            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#F8FAFC] z-10" />
-            
-            <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex gap-2">
-              {sliderImages.map((_, index) => (
-                <button
-                  key={index}
-                  onClick={() => setActiveSlide(index)}
-                  className={cn(
-                    "h-1.5 transition-all duration-300 rounded-full",
-                    activeSlide === index ? "w-8 bg-accent" : "w-2 bg-primary/20"
-                  )}
-                />
-              ))}
-            </div>
+            {/* Overlays for contrast and professional look */}
+            <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/20 to-transparent z-10" />
+            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#F8FAFC]/30 z-10" />
+            <div className="absolute inset-0 bg-black/10 z-10 backdrop-brightness-[0.8]" />
           </div>
 
           <div className="container mx-auto px-4 md:px-6 relative z-30">
             <div className="grid lg:grid-cols-5 gap-10 items-center w-full max-w-6xl mx-auto py-12 md:py-20">
+              {/* Left Content Column */}
               <div className="lg:col-span-3 space-y-6 flex flex-col items-center lg:items-start text-center lg:text-left animate-in fade-in slide-in-from-left-8 duration-1000">
-                <div className="space-y-3 bg-white/40 backdrop-blur-md p-6 rounded-[2rem] border border-white/60 shadow-xl inline-block">
+                <div className="space-y-3 bg-white/20 backdrop-blur-md p-6 rounded-[2rem] border border-white/30 shadow-2xl inline-block">
                   <div className="relative w-14 h-14 lg:w-16 lg:h-16 mx-auto lg:mx-0 mb-2">
                     <Image src={logoImage?.imageUrl || ""} alt="Logo" fill className="object-contain" priority />
                   </div>
-                  <h1 className="text-3xl md:text-5xl font-black text-[#284D99] tracking-tighter leading-tight uppercase">
+                  <h1 className="text-3xl md:text-4xl font-black text-white tracking-tighter leading-tight uppercase drop-shadow-lg">
                     PREINSCRIPCIONES<br/>
                     <span className="text-accent">UPTJAA</span>
                   </h1>
-                  <p className="text-[10px] md:text-xs text-[#284D99]/60 font-black uppercase tracking-[0.4em]">
+                  <p className="text-[9px] md:text-[10px] text-white/80 font-black uppercase tracking-[0.4em]">
                     Forjando el futuro profesional
                   </p>
                 </div>
 
-                <p className="text-sm md:text-base text-[#284D99] font-bold max-w-lg leading-relaxed bg-white/60 backdrop-blur-lg p-6 rounded-3xl border border-white/80 shadow-2xl">
+                <p className="text-sm md:text-base text-white font-bold max-w-lg leading-relaxed bg-black/30 backdrop-blur-lg p-6 rounded-3xl border border-white/10 shadow-2xl">
                   Inicia tu preinscripción digital de forma rápida y segura en la universidad politécnica líder del estado Anzoátegui.
                 </p>
 
@@ -321,26 +323,29 @@ export default function Home() {
                     onClick={handleStatusCheck}
                     size="lg" 
                     variant="outline" 
-                    className="w-full sm:w-auto h-14 md:h-15 text-sm font-black rounded-2xl border-2 border-primary/20 bg-white/60 backdrop-blur-md hover:bg-white/80 transition-all hover:scale-[1.05] shadow-xl text-[#284D99]"
+                    className="w-full sm:w-auto h-14 md:h-15 text-sm font-black rounded-2xl border-2 border-white/20 bg-white/10 backdrop-blur-md hover:bg-white/20 transition-all hover:scale-[1.05] shadow-xl text-white"
                   >
                     Ver Mi Estatus
                   </Button>
                 </div>
               </div>
 
+              {/* Right Column: Enrollment Card (Square aesthetic) */}
               <div className="lg:col-span-2 flex justify-center lg:justify-end animate-in fade-in slide-in-from-right-8 duration-1000 delay-300">
                 {globalSettings?.startDate && globalSettings?.endDate ? (
                   <div className="relative group">
-                    <div className="absolute -inset-2 bg-accent/20 rounded-[3rem] blur-xl opacity-40 group-hover:opacity-60 transition duration-1000"></div>
+                    {/* Glowing effect background */}
+                    <div className="absolute -inset-2 bg-accent/20 rounded-[3rem] blur-2xl opacity-40 group-hover:opacity-60 transition duration-1000"></div>
                     
-                    <div className="relative bg-white/80 backdrop-blur-xl p-8 md:p-10 rounded-[2.5rem] shadow-2xl border-t-[10px] border-accent flex flex-col items-center text-center gap-5 min-w-[280px] aspect-square justify-center overflow-hidden">
-                      <div className="p-4 bg-accent/10 rounded-2xl animate-bounce">
+                    {/* Glassmorphism Square Card */}
+                    <div className="relative bg-white/85 backdrop-blur-xl p-8 md:p-10 rounded-[2.5rem] shadow-2xl border-t-[10px] border-accent flex flex-col items-center text-center gap-5 min-w-[280px] aspect-square justify-center overflow-hidden">
+                      <div className="p-4 bg-accent/10 rounded-2xl animate-pulse">
                         <CalendarDays className="h-8 w-8 text-accent" />
                       </div>
                       
                       <div className="space-y-1">
                         <p className="text-[9px] font-black text-muted-foreground uppercase tracking-widest">Periodo Académico</p>
-                        <h2 className="text-lg font-black text-primary uppercase tracking-tighter">Inscripciones Abiertas</h2>
+                        <h2 className="text-base md:text-lg font-black text-primary uppercase tracking-tighter">Inscripciones Abiertas</h2>
                       </div>
 
                       <div className="w-full h-px bg-gradient-to-r from-transparent via-accent/20 to-transparent"></div>
@@ -349,20 +354,20 @@ export default function Home() {
                         <p className="text-4xl md:text-5xl font-black text-[#284D99] tracking-tighter">
                           {format(new Date(globalSettings.startDate), 'dd')} <span className="text-accent text-lg font-bold">AL</span> {format(new Date(globalSettings.endDate), 'dd')}
                         </p>
-                        <p className="text-base font-black text-accent uppercase tracking-widest">
+                        <p className="text-base md:text-lg font-black text-accent uppercase tracking-widest">
                           {format(new Date(globalSettings.endDate), 'MMMM', {locale: es})}
                         </p>
-                        <p className="text-[10px] font-black text-primary/60 mt-1 uppercase">
+                        <p className="text-[10px] font-black text-primary/60 mt-2 uppercase">
                           Año Escolar {format(new Date(globalSettings.endDate), 'yyyy')}
                         </p>
                       </div>
                     </div>
                   </div>
                 ) : (
-                  <div className="bg-white/40 backdrop-blur-md p-10 rounded-[3rem] border-4 border-dashed border-gray-300 flex flex-col items-center gap-4 text-center aspect-square justify-center min-w-[280px]">
-                    <Clock className="h-14 w-14 text-gray-400" />
-                    <p className="font-black text-gray-500 uppercase tracking-widest text-[10px]">Próximamente</p>
-                    <p className="text-[10px] font-bold text-gray-400">Las fechas serán publicadas pronto.</p>
+                  <div className="bg-white/20 backdrop-blur-md p-10 rounded-[3rem] border-4 border-dashed border-white/30 flex flex-col items-center gap-4 text-center aspect-square justify-center min-w-[280px]">
+                    <Clock className="h-14 w-14 text-white/40" />
+                    <p className="font-black text-white/50 uppercase tracking-widest text-[10px]">Próximamente</p>
+                    <p className="text-[10px] font-bold text-white/40">Las fechas serán publicadas pronto.</p>
                   </div>
                 )}
               </div>
@@ -372,7 +377,7 @@ export default function Home() {
 
         <section id="nuestra-institucion" className="py-20 md:py-32 container mx-auto px-4 md:px-6 scroll-mt-24">
           <div className="text-center mb-12 md:mb-20 space-y-4">
-            <h2 className="text-3xl md:text-5xl font-black text-[#284D99] uppercase tracking-tighter">Nuestra Institución</h2>
+            <h2 className="text-3xl md:text-4xl font-black text-[#284D99] uppercase tracking-tighter">Nuestra Institución</h2>
             <div className="h-2 w-24 bg-accent mx-auto rounded-full"></div>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
@@ -463,7 +468,7 @@ export default function Home() {
       <footer id="ubicanos-aqui" className="py-20 md:py-32 bg-white border-t mt-12 scroll-mt-24">
         <div className="container mx-auto px-4 md:px-6 text-center space-y-16">
           <div className="text-center mb-12 space-y-4">
-            <h2 className="text-3xl md:text-5xl font-black text-[#284D99] uppercase tracking-tighter">Ubícanos Aquí</h2>
+            <h2 className="text-3xl md:text-4xl font-black text-[#284D99] uppercase tracking-tighter">Ubícanos Aquí</h2>
             <div className="h-2 w-24 bg-accent mx-auto rounded-full"></div>
           </div>
           <div className="max-w-5xl mx-auto space-y-16 flex flex-col items-center">
