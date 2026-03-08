@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -60,8 +59,8 @@ export function Navbar() {
   if (isAuthPage) return null;
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 w-full border-b bg-white/95 backdrop-blur-xl shadow-md h-14 md:h-16">
-      <div className="container mx-auto px-4 h-full flex items-center justify-between gap-4">
+    <nav className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-7xl border bg-white/90 backdrop-blur-xl shadow-2xl h-16 rounded-full transition-all">
+      <div className="container mx-auto px-6 h-full flex items-center justify-between gap-4">
         <Link href="/dashboard" className="flex items-center gap-2 md:gap-3 shrink-0 group">
           <div className="relative w-8 h-8 md:w-10 md:h-10">
             <Image 
@@ -81,14 +80,14 @@ export function Navbar() {
             {!isAdminPath ? (
               <>
                 <Link href="/dashboard" className="hidden sm:block">
-                  <Button variant="ghost" className="flex items-center gap-2 font-bold text-sm md:text-base">
+                  <Button variant="ghost" className="flex items-center gap-2 font-bold text-sm md:text-base rounded-full">
                     <LayoutDashboard className="h-4 w-4" />
                     Catálogo
                   </Button>
                 </Link>
                 {isAdminUser && (
                   <Link href="/admin/dashboard" className="hidden sm:block">
-                    <Button variant="outline" className="flex items-center gap-2 font-bold text-sm md:text-base border-accent text-accent">
+                    <Button variant="outline" className="flex items-center gap-2 font-bold text-sm md:text-base border-accent text-accent rounded-full">
                       <Settings className="h-4 w-4" />
                       Admin
                     </Button>
@@ -101,13 +100,13 @@ export function Navbar() {
               variant="ghost" 
               size="icon" 
               onClick={handleRefresh} 
-              className="text-accent h-9 w-9"
+              className="text-accent h-9 w-9 rounded-full"
               title="Reiniciar Sistema"
             >
               <RefreshCw className="h-4 w-4" />
             </Button>
 
-            <Button variant="ghost" size="icon" onClick={handleLogout} className="text-destructive h-9 w-9 md:h-10 md:w-10" title="Cerrar Sesión">
+            <Button variant="ghost" size="icon" onClick={handleLogout} className="text-destructive h-9 w-9 md:h-10 md:w-10 rounded-full" title="Cerrar Sesión">
               <LogOut className="h-4 w-4 md:h-5 md:w-5" />
             </Button>
           </div>

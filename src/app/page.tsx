@@ -168,10 +168,10 @@ export default function Home() {
 
   return (
     <div className="flex flex-col min-h-screen bg-[#F8FAFC] overflow-x-hidden scroll-smooth">
-      {/* Menu de Navegacion Interactivo y Fijo */}
-      <header className="fixed top-0 left-0 right-0 z-50 w-full h-14 md:h-16 bg-white/95 backdrop-blur-xl border-b border-gray-100 shadow-md transition-all duration-300">
-        <div className="container mx-auto px-4 md:px-6 h-full flex justify-between items-center gap-4">
-          <Link href="/" className="flex items-center gap-3 md:gap-5 group pl-10 md:pl-32">
+      {/* Menu de Navegacion Interactivo y Fijo Circular Flotante */}
+      <header className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-7xl h-16 md:h-20 bg-white/90 backdrop-blur-xl border border-gray-100 shadow-2xl rounded-full transition-all duration-500">
+        <div className="h-full px-6 md:px-12 flex justify-between items-center gap-4">
+          <Link href="/" className="flex items-center gap-3 md:gap-5 group md:ml-10">
             <div className="relative w-10 h-10 md:w-12 md:h-12 shrink-0 transition-transform group-hover:scale-110 duration-500">
               <Image src={logoImage?.imageUrl || ""} alt="Logo" fill className="object-contain" priority />
             </div>
@@ -180,17 +180,17 @@ export default function Home() {
             </span>
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-12 lg:ml-20">
+          <nav className="hidden lg:flex items-center gap-10">
             <NavLinks />
           </nav>
 
-          <div className="flex items-center gap-4 md:gap-8 pr-4 md:pr-10">
-            <div className="hidden sm:flex items-center gap-6 md:gap-8">
-              <Link href="/login" className="text-sm font-black uppercase tracking-widest text-[#284D99] hover:text-[#4DCEE5] transition-all hover:scale-105">
+          <div className="flex items-center gap-4 md:gap-6 md:mr-6">
+            <div className="hidden sm:flex items-center gap-6">
+              <Link href="/login" className="text-xs font-black uppercase tracking-widest text-[#284D99] hover:text-[#4DCEE5] transition-all hover:scale-105">
                 Iniciar Sesión
               </Link>
               <Link href="/register">
-                <Button className="bg-primary hover:bg-primary/90 rounded-2xl px-6 md:px-8 h-10 md:h-12 text-xs font-black shadow-xl shadow-primary/20 hover:scale-105 transition-all uppercase tracking-widest border-b-4 border-primary-foreground/10">
+                <Button className="bg-primary hover:bg-primary/90 rounded-full px-6 md:px-10 h-10 md:h-12 text-xs font-black shadow-xl shadow-primary/20 hover:scale-105 transition-all uppercase tracking-widest border-b-4 border-primary-foreground/10">
                   Registrarse
                 </Button>
               </Link>
@@ -200,7 +200,7 @@ export default function Home() {
             <div className="lg:hidden">
               <Sheet>
                 <SheetTrigger asChild>
-                  <Button variant="ghost" size="icon" className="text-[#284D99] hover:bg-[#284D99]/5 h-10 w-10 rounded-xl">
+                  <Button variant="ghost" size="icon" className="text-[#284D99] hover:bg-[#284D99]/5 h-10 w-10 rounded-full">
                     <Menu className="h-6 w-6" />
                   </Button>
                 </SheetTrigger>
@@ -229,12 +229,12 @@ export default function Home() {
         </div>
       </header>
 
-      {/* Espaciador para el header fijo */}
-      <div className="h-14 md:h-16"></div>
+      {/* Espaciador para el header flotante */}
+      <div className="h-24 md:h-32"></div>
 
       <main className="flex-1">
         {/* Seccion Inicio con Logo y Titulo Central */}
-        <section id="inicio" className="min-h-[75vh] flex items-center bg-gradient-to-b from-white to-[#F8FAFC] pt-6 md:pt-0 scroll-mt-24">
+        <section id="inicio" className="min-h-[75vh] flex items-center bg-gradient-to-b from-white to-[#F8FAFC] pt-6 md:pt-0 scroll-mt-32">
           <div className="container mx-auto px-4 md:px-6 py-6 flex flex-col items-center text-center gap-10">
             <div className="w-full max-w-4xl space-y-10 animate-in fade-in slide-in-from-bottom-8 duration-1000">
               <div className="space-y-8">
@@ -286,7 +286,7 @@ export default function Home() {
         </section>
 
         {/* Seccion Nuestra Institucion */}
-        <section id="nuestra-institucion" className="py-24 md:py-40 container mx-auto px-4 md:px-6 scroll-mt-24">
+        <section id="nuestra-institucion" className="py-24 md:py-40 container mx-auto px-4 md:px-6 scroll-mt-32">
           <div className="text-center mb-16 md:mb-24 space-y-6">
             <h2 className="text-4xl md:text-6xl font-black text-[#284D99] uppercase tracking-tighter">Nuestra Institución</h2>
             <div className="h-3 w-24 md:w-36 bg-accent mx-auto rounded-full"></div>
@@ -377,7 +377,7 @@ export default function Home() {
       </Dialog>
 
       {/* Seccion Ubicanos Aqui */}
-      <footer id="ubicanos-aqui" className="py-24 md:py-40 bg-white border-t mt-12 md:mt-24 scroll-mt-24">
+      <footer id="ubicanos-aqui" className="py-24 md:py-40 bg-white border-t mt-12 md:mt-24 scroll-mt-32">
         <div className="container mx-auto px-4 md:px-6 text-center space-y-16 md:space-y-24">
           <div className="text-center mb-12 md:mb-20 space-y-6">
             <h2 className="text-4xl md:text-6xl font-black text-[#284D99] uppercase tracking-tighter">Ubícanos Aquí</h2>
