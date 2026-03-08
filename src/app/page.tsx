@@ -131,7 +131,7 @@ export default function Home() {
       icon: <History className="h-8 w-8 text-white" />,
       title: "Nuestra Historia",
       desc: "Desde 1977 transformando el futuro técnico de la nación.",
-      color: "from-slate-900 to-slate-800",
+      color: "from-slate-950 to-black",
       image: "https://i.postimg.cc/05K3LcyB/fachada_uptjaa_jpg.jpg",
       imageHint: "university history",
       modalContent: (
@@ -181,25 +181,27 @@ export default function Home() {
             </Dialog>
           </div>
 
-          <div className="relative bg-slate-900 p-8 md:p-12 rounded-[3rem] text-white overflow-hidden group shadow-2xl">
+          {/* Sección de Expansión Dorada - Sin fondos adicionales, solo la imagen del usuario */}
+          <div className="relative p-8 md:p-12 rounded-[3rem] text-white overflow-hidden group shadow-2xl min-h-[400px] flex flex-col justify-center">
             <Image 
               src="https://i.postimg.cc/6QS5MC5x/descarga_(1).jpg" 
               alt="Fondo Expansión" 
               fill 
-              className="object-cover opacity-50 group-hover:scale-110 transition-transform duration-[2s]"
+              className="object-cover transition-transform duration-[2s] group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-black via-black/40 to-transparent z-0" />
-            <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:scale-125 transition-transform duration-1000 z-10">
-              <Rocket className="h-40 w-40" />
-            </div>
+            {/* Overlay sutil para legibilidad de texto sobre cualquier imagen */}
+            <div className="absolute inset-0 bg-black/30 z-0" />
+            
             <div className="relative z-10 space-y-6">
-              <h4 className="text-3xl md:text-5xl font-black uppercase tracking-tighter leading-none">La Expansión <br/><span className="text-accent">Dorada</span></h4>
-              <p className="text-xl md:text-2xl font-bold text-white/80 max-w-2xl leading-tight">
+              <h4 className="text-3xl md:text-5xl font-black uppercase tracking-tighter leading-none drop-shadow-2xl">
+                La Expansión <br/><span className="text-accent">Dorada</span>
+              </h4>
+              <p className="text-xl md:text-2xl font-bold text-white max-w-2xl leading-tight drop-shadow-lg">
                 En los 80s y 90s, el campus de El Tigre se convirtió en el epicentro. Nos expandimos a Barcelona, Pariaguán, Clarines y Anaco, creando una red imparable de conocimiento.
               </p>
               <div className="flex flex-wrap gap-3">
                 {["Masterías", "Doctorados", "Investigación", "Soberanía"].map(tag => (
-                  <span key={tag} className="px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs font-black uppercase tracking-widest">{tag}</span>
+                  <span key={tag} className="px-4 py-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-xs font-black uppercase tracking-widest">{tag}</span>
                 ))}
               </div>
             </div>
@@ -252,7 +254,7 @@ export default function Home() {
       icon: <Globe className="h-8 w-8 text-white" />,
       title: "PNFs Disponibles",
       desc: "Carreras innovadoras diseñadas para el mercado global actual.",
-      color: "from-slate-900 to-slate-800",
+      color: "from-slate-950 to-black",
       image: getImgUrl("informatica"),
       imageHint: "technology education",
       modalContent: (
@@ -270,7 +272,7 @@ export default function Home() {
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
                     <div className="absolute bottom-10 left-10 space-y-4">
                       <div className="p-4 bg-accent rounded-2xl w-fit shadow-2xl"><Code2 className="h-10 w-10 text-white" /></div>
-                      <h4 className="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter leading-none">PNF EN <br/> <span className="text-[#4DCEE5] italic">INFORMÁTICA</span></h4>
+                      <h4 className="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter leading-none drop-shadow-2xl">PNF EN <br/> <span className="text-[#4DCEE5] italic">INFORMÁTICA</span></h4>
                     </div>
                   </div>
                   <div className="grid lg:grid-cols-3 gap-12">
@@ -332,7 +334,7 @@ export default function Home() {
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
                     <div className="absolute bottom-10 left-10 space-y-4">
                       <div className="p-4 bg-accent rounded-2xl w-fit shadow-2xl"><Briefcase className="h-10 w-10 text-white" /></div>
-                      <h4 className="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter leading-none">PNF EN <br/> <span className="text-accent italic">ADMINISTRACIÓN</span></h4>
+                      <h4 className="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter leading-none drop-shadow-2xl">PNF EN <br/> <span className="text-accent italic">ADMINISTRACIÓN</span></h4>
                     </div>
                   </div>
                   <div className="grid lg:grid-cols-3 gap-12">
@@ -378,7 +380,7 @@ export default function Home() {
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
                     <div className="absolute bottom-10 left-10 space-y-4">
                       <div className="p-4 bg-accent rounded-2xl w-fit shadow-2xl"><Calculator className="h-10 w-10 text-white" /></div>
-                      <h4 className="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter leading-none">PNF EN <br/> <span className="text-accent italic">CONTADURÍA</span></h4>
+                      <h4 className="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter leading-none drop-shadow-2xl">PNF EN <br/> <span className="text-accent italic">CONTADURÍA</span></h4>
                     </div>
                   </div>
                   <div className="grid lg:grid-cols-3 gap-12">
@@ -424,7 +426,7 @@ export default function Home() {
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
                     <div className="absolute bottom-10 left-10 space-y-4">
                       <div className="p-4 bg-accent rounded-2xl w-fit shadow-2xl"><Palmtree className="h-10 w-10 text-white" /></div>
-                      <h4 className="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter leading-none">PNF EN <br/> <span className="text-accent italic">TURISMO</span></h4>
+                      <h4 className="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter leading-none drop-shadow-2xl">PNF EN <br/> <span className="text-accent italic">TURISMO</span></h4>
                     </div>
                   </div>
                   <div className="grid lg:grid-cols-3 gap-12">
@@ -510,7 +512,7 @@ export default function Home() {
       icon: <Zap className="h-8 w-8 text-white" />,
       title: "Nuestros Valores",
       desc: "Ética, compromiso social y excelencia en cada proyecto.",
-      color: "from-slate-900 to-slate-800",
+      color: "from-slate-950 to-black",
       image: getImgUrl("contaduria"),
       imageHint: "students collaboration",
       modalContent: (
@@ -643,12 +645,12 @@ export default function Home() {
                         fill 
                         className="object-cover group-hover:scale-110 transition-transform duration-[3000ms]" 
                       />
-                      <div className={cn("absolute inset-0 bg-gradient-to-t mix-blend-multiply z-10 opacity-60", benefit.color)} />
+                      {/* Sin overlays de colores adicionales, solo un degradado oscuro transparente para legibilidad */}
                       <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent z-20" />
                     </div>
                     <div className="relative z-30 h-full p-10 flex flex-col justify-end">
                       <div className="p-4 bg-white/10 backdrop-blur-xl rounded-[1.2rem] w-fit border border-white/20 shadow-2xl mb-4 group-hover:rotate-12 transition-all">{benefit.icon}</div>
-                      <div className="space-y-3"><h3 className="text-2xl md:text-4xl font-black text-white uppercase tracking-tighter leading-tight">{benefit.title}</h3><p className="text-white/90 font-bold text-lg leading-relaxed">{benefit.desc}</p><div className="flex items-center gap-2 text-[#4DCEE5] font-black text-[10px] uppercase tracking-[0.4em] pt-3">Explorar más <ArrowRight className="h-4 w-4" /></div></div>
+                      <div className="space-y-3"><h3 className="text-2xl md:text-4xl font-black text-white uppercase tracking-tighter leading-tight drop-shadow-lg">{benefit.title}</h3><p className="text-white/90 font-bold text-lg leading-relaxed drop-shadow-md">{benefit.desc}</p><div className="flex items-center gap-2 text-[#4DCEE5] font-black text-[10px] uppercase tracking-[0.4em] pt-3">Explorar más <ArrowRight className="h-4 w-4" /></div></div>
                     </div>
                   </div>
                 </DialogTrigger>
