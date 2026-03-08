@@ -162,7 +162,7 @@ export default function Home() {
       <Link 
         href="#inicio" 
         className={cn(
-          "text-[10px] md:text-sm font-black text-[#284D99] uppercase tracking-widest hover:text-[#4DCEE5] transition-all relative group flex items-center gap-2",
+          "text-[11px] md:text-base font-black text-[#284D99] uppercase tracking-widest hover:text-[#4DCEE5] transition-all relative group flex items-center gap-2",
           mobile && "text-xl py-4 border-b w-full text-left"
         )}
       >
@@ -172,7 +172,7 @@ export default function Home() {
       <Link 
         href="#nuestra-institucion" 
         className={cn(
-          "text-[10px] md:text-sm font-black text-[#284D99] uppercase tracking-widest hover:text-[#4DCEE5] transition-all relative group flex items-center gap-2",
+          "text-[11px] md:text-base font-black text-[#284D99] uppercase tracking-widest hover:text-[#4DCEE5] transition-all relative group flex items-center gap-2",
           mobile && "text-xl py-4 border-b w-full text-left"
         )}
       >
@@ -182,7 +182,7 @@ export default function Home() {
       <Link 
         href="#ubicanos-aqui" 
         className={cn(
-          "text-[10px] md:text-sm font-black text-[#284D99] uppercase tracking-widest hover:text-[#4DCEE5] transition-all relative group flex items-center gap-2",
+          "text-[11px] md:text-base font-black text-[#284D99] uppercase tracking-widest hover:text-[#4DCEE5] transition-all relative group flex items-center gap-2",
           mobile && "text-xl py-4 border-b w-full text-left"
         )}
       >
@@ -194,28 +194,28 @@ export default function Home() {
 
   return (
     <div className="flex flex-col min-h-screen bg-[#F8FAFC] overflow-x-hidden scroll-smooth">
-      <header className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-6xl h-11 md:h-13 bg-white/80 backdrop-blur-xl border border-gray-100 shadow-2xl rounded-full transition-all duration-500">
-        <div className="h-full px-5 md:px-10 flex justify-between items-center gap-10">
-          <Link href="/" className="flex items-center gap-2 md:gap-4 group md:ml-1">
-            <div className="relative w-7 h-7 md:w-9 md:h-9 shrink-0 transition-transform group-hover:scale-110 duration-500">
+      <header className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-7xl h-14 md:h-18 bg-white/80 backdrop-blur-xl border border-gray-100 shadow-2xl rounded-full transition-all duration-500">
+        <div className="h-full px-6 md:px-12 flex justify-between items-center gap-12">
+          <Link href="/" className="flex items-center gap-3 md:gap-5 group md:ml-1">
+            <div className="relative w-9 h-9 md:w-11 md:h-11 shrink-0 transition-transform group-hover:scale-110 duration-500">
               <Image src={logoImage?.imageUrl || ""} alt="Logo" fill className="object-contain" priority />
             </div>
-            <span className="font-headline font-black text-xs md:text-sm tracking-tighter text-[#284D99] uppercase">
+            <span className="font-headline font-black text-sm md:text-base tracking-tighter text-[#284D99] uppercase">
               UPTJAA
             </span>
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-16">
+          <nav className="hidden lg:flex items-center gap-20">
             <NavLinks />
           </nav>
 
-          <div className="flex items-center gap-10 md:mr-1">
-            <div className="hidden sm:flex items-center gap-10">
-              <Link href="/login" className="text-[9px] md:text-[11px] font-black uppercase tracking-widest text-[#284D99] hover:text-[#4DCEE5] transition-all hover:scale-105">
+          <div className="flex items-center gap-12 md:mr-1">
+            <div className="hidden sm:flex items-center gap-12">
+              <Link href="/login" className="text-[10px] md:text-[13px] font-black uppercase tracking-widest text-[#284D99] hover:text-[#4DCEE5] transition-all hover:scale-105">
                 Iniciar Sesión
               </Link>
               <Link href="/register">
-                <Button className="bg-primary hover:bg-primary/90 rounded-full px-5 h-8 md:h-9 text-[9px] md:text-[11px] font-black shadow-xl shadow-primary/20 hover:scale-105 transition-all uppercase tracking-widest border-b-2 border-primary-foreground/10">
+                <Button className="bg-primary hover:bg-primary/90 rounded-full px-6 h-9 md:h-11 text-[10px] md:text-[13px] font-black shadow-xl shadow-primary/20 hover:scale-105 transition-all uppercase tracking-widest border-b-2 border-primary-foreground/10">
                   Registrarse
                 </Button>
               </Link>
@@ -224,8 +224,8 @@ export default function Home() {
             <div className="lg:hidden">
               <Sheet>
                 <SheetTrigger asChild>
-                  <Button variant="ghost" size="icon" className="text-[#284D99] hover:bg-[#284D99]/5 h-9 w-9 rounded-full">
-                    <Menu className="h-5 w-5" />
+                  <Button variant="ghost" size="icon" className="text-[#284D99] hover:bg-[#284D99]/5 h-10 w-10 rounded-full">
+                    <Menu className="h-6 w-6" />
                   </Button>
                 </SheetTrigger>
                 <SheetContent side="right" className="rounded-l-[2rem] p-8 border-none bg-white">
@@ -253,7 +253,7 @@ export default function Home() {
         </div>
       </header>
 
-      <div className="h-20 md:h-24 shrink-0"></div>
+      <div className="h-24 md:h-30 shrink-0"></div>
 
       <main className="flex-1">
         {/* Hero Section with Full Width Background Slideshow */}
