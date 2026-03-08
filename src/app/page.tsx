@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect, useMemo } from "react";
@@ -125,7 +124,7 @@ export default function Home() {
       title: "Nuestra Historia",
       desc: "Desde 1977 transformando el futuro técnico de la nación.",
       color: "from-slate-950 to-black",
-      image: "https://i.postimg.cc/05K3LcyB/fachada_uptjaa_jpg.jpg",
+      image: "https://i.postimg.cc/tTS7Q85x/Airbrush_IMAGE_ENHANCER_1772923763587_1772923763587.jpg",
       imageHint: "university history",
       modalContent: (
         <div className="space-y-16">
@@ -158,7 +157,7 @@ export default function Home() {
             <Dialog>
               <DialogTrigger asChild>
                 <div className="relative h-[300px] md:h-[400px] rounded-[3rem] overflow-hidden shadow-2xl border-[6px] border-white cursor-zoom-in group">
-                  <Image src="https://i.postimg.cc/05K3LcyB/fachada_uptjaa_jpg.jpg" alt="Fachada Principal" fill className="object-cover group-hover:scale-110 transition-transform duration-[1s]" />
+                  <Image src="https://i.postimg.cc/tTS7Q85x/Airbrush_IMAGE_ENHANCER_1772923763587_1772923763587.jpg" alt="Fachada Principal" fill className="object-cover group-hover:scale-110 transition-transform duration-[1s]" />
                   <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors" />
                   <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                     <Sparkles className="h-12 w-12 text-white animate-pulse" />
@@ -168,7 +167,7 @@ export default function Home() {
               <DialogContent className="max-w-[90vw] w-fit p-0 border-none bg-transparent shadow-none">
                 <DialogTitle className="sr-only">Ampliación Fachada Principal</DialogTitle>
                 <div className="relative overflow-hidden rounded-[2rem] shadow-2xl">
-                  <Image src="https://i.postimg.cc/05K3LcyB/fachada_uptjaa_jpg.jpg" alt="Zoom Fachada" width={1200} height={800} className="max-h-[85vh] w-auto border-4 border-white/20" />
+                  <Image src="https://i.postimg.cc/tTS7Q85x/Airbrush_IMAGE_ENHANCER_1772923763587_1772923763587.jpg" alt="Zoom Fachada" width={1200} height={800} className="max-h-[85vh] w-auto border-4 border-white/20" />
                 </div>
               </DialogContent>
             </Dialog>
@@ -183,7 +182,7 @@ export default function Home() {
             />
             
             <div className="relative z-10 space-y-6 bg-black/5 backdrop-blur-sm p-8 md:p-12 rounded-[2.5rem] border border-white/10 w-fit max-w-full">
-              <h4 className="text-3xl md:text-5xl font-black uppercase tracking-tighter leading-none drop-shadow-2xl">
+              <h4 className="text-3xl md:text-5xl font-black uppercase tracking-tighter leading-none drop-shadow-2xl text-white">
                 La Expansión <br/><span className="text-accent">Dorada</span>
               </h4>
               <p className="text-xl md:text-2xl font-bold text-white max-w-2xl leading-tight drop-shadow-lg">
@@ -191,7 +190,7 @@ export default function Home() {
               </p>
               <div className="flex flex-wrap gap-3">
                 {["Masterías", "Doctorados", "Investigación", "Soberanía"].map(tag => (
-                  <span key={tag} className="px-4 py-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-xs font-black uppercase tracking-widest">{tag}</span>
+                  <span key={tag} className="px-4 py-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-xs font-black uppercase tracking-widest text-white">{tag}</span>
                 ))}
               </div>
             </div>
@@ -203,13 +202,17 @@ export default function Home() {
             </h4>
             <div className="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6">
               {[
-                "gallery-1", "gallery-2", "gallery-3", "history-expand", "history-upt"
-              ].map((imgKey, i) => (
+                "https://i.postimg.cc/tTS7Q85x/Airbrush_IMAGE_ENHANCER_1772923763587_1772923763587.jpg", 
+                "gallery-2", "gallery-3", "history-expand", "history-upt"
+              ].map((imgKey, i) => {
+                const isUrl = imgKey.startsWith('http');
+                const src = isUrl ? imgKey : getImgUrl(imgKey);
+                return (
                 <Dialog key={i}>
                   <DialogTrigger asChild>
                     <div className="relative rounded-[2rem] overflow-hidden border-2 border-primary/5 shadow-xl group cursor-zoom-in hover:rotate-1 transition-all">
                       <Image 
-                        src={getImgUrl(imgKey)} 
+                        src={src} 
                         alt={`Historia UPTJAA ${i+1}`} 
                         width={600}
                         height={400}
@@ -224,7 +227,7 @@ export default function Home() {
                     <DialogTitle className="sr-only">Detalle de Imagen Histórica</DialogTitle>
                     <div className="relative overflow-hidden rounded-[2rem] shadow-2xl">
                       <Image 
-                        src={getImgUrl(imgKey)} 
+                        src={src} 
                         alt="Detalle" 
                         width={1400} 
                         height={900} 
@@ -233,7 +236,7 @@ export default function Home() {
                     </div>
                   </DialogContent>
                 </Dialog>
-              ))}
+              )})}
             </div>
           </div>
         </div>
@@ -415,7 +418,7 @@ export default function Home() {
                     <Image src={getImgUrl("pnf-tur-hero")} alt="Hero PNF Turismo" fill className="object-cover group-hover:scale-105 transition-transform duration-[5s]" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
                     <div className="absolute bottom-10 left-10 space-y-4">
-                      <div className="p-4 bg-accent rounded-2xl w-fit shadow-2xl"><Palmtree className="h-10 w-10 text-white" /></div>
+                      <div className="p-4 bg-accent rounded-2xl w-fit shadow-2xl"><Compass className="h-10 w-10 text-white" /></div>
                       <h4 className="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter leading-none drop-shadow-2xl">PNF EN <br/> <span className="text-accent italic">TURISMO</span></h4>
                     </div>
                   </div>
