@@ -69,7 +69,7 @@ const BENEFITS_DATA = [
     title: "PNFs Disponibles",
     desc: "Carreras innovadoras diseñadas para el mercado global actual.",
     color: "from-[#4DCEE5]/90 to-[#284D99]/40",
-    image: "https://picsum.photos/seed/uptjaa-tech/800/1000",
+    image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHxsfHxkZXZlbG9wbWVudCUyMHRlY2hub2xvZ3l8ZW58MHx8fHwxNzcyNTAyNDE1fDA&ixlib=rb-4.1.0&q=80&w=1080",
     imageHint: "technology education",
     modalContent: (
       <div className="space-y-4">
@@ -87,7 +87,7 @@ const BENEFITS_DATA = [
     title: "Nuestros Valores",
     desc: "Ética, compromiso social y excelencia en cada proyecto.",
     color: "from-[#1e3a8a]/90 to-[#4DCEE5]/40",
-    image: "https://picsum.photos/seed/uptjaa-values/800/1000",
+    image: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzdHVkZW50cyUyMGNvbGxhYm9yYXRpb258ZW58MHx8fHwxNzcyNTAyNDE1fDA&ixlib=rb-4.1.0&q=80&w=1080",
     imageHint: "students collaboration",
     modalContent: (
       <div className="space-y-4">
@@ -117,21 +117,20 @@ export default function Home() {
   const [isStatusDialogOpen, setIsStatusDialogOpen] = useState(false);
 
   const sliderImages = useMemo(() => [
-    PlaceHolderImages.find(img => img.id === "university-hero"),
-    PlaceHolderImages.find(img => img.id === "informatica"),
-    PlaceHolderImages.find(img => img.id === "turismo"),
-    PlaceHolderImages.find(img => img.id === "contaduria"),
-    PlaceHolderImages.find(img => img.id === "administracion"),
-    PlaceHolderImages.find(img => img.id === "educacion-inicial"),
-    PlaceHolderImages.find(img => img.id === "administracion-empresas"),
-  ].filter(Boolean) as ImagePlaceholder[], []);
+    { id: "img-1", imageUrl: "https://i.postimg.cc/05K3LcyB/fachada_uptjaa_jpg.jpg", description: "Fachada UPTJAA" },
+    { id: "img-2", imageUrl: "https://images.unsplash.com/photo-1610563166150-b34df4f3bcd6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080", description: "Informática" },
+    { id: "img-3", imageUrl: "https://images.unsplash.com/photo-1718799338718-79010975db20?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080", description: "Turismo" },
+    { id: "img-4", imageUrl: "https://images.unsplash.com/photo-1621378864046-0122e4a415a5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080", description: "Contaduría" },
+    { id: "img-5", imageUrl: "https://images.unsplash.com/photo-1568992687947-868a62a9f521?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080", description: "Administración" },
+    { id: "img-6", imageUrl: "https://images.unsplash.com/photo-1564429238817-393bd4286b2d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080", description: "Educación Inicial" },
+  ], []);
 
   const [activeSlide, setActiveSlide] = useState(0);
 
   useEffect(() => {
     const timer = setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % sliderImages.length);
-    }, 8000);
+    }, 6000);
     return () => clearInterval(timer);
   }, [sliderImages.length]);
 
@@ -169,7 +168,7 @@ export default function Home() {
       <Link 
         href="#inicio" 
         className={cn(
-          "text-[11px] md:text-lg font-black text-[#284D99] uppercase tracking-widest hover:text-[#4DCEE5] transition-all relative group flex items-center gap-2",
+          "text-[14px] md:text-[20px] font-black text-[#284D99] uppercase tracking-widest hover:text-[#4DCEE5] transition-all relative group flex items-center gap-2",
           mobile && "text-xl py-4 border-b w-full text-left"
         )}
       >
@@ -179,7 +178,7 @@ export default function Home() {
       <Link 
         href="#nuestra-institucion" 
         className={cn(
-          "text-[11px] md:text-lg font-black text-[#284D99] uppercase tracking-widest hover:text-[#4DCEE5] transition-all relative group flex items-center gap-2",
+          "text-[14px] md:text-[20px] font-black text-[#284D99] uppercase tracking-widest hover:text-[#4DCEE5] transition-all relative group flex items-center gap-2",
           mobile && "text-xl py-4 border-b w-full text-left"
         )}
       >
@@ -189,7 +188,7 @@ export default function Home() {
       <Link 
         href="#ubicanos-aqui" 
         className={cn(
-          "text-[11px] md:text-lg font-black text-[#284D99] uppercase tracking-widest hover:text-[#4DCEE5] transition-all relative group flex items-center gap-2",
+          "text-[14px] md:text-[20px] font-black text-[#284D99] uppercase tracking-widest hover:text-[#4DCEE5] transition-all relative group flex items-center gap-2",
           mobile && "text-xl py-4 border-b w-full text-left"
         )}
       >
@@ -201,23 +200,23 @@ export default function Home() {
 
   return (
     <div className="flex flex-col min-h-screen bg-[#F8FAFC] overflow-x-hidden scroll-smooth">
-      <header className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[98%] max-w-[2211px] h-24 md:h-28 bg-white/80 backdrop-blur-xl border border-gray-100 shadow-2xl rounded-full transition-all duration-500">
-        <div className="h-full px-5 md:px-12 flex justify-between items-center gap-12">
-          <Link href="/" className="flex items-center gap-1 md:gap-3 group md:ml-1">
-            <div className="relative w-18 h-18 md:w-20 md:h-20 shrink-0 transition-transform group-hover:scale-110 duration-500">
+      <header className="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-[1500px] h-28 md:h-34 bg-white/80 backdrop-blur-xl border border-gray-100 shadow-2xl rounded-full transition-all duration-500">
+        <div className="h-full px-5 md:px-10 flex justify-between items-center gap-10">
+          <Link href="/" className="flex items-center gap-1 md:gap-2 group md:ml-1">
+            <div className="relative w-22 h-22 md:w-24 md:h-24 shrink-0 transition-transform group-hover:scale-110 duration-500">
               <Image src={logoImage?.imageUrl || ""} alt="Logo" fill className="object-contain" priority />
             </div>
-            <span className="font-headline font-black text-lg md:text-2xl tracking-tighter text-[#284D99] uppercase">
+            <span className="font-headline font-black text-xl md:text-3xl tracking-tighter text-[#284D99] uppercase">
               UPTJAA
             </span>
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-32">
+          <nav className="hidden lg:flex items-center gap-16">
             <NavLinks />
           </nav>
 
-          <div className="flex items-center gap-18 md:mr-1">
-            <div className="hidden sm:flex items-center gap-18">
+          <div className="flex items-center gap-10 md:mr-1">
+            <div className="hidden sm:flex items-center gap-10">
               <Link href="/login" className="text-[14px] md:text-[20px] font-black uppercase tracking-widest text-[#284D99] hover:text-[#4DCEE5] transition-all hover:scale-105">
                 Iniciar Sesión
               </Link>
@@ -286,7 +285,6 @@ export default function Home() {
               </div>
             ))}
             <div className="absolute inset-0 bg-gradient-to-r from-black/40 via-black/10 to-transparent z-10" />
-            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/20 z-10" />
           </div>
 
           <div className="container mx-auto px-4 md:px-6 relative z-30">
@@ -363,12 +361,18 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="nuestra-institucion" className="py-0 w-full max-w-none overflow-hidden scroll-mt-24">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-0">
+        <section id="nuestra-institucion" className="py-24 md:py-40 container mx-auto px-4 md:px-6 scroll-mt-24">
+          <div className="text-center mb-16 space-y-4 animate-in fade-in slide-in-from-bottom-4 duration-1000">
+            <span className="text-xs font-black text-accent uppercase tracking-[0.5em]">Excelencia Académica</span>
+            <h2 className="text-4xl md:text-6xl font-black text-[#284D99] uppercase tracking-tighter leading-none">Nuestra Institución</h2>
+            <div className="h-2 w-32 bg-accent mx-auto rounded-full"></div>
+          </div>
+          
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 md:gap-12">
             {BENEFITS_DATA.map((benefit, idx) => (
               <Dialog key={idx}>
                 <DialogTrigger asChild>
-                  <div className="group relative h-[60vh] lg:h-[80vh] overflow-hidden cursor-pointer">
+                  <div className="group relative h-[450px] md:h-[600px] rounded-[3.5rem] overflow-hidden shadow-2xl cursor-pointer hover:-translate-y-4 transition-all duration-700">
                     <div className="absolute inset-0 z-0">
                       <Image 
                         src={benefit.image} 
@@ -381,16 +385,16 @@ export default function Home() {
                       <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent z-20" />
                     </div>
                     
-                    <div className="relative z-30 h-full p-12 md:p-20 flex flex-col justify-end">
-                      <div className="p-6 bg-white/10 backdrop-blur-xl rounded-[1.5rem] w-fit border border-white/20 shadow-2xl mb-8 group-hover:rotate-12 transition-all duration-500">
+                    <div className="relative z-30 h-full p-10 flex flex-col justify-end">
+                      <div className="p-6 bg-white/10 backdrop-blur-xl rounded-[1.5rem] w-fit border border-white/20 shadow-2xl mb-6 group-hover:rotate-12 transition-all duration-500">
                         {benefit.icon}
                       </div>
                       
-                      <div className="space-y-6">
-                        <h3 className="text-4xl md:text-6xl font-black text-white uppercase tracking-tighter leading-tight drop-shadow-2xl">{benefit.title}</h3>
-                        <p className="text-white/90 font-bold text-xl md:text-2xl leading-relaxed max-w-xl">{benefit.desc}</p>
-                        <div className="flex items-center gap-4 text-[#4DCEE5] font-black text-sm uppercase tracking-[0.4em] pt-6 group-hover:gap-8 transition-all">
-                          Explorar más <ArrowRight className="h-6 w-6" />
+                      <div className="space-y-4">
+                        <h3 className="text-3xl md:text-4xl font-black text-white uppercase tracking-tighter leading-tight drop-shadow-2xl">{benefit.title}</h3>
+                        <p className="text-white/90 font-bold text-lg leading-relaxed">{benefit.desc}</p>
+                        <div className="flex items-center gap-3 text-[#4DCEE5] font-black text-[10px] uppercase tracking-[0.4em] pt-4 group-hover:gap-6 transition-all">
+                          Explorar más <ArrowRight className="h-5 w-5" />
                         </div>
                       </div>
                     </div>
