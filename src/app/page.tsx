@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect, useMemo } from "react";
@@ -182,7 +181,7 @@ export default function Home() {
               className="object-cover transition-transform duration-[2s] group-hover:scale-105"
             />
             
-            <div className="relative z-10 space-y-6 bg-black/5 backdrop-blur-sm p-8 md:p-12 rounded-[2.5rem] border border-white/10 w-fit max-w-full">
+            <div className="relative z-10 space-y-6 bg-black/5 backdrop-blur-md p-8 md:p-12 rounded-[2.5rem] border border-white/10 w-fit max-w-full">
               <h4 className="text-3xl md:text-5xl font-black uppercase tracking-tighter leading-none drop-shadow-2xl text-white">
                 La Expansión <br/><span className="text-accent">Dorada</span>
               </h4>
@@ -205,7 +204,7 @@ export default function Home() {
               {[
                 "https://i.postimg.cc/tTS7Q85x/Airbrush_IMAGE_ENHANCER_1772923763587_1772923763587.jpg", 
                 "https://i.postimg.cc/t4BgVLKx/Uptjaa_El_Tigre.jpg", 
-                "gallery-3", 
+                "https://i.postimg.cc/PJCJtK3p/Airbrush_IMAGE_ENHANCER_1772923842050_1772923842051.jpg", 
                 "history-expand", 
                 "history-upt"
               ].map((imgKey, i) => {
