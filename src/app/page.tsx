@@ -238,36 +238,37 @@ export default function Home() {
       <div className="h-20 md:h-24 shrink-0"></div>
 
       <main className="flex-1">
-        {/* Seccion Inicio - Fondo Universitario y Tecnológico */}
+        {/* Seccion Inicio - Fondo Universitario y Tecnológico Estético */}
         <section id="inicio" className="relative min-h-[75vh] flex items-center py-10 scroll-mt-24 overflow-hidden">
-          {/* Capas de Fondo Estilizadas */}
+          {/* Capas de Fondo Estilizadas y Profesionales */}
           <div className="absolute inset-0 z-0">
-            {/* Gradiente Base */}
-            <div className="absolute inset-0 bg-gradient-to-b from-white via-white/95 to-[#F8FAFC]" />
-            
-            {/* Imagen Universitaria Tenue */}
-            <div className="absolute inset-0 opacity-[0.04]">
+            {/* Imagen Universitaria de Fondo con Opacidad Controlada */}
+            <div className="absolute inset-0">
               <Image 
                 src={heroImage?.imageUrl || ""} 
-                alt="Fondo Universitario" 
+                alt="Fachada Institucional UPTJAA" 
                 fill 
-                className="object-cover scale-110 blur-[2px]" 
+                className="object-cover opacity-[0.22] scale-105" 
                 priority
               />
             </div>
 
-            {/* Cuadrícula Tecnológica (Dot Grid) */}
+            {/* Gradientes de Claridad y Enfoque */}
+            <div className="absolute inset-0 bg-gradient-to-r from-white via-white/80 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-b from-white/30 via-transparent to-[#F8FAFC]" />
+            
+            {/* Capa de Refinado Tecnológico (Cuadrícula Sutil) */}
             <div 
-              className="absolute inset-0 opacity-[0.15]"
+              className="absolute inset-0 opacity-[0.08]"
               style={{
-                backgroundImage: `radial-gradient(#284D99 0.5px, transparent 0.5px)`,
-                backgroundSize: '24px 24px'
+                backgroundImage: `radial-gradient(#284D99 0.8px, transparent 0.8px)`,
+                backgroundSize: '32px 32px'
               }}
             />
             
-            {/* Luces de Acento Tecnológico */}
-            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-accent/5 blur-[120px] rounded-full -translate-y-1/2 translate-x-1/4" />
-            <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-primary/5 blur-[100px] rounded-full translate-y-1/2 -translate-x-1/4" />
+            {/* Efectos de Luz de Acento Profesional */}
+            <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-accent/10 blur-[130px] rounded-full -translate-y-1/2 translate-x-1/4" />
+            <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-primary/5 blur-[120px] rounded-full translate-y-1/2 -translate-x-1/4" />
           </div>
 
           <div className="container mx-auto px-4 md:px-6 relative z-10">
@@ -287,7 +288,7 @@ export default function Home() {
                   </p>
                 </div>
 
-                <p className="text-base md:text-lg text-[#284D99]/60 font-medium max-w-lg leading-relaxed">
+                <p className="text-base md:text-lg text-[#284D99]/70 font-medium max-w-lg leading-relaxed bg-white/40 backdrop-blur-sm p-4 rounded-2xl border border-white/50">
                   Inicia tu preinscripción digital de forma rápida y segura en la universidad politécnica líder del estado Anzoátegui.
                 </p>
 
@@ -354,7 +355,7 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Imagen Hero Inferior */}
+            {/* Imagen Hero Inferior (Fachada Secundaría) */}
             <div className="w-full max-w-4xl relative animate-in fade-in zoom-in-95 duration-1000 delay-500 mt-16 mx-auto">
               <div className="relative w-full aspect-[21/9] rounded-[2rem] overflow-hidden shadow-[0_25px_50px_-12px_rgba(40,77,153,0.25)] border-[6px] border-white group">
                 <Image src={heroImage?.imageUrl || ""} alt="Hero" fill className="object-cover group-hover:scale-110 transition-transform duration-1000" priority />
