@@ -404,17 +404,27 @@ export default function Home() {
                 </div>
               )}
 
-              {selectedPNF === "administracion" && (
+              {(selectedPNF === "administracion" || selectedPNF === "administracion-empresas") && (
                 <div className="space-y-12 pb-24">
                   <div className="relative h-[400px] md:h-[600px] rounded-[3.5rem] overflow-hidden shadow-2xl border-[12px] border-white group">
-                    <Image src={getImgUrl("pnf-admin-hero")} alt="Hero PNF Administración" fill className="object-cover group-hover:scale-105 transition-transform duration-[10s]" />
+                    <Image 
+                      src={selectedPNF === "administracion" ? getImgUrl("pnf-admin-hero") : getImgUrl("administracion-empresas")} 
+                      alt="Hero PNF Administración" 
+                      fill 
+                      className="object-cover group-hover:scale-105 transition-transform duration-[10s]" 
+                    />
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
                     <div className="absolute bottom-12 left-12 space-y-6">
                       <div className="flex gap-4">
                         <div className="p-4 bg-accent rounded-2xl w-fit shadow-2xl"><Briefcase className="h-10 w-10 text-white" /></div>
                         <div className="p-4 bg-white/20 backdrop-blur-md rounded-2xl w-fit border border-white/30"><TrendingUp className="h-10 w-10 text-white" /></div>
                       </div>
-                      <h4 className="text-5xl md:text-8xl font-black text-white uppercase tracking-tighter leading-none drop-shadow-2xl">PNF EN <br/> <span className="text-accent italic">ADMINISTRACIÓN</span></h4>
+                      <h4 className="text-5xl md:text-8xl font-black text-white uppercase tracking-tighter leading-none drop-shadow-2xl">
+                        PNF EN <br/> 
+                        <span className="text-accent italic">
+                          {selectedPNF === "administracion" ? "ADMINISTRACIÓN" : "ADMINISTRACIÓN DE EMPRESAS"}
+                        </span>
+                      </h4>
                     </div>
                   </div>
 
@@ -425,12 +435,17 @@ export default function Home() {
                           <Rocket className="h-5 w-5 text-accent" />
                           <span className="text-xs font-black text-accent uppercase tracking-widest">Impacto y Propósito</span>
                         </div>
-                        <h5 className="text-4xl md:text-6xl font-black text-primary uppercase tracking-tighter leading-none">EL CORAZÓN DE <br/><span className="text-accent">LAS ORGANIZACIONES</span></h5>
+                        <h5 className="text-4xl md:text-6xl font-black text-primary uppercase tracking-tighter leading-none">
+                          {selectedPNF === "administracion" ? "EL CORAZÓN DE" : "EL LIDERAZGO EN"} <br/>
+                          <span className="text-accent">{selectedPNF === "administracion" ? "LAS ORGANIZACIONES" : "ENTORNOS CORPORATIVOS"}</span>
+                        </h5>
                         <p className="text-xl md:text-2xl font-bold text-muted-foreground leading-tight italic">
-                          "La administración no es solo manejar papeles; es el arte de coordinar el talento humano y los recursos tecnológicos para cambiar el rumbo de la economía nacional."
+                          {selectedPNF === "administracion" 
+                            ? '"La administración no es solo manejar papeles; es el arte de coordinar el talento humano y los recursos tecnológicos para cambiar el rumbo de la economía nacional."'
+                            : '"Formamos líderes corporativos capaces de dirigir la expansión y el éxito de grandes empresas mediante estrategias de alta rentabilidad y eficiencia global."'}
                         </p>
                         <p className="text-lg font-medium text-primary/80 leading-relaxed bg-gray-50 p-8 rounded-[2.5rem] border-l-[10px] border-accent">
-                          El Programa Nacional de Formación en Administración de la UPTJAA forma líderes estratégicos capaces de diagnosticar, planificar y ejecutar soluciones en el sector público y privado. Enfrentamos la era digital con herramientas de análisis de datos, ética profesional y compromiso social.
+                          El Programa Nacional de Formación en {selectedPNF === "administracion" ? "Administración" : "Administración de Empresas"} de la UPTJAA forma líderes estratégicos capaces de diagnosticar, planificar y ejecutar soluciones. Enfrentamos la era digital con herramientas de análisis de datos, ética profesional y compromiso social.
                         </p>
                       </section>
 
