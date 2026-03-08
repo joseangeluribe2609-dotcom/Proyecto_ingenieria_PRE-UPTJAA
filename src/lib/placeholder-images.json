@@ -44,9 +44,9 @@
     },
     {
       "id": "history-1976",
-      "description": "Fundación UPTJAA 1976",
-      "imageUrl": "https://picsum.photos/seed/history1/1200/800",
-      "imageHint": "vintage university"
+      "description": "Fachada Principal UPTJAA",
+      "imageUrl": "https://i.postimg.cc/05K3LcyB/fachada_uptjaa_jpg.jpg",
+      "imageHint": "university building facade"
     },
     {
       "id": "gallery-1",
@@ -101,36 +101,6 @@
       "description": "Turismo Global",
       "imageUrl": "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "luxury travel"
-    },
-    {
-      "id": "info-lab-1",
-      "description": "Estación de trabajo de programación",
-      "imageUrl": "https://picsum.photos/seed/info-lab-1/1200/800",
-      "imageHint": "coding workstation"
-    },
-    {
-      "id": "info-lab-2",
-      "description": "Centro de datos y servidores",
-      "imageUrl": "https://picsum.photos/seed/info-lab-2/1200/800",
-      "imageHint": "data center"
-    },
-    {
-      "id": "info-lab-3",
-      "description": "Monitoreo de ciberseguridad",
-      "imageUrl": "https://picsum.photos/seed/info-lab-3/1200/800",
-      "imageHint": "hacker cybersecurity"
-    },
-    {
-      "id": "info-lab-4",
-      "description": "Interacción con IA y Robótica",
-      "imageUrl": "https://picsum.photos/seed/info-lab-4/1200/800",
-      "imageHint": "ai robotics"
-    },
-    {
-      "id": "info-lab-5",
-      "description": "Desarrollo de aplicaciones móviles",
-      "imageUrl": "https://picsum.photos/seed/info-lab-5/1200/800",
-      "imageHint": "mobile development"
     }
   ]
 }

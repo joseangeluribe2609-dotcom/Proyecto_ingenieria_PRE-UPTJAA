@@ -165,7 +165,7 @@ export default function Home() {
             <Dialog>
               <DialogTrigger asChild>
                 <div className="relative h-[300px] md:h-[400px] rounded-[3rem] overflow-hidden shadow-2xl border-[6px] border-white cursor-zoom-in group">
-                  <Image src={getImgUrl("gallery-1")} alt="Sede El Tigre" fill className="object-cover group-hover:scale-110 transition-transform duration-[1s]" />
+                  <Image src={getImgUrl("history-1976")} alt="Fachada Principal" fill className="object-cover group-hover:scale-110 transition-transform duration-[1s]" />
                   <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors" />
                   <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                     <Sparkles className="h-12 w-12 text-white animate-pulse" />
@@ -173,9 +173,9 @@ export default function Home() {
                 </div>
               </DialogTrigger>
               <DialogContent className="max-w-[90vw] w-fit p-0 border-none bg-transparent shadow-none">
-                <DialogTitle className="sr-only">Ampliación Imagen Histórica</DialogTitle>
+                <DialogTitle className="sr-only">Ampliación Fachada Principal</DialogTitle>
                 <div className="relative overflow-hidden rounded-[2rem] shadow-2xl">
-                  <Image src={getImgUrl("gallery-1")} alt="Zoom Sede" width={1200} height={800} className="max-h-[85vh] w-auto" />
+                  <Image src={getImgUrl("history-1976")} alt="Zoom Fachada" width={1200} height={800} className="max-h-[85vh] w-auto border-4 border-white/20" />
                 </div>
               </DialogContent>
             </Dialog>
@@ -200,7 +200,7 @@ export default function Home() {
 
           <div className="space-y-8">
             <h4 className="font-black text-primary uppercase text-xs tracking-[0.5em] flex items-center gap-2 justify-center text-center">
-              <ImageIcon className="h-5 w-5 text-accent" /> Álbum del Legado y otras sedes de la universidad
+              <ImageIcon className="h-5 w-5 text-accent" /> Álbum del Legado Institucional
             </h4>
             <div className="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6">
               {[
@@ -249,156 +249,213 @@ export default function Home() {
       image: getImgUrl("informatica"),
       imageHint: "technology education",
       modalContent: (
-        <div className="space-y-12">
-          {selectedPNF === "informatica" ? (
-            <div className="animate-in fade-in slide-in-from-right-8 duration-500 space-y-12 pb-20">
-              <Button variant="ghost" onClick={() => setSelectedPNF(null)} className="group flex items-center gap-2 text-primary font-black uppercase text-xs tracking-widest hover:bg-primary/5">
+        <div className="space-y-12 pb-20">
+          {selectedPNF ? (
+            <div className="animate-in fade-in slide-in-from-right-8 duration-500 space-y-12">
+              <Button variant="ghost" onClick={() => setSelectedPNF(null)} className="group flex items-center gap-2 text-primary font-black uppercase text-xs tracking-widest hover:bg-primary/5 mb-8">
                 <ChevronLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" /> Volver al catálogo
               </Button>
               
-              <div className="relative h-[300px] md:h-[500px] rounded-[3.5rem] overflow-hidden shadow-2xl border-[10px] border-white group">
-                <Image src={getImgUrl("pnf-info-hero")} alt="Hero PNF Informática" fill className="object-cover group-hover:scale-105 transition-transform duration-[5s]" data-ai-hint="cybersecurity technology" />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#284D99] via-[#284D99]/40 to-transparent" />
-                <div className="absolute bottom-10 left-10 space-y-4">
-                  <div className="p-4 bg-accent rounded-2xl w-fit shadow-2xl">
-                    <Code2 className="h-10 w-10 text-white" />
-                  </div>
-                  <h4 className="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter leading-none">
-                    PNF EN <br/> <span className="text-[#4DCEE5] italic">INFORMÁTICA</span>
-                  </h4>
-                </div>
-              </div>
-
-              <div className="grid lg:grid-cols-3 gap-12">
-                <div className="lg:col-span-2 space-y-12">
-                  <section className="space-y-6">
-                    <div className="inline-flex items-center gap-2 px-4 py-1 bg-accent/10 rounded-full border border-accent/20">
-                      <Zap className="h-4 w-4 text-accent" />
-                      <span className="text-[10px] font-black text-accent uppercase tracking-widest">Resumen del Programa</span>
+              {/* Contenido dinámico según el PNF seleccionado */}
+              {selectedPNF === "informatica" && (
+                <div className="space-y-12">
+                  <div className="relative h-[300px] md:h-[500px] rounded-[3.5rem] overflow-hidden shadow-2xl border-[10px] border-white group">
+                    <Image src={getImgUrl("pnf-info-hero")} alt="Hero PNF Informática" fill className="object-cover group-hover:scale-105 transition-transform duration-[5s]" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#284D99] via-[#284D99]/40 to-transparent" />
+                    <div className="absolute bottom-10 left-10 space-y-4">
+                      <div className="p-4 bg-accent rounded-2xl w-fit shadow-2xl"><Code2 className="h-10 w-10 text-white" /></div>
+                      <h4 className="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter leading-none">PNF EN <br/> <span className="text-[#4DCEE5] italic">INFORMÁTICA</span></h4>
                     </div>
-                    <h5 className="text-4xl font-black text-primary uppercase tracking-tighter">Soberanía y <span className="text-accent">Vanguardia</span></h5>
-                    <p className="text-xl font-bold text-muted-foreground leading-relaxed">
-                      El PNF en Informática de la UPTJAA es un programa revolucionario que combina la excelencia técnica con un fuerte compromiso social. Formamos profesionales capaces de desarrollar sistemas complejos, gestionar infraestructuras críticas y liderar la innovación tecnológica en Venezuela y el mundo.
-                    </p>
-                  </section>
-
-                  <section className="grid sm:grid-cols-2 gap-8">
-                    {[
-                      { icon: <Code2 />, title: "Desarrollo Full-Stack", desc: "Domina lenguajes modernos y frameworks de alto rendimiento." },
-                      { icon: <BrainCircuit />, title: "Inteligencia Artificial", desc: "Crea modelos predictivos y soluciones basadas en Deep Learning." },
-                      { icon: <LockIcon />, title: "Ciberseguridad", desc: "Protege datos y sistemas contra amenazas digitales globales." },
-                      { icon: <Server />, title: "Infraestructura Cloud", desc: "Gestiona servidores y redes de gran escala con DevOps." }
-                    ].map((item, i) => (
-                      <div key={i} className="p-8 bg-primary/5 rounded-[2.5rem] border-2 border-primary/5 hover:border-accent transition-all group">
-                        <div className="p-4 bg-primary/10 rounded-2xl w-fit text-primary mb-4 group-hover:bg-accent group-hover:text-white transition-all">{item.icon}</div>
-                        <h6 className="text-xl font-black text-primary uppercase tracking-tighter mb-2">{item.title}</h6>
-                        <p className="text-muted-foreground font-bold text-sm leading-tight">{item.desc}</p>
-                      </div>
-                    ))}
-                  </section>
-
-                  <section className="space-y-8">
-                    <h5 className="text-3xl font-black text-primary uppercase tracking-tighter flex items-center gap-3">
-                      <ImageIcon className="h-8 w-8 text-accent" /> Galería Tecnológica
-                    </h5>
-                    <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-                      {[
-                        { key: "info-lab-1", hint: "coding workstation" },
-                        { key: "info-lab-2", hint: "data center" },
-                        { key: "info-lab-3", hint: "hacker cyber" },
-                        { key: "info-lab-4", hint: "ai robotics" },
-                        { key: "info-lab-5", hint: "mobile dev" },
-                        { key: "pnf-info-hero", hint: "network server" }
-                      ].map((img, i) => (
-                        <Dialog key={i}>
-                          <DialogTrigger asChild>
-                            <div className="relative aspect-square rounded-3xl overflow-hidden border-4 border-white shadow-lg cursor-zoom-in group">
-                              <Image src={getImgUrl(img.key as any)} alt="Lab Informática" fill className="object-cover group-hover:scale-110 transition-transform duration-700" data-ai-hint={img.hint} />
-                              <div className="absolute inset-0 bg-accent/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                                <Sparkles className="text-white h-8 w-8 animate-pulse" />
-                              </div>
-                            </div>
-                          </DialogTrigger>
-                          <DialogContent className="max-w-[90vw] w-fit p-0 border-none bg-transparent shadow-none">
-                            <DialogTitle className="sr-only">Imagen Ampliada</DialogTitle>
-                            <div className="relative overflow-hidden rounded-[2rem] shadow-2xl">
-                              <Image src={getImgUrl(img.key as any)} alt="Zoom" width={1200} height={800} className="max-h-[85vh] w-auto" />
-                            </div>
-                          </DialogContent>
-                        </Dialog>
-                      ))}
+                  </div>
+                  <div className="grid lg:grid-cols-3 gap-12">
+                    <div className="lg:col-span-2 space-y-12">
+                      <section className="space-y-6">
+                        <h5 className="text-4xl font-black text-primary uppercase tracking-tighter">Soberanía y <span className="text-accent">Vanguardia</span></h5>
+                        <p className="text-xl font-bold text-muted-foreground leading-relaxed">Formamos profesionales capaces de desarrollar sistemas complejos, gestionar infraestructuras críticas y liderar la innovación tecnológica en Venezuela y el mundo.</p>
+                      </section>
+                      <section className="grid sm:grid-cols-2 gap-8">
+                        {[
+                          { icon: <Code2 />, title: "Desarrollo Full-Stack", desc: "Domina lenguajes modernos y frameworks de alto rendimiento." },
+                          { icon: <BrainCircuit />, title: "Inteligencia Artificial", desc: "Crea modelos predictivos y soluciones basadas en Deep Learning." },
+                          { icon: <LockIcon />, title: "Ciberseguridad", desc: "Protege datos y sistemas contra amenazas digitales globales." },
+                          { icon: <Server />, title: "Infraestructura Cloud", desc: "Gestiona servidores y redes de gran escala con DevOps." }
+                        ].map((item, i) => (
+                          <div key={i} className="p-8 bg-primary/5 rounded-[2.5rem] border-2 border-primary/5 hover:border-accent transition-all group">
+                            <div className="p-4 bg-primary/10 rounded-2xl w-fit text-primary mb-4 group-hover:bg-accent group-hover:text-white transition-all">{item.icon}</div>
+                            <h6 className="text-xl font-black text-primary uppercase tracking-tighter mb-2">{item.title}</h6>
+                            <p className="text-muted-foreground font-bold text-sm leading-tight">{item.desc}</p>
+                          </div>
+                        ))}
+                      </section>
+                      <section className="space-y-8">
+                        <h5 className="text-3xl font-black text-primary uppercase tracking-tighter flex items-center gap-3"><ImageIcon className="h-8 w-8 text-accent" /> Galería Tecnológica</h5>
+                        <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                          {["info-lab-1", "info-lab-2", "info-lab-3", "info-lab-4", "info-lab-5", "pnf-info-hero"].map((img, i) => (
+                            <Dialog key={i}>
+                              <DialogTrigger asChild>
+                                <div className="relative aspect-square rounded-3xl overflow-hidden border-4 border-white shadow-lg cursor-zoom-in group">
+                                  <Image src={getImgUrl(img)} alt="Lab" fill className="object-cover group-hover:scale-110 transition-transform duration-700" />
+                                  <div className="absolute inset-0 bg-accent/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"><Sparkles className="text-white h-8 w-8 animate-pulse" /></div>
+                                </div>
+                              </DialogTrigger>
+                              <DialogContent className="max-w-[90vw] w-fit p-0 border-none bg-transparent shadow-none"><DialogTitle className="sr-only">Zoom Imagen</DialogTitle><div className="relative overflow-hidden rounded-[2rem] shadow-2xl"><Image src={getImgUrl(img)} alt="Zoom" width={1200} height={800} className="max-h-[85vh] w-auto" /></div></DialogContent>
+                            </Dialog>
+                          ))}
+                        </div>
+                      </section>
                     </div>
-                  </section>
-                </div>
-
-                <div className="space-y-8">
-                  <div className="p-8 bg-primary rounded-[3rem] text-white space-y-6 shadow-2xl sticky top-8">
-                    <h5 className="text-2xl font-black uppercase tracking-tighter border-b border-white/20 pb-4">Lo que aprenderás</h5>
-                    <ul className="space-y-4">
-                      {[
-                        "Algoritmia y Estructuras de Datos",
-                        "Programación Orientada a Objetos",
-                        "Ingeniería de Software Soberana",
-                        "Bases de Datos Distribuidas",
-                        "Redes y Telecomunicaciones",
-                        "Seguridad Informática",
-                        "Sistemas Operativos Libres",
-                        "Proyecto Socio-Tecnológico"
-                      ].map((item, i) => (
-                        <li key={i} className="flex items-center gap-3 font-bold text-sm">
-                          <div className="h-2 w-2 rounded-full bg-[#4DCEE5]" />
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                    <Button onClick={() => { setSelectedPNF(null); router.push("/register"); }} className="w-full bg-[#4DCEE5] text-primary font-black rounded-2xl h-14 hover:bg-white transition-all shadow-xl">
-                      PREINSCRIBIRSE AHORA
-                    </Button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          ) : selectedPNF === "turismo" ? (
-            <div className="animate-in fade-in slide-in-from-right-8 duration-500 space-y-12">
-              <Button variant="ghost" onClick={() => setSelectedPNF(null)} className="group flex items-center gap-2 text-primary font-black uppercase text-xs tracking-widest hover:bg-primary/5">
-                <ChevronLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" /> Volver al catálogo
-              </Button>
-              <div className="relative h-[300px] md:h-[500px] rounded-[3.5rem] overflow-hidden shadow-2xl border-[10px] border-white">
-                <Image src={getImgUrl(`pnf-turismo-hero` as any)} alt="Hero PNF" fill className="object-cover" />
-                <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/20 to-transparent" />
-                <div className="absolute bottom-10 left-10 space-y-4">
-                  <div className="p-4 bg-accent rounded-2xl w-fit shadow-2xl">
-                    <Palmtree className="h-10 w-10 text-white" />
-                  </div>
-                  <h4 className="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter leading-none">
-                    PNF EN <br/> <span className="text-accent italic">TURISMO</span>
-                  </h4>
-                </div>
-              </div>
-              <div className="grid lg:grid-cols-3 gap-10">
-                <div className="lg:col-span-2 space-y-10">
-                  <section className="space-y-6">
-                    <h5 className="text-3xl font-black text-primary uppercase tracking-tighter flex items-center gap-3"><Target className="h-8 w-8 text-accent" /> Resumen de Carrera</h5>
-                    <p className="text-xl font-bold text-muted-foreground leading-relaxed">
-                      Formamos gestores de destinos turísticos sustentables, capaces de potenciar el patrimonio con innovación, calidad de servicio y visión global.
-                    </p>
-                  </section>
-                  <section className="grid sm:grid-cols-2 gap-6">
-                    {[
-                      { icon: <Palmtree />, title: "Ecoturismo", desc: "Preservación y lujo sustentable." },
-                      { icon: <Utensils />, title: "Gastronomía", desc: "Identidad y arte culinario." },
-                      { icon: <Plane />, title: "Gestión de Destinos", desc: "Planificación inteligente." },
-                      { icon: <Compass />, title: "Cruceros", desc: "Logística internacional." }
-                    ].map((item, i) => (
-                      <div key={i} className="p-8 bg-primary/5 rounded-[2.5rem] border-2 border-primary/5 hover:border-accent transition-all group">
-                        <div className="p-4 bg-primary/10 rounded-2xl w-fit text-primary mb-4 group-hover:bg-accent group-hover:text-white transition-all">{item.icon}</div>
-                        <h6 className="text-xl font-black text-primary uppercase tracking-tighter mb-2">{item.title}</h6>
-                        <p className="text-muted-foreground font-bold text-sm leading-tight">{item.desc}</p>
+                    <div className="space-y-8">
+                      <div className="p-8 bg-primary rounded-[3rem] text-white space-y-6 shadow-2xl sticky top-8">
+                        <h5 className="text-2xl font-black uppercase tracking-tighter border-b border-white/20 pb-4">Lo que aprenderás</h5>
+                        <ul className="space-y-4">
+                          {["Algoritmia Pro", "Ingeniería de Software", "Bases de Datos SQL/NoSQL", "Redes y Telecomunicaciones", "Seguridad Informática", "Inteligencia Artificial"].map((item, i) => (
+                            <li key={i} className="flex items-center gap-3 font-bold text-sm"><div className="h-2 w-2 rounded-full bg-[#4DCEE5]" />{item}</li>
+                          ))}
+                        </ul>
+                        <Button onClick={() => router.push("/register")} className="w-full bg-[#4DCEE5] text-primary font-black rounded-2xl h-14 hover:bg-white transition-all shadow-xl">PREINSCRIBIRSE AHORA</Button>
                       </div>
-                    ))}
-                  </section>
+                    </div>
+                  </div>
                 </div>
-              </div>
+              )}
+
+              {selectedPNF === "administracion" && (
+                <div className="space-y-12">
+                  <div className="relative h-[300px] md:h-[500px] rounded-[3.5rem] overflow-hidden shadow-2xl border-[10px] border-white group">
+                    <Image src={getImgUrl("pnf-admin-hero")} alt="Hero PNF Administración" fill className="object-cover group-hover:scale-105 transition-transform duration-[5s]" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/40 to-transparent" />
+                    <div className="absolute bottom-10 left-10 space-y-4">
+                      <div className="p-4 bg-accent rounded-2xl w-fit shadow-2xl"><Briefcase className="h-10 w-10 text-white" /></div>
+                      <h4 className="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter leading-none">PNF EN <br/> <span className="text-accent italic">ADMINISTRACIÓN</span></h4>
+                    </div>
+                  </div>
+                  <div className="grid lg:grid-cols-3 gap-12">
+                    <div className="lg:col-span-2 space-y-12">
+                      <section className="space-y-6">
+                        <h5 className="text-4xl font-black text-primary uppercase tracking-tighter">Gestión de <span className="text-accent">Alto Nivel</span></h5>
+                        <p className="text-xl font-bold text-muted-foreground leading-relaxed">Formamos gerentes estratégicos capaces de optimizar procesos organizacionales con visión global, ética y eficiencia en el manejo de recursos.</p>
+                      </section>
+                      <section className="grid sm:grid-cols-2 gap-8">
+                        {[
+                          { icon: <TrendingUp />, title: "Gerencia 4.0", desc: "Liderazgo disruptivo para organizaciones modernas." },
+                          { icon: <BarChart3 />, title: "Business Intelligence", desc: "Toma de decisiones basadas en análisis de datos." },
+                          { icon: <PieChart />, title: "Marketing Digital", desc: "Posicionamiento de marcas en el ecosistema global." },
+                          { icon: <Globe2 />, title: "Logística Internacional", desc: "Gestión de cadenas de suministro a gran escala." }
+                        ].map((item, i) => (
+                          <div key={i} className="p-8 bg-primary/5 rounded-[2.5rem] border-2 border-primary/5 hover:border-accent transition-all group">
+                            <div className="p-4 bg-primary/10 rounded-2xl w-fit text-primary mb-4 group-hover:bg-accent group-hover:text-white transition-all">{item.icon}</div>
+                            <h6 className="text-xl font-black text-primary uppercase tracking-tighter mb-2">{item.title}</h6>
+                            <p className="text-muted-foreground font-bold text-sm leading-tight">{item.desc}</p>
+                          </div>
+                        ))}
+                      </section>
+                    </div>
+                    <div className="space-y-8">
+                      <div className="p-8 bg-primary rounded-[3rem] text-white space-y-6 shadow-2xl sticky top-8">
+                        <h5 className="text-2xl font-black uppercase tracking-tighter border-b border-white/20 pb-4">Ejes de Formación</h5>
+                        <ul className="space-y-4">
+                          {["Planificación Estratégica", "Finanzas Corporativas", "Talento Humano", "Marketing y Ventas", "Producción y Calidad", "Derecho Mercantil"].map((item, i) => (
+                            <li key={i} className="flex items-center gap-3 font-bold text-sm"><div className="h-2 w-2 rounded-full bg-accent" />{item}</li>
+                          ))}
+                        </ul>
+                        <Button onClick={() => router.push("/register")} className="w-full bg-accent text-white font-black rounded-2xl h-14 hover:bg-white hover:text-primary transition-all shadow-xl">PREINSCRIBIRSE AHORA</Button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {selectedPNF === "contaduria" && (
+                <div className="space-y-12">
+                  <div className="relative h-[300px] md:h-[500px] rounded-[3.5rem] overflow-hidden shadow-2xl border-[10px] border-white group">
+                    <Image src={getImgUrl("pnf-cont-hero")} alt="Hero PNF Contaduría" fill className="object-cover group-hover:scale-105 transition-transform duration-[5s]" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/40 to-transparent" />
+                    <div className="absolute bottom-10 left-10 space-y-4">
+                      <div className="p-4 bg-accent rounded-2xl w-fit shadow-2xl"><Calculator className="h-10 w-10 text-white" /></div>
+                      <h4 className="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter leading-none">PNF EN <br/> <span className="text-accent italic">CONTADURÍA</span></h4>
+                    </div>
+                  </div>
+                  <div className="grid lg:grid-cols-3 gap-12">
+                    <div className="lg:col-span-2 space-y-12">
+                      <section className="space-y-6">
+                        <h5 className="text-4xl font-black text-primary uppercase tracking-tighter">Transparencia y <span className="text-accent">Finanzas</span></h5>
+                        <p className="text-xl font-bold text-muted-foreground leading-relaxed">Formamos expertos en el registro, control y análisis de información financiera con dominio de normativas internacionales y auditoría digital.</p>
+                      </section>
+                      <section className="grid sm:grid-cols-2 gap-8">
+                        {[
+                          { icon: <FileText />, title: "Auditoría Forense", desc: "Detección y prevención de fraudes financieros." },
+                          { icon: <Database />, title: "Contabilidad Digital", desc: "Uso de sistemas ERP y Blockchain para finanzas." },
+                          { icon: <Scale />, title: "Gestión Tributaria", desc: "Dominio de leyes y normativas de impuestos." },
+                          { icon: <Zap />, title: "Finanzas Estratégicas", desc: "Optimización de capital y análisis de inversión." }
+                        ].map((item, i) => (
+                          <div key={i} className="p-8 bg-primary/5 rounded-[2.5rem] border-2 border-primary/5 hover:border-accent transition-all group">
+                            <div className="p-4 bg-primary/10 rounded-2xl w-fit text-primary mb-4 group-hover:bg-accent group-hover:text-white transition-all">{item.icon}</div>
+                            <h6 className="text-xl font-black text-primary uppercase tracking-tighter mb-2">{item.title}</h6>
+                            <p className="text-muted-foreground font-bold text-sm leading-tight">{item.desc}</p>
+                          </div>
+                        ))}
+                      </section>
+                    </div>
+                    <div className="space-y-8">
+                      <div className="p-8 bg-primary rounded-[3rem] text-white space-y-6 shadow-2xl sticky top-8">
+                        <h5 className="text-2xl font-black uppercase tracking-tighter border-b border-white/20 pb-4">Habilidades Clave</h5>
+                        <ul className="space-y-4">
+                          {["Contabilidad Gubernamental", "Costos y Presupuestos", "Auditoría de Sistemas", "Finanzas Corporativas", "Ética Profesional", "NIFF y Normas Locales"].map((item, i) => (
+                            <li key={i} className="flex items-center gap-3 font-bold text-sm"><div className="h-2 w-2 rounded-full bg-accent" />{item}</li>
+                          ))}
+                        </ul>
+                        <Button onClick={() => router.push("/register")} className="w-full bg-accent text-white font-black rounded-2xl h-14 hover:bg-white hover:text-primary transition-all shadow-xl">PREINSCRIBIRSE AHORA</Button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {selectedPNF === "turismo" && (
+                <div className="space-y-12">
+                  <div className="relative h-[300px] md:h-[500px] rounded-[3.5rem] overflow-hidden shadow-2xl border-[10px] border-white group">
+                    <Image src={getImgUrl("pnf-tur-hero")} alt="Hero PNF Turismo" fill className="object-cover group-hover:scale-105 transition-transform duration-[5s]" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/40 to-transparent" />
+                    <div className="absolute bottom-10 left-10 space-y-4">
+                      <div className="p-4 bg-accent rounded-2xl w-fit shadow-2xl"><Palmtree className="h-10 w-10 text-white" /></div>
+                      <h4 className="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter leading-none">PNF EN <br/> <span className="text-accent italic">TURISMO</span></h4>
+                    </div>
+                  </div>
+                  <div className="grid lg:grid-cols-3 gap-12">
+                    <div className="lg:col-span-2 space-y-12">
+                      <section className="space-y-6">
+                        <h5 className="text-4xl font-black text-primary uppercase tracking-tighter">Experiencias y <span className="text-accent">Sustentabilidad</span></h5>
+                        <p className="text-xl font-bold text-muted-foreground leading-relaxed">Formamos gestores de destinos capaces de potenciar el patrimonio nacional con innovación, calidad de servicio y visión global sustentable.</p>
+                      </section>
+                      <section className="grid sm:grid-cols-2 gap-8">
+                        {[
+                          { icon: <Compass />, title: "Gestión de Destinos", desc: "Planificación de rutas y polos turísticos." },
+                          { icon: <Utensils />, title: "Gastronomía Pro", desc: "Identidad culinaria y gestión de alimentos." },
+                          { icon: <Plane />, title: "Turismo de Aventura", desc: "Ecoturismo y deportes en espacios naturales." },
+                          { icon: <Users />, title: "Hospitalidad de Lujo", desc: "Gestión hotelera y atención al cliente premium." }
+                        ].map((item, i) => (
+                          <div key={i} className="p-8 bg-primary/5 rounded-[2.5rem] border-2 border-primary/5 hover:border-accent transition-all group">
+                            <div className="p-4 bg-primary/10 rounded-2xl w-fit text-primary mb-4 group-hover:bg-accent group-hover:text-white transition-all">{item.icon}</div>
+                            <h6 className="text-xl font-black text-primary uppercase tracking-tighter mb-2">{item.title}</h6>
+                            <p className="text-muted-foreground font-bold text-sm leading-tight">{item.desc}</p>
+                          </div>
+                        ))}
+                      </section>
+                    </div>
+                    <div className="space-y-8">
+                      <div className="p-8 bg-primary rounded-[3rem] text-white space-y-6 shadow-2xl sticky top-8">
+                        <h5 className="text-2xl font-black uppercase tracking-tighter border-b border-white/20 pb-4">Perfil Profesional</h5>
+                        <ul className="space-y-4">
+                          {["Planificación Turística", "Patrimonio Cultural", "Idiomas Modernos", "Gestión Hotelera", "Ecoturismo Sustentable", "Marketing de Destinos"].map((item, i) => (
+                            <li key={i} className="flex items-center gap-3 font-bold text-sm"><div className="h-2 w-2 rounded-full bg-accent" />{item}</li>
+                          ))}
+                        </ul>
+                        <Button onClick={() => router.push("/register")} className="w-full bg-accent text-white font-black rounded-2xl h-14 hover:bg-white hover:text-primary transition-all shadow-xl">PREINSCRIBIRSE AHORA</Button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
           ) : (
             <>
@@ -431,9 +488,7 @@ export default function Home() {
                       <p className="text-primary/70 font-bold leading-tight text-lg">{pnf.desc}</p>
                       <div className="flex items-center justify-between border-t border-primary/10 pt-6">
                         <div className="flex items-center gap-2"><Users className="h-4 w-4 text-accent" /><span className="text-[10px] font-black text-primary uppercase">+1200 Estudiantes</span></div>
-                        <div className="flex items-center gap-2 text-accent font-black text-xs uppercase tracking-widest group-hover:gap-4 transition-all">
-                          Ver Detalles <ArrowRight className="h-4 w-4" />
-                        </div>
+                        <div className="flex items-center gap-2 text-accent font-black text-xs uppercase tracking-widest group-hover:gap-4 transition-all">Ver Detalles <ArrowRight className="h-4 w-4" /></div>
                       </div>
                     </div>
                   </div>
