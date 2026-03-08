@@ -440,7 +440,7 @@ export default function Home() {
                               <DialogContent className="max-w-[90vw] w-fit p-0 border-none bg-transparent shadow-none">
                                 <DialogTitle className="sr-only">Zoom Imagen Contable</DialogTitle>
                                 <div className="relative overflow-hidden rounded-[2rem] shadow-2xl">
-                                  <Image src={img} alt="Zoom Cont" width={1200} height={800} className="max-h-[85vh] w-auto border-4 border-white/20" />
+                                  <Image src={img} alt="Zoom" width={1200} height={800} className="max-h-[85vh] w-auto border-4 border-white/20" />
                                 </div>
                               </DialogContent>
                             </Dialog>
@@ -729,7 +729,7 @@ export default function Home() {
 }
 
 const pnfImages = {
-  administracion: "https://i.postimg.cc/wTDXS8Mf/1.webp",
+  administracion: "https://i.postimg.cc/GhYkDw1G/descarga.jpg",
   contaduria: "https://images.unsplash.com/photo-1621378864046-0122e4a415a5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixlib=rb-4.1.0&q=80&w=1080",
   turismo: "https://images.unsplash.com/photo-1718799338718-79010975db20?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixlib=rb-4.1.0&q=80&w=1080",
   educacionInicial: "https://images.unsplash.com/photo-1564429238817-393bd4286b2d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixlib=rb-4.1.0&q=80&w=1080"
