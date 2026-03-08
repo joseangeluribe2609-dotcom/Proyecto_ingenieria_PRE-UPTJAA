@@ -27,6 +27,7 @@ import {
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
 import { 
   ArrowLeft, 
+  ArrowRight,
   Calendar as CalendarIcon, 
   FileCheck, 
   ShieldCheck, 
@@ -172,6 +173,7 @@ export default function CareerDetailPage({ params: paramsPromise }: { params: Pr
       console.error("Error submitting application: ", error);
       toast({ variant: "destructive", title: "Error de Conexión", description: "No se pudo conectar con la base de datos." });
     } finally {
+      } finally {
       setLoading(false);
     }
   };
@@ -554,7 +556,7 @@ export default function CareerDetailPage({ params: paramsPromise }: { params: Pr
                       </AlertDescription>
                     </Alert>
                     <Link href="/dashboard" className="block group">
-                      <Button className="w-full h-24 bg-primary text-white font-black text-2xl rounded-[2.5rem] shadow-2xl group-hover:scale-[1.01] transition-all border-b-[10px] border-primary-foreground/10">VOLVER AL CATÁLOGO DE CARRERAS</Button>
+                      <Button className="w-full h-24 bg-primary text-white font-black text-2xl rounded-[2.5rem] shadow-2xl group-hover:scale-101 transition-all border-b-[10px] border-primary-foreground/10">VOLVER AL CATÁLOGO DE CARRERAS</Button>
                     </Link>
                   </div>
                 )}
