@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect, useMemo } from "react";
@@ -25,7 +26,8 @@ import {
   ChevronRight,
   Globe,
   Award,
-  Zap
+  Zap,
+  ImageIcon
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PlaceHolderImages, ImagePlaceholder } from "@/lib/placeholder-images";
@@ -58,9 +60,50 @@ const BENEFITS_DATA = [
     image: "https://i.postimg.cc/05K3LcyB/fachada_uptjaa_jpg.jpg",
     imageHint: "university history",
     modalContent: (
-      <div className="space-y-4 text-sm text-[#284D99]/70 leading-relaxed font-medium">
-        <p>La Universidad Politécnica Territorial José Antonio Anzoátegui (UPTJAA) es una institución pública fundada originalmente en 1977.</p>
-        <p>Bajo la Misión Alma Mater, se consolidó como un eje educativo estratégico enfocado en el desarrollo territorial bajo el principio de "Aprender Haciendo".</p>
+      <div className="space-y-8">
+        <div className="space-y-4 text-sm md:text-base text-[#284D99]/80 leading-relaxed font-medium text-justify">
+          <p>
+            La primera <strong>Universidad José Antonio Anzoátegui</strong> fue fundada el <strong>22 de abril de 1976</strong> por Decreto Presidencial, durante el gobierno del presidente Carlos Andrés Pérez. El nombre de la universidad honra la memoria de José Antonio Anzoátegui, uno de los próceres más importantes del estado Anzoátegui.
+          </p>
+          <p>
+            Las primeras clases de la (UJAA) se iniciaron en <strong>1977</strong> con una matrícula inicial de estudiantes con varios programas de pregrado. La universidad comenzó sus operaciones en instalaciones temporales mientras se construían las sedes permanentes que hoy conocemos.
+          </p>
+          <p>
+            Durante la década de 1980, se llevaron a cabo importantes obras de expansión. El campus principal se consolidó en la ciudad de <strong>El Tigre</strong> (Avenida Francisco de Miranda, Sector Pueblo Nuevo), estableciendo sedes estratégicas en Barcelona, Pariaguán, Clarines y Anaco.
+          </p>
+          <p>
+            En los años 90, la institución experimentó un crecimiento significativo en su oferta académica, introduciendo programas de posgrado y maestrías para abordar las necesidades de investigación de la región oriental.
+          </p>
+          <div className="bg-primary/5 p-6 rounded-2xl border-l-4 border-primary">
+            <p className="italic text-primary font-bold">
+              "En el año 2013, el instituto elevó su nivel académico a Universidad Politécnica Territorial (UPT), permitiendo a los estudiantes obtener títulos de ingenieros y licenciados bajo el nuevo modelo educativo nacional."
+            </p>
+          </div>
+        </div>
+
+        <div className="space-y-4">
+          <h4 className="font-black text-primary uppercase text-xs tracking-widest flex items-center gap-2">
+            <ImageIcon className="h-4 w-4 text-accent" /> Galería Institucional
+          </h4>
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+            {[
+              "https://i.postimg.cc/t4BgVLKx/Uptjaa-El-Tigre.jpg",
+              "https://i.postimg.cc/6QS5MC5x/descarga-(1).jpg",
+              "https://i.postimg.cc/50C9Tj6k/Adobe-Express-file-(1).jpg",
+              "https://i.postimg.cc/PJCJtK3p/Airbrush-IMAGE-ENHANCER-1772923842050-1772923842051.jpg",
+              "https://i.postimg.cc/tTS7Q85x/Airbrush-IMAGE-ENHANCER-1772923763587-1772923763587.jpg"
+            ].map((img, i) => (
+              <div key={i} className="relative aspect-video rounded-xl overflow-hidden border shadow-sm group">
+                <Image 
+                  src={img} 
+                  alt={`Historia UPTJAA ${i+1}`} 
+                  fill 
+                  className="object-cover group-hover:scale-110 transition-transform duration-500"
+                />
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
     )
   },
@@ -401,7 +444,7 @@ export default function Home() {
                     </div>
                   </div>
                 </DialogTrigger>
-                <DialogContent className="w-[95vw] max-w-xl rounded-[3rem] p-0 overflow-hidden border-none shadow-2xl max-h-[90vh] flex flex-col">
+                <DialogContent className="w-[95vw] max-w-2xl rounded-[3rem] p-0 overflow-hidden border-none shadow-2xl max-h-[90vh] flex flex-col">
                   <div className={cn("p-8 md:p-12 bg-gradient-to-br text-white shrink-0", benefit.color)}>
                     <div className="flex items-center gap-5 mb-6">
                       <div className="p-5 bg-white/10 backdrop-blur-xl rounded-[1.2rem] border border-white/20 shadow-2xl">{benefit.icon}</div>
@@ -558,3 +601,4 @@ export default function Home() {
     </div>
   );
 }
+
