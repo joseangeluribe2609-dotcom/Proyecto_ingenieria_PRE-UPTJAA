@@ -29,6 +29,7 @@ import {
 import { DateRange } from "react-day-picker";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { cn } from "@/lib/utils";
 
 export default function AdminPlusPage() {
   const router = useRouter();
