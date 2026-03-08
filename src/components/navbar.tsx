@@ -119,7 +119,7 @@ export function Navbar() {
                 <Link href="/admin/dashboard" className="hidden md:block">
                   <Button variant="ghost" className={cn("flex items-center gap-2 font-bold text-sm md:text-base", pathname === "/admin/dashboard" && "text-accent font-black")}>
                     <LayoutDashboard className="h-4 w-4" />
-                    Dashboard
+                    Registros
                   </Button>
                 </Link>
                 <Link href="/admin/adminplus" className="hidden lg:block">
