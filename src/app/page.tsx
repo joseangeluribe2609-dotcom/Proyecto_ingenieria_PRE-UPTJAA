@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect, useMemo } from "react";
@@ -612,7 +613,7 @@ export default function Home() {
                 <div className="space-y-2 bg-white/10 backdrop-blur-2xl p-6 md:p-8 rounded-[2rem] border border-white/20 shadow-2xl inline-block">
                   <div className="relative w-10 h-10 lg:w-12 lg:h-12 mx-auto lg:mx-0 mb-2"><Image src={logoUrl} alt="Logo" fill className="object-contain" priority /></div>
                   <h1 className="text-3xl md:text-[40px] font-black text-white tracking-tighter leading-none uppercase">PORTAL DE<br/><span className="text-[#4DCEE5]">PREINSCRIPCIÓN</span></h1>
-                  <p className="text-[8px] md:text-[10px] text-white/95 font-black uppercase tracking-[0.4em] mt-2">Universidad Politécnica José Antonio Anzoátegui</p>
+                  <p className="text-[8px] md:text-[10px] text-white/95 font-black uppercase tracking-[0.4em] mt-2">Universidad Politécnica Territorial José Antonio Anzoátegui</p>
                 </div>
                 <p className="text-xs md:text-base text-white font-bold max-w-md bg-black/30 backdrop-blur-2xl p-4 md:p-6 rounded-[1.5rem] border border-white/10 shadow-2xl">Bienvenido al sistema oficial de gestión de nuevos ingresos. Inicia tu trayectoria académica hoy mismo.</p>
                 <div className="flex flex-wrap justify-center lg:justify-start gap-3 pt-2 w-full">
@@ -633,7 +634,7 @@ export default function Home() {
                   <div className="group relative h-[500px] md:h-[750px] overflow-hidden cursor-pointer">
                     <div className="absolute inset-0 z-0">
                       <Image 
-                        src={benefit.image} 
+                        src={benefit.image || "https://picsum.photos/seed/historia/1200/800"} 
                         alt={benefit.title} 
                         fill 
                         className="object-cover group-hover:scale-110 transition-transform duration-[3000ms]" 
