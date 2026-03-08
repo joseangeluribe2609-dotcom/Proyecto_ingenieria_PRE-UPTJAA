@@ -31,7 +31,8 @@ export function Navbar() {
   const logoImage = PlaceHolderImages.find(img => img.id === "university-logo");
 
   useEffect(() => {
-    if (adminRole) {
+    // Solo permitir acceso admin si el rol existe y NO está inhabilitado
+    if (adminRole && !adminRole.isDisabled) {
       setIsAdminUser(true);
     } else {
       setIsAdminUser(false);
@@ -43,7 +44,6 @@ export function Navbar() {
     
     signOut(auth)
       .then(() => {
-        // Redireccionamiento directo y forzado al inicio para evitar desvíos
         window.location.href = "/";
       })
       .catch((error) => {
@@ -69,12 +69,7 @@ export function Navbar() {
       <div className="container mx-auto px-4 h-full flex items-center justify-between gap-8 md:gap-12 overflow-hidden">
         <Link href="/dashboard" className="flex items-center gap-2 md:gap-3 shrink-0 group">
           <div className="relative w-8 h-8 md:w-10 md:h-10">
-            <Image 
-              src={logoImage?.imageUrl || ""} 
-              alt="Logo" 
-              fill 
-              className="object-contain"
-            />
+            <Image src={logoImage?.imageUrl || ""} alt="Logo" fill className="object-contain" />
           </div>
           <span className="font-headline font-black text-lg md:text-xl tracking-tighter text-primary whitespace-nowrap uppercase hidden sm:inline">
             PREINSCRIPCIONES-<span className="text-transparent bg-clip-text bg-gradient-to-r from-accent to-primary">UPTJAA</span>
@@ -103,13 +98,7 @@ export function Navbar() {
               </>
             ) : null}
 
-            <Button 
-              variant="ghost" 
-              size="icon" 
-              onClick={handleRefresh} 
-              className="text-accent h-9 w-9 rounded-full shrink-0"
-              title="Reiniciar Sistema"
-            >
+            <Button variant="ghost" size="icon" onClick={handleRefresh} className="text-accent h-9 w-9 rounded-full shrink-0" title="Reiniciar Sistema">
               <RefreshCw className="h-4 w-4" />
             </Button>
 

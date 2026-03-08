@@ -72,7 +72,7 @@ export default function AdminDashboard() {
       const userCedula = studentProfile?.cedulaNumber?.split('-')[1] || studentProfile?.cedulaNumber;
       const isSuperAdmin = userCedula === "31964109" || adminRole?.isSuperior;
 
-      if (adminRole || isSuperAdmin) {
+      if ((adminRole && !adminRole.isDisabled) || isSuperAdmin) {
         setIsAuthorized(true);
       } else {
         setIsAuthorized(false);
@@ -157,21 +157,27 @@ export default function AdminDashboard() {
   }, [registrations]);
 
   const handleUpdateStatus = (id: string, newStatus: string) => {
-    if (!db) return;
+    if (!db || !user) return;
     updateDocumentNonBlocking(doc(db, "preRegistrations", id), { 
       status: newStatus,
       notes: adminNotes,
-      appointmentDate: appointmentDate ? appointmentDate.toISOString() : null
+      appointmentDate: appointmentDate ? appointmentDate.toISOString() : null,
+      lastModifiedBy: user.uid,
+      lastModifiedByName: adminRole?.fullName || user.email,
+      lastModifiedAt: new Date().toISOString()
     });
     toast({ title: "Estado Actualizado", description: `La solicitud es ahora ${newStatus}.` });
     setIsExpedienteOpen(false);
   };
 
   const handleSaveExpediente = () => {
-    if (!selectedRegistration || !db) return;
+    if (!selectedRegistration || !db || !user) return;
     updateDocumentNonBlocking(doc(db, "preRegistrations", selectedRegistration.id), { 
       notes: adminNotes,
-      appointmentDate: appointmentDate ? appointmentDate.toISOString() : null
+      appointmentDate: appointmentDate ? appointmentDate.toISOString() : null,
+      lastModifiedBy: user.uid,
+      lastModifiedByName: adminRole?.fullName || user.email,
+      lastModifiedAt: new Date().toISOString()
     });
     toast({ title: "Guardado", description: "Expediente actualizado correctamente." });
   };

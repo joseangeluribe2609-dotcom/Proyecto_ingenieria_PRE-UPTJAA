@@ -5,7 +5,7 @@ import { useEffect, useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { Navbar } from "@/components/navbar";
 import {
-  Users, Calendar as CalendarIcon, Loader2, Settings2, UserPlus, Trash2, ChevronDown, User, Lock, RefreshCw, CalendarRange, Info, Eye, EyeOff
+  Users, Calendar as CalendarIcon, Loader2, Settings2, UserPlus, UserCheck, UserX, ChevronDown, User, Lock, RefreshCw, CalendarRange, Info, Eye, EyeOff, History, BookOpen, Clock, CheckCircle2
 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -14,8 +14,8 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
-import { useFirestore, useCollection, useMemoFirebase, useDoc, useUser, setDocumentNonBlocking, deleteDocumentNonBlocking } from "@/firebase";
-import { collection, doc, query, getDocs, where } from "firebase/firestore";
+import { useFirestore, useCollection, useMemoFirebase, useDoc, useUser, setDocumentNonBlocking, updateDocumentNonBlocking } from "@/firebase";
+import { collection, doc, query, where } from "firebase/firestore";
 import { format } from "date-fns";
 import { es } from 'date-fns/locale';
 import { Calendar as CalendarUI } from "@/components/ui/calendar";
@@ -28,6 +28,7 @@ import {
 } from "@/components/ui/select";
 import { DateRange } from "react-day-picker";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 export default function AdminPlusPage() {
   const router = useRouter();
@@ -47,7 +48,6 @@ export default function AdminPlusPage() {
   const adminsQuery = useMemoFirebase(() => db ? query(collection(db, "roles_admin")) : null, [db]);
   const { data: adminList } = useCollection(adminsQuery);
 
-  // Filtrar administradores duplicados por cédula para la visualización
   const uniqueAdminList = useMemo(() => {
     if (!adminList) return [];
     const seen = new Set();
@@ -63,6 +63,10 @@ export default function AdminPlusPage() {
   const { data: globalSettings } = useDoc(settingsRef);
 
   const [selectedAdminDetail, setSelectedAdminDetail] = useState<any>(null);
+  const [selectedAdminHistoryId, setSelectedAdminHistoryId] = useState<string | null>(null);
+
+  const historyQuery = useMemoFirebase(() => (db && selectedAdminHistoryId) ? query(collection(db, "preRegistrations"), where("lastModifiedBy", "==", selectedAdminHistoryId)) : null, [db, selectedAdminHistoryId]);
+  const { data: adminActivityHistory, isLoading: loadingHistory } = useCollection(historyQuery);
 
   const [dateRange, setDateRange] = useState<DateRange | undefined>(undefined);
   const [savingSettings, setSavingSettings] = useState(false);
@@ -151,8 +155,6 @@ export default function AdminPlusPage() {
 
     try {
       const fullCedula = `${newAdmin.nationality}-${newAdmin.cedula}`;
-      
-      // Verificar si ya existe un admin con esta cédula
       const existing = uniqueAdminList.find(a => {
         const cleanA = a.cedula?.includes('-') ? a.cedula.split('-')[1] : a.cedula;
         return cleanA === newAdmin.cedula;
@@ -164,12 +166,8 @@ export default function AdminPlusPage() {
         return;
       }
 
-      if (uniqueAdminList.length >= 5) {
-        toast({ 
-          variant: "destructive", 
-          title: "Límite Alcanzado", 
-          description: "Ya existe el máximo de 5 administradores permitidos." 
-        });
+      if (uniqueAdminList.length >= 10) {
+        toast({ variant: "destructive", title: "Límite Alcanzado", description: "Máximo de administradores alcanzado." });
         setRegisteringAdmin(false);
         return;
       }
@@ -186,6 +184,7 @@ export default function AdminPlusPage() {
         cedula: fullCedula,
         password: newAdmin.password,
         role: "admin",
+        isDisabled: false,
         createdAt: new Date().toISOString()
       }, { merge: true });
 
@@ -198,12 +197,21 @@ export default function AdminPlusPage() {
     }
   };
 
-  const handleDeleteAdmin = (adminId: string) => {
+  const handleToggleAdminStatus = (admin: any) => {
     if (!db) return;
-    deleteDocumentNonBlocking(doc(db, "roles_admin", adminId));
-    toast({ title: "Admin Eliminado", description: "El acceso ha sido revocado permanentemente." });
-    setSelectedAdminDetail(null);
+    const newStatus = !admin.isDisabled;
+    updateDocumentNonBlocking(doc(db, "roles_admin", admin.id), {
+      isDisabled: newStatus
+    });
+    toast({ 
+      title: newStatus ? "Acceso Inhabilitado" : "Acceso Restaurado", 
+      description: `El administrador ${admin.fullName || admin.email} ha sido ${newStatus ? 'inhabilitado' : 'habilitado'}.` 
+    });
   };
+
+  const historyAdmin = useMemo(() => {
+    return uniqueAdminList.find(a => a.id === selectedAdminHistoryId);
+  }, [uniqueAdminList, selectedAdminHistoryId]);
 
   if (!isClient || isUserLoading || loadingRole || loadingStudent || (isAuthorized && !adminList)) {
     return <div className="min-h-screen flex items-center justify-center bg-white"><Loader2 className="h-12 w-12 animate-spin text-primary" /></div>;
@@ -230,7 +238,7 @@ export default function AdminPlusPage() {
                 <UserPlus className="h-10 w-10 text-accent" />
                 Nuevo Administrador
               </h3>
-              <p className="text-muted-foreground font-medium">Máximo 5 administradores permanentes en el sistema.</p>
+              <p className="text-muted-foreground font-medium">Registro de personal para la gestión de admisiones.</p>
             </div>
 
             <form onSubmit={handleRegisterNewAdmin} className="grid grid-cols-2 gap-6">
@@ -255,11 +263,6 @@ export default function AdminPlusPage() {
                   className="h-12 rounded-xl"
                   inputMode="tel"
                   maxLength={13}
-                  onKeyPress={(e) => {
-                    if (!/[0-9]/.test(e.key)) {
-                      e.preventDefault();
-                    }
-                  }}
                 />
               </div>
               <div className="space-y-2">
@@ -279,11 +282,6 @@ export default function AdminPlusPage() {
                     onChange={e => setNewAdmin({...newAdmin, cedula: e.target.value.replace(/[^0-9]/g, '').slice(0, 10)})} 
                     className="h-12 rounded-xl flex-1" 
                     maxLength={10}
-                    onKeyPress={(e) => {
-                      if (!/[0-9]/.test(e.key)) {
-                        e.preventDefault();
-                      }
-                    }}
                   />
                 </div>
               </div>
@@ -294,19 +292,8 @@ export default function AdminPlusPage() {
               <div className="space-y-2">
                 <Label className="font-bold text-xs uppercase tracking-widest text-muted-foreground">Contraseña (6 dígitos)</Label>
                 <div className="relative">
-                  <Input 
-                    required 
-                    type={showPassword ? "text" : "password"} 
-                    placeholder="••••••" 
-                    value={newAdmin.password} 
-                    onChange={e => setNewAdmin({...newAdmin, password: e.target.value})} 
-                    className="h-12 rounded-xl pr-10" 
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-primary transition-colors"
-                  >
+                  <Input required type={showPassword ? "text" : "password"} placeholder="••••••" value={newAdmin.password} onChange={e => setNewAdmin({...newAdmin, password: e.target.value})} className="h-12 rounded-xl pr-10" />
+                  <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-primary">
                     {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
                   </button>
                 </div>
@@ -314,19 +301,8 @@ export default function AdminPlusPage() {
               <div className="space-y-2">
                 <Label className="font-bold text-xs uppercase tracking-widest text-muted-foreground">Repetir Contraseña</Label>
                 <div className="relative">
-                  <Input 
-                    required 
-                    type={showConfirmPassword ? "text" : "password"} 
-                    placeholder="••••••" 
-                    value={newAdmin.confirmPassword} 
-                    onChange={e => setNewAdmin({...newAdmin, confirmPassword: e.target.value})} 
-                    className="h-12 rounded-xl pr-10" 
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-primary transition-colors"
-                  >
+                  <Input required type={showConfirmPassword ? "text" : "password"} placeholder="••••••" value={newAdmin.confirmPassword} onChange={e => setNewAdmin({...newAdmin, confirmPassword: e.target.value})} className="h-12 rounded-xl pr-10" />
+                  <button type="button" onClick={() => setShowConfirmPassword(!showConfirmPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-primary">
                     {showConfirmPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
                   </button>
                 </div>
@@ -347,29 +323,44 @@ export default function AdminPlusPage() {
                 <div key={admin.id} className="group relative">
                   <div 
                     onClick={() => setSelectedAdminDetail(admin)}
-                    className="flex items-center justify-between p-6 bg-gray-50 rounded-2xl border-2 border-transparent hover:border-accent cursor-pointer transition-all"
+                    className={cn("flex items-center justify-between p-6 rounded-2xl border-2 transition-all cursor-pointer", admin.isDisabled ? "bg-red-50/50 border-red-100 opacity-70" : "bg-gray-50 border-transparent hover:border-accent")}
                   >
                     <div className="flex items-center gap-4">
-                      <div className="h-12 w-12 rounded-full bg-accent/10 flex items-center justify-center font-black text-accent text-xl">
+                      <div className={cn("h-12 w-12 rounded-full flex items-center justify-center font-black text-xl", admin.isDisabled ? "bg-red-100 text-red-600" : "bg-accent/10 text-accent")}>
                         {(admin.name || admin.email || "?")[0].toUpperCase()}
                       </div>
                       <div>
-                        <p className="font-black text-primary text-lg leading-none">
-                          {admin.name ? `${admin.name} ${admin.lastname || ''}` : admin.email || 'Administrador'}
-                        </p>
+                        <div className="flex items-center gap-2">
+                          <p className="font-black text-primary text-lg leading-none">
+                            {admin.name ? `${admin.name} ${admin.lastname || ''}` : admin.email || 'Administrador'}
+                          </p>
+                          {admin.isDisabled && <Badge className="bg-red-600 text-white text-[8px] h-4 uppercase px-1">Inactivo</Badge>}
+                        </div>
                         <p className="text-xs font-bold text-muted-foreground uppercase mt-1">C.I: {admin.cedula}</p>
                       </div>
                     </div>
-                    {isSuperAdmin && admin.cedula !== "V-31964109" && (
+                    <div className="flex items-center gap-2">
                       <Button 
-                        onClick={(e) => { e.stopPropagation(); handleDeleteAdmin(admin.id); }}
+                        onClick={(e) => { e.stopPropagation(); setSelectedAdminHistoryId(admin.id); }}
                         variant="ghost" 
                         size="icon" 
-                        className="text-red-400 hover:text-red-600 hover:bg-red-50"
+                        title="Ver Historial de Actividad"
+                        className="text-primary hover:text-accent hover:bg-accent/10"
                       >
-                        <Trash2 className="h-5 w-5" />
+                        <History className="h-5 w-5" />
                       </Button>
-                    )}
+                      {isSuperAdmin && admin.cedula !== "V-31964109" && (
+                        <Button 
+                          onClick={(e) => { e.stopPropagation(); handleToggleAdminStatus(admin); }}
+                          variant="ghost" 
+                          size="icon" 
+                          title={admin.isDisabled ? "Habilitar Acceso" : "Inhabilitar Acceso"}
+                          className={cn(admin.isDisabled ? "text-green-500 hover:text-green-700 hover:bg-green-50" : "text-red-400 hover:text-red-600 hover:bg-red-50")}
+                        >
+                          {admin.isDisabled ? <UserCheck className="h-5 w-5" /> : <UserX className="h-5 w-5" />}
+                        </Button>
+                      )}
+                    </div>
                   </div>
                 </div>
               ))}
@@ -389,46 +380,89 @@ export default function AdminPlusPage() {
                   </div>
                 </TooltipTrigger>
                 <TooltipContent className="p-4 rounded-xl border-none shadow-xl bg-primary text-white max-w-xs text-center font-bold">
-                  <p>Utiliza los cuadros de color azul oscuro para poner la fecha que se realizarán las inscripciones.</p>
+                  <p>Define las fechas para la jornada de inscripción presencial.</p>
                 </TooltipContent>
               </Tooltip>
             </h3>
-            <p className="text-muted-foreground font-medium text-lg">Selecciona el rango de fechas (Inicio y Cierre) en el calendario institucional.</p>
           </div>
           
           <div className="flex justify-center">
             <div className="border rounded-[3rem] p-10 bg-gray-50 shadow-inner w-full max-w-5xl">
-              <CalendarUI 
-                mode="range" 
-                selected={dateRange} 
-                onSelect={setDateRange} 
-                numberOfMonths={2}
-                locale={es} 
-                captionLayout="dropdown"
-                className="rounded-xl w-full"
-              />
+              <CalendarUI mode="range" selected={dateRange} onSelect={setDateRange} numberOfMonths={2} locale={es} captionLayout="dropdown" className="rounded-xl w-full" />
             </div>
           </div>
 
-          {dateRange?.from && dateRange?.to && (
-            <div className="max-w-2xl mx-auto bg-primary/5 border-2 border-dashed border-primary/20 p-8 rounded-[2rem] text-center animate-in fade-in zoom-in duration-500">
-              <p className="text-xs font-black text-muted-foreground uppercase tracking-widest mb-3">Vista previa del aviso institucional:</p>
-              <p className="text-3xl font-black text-primary tracking-tighter leading-tight">
-                de <span className="text-accent">{format(dateRange.from, "dd")}</span> al <span className="text-accent">{format(dateRange.to, "dd")}</span> de <span className="text-accent uppercase">{format(dateRange.to, "MMMM", { locale: es })}</span> del <span className="text-accent">{format(dateRange.to, "yyyy")}</span>
-              </p>
-            </div>
-          )}
-
           <div className="max-w-2xl mx-auto">
-            <Button 
-              onClick={handleSaveGlobalSettings} 
-              disabled={savingSettings}
-              className="w-full h-24 bg-accent text-white font-black text-2xl rounded-[2rem] shadow-2xl hover:scale-[1.01] transition-all border-b-8 border-accent-foreground/20"
-            >
+            <Button onClick={handleSaveGlobalSettings} disabled={savingSettings} className="w-full h-24 bg-accent text-white font-black text-2xl rounded-[2rem] shadow-2xl hover:scale-[1.01] transition-all border-b-8 border-accent-foreground/20">
               {savingSettings ? <Loader2 className="animate-spin h-10 w-10" /> : "PUBLICAR PERIODO EN EL SISTEMA"}
             </Button>
           </div>
         </Card>
+
+        {/* Modal de Historial de Auditoría */}
+        <Dialog open={!!selectedAdminHistoryId} onOpenChange={() => setSelectedAdminHistoryId(null)}>
+          <DialogContent className="rounded-[2.5rem] border-none shadow-2xl p-0 overflow-hidden max-w-2xl">
+            <div className="bg-accent p-8 text-white">
+              <div className="p-4 bg-white/10 rounded-2xl w-fit mb-4"><History className="h-8 w-8 text-white" /></div>
+              <DialogTitle className="text-3xl font-black uppercase tracking-tight">Historial de Auditoría</DialogTitle>
+              <DialogDescription className="text-white/70 font-bold uppercase tracking-widest text-xs mt-1">
+                Actividad de {historyAdmin?.fullName || historyAdmin?.email}
+              </DialogDescription>
+            </div>
+            <div className="p-8 space-y-6">
+              <div className="grid grid-cols-2 gap-4">
+                <div className="p-6 bg-gray-50 rounded-2xl border text-center">
+                  <Label className="text-[10px] font-black uppercase text-muted-foreground block mb-1">Alumnos Gestionados</Label>
+                  <p className="text-4xl font-black text-primary">{adminActivityHistory?.length || 0}</p>
+                </div>
+                <div className="p-6 bg-gray-50 rounded-2xl border text-center">
+                  <Label className="text-[10px] font-black uppercase text-muted-foreground block mb-1">Última Actividad</Label>
+                  <p className="font-black text-primary uppercase text-xs">
+                    {adminActivityHistory && adminActivityHistory.length > 0 
+                      ? format(new Date(adminActivityHistory[0].lastModifiedAt), "dd/MM/yyyy HH:mm") 
+                      : 'Sin registros'}
+                  </p>
+                </div>
+              </div>
+
+              <div className="space-y-4">
+                <h4 className="font-black text-primary uppercase text-sm tracking-widest flex items-center gap-2">
+                  <BookOpen className="h-4 w-4 text-accent" /> Registros Modificados
+                </h4>
+                <ScrollArea className="h-[300px] rounded-2xl border border-dashed p-4">
+                  {loadingHistory ? (
+                    <div className="h-full flex items-center justify-center"><Loader2 className="animate-spin text-accent" /></div>
+                  ) : adminActivityHistory && adminActivityHistory.length > 0 ? (
+                    <div className="space-y-3">
+                      {adminActivityHistory.map((reg: any) => (
+                        <div key={reg.id} className="p-4 bg-white border rounded-xl flex items-center justify-between group hover:shadow-md transition-all">
+                          <div>
+                            <p className="font-black text-primary uppercase">{reg.applicationFirstName} {reg.applicationLastName}</p>
+                            <p className="text-[10px] font-bold text-muted-foreground uppercase">{reg.careerName}</p>
+                          </div>
+                          <div className="text-right">
+                            <Badge className={cn("text-[8px] h-5 uppercase font-black", 
+                              reg.status === 'Aprobado' ? 'bg-blue-100 text-blue-700' : 'bg-red-100 text-red-700'
+                            )}>{reg.status}</Badge>
+                            <p className="text-[8px] font-bold text-muted-foreground mt-1">{format(new Date(reg.lastModifiedAt), "dd MMM, HH:mm", { locale: es })}</p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="h-full flex flex-col items-center justify-center text-muted-foreground space-y-2">
+                      <Clock className="h-10 w-10 opacity-20" />
+                      <p className="font-bold text-xs uppercase tracking-widest">No hay actividad registrada</p>
+                    </div>
+                  )}
+                </ScrollArea>
+              </div>
+            </div>
+            <DialogFooter className="p-8 bg-gray-50 border-t">
+              <Button onClick={() => setSelectedAdminHistoryId(null)} className="w-full bg-primary font-bold rounded-xl h-12">Cerrar Auditoría</Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
 
         <Dialog open={!!selectedAdminDetail} onOpenChange={() => setSelectedAdminDetail(null)}>
           <DialogContent className="rounded-[2.5rem] border-none shadow-2xl p-0 overflow-hidden max-w-md">
@@ -454,9 +488,9 @@ export default function AdminPlusPage() {
                 <Label className="text-[10px] font-black uppercase text-muted-foreground block mb-1">Correo Institucional</Label>
                 <p className="font-black text-primary">{selectedAdminDetail?.email}</p>
               </div>
-              <div className="p-4 bg-accent/5 rounded-xl border-2 border-dashed border-accent/20">
-                <Label className="text-[10px] font-black uppercase text-accent block mb-1">Rol de Sistema</Label>
-                <p className="font-black text-primary uppercase">{selectedAdminDetail?.role}</p>
+              <div className={cn("p-4 rounded-xl border-2 border-dashed", selectedAdminDetail?.isDisabled ? "bg-red-50 border-red-200" : "bg-accent/5 border-accent/20")}>
+                <Label className={cn("text-[10px] font-black uppercase block mb-1", selectedAdminDetail?.isDisabled ? "text-red-600" : "text-accent")}>Estatus de Cuenta</Label>
+                <p className="font-black text-primary uppercase">{selectedAdminDetail?.isDisabled ? "INHABILITADO" : "ACTIVO"}</p>
               </div>
             </div>
             <DialogFooter className="p-8 bg-gray-50 border-t">

@@ -57,6 +57,18 @@ export default function LoginPage() {
 
       if (!adminSnap.empty || isAdminByCedula) {
         let adminDataFromDB = adminSnap.empty ? null : adminSnap.docs[0].data();
+        
+        // Verificar si la cuenta administrativa está inhabilitada
+        if (adminDataFromDB?.isDisabled) {
+          toast({ 
+            variant: "destructive", 
+            title: "Acceso Denegado", 
+            description: "Esta cuenta administrativa ha sido inhabilitada por la institución." 
+          });
+          setLoading(false);
+          return;
+        }
+
         let emailToUse = adminDataFromDB?.email?.trim().toLowerCase();
         
         if (!emailToUse) {
@@ -71,10 +83,9 @@ export default function LoginPage() {
         try {
           await signInWithEmailAndPassword(auth, emailToUse, cleanPassword);
         } catch (authError: any) {
-          // Si el admin existe en DB pero no en Auth, creamos la cuenta
           if (authError.code === 'auth/user-not-found' || authError.code === 'auth/invalid-credential') {
             if (cleanPassword.length < 6) {
-              toast({ variant: "destructive", title: "Contraseña Corta", description: "La contraseña administrativa debe tener al menos 6 caracteres." });
+              toast({ variant: "destructive", title: "Contraseña Corta", description: "La clave debe tener al menos 6 caracteres." });
               setLoading(false);
               return;
             }
@@ -82,7 +93,7 @@ export default function LoginPage() {
               await createUserWithEmailAndPassword(auth, emailToUse, cleanPassword);
             } catch (createError: any) {
               if (createError.code === 'auth/email-already-in-use') {
-                toast({ variant: "destructive", title: "Error de Acceso", description: "Contraseña incorrecta para esta cuenta administrativa." });
+                toast({ variant: "destructive", title: "Acceso Denegado", description: "Contraseña incorrecta para esta cuenta administrativa." });
                 setLoading(false);
                 return;
               }
@@ -131,26 +142,17 @@ export default function LoginPage() {
         try {
           await signInWithEmailAndPassword(auth, studentEmail, cleanPassword);
         } catch (authError: any) {
-          // Reparación de cuenta estudiantil (si existe en Firestore pero no en Auth)
           if (authError.code === 'auth/user-not-found' || authError.code === 'auth/invalid-credential') {
-            
-            // Validación preventiva de longitud (auth/weak-password)
             if (cleanPassword.length < 6) {
-              toast({ variant: "destructive", title: "Seguridad", description: "La contraseña debe tener al menos 6 caracteres para activar tu cuenta de seguridad." });
+              toast({ variant: "destructive", title: "Seguridad", description: "La clave debe tener al menos 6 caracteres." });
               setLoading(false);
               return;
             }
-
             try {
               await createUserWithEmailAndPassword(auth, studentEmail, cleanPassword);
             } catch (createError: any) {
               if (createError.code === 'auth/email-already-in-use') {
-                toast({ variant: "destructive", title: "Contraseña Incorrecta", description: "La contraseña ingresada es incorrecta." });
-                setLoading(false);
-                return;
-              }
-              if (createError.code === 'auth/weak-password') {
-                toast({ variant: "destructive", title: "Contraseña Débil", description: "Contraseña muy débil. Debe tener al menos 6 caracteres." });
+                toast({ variant: "destructive", title: "Error", description: "La clave ingresada es incorrecta." });
                 setLoading(false);
                 return;
               }
@@ -164,21 +166,11 @@ export default function LoginPage() {
         return;
       }
 
-      toast({ 
-        variant: "destructive", 
-        title: "Cédula no encontrada", 
-        description: "Asegúrate de haberte registrado antes de iniciar sesión." 
-      });
+      toast({ variant: "destructive", title: "Cédula no encontrada", description: "Asegúrate de haberte registrado antes de iniciar sesión." });
 
     } catch (error: any) {
       console.error("Login Error:", error);
-      let msg = "Cédula o contraseña incorrectas.";
-      if (error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
-        msg = "La contraseña ingresada es incorrecta.";
-      } else if (error.message) {
-        msg = error.message;
-      }
-      toast({ variant: "destructive", title: "Error de Acceso", description: msg });
+      toast({ variant: "destructive", title: "Error de Acceso", description: "Cédula o contraseña incorrectas." });
     } finally {
       setLoading(false);
     }
@@ -195,18 +187,11 @@ export default function LoginPage() {
         <CardHeader className="text-center space-y-1">
           <div className="flex justify-center mb-4">
             <div className="relative w-32 h-32">
-              <Image 
-                src={logoImage?.imageUrl || ""} 
-                alt="Logo Institucional" 
-                fill 
-                className="object-contain"
-              />
+              <Image src={logoImage?.imageUrl || ""} alt="Logo Institucional" fill className="object-contain" />
             </div>
           </div>
           <CardTitle className="text-3xl font-black text-primary tracking-tight uppercase">ACCESO AL PORTAL</CardTitle>
-          <CardDescription className="text-base font-medium">
-            Ingresa tu cédula y clave registrada
-          </CardDescription>
+          <CardDescription className="text-base font-medium">Ingresa tu cédula y clave registrada</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleLogin} className="space-y-6">
@@ -214,29 +199,14 @@ export default function LoginPage() {
               <Label htmlFor="cedula">Cédula de Identidad</Label>
               <div className="flex gap-2">
                 <Select value={nationality} onValueChange={setNationality}>
-                  <SelectTrigger className="w-[80px] h-12 rounded-xl">
-                    <SelectValue placeholder="V/E" />
-                  </SelectTrigger>
+                  <SelectTrigger className="w-[80px] h-12 rounded-xl"><SelectValue placeholder="V/E" /></SelectTrigger>
                   <SelectContent>
                     <SelectItem value="V">V</SelectItem>
                     <SelectItem value="E">E</SelectItem>
                   </SelectContent>
                 </Select>
                 <div className="relative flex-1">
-                  <Input 
-                    id="cedula" 
-                    placeholder="Ej: 31964109" 
-                    required 
-                    className="pl-10 h-12 rounded-xl" 
-                    value={cedula}
-                    maxLength={10}
-                    onKeyPress={(e) => {
-                      if (!/[0-9]/.test(e.key)) {
-                        e.preventDefault();
-                      }
-                    }}
-                    onChange={(e) => setCedula(e.target.value.replace(/[^0-9]/g, '').slice(0, 10))}
-                  />
+                  <Input id="cedula" placeholder="Ej: 31964109" required className="pl-10 h-12 rounded-xl" value={cedula} maxLength={10} onChange={(e) => setCedula(e.target.value.replace(/[^0-9]/g, '').slice(0, 10))} />
                   <IdCard className="absolute left-3 top-3.5 h-5 w-5 text-muted-foreground" />
                 </div>
               </div>
@@ -245,21 +215,9 @@ export default function LoginPage() {
             <div className="space-y-2">
               <Label htmlFor="password">Contraseña</Label>
               <div className="relative">
-                <Input 
-                  id="password" 
-                  type={showPassword ? "text" : "password"} 
-                  required 
-                  placeholder="••••••••"
-                  className="pl-10 pr-10 h-12 rounded-xl"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                />
+                <Input id="password" type={showPassword ? "text" : "password"} required placeholder="••••••••" className="pl-10 pr-10 h-12 rounded-xl" value={password} onChange={(e) => setPassword(e.target.value)} />
                 <Lock className="absolute left-3 top-3.5 h-5 w-5 text-muted-foreground" />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-3.5 text-muted-foreground"
-                >
+                <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-3.5 text-muted-foreground">
                   {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
                 </button>
               </div>
@@ -273,9 +231,7 @@ export default function LoginPage() {
         <CardFooter className="flex flex-col gap-4 text-center">
           <p className="text-sm font-medium text-muted-foreground">
             ¿Aún no tienes cuenta?{" "}
-            <Link href="/register" className="text-accent font-black hover:underline uppercase tracking-tighter">
-              Regístrate aquí
-            </Link>
+            <Link href="/register" className="text-accent font-black hover:underline uppercase tracking-tighter">Regístrate aquí</Link>
           </p>
         </CardFooter>
       </Card>
