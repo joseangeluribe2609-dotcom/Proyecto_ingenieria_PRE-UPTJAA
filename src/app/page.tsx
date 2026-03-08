@@ -65,6 +65,7 @@ const BENEFITS_DATA = [
     imageHint: "university history",
     modalContent: (
       <div className="space-y-16 py-8">
+        {/* Sección 1976 - Titulo con efecto de fondo */}
         <div className="relative">
           <span className="absolute -top-12 -left-4 text-[120px] font-black text-primary/5 select-none pointer-events-none">1976</span>
           <div className="relative z-10 space-y-6">
@@ -79,6 +80,7 @@ const BENEFITS_DATA = [
           </div>
         </div>
 
+        {/* Sección 1977 - Primeros Pasos con Imagen Zoomable */}
         <div className="grid md:grid-cols-2 gap-10 items-center">
           <div className="space-y-4 order-2 md:order-1">
             <div className="flex items-center gap-3">
@@ -96,15 +98,19 @@ const BENEFITS_DATA = [
               <div className="relative h-64 rounded-[3rem] overflow-hidden shadow-2xl order-1 md:order-2 border-4 border-white cursor-zoom-in group">
                 <Image src="https://i.postimg.cc/t4BgVLKx/Uptjaa-El-Tigre.jpg" alt="Historia" fill className="object-cover group-hover:scale-105 transition-transform duration-700" />
                 <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors" />
+                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                  <Sparkles className="h-12 w-12 text-white animate-pulse" />
+                </div>
               </div>
             </DialogTrigger>
             <DialogContent className="max-w-[95vw] w-fit p-0 border-none bg-transparent shadow-none">
-              <DialogTitle className="sr-only">Vista ampliada de la historia</DialogTitle>
+              <DialogTitle className="sr-only">Vista ampliada de la historia - Sede El Tigre</DialogTitle>
               <Image src="https://i.postimg.cc/t4BgVLKx/Uptjaa-El-Tigre.jpg" alt="Zoom Historia" width={1200} height={800} className="max-h-[90vh] w-auto rounded-3xl shadow-2xl" />
             </DialogContent>
           </Dialog>
         </div>
 
+        {/* Sección 80s & 90s - La Expansión */}
         <div className="bg-primary p-10 rounded-[4rem] text-white relative overflow-hidden group">
           <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:scale-150 transition-transform duration-1000">
             <Rocket className="h-40 w-40" />
@@ -122,6 +128,7 @@ const BENEFITS_DATA = [
           </div>
         </div>
 
+        {/* Sección 2013 - UPT */}
         <div className="text-center space-y-8">
           <div className="inline-block p-4 bg-accent/10 rounded-full animate-pulse">
             <Sparkles className="h-12 w-12 text-accent" />
@@ -134,6 +141,7 @@ const BENEFITS_DATA = [
           </p>
         </div>
 
+        {/* Galería Interactiva con Zoom */}
         <div className="space-y-6">
           <h4 className="font-black text-primary uppercase text-xs tracking-[0.5em] flex items-center gap-2 justify-center">
             <ImageIcon className="h-4 w-4 text-accent" /> Álbum del Legado y otras sedes
@@ -156,6 +164,9 @@ const BENEFITS_DATA = [
                       height={400}
                       className="w-full h-auto group-hover:scale-105 transition-transform duration-700"
                     />
+                    <div className="absolute inset-0 bg-black/10 group-hover:bg-black/30 transition-colors flex items-center justify-center opacity-0 group-hover:opacity-100">
+                      <Sparkles className="text-white h-8 w-8 animate-pulse" />
+                    </div>
                   </div>
                 </DialogTrigger>
                 <DialogContent className="max-w-[95vw] w-fit p-0 border-none bg-transparent shadow-none flex items-center justify-center">
@@ -688,4 +699,3 @@ export default function Home() {
     </div>
   );
 }
-
