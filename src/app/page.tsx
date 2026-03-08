@@ -181,9 +181,8 @@ export default function Home() {
               fill 
               className="object-cover transition-transform duration-[2s] group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-black/20 z-0" />
             
-            <div className="relative z-10 space-y-6 bg-black/60 backdrop-blur-xl p-8 md:p-12 rounded-[2.5rem] border border-white/10 w-fit max-w-full">
+            <div className="relative z-10 space-y-6 bg-black/20 backdrop-blur-md p-8 md:p-12 rounded-[2.5rem] border border-white/10 w-fit max-w-full">
               <h4 className="text-3xl md:text-5xl font-black uppercase tracking-tighter leading-none drop-shadow-2xl">
                 La Expansión <br/><span className="text-accent">Dorada</span>
               </h4>
