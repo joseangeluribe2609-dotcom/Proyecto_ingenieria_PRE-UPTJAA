@@ -204,7 +204,10 @@ export default function Home() {
             <div className="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6">
               {[
                 "https://i.postimg.cc/tTS7Q85x/Airbrush_IMAGE_ENHANCER_1772923763587_1772923763587.jpg", 
-                "gallery-2", "gallery-3", "history-expand", "history-upt"
+                "https://i.postimg.cc/t4BgVLKx/Uptjaa_El_Tigre.jpg", 
+                "gallery-3", 
+                "history-expand", 
+                "history-upt"
               ].map((imgKey, i) => {
                 const isUrl = imgKey.startsWith('http');
                 const src = isUrl ? imgKey : getImgUrl(imgKey);
