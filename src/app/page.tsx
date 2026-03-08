@@ -55,7 +55,7 @@ import {
   Plane
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { PlaceHolderImages, ImagePlaceholder } from "@/lib/placeholder-images";
+import { PlaceHolderImages } from "@/lib/placeholder-images";
 import {
   Dialog,
   DialogContent,
@@ -91,15 +91,18 @@ export default function Home() {
     setCurrentYear(new Date().getFullYear());
   }, []);
 
-  const getImg = (id: string) => PlaceHolderImages.find(img => img.id === id);
+  const getImgUrl = (id: string) => {
+    const img = PlaceHolderImages.find(img => img.id === id);
+    return img?.imageUrl || `https://picsum.photos/seed/${id}/1200/800`;
+  };
 
   const sliderImages = useMemo(() => [
-    { id: "img-1", imageUrl: getImg("university-hero")?.imageUrl || "", description: "Fachada UPTJAA" },
-    { id: "img-2", imageUrl: getImg("informatica")?.imageUrl || "", description: "Informática" },
-    { id: "img-3", imageUrl: getImg("turismo")?.imageUrl || "", description: "Turismo" },
-    { id: "img-4", imageUrl: getImg("contaduria")?.imageUrl || "", description: "Contaduría" },
-    { id: "img-5", imageUrl: getImg("administracion")?.imageUrl || "", description: "Administración" },
-    { id: "img-6", imageUrl: getImg("educacion-inicial")?.imageUrl || "", description: "Educación Inicial" },
+    { id: "img-1", imageUrl: getImgUrl("university-hero"), description: "Fachada UPTJAA" },
+    { id: "img-2", imageUrl: getImgUrl("informatica"), description: "Informática" },
+    { id: "img-3", imageUrl: getImgUrl("turismo"), description: "Turismo" },
+    { id: "img-4", imageUrl: getImgUrl("contaduria"), description: "Contaduría" },
+    { id: "img-5", imageUrl: getImgUrl("administracion"), description: "Administración" },
+    { id: "img-6", imageUrl: getImgUrl("educacion-inicial"), description: "Educación Inicial" },
   ], []);
 
   useEffect(() => {
@@ -119,7 +122,7 @@ export default function Home() {
   
   const { data: myRegistrations, isLoading: loadingRegs } = useCollection(myRegistrationsQuery);
 
-  const logoImage = useMemo(() => getImg("university-logo"), []);
+  const logoUrl = getImgUrl("university-logo");
 
   const BENEFITS_DATA = [
     {
@@ -128,7 +131,7 @@ export default function Home() {
       title: "Nuestra Historia",
       desc: "Desde 1977 transformando el futuro técnico de la nación.",
       color: "from-[#284D99] via-[#4DCEE5] to-[#284D99]",
-      image: getImg("history-1976")?.imageUrl || "",
+      image: getImgUrl("history-1976"),
       imageHint: "university history",
       modalContent: (
         <div className="space-y-16">
@@ -161,7 +164,7 @@ export default function Home() {
             <Dialog>
               <DialogTrigger asChild>
                 <div className="relative h-[300px] md:h-[400px] rounded-[3rem] overflow-hidden shadow-2xl border-[6px] border-white cursor-zoom-in group">
-                  <Image src={getImg("gallery-1")?.imageUrl || ""} alt="Sede El Tigre" fill className="object-cover group-hover:scale-110 transition-transform duration-[1s]" data-ai-hint="university building" />
+                  <Image src={getImgUrl("gallery-1")} alt="Sede El Tigre" fill className="object-cover group-hover:scale-110 transition-transform duration-[1s]" />
                   <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors" />
                   <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                     <Sparkles className="h-12 w-12 text-white animate-pulse" />
@@ -171,7 +174,7 @@ export default function Home() {
               <DialogContent className="max-w-[90vw] w-fit p-0 border-none bg-transparent shadow-none">
                 <DialogTitle className="sr-only">Ampliación Imagen Histórica</DialogTitle>
                 <div className="relative overflow-hidden rounded-[2rem] shadow-2xl">
-                  <Image src={getImg("gallery-1")?.imageUrl || ""} alt="Zoom Sede" width={1200} height={800} className="max-h-[85vh] w-auto" />
+                  <Image src={getImgUrl("gallery-1")} alt="Zoom Sede" width={1200} height={800} className="max-h-[85vh] w-auto" />
                 </div>
               </DialogContent>
             </Dialog>
@@ -195,8 +198,8 @@ export default function Home() {
           </div>
 
           <div className="space-y-8">
-            <h4 className="font-black text-primary uppercase text-xs tracking-[0.5em] flex items-center gap-2 justify-center">
-              <ImageIcon className="h-5 w-5 text-accent" /> Álbum del Legado y otras sedes
+            <h4 className="font-black text-primary uppercase text-xs tracking-[0.5em] flex items-center gap-2 justify-center text-center">
+              <ImageIcon className="h-5 w-5 text-accent" /> Álbum del Legado y otras sedes pon aqui
             </h4>
             <div className="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6">
               {[
@@ -206,12 +209,11 @@ export default function Home() {
                   <DialogTrigger asChild>
                     <div className="relative rounded-[2rem] overflow-hidden border-2 border-primary/5 shadow-xl group cursor-zoom-in hover:rotate-1 transition-all">
                       <Image 
-                        src={getImg(imgKey)?.imageUrl || ""} 
+                        src={getImgUrl(imgKey)} 
                         alt={`Historia UPTJAA ${i+1}`} 
                         width={600}
                         height={400}
                         className="w-full h-auto group-hover:scale-105 transition-transform"
-                        data-ai-hint={getImg(imgKey)?.imageHint}
                       />
                       <div className="absolute inset-0 bg-black/10 group-hover:bg-black/40 transition-colors flex items-center justify-center opacity-0 group-hover:opacity-100">
                         <Sparkles className="text-white h-10 w-10 animate-pulse" />
@@ -222,7 +224,7 @@ export default function Home() {
                     <DialogTitle className="sr-only">Detalle de Imagen Histórica</DialogTitle>
                     <div className="relative overflow-hidden rounded-[2rem] shadow-2xl">
                       <Image 
-                        src={getImg(imgKey)?.imageUrl || ""} 
+                        src={getImgUrl(imgKey)} 
                         alt="Detalle" 
                         width={1400} 
                         height={900} 
@@ -243,31 +245,48 @@ export default function Home() {
       title: "PNFs Disponibles",
       desc: "Carreras innovadoras diseñadas para el mercado global actual.",
       color: "from-[#4DCEE5] to-[#284D99]",
-      image: getImg("informatica")?.imageUrl || "",
+      image: getImgUrl("informatica"),
       imageHint: "technology education",
       modalContent: (
         <div className="space-y-12">
-          {selectedPNF === "informatica" ? (
+          {selectedPNF ? (
             <div className="animate-in fade-in slide-in-from-right-8 duration-500 space-y-12">
               <Button variant="ghost" onClick={() => setSelectedPNF(null)} className="group flex items-center gap-2 text-primary font-black uppercase text-xs tracking-widest hover:bg-primary/5">
                 <ChevronLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" /> Volver al catálogo
               </Button>
               <div className="relative h-[300px] md:h-[500px] rounded-[3.5rem] overflow-hidden shadow-2xl border-[10px] border-white">
-                <Image src={getImg("pnf-info-hero")?.imageUrl || ""} alt="Informática High-Tech" fill className="object-cover" data-ai-hint="server room" />
+                <Image src={getImgUrl(`pnf-${selectedPNF}-hero` as any)} alt="Hero PNF" fill className="object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/20 to-transparent" />
                 <div className="absolute bottom-10 left-10 space-y-4">
-                  <div className="p-4 bg-accent rounded-2xl w-fit shadow-2xl"><Code2 className="h-10 w-10 text-white" /></div>
-                  <h4 className="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter leading-none">PNF EN <br/> <span className="text-accent italic">INFORMÁTICA</span></h4>
+                  <div className="p-4 bg-accent rounded-2xl w-fit shadow-2xl">
+                    {selectedPNF === "informatica" ? <Code2 className="h-10 w-10 text-white" /> : 
+                     selectedPNF === "administracion" ? <Briefcase className="h-10 w-10 text-white" /> :
+                     selectedPNF === "contaduria" ? <Calculator className="h-10 w-10 text-white" /> :
+                     <Compass className="h-10 w-10 text-white" />}
+                  </div>
+                  <h4 className="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter leading-none">
+                    PNF EN <br/> <span className="text-accent italic">{selectedPNF.toUpperCase()}</span>
+                  </h4>
                 </div>
               </div>
               <div className="grid lg:grid-cols-3 gap-10">
                 <div className="lg:col-span-2 space-y-10">
                   <section className="space-y-6">
                     <h5 className="text-3xl font-black text-primary uppercase tracking-tighter flex items-center gap-3"><Target className="h-8 w-8 text-accent" /> Resumen de Carrera</h5>
-                    <p className="text-xl font-bold text-muted-foreground leading-relaxed">Formamos profesionales integrales capaces de diseñar, desarrollar y gestionar soluciones tecnológicas soberanas.</p>
+                    <p className="text-xl font-bold text-muted-foreground leading-relaxed">
+                      {selectedPNF === "informatica" ? "Formamos profesionales integrales capaces de diseñar, desarrollar y gestionar soluciones tecnológicas soberanas." :
+                       selectedPNF === "administracion" ? "Líderes estratégicos capaces de gestionar organizaciones en entornos de alta competitividad y cambio constante." :
+                       selectedPNF === "contaduria" ? "Expertos en transparencia financiera, auditoría digital y gestión estratégica de recursos económicos." :
+                       "Gestores de destinos turísticos sustentables, capaces de potenciar el patrimonio con innovación y calidad de servicio."}
+                    </p>
                   </section>
                   <section className="grid sm:grid-cols-2 gap-6">
-                    {[{ icon: <Cpu />, title: "Arquitectura", desc: "Hardware y sistemas operativos." }, { icon: <Database />, title: "Data Core", desc: "Gestión de Big Data." }, { icon: <BrainCircuit />, title: "IA & ML", desc: "Algoritmos inteligentes." }, { icon: <LockIcon />, title: "Ciberseguridad", desc: "Defensa táctica digital." }].map((item, i) => (
+                    {[
+                      { icon: <Cpu />, title: "Arquitectura", desc: "Sistemas de alta complejidad." },
+                      { icon: <Database />, title: "Data Core", desc: "Gestión de datos masivos." },
+                      { icon: <BrainCircuit />, title: "IA & ML", desc: "Algoritmos del futuro." },
+                      { icon: <ShieldCheck />, title: "Defensa", desc: "Seguridad estratégica." }
+                    ].map((item, i) => (
                       <div key={i} className="p-8 bg-primary/5 rounded-[2.5rem] border-2 border-primary/5 hover:border-accent transition-all group">
                         <div className="p-4 bg-primary/10 rounded-2xl w-fit text-primary mb-4 group-hover:bg-accent group-hover:text-white transition-all">{item.icon}</div>
                         <h6 className="text-xl font-black text-primary uppercase tracking-tighter mb-2">{item.title}</h6>
@@ -278,73 +297,23 @@ export default function Home() {
                 </div>
               </div>
             </div>
-          ) : selectedPNF === "administracion" ? (
-            <div className="animate-in fade-in slide-in-from-right-8 duration-500 space-y-12">
-              <Button variant="ghost" onClick={() => setSelectedPNF(null)} className="group flex items-center gap-2 text-primary font-black uppercase text-xs tracking-widest hover:bg-primary/5">
-                <ChevronLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" /> Volver al catálogo
-              </Button>
-              <div className="relative h-[300px] md:h-[500px] rounded-[3.5rem] overflow-hidden shadow-2xl border-[10px] border-white">
-                <Image src={getImg("pnf-admin-hero")?.imageUrl || ""} alt="Administración Moderna" fill className="object-cover" data-ai-hint="modern office" />
-                <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/20 to-transparent" />
-                <div className="absolute bottom-10 left-10 space-y-4">
-                  <div className="p-4 bg-accent rounded-2xl w-fit shadow-2xl"><Briefcase className="h-10 w-10 text-white" /></div>
-                  <h4 className="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter leading-none">PNF EN <br/> <span className="text-accent italic">ADMINISTRACIÓN</span></h4>
-                </div>
-              </div>
-              <div className="grid lg:grid-cols-3 gap-10">
-                <div className="lg:col-span-2 space-y-10">
-                  <section className="space-y-6">
-                    <h5 className="text-3xl font-black text-primary uppercase tracking-tighter flex items-center gap-3"><TrendingUp className="h-8 w-8 text-accent" /> Liderazgo Estratégico</h5>
-                    <p className="text-xl font-bold text-muted-foreground leading-relaxed">Formamos líderes capaces de gestionar organizaciones con una visión sistémica y sostenible.</p>
-                  </section>
-                </div>
-              </div>
-            </div>
-          ) : selectedPNF === "contaduria" ? (
-            <div className="animate-in fade-in slide-in-from-right-8 duration-500 space-y-12">
-              <Button variant="ghost" onClick={() => setSelectedPNF(null)} className="group flex items-center gap-2 text-primary font-black uppercase text-xs tracking-widest hover:bg-primary/5">
-                <ChevronLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" /> Volver al catálogo
-              </Button>
-              <div className="relative h-[300px] md:h-[500px] rounded-[3.5rem] overflow-hidden shadow-2xl border-[10px] border-white">
-                <Image src={getImg("pnf-cont-hero")?.imageUrl || ""} alt="Contaduría Pública" fill className="object-cover" data-ai-hint="financial accounting" />
-                <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/20 to-transparent" />
-                <div className="absolute bottom-10 left-10 space-y-4">
-                  <div className="p-4 bg-accent rounded-2xl w-fit shadow-2xl"><Calculator className="h-10 w-10 text-white" /></div>
-                  <h4 className="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter leading-none">PNF EN <br/> <span className="text-accent italic">CONTADURÍA</span></h4>
-                </div>
-              </div>
-            </div>
-          ) : selectedPNF === "turismo" ? (
-            <div className="animate-in fade-in slide-in-from-right-8 duration-500 space-y-12">
-              <Button variant="ghost" onClick={() => setSelectedPNF(null)} className="group flex items-center gap-2 text-primary font-black uppercase text-xs tracking-widest hover:bg-primary/5">
-                <ChevronLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" /> Volver al catálogo
-              </Button>
-              <div className="relative h-[300px] md:h-[500px] rounded-[3.5rem] overflow-hidden shadow-2xl border-[10px] border-white">
-                <Image src={getImg("pnf-tur-hero")?.imageUrl || ""} alt="Turismo Sustentable" fill className="object-cover" data-ai-hint="luxury travel destination" />
-                <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/20 to-transparent" />
-                <div className="absolute bottom-10 left-10 space-y-4">
-                  <div className="p-4 bg-accent rounded-2xl w-fit shadow-2xl"><Compass className="h-10 w-10 text-white" /></div>
-                  <h4 className="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter leading-none">PNF EN <br/> <span className="text-accent italic">TURISMO</span></h4>
-                </div>
-              </div>
-            </div>
           ) : (
             <>
               <div className="text-center space-y-4">
                 <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-accent/10 rounded-full border border-accent/20">
                   <Target className="h-4 w-4 text-accent" />
-                  <span className="text-[10px] font-black text-accent uppercase tracking-widest">Oferta Académica</span>
+                  <span className="text-[10px] font-black text-accent uppercase tracking-widest">OFERTA ACADÉMICA</span>
                 </div>
-                <h4 className="text-4xl md:text-6xl font-black text-primary uppercase tracking-tighter leading-none">IMPULSO <span className="text-accent italic">FUTURISTA</span></h4>
-                <p className="text-muted-foreground font-bold text-lg max-w-2xl mx-auto italic">Explora los Programas Nacionales de Formación diseñados bajo el modelo de vanguardia tecnológica de la UPTJAA.</p>
+                <h4 className="text-4xl md:text-6xl font-black text-primary uppercase tracking-tighter leading-none">VANGUARDIA <span className="text-accent italic">TECNOLÓGICA</span></h4>
+                <p className="text-muted-foreground font-bold text-lg max-w-2xl mx-auto italic">Explora los Programas Nacionales de Formación diseñados bajo el modelo de excelencia de la UPTJAA.</p>
               </div>
               <div className="grid md:grid-cols-2 gap-8">
                 {[
-                  { id: "informatica", name: "Informática", desc: "Arquitectura de software y transformación digital.", img: getImg("informatica")?.imageUrl || "" },
-                  { id: "administracion", name: "Administración", desc: "Marketing exponencial y gerencia 4.0.", img: getImg("administracion")?.imageUrl || "" },
-                  { id: "contaduria", name: "Contaduría", desc: "Blockchain aplicada y auditoría digital.", img: getImg("contaduria")?.imageUrl || "" },
-                  { id: "turismo", name: "Turismo", desc: "Ecoturismo de alta gama y destinos inteligentes.", img: getImg("turismo")?.imageUrl || "" },
-                  { id: "educacion-inicial", name: "Educación Inicial", desc: "Neurodidáctica y pedagogía del siglo XXI.", img: getImg("educacion-inicial")?.imageUrl || "" }
+                  { id: "informatica", name: "Informática", desc: "Software, redes neuronales y transformación digital.", img: getImgUrl("informatica") },
+                  { id: "administracion", name: "Administración", desc: "Business Intelligence, marketing exponencial y gerencia 4.0.", img: getImgUrl("administracion") },
+                  { id: "contaduria", name: "Contaduría", desc: "Blockchain aplicada, auditoría digital y finanzas algorítmicas.", img: getImgUrl("contaduria") },
+                  { id: "turismo", name: "Turismo", desc: "Ecoturismo de alta gama y gestión de destinos inteligentes.", img: getImgUrl("turismo") },
+                  { id: "educacion-inicial", name: "Educación Inicial", desc: "Neurodidáctica y pedagogía del siglo XXI.", img: getImgUrl("educacion-inicial") }
                 ].map((pnf) => (
                   <div key={pnf.id} onClick={() => (pnf.id !== "educacion-inicial") && setSelectedPNF(pnf.id)} className="group relative rounded-[2.5rem] overflow-hidden bg-white border-2 border-primary/5 shadow-xl hover:scale-[1.02] transition-all duration-500 cursor-pointer">
                     <div className="relative h-56 w-full">
@@ -359,7 +328,9 @@ export default function Home() {
                       <p className="text-primary/70 font-bold leading-tight text-lg">{pnf.desc}</p>
                       <div className="flex items-center justify-between border-t border-primary/10 pt-6">
                         <div className="flex items-center gap-2"><Users className="h-4 w-4 text-accent" /><span className="text-[10px] font-black text-primary uppercase">+1200 Estudiantes</span></div>
-                        <div className="flex items-center gap-2 text-accent font-black text-xs uppercase tracking-widest group-hover:gap-4 transition-all">{pnf.id !== "educacion-inicial" ? "Ver Detalles" : "Próximamente"} <ArrowRight className="h-4 w-4" /></div>
+                        <div className="flex items-center gap-2 text-accent font-black text-xs uppercase tracking-widest group-hover:gap-4 transition-all">
+                          {pnf.id !== "educacion-inicial" ? "Ver Detalles" : "Próximamente"} <ArrowRight className="h-4 w-4" />
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -376,7 +347,7 @@ export default function Home() {
       title: "Nuestros Valores",
       desc: "Ética, compromiso social y excelencia en cada proyecto.",
       color: "from-[#1e3a8a] to-[#4DCEE5]",
-      image: getImg("contaduria")?.imageUrl || "",
+      image: getImgUrl("contaduria"),
       imageHint: "students collaboration",
       modalContent: (
         <div className="space-y-12">
@@ -385,7 +356,12 @@ export default function Home() {
             <p className="text-lg md:text-xl font-bold text-muted-foreground italic">Los pilares que sostienen nuestra visión.</p>
           </div>
           <div className="grid sm:grid-cols-2 gap-6">
-            {[{ v: "Aprender Haciendo", icon: <Zap />, desc: "Teoría vinculada a la praxis real." }, { v: "Compromiso Social", icon: <Users />, desc: "Desarrollo estratégico de la nación." }, { v: "Ética Integral", icon: <ShieldCheck />, desc: "Formación de ciudadanos íntegros." }, { v: "Soberanía País", icon: <Flag />, desc: "Independencia y conocimiento soberano." }].map((item) => (
+            {[
+              { v: "Aprender Haciendo", icon: <Zap />, desc: "Teoría vinculada a la praxis real." },
+              { v: "Compromiso Social", icon: <Users />, desc: "Desarrollo estratégico de la nación." },
+              { v: "Ética Integral", icon: <ShieldCheck />, desc: "Formación de ciudadanos íntegros." },
+              { v: "Soberanía País", icon: <Flag />, desc: "Independencia y conocimiento soberano." }
+            ].map((item) => (
               <div key={item.v} className="bg-primary/5 p-8 rounded-[2rem] flex flex-col gap-4 items-center text-center hover:bg-primary hover:text-white transition-all duration-500 group">
                 <div className="p-4 bg-primary/10 rounded-xl group-hover:bg-white/20 transition-all">{item.icon}</div>
                 <div className="space-y-1">
@@ -407,9 +383,18 @@ export default function Home() {
 
   const NavLinks = ({ mobile = false }: { mobile?: boolean }) => (
     <>
-      <Link href="#inicio" className={cn("text-[10px] md:text-xs font-black text-[#284D99] uppercase tracking-widest hover:text-[#4DCEE5] transition-all relative group flex items-center gap-2", mobile && "text-lg py-3 border-b w-full text-left")}>Inicio{!mobile && <span className="absolute -bottom-1 left-0 w-0 h-1 bg-[#4DCEE5] transition-all group-hover:w-full rounded-full"></span>}</Link>
-      <Link href="#nuestra-institucion" className={cn("text-[10px] md:text-xs font-black text-[#284D99] uppercase tracking-widest hover:text-[#4DCEE5] transition-all relative group flex items-center gap-2", mobile && "text-lg py-3 border-b w-full text-left")}>Nuestra Institución{!mobile && <span className="absolute -bottom-1 left-0 w-0 h-1 bg-[#4DCEE5] transition-all group-hover:w-full rounded-full"></span>}</Link>
-      <Link href="#ubicanos-aqui" className={cn("text-[10px] md:text-xs font-black text-[#284D99] uppercase tracking-widest hover:text-[#4DCEE5] transition-all relative group flex items-center gap-2", mobile && "text-lg py-3 border-b w-full text-left")}>Ubícanos Aquí{!mobile && <span className="absolute -bottom-1 left-0 w-0 h-1 bg-[#4DCEE5] transition-all group-hover:w-full rounded-full"></span>}</Link>
+      <Link href="#inicio" className={cn("text-[10px] md:text-xs font-black text-[#284D99] uppercase tracking-widest hover:text-[#4DCEE5] transition-all relative group flex items-center gap-2", mobile && "text-lg py-3 border-b w-full text-left")}>
+        Inicio
+        {!mobile && <span className="absolute -bottom-1 left-0 w-0 h-1 bg-[#4DCEE5] transition-all group-hover:w-full rounded-full"></span>}
+      </Link>
+      <Link href="#nuestra-institucion" className={cn("text-[10px] md:text-xs font-black text-[#284D99] uppercase tracking-widest hover:text-[#4DCEE5] transition-all relative group flex items-center gap-2", mobile && "text-lg py-3 border-b w-full text-left")}>
+        Nuestra Institución
+        {!mobile && <span className="absolute -bottom-1 left-0 w-0 h-1 bg-[#4DCEE5] transition-all group-hover:w-full rounded-full"></span>}
+      </Link>
+      <Link href="#ubicanos-aqui" className={cn("text-[10px] md:text-xs font-black text-[#284D99] uppercase tracking-widest hover:text-[#4DCEE5] transition-all relative group flex items-center gap-2", mobile && "text-lg py-3 border-b w-full text-left")}>
+        Ubícanos Aquí
+        {!mobile && <span className="absolute -bottom-1 left-0 w-0 h-1 bg-[#4DCEE5] transition-all group-hover:w-full rounded-full"></span>}
+      </Link>
     </>
   );
 
@@ -421,7 +406,7 @@ export default function Home() {
         <div className="h-full px-5 md:px-8 flex justify-between items-center gap-4">
           <Link href="/" className="flex items-center gap-1.5 group">
             <div className="relative w-8 h-8 md:w-10 md:h-10 shrink-0 transition-transform group-hover:scale-110 duration-500">
-              <Image src={logoImage?.imageUrl || ""} alt="Logo" fill className="object-contain" priority />
+              <Image src={logoUrl} alt="Logo" fill className="object-contain" priority />
             </div>
             <span className="font-headline font-black text-base md:text-lg tracking-tighter text-[#284D99] uppercase">UPTJAA</span>
           </Link>
@@ -435,8 +420,14 @@ export default function Home() {
               <Sheet>
                 <SheetTrigger asChild><Button variant="ghost" size="icon" className="text-[#284D99] h-9 w-9 rounded-full"><Menu className="h-6 w-6" /></Button></SheetTrigger>
                 <SheetContent side="right" className="rounded-l-[2rem] p-8 border-none bg-white">
-                  <SheetHeader className="mb-8 text-left"><div className="relative w-12 h-12 mb-2"><Image src={logoImage?.imageUrl || ""} alt="Logo" fill className="object-contain" /></div><SheetTitle className="text-xl font-black text-[#284D99] uppercase tracking-tighter">Portal Institucional</SheetTitle></SheetHeader>
-                  <nav className="flex flex-col items-start gap-2"><NavLinks mobile /><div className="pt-8 w-full space-y-3"><Link href="/login" className="block"><Button variant="outline" className="w-full h-12 rounded-xl font-black text-lg text-[#284D99]">INICIAR SESIÓN</Button></Link><Link href="/register" className="block"><Button className="w-full h-12 rounded-xl font-black text-lg bg-primary">REGISTRARSE</Button></Link></div></nav>
+                  <SheetHeader className="mb-8 text-left"><div className="relative w-12 h-12 mb-2"><Image src={logoUrl} alt="Logo" fill className="object-contain" /></div><SheetTitle className="text-xl font-black text-[#284D99] uppercase tracking-tighter">Portal Institucional</SheetTitle></SheetHeader>
+                  <nav className="flex flex-col items-start gap-2">
+                    <NavLinks mobile />
+                    <div className="pt-8 w-full space-y-3">
+                      <Link href="/login" className="block"><Button variant="outline" className="w-full h-12 rounded-xl font-black text-lg text-[#284D99]">INICIAR SESIÓN</Button></Link>
+                      <Link href="/register" className="block"><Button className="w-full h-12 rounded-xl font-black text-lg bg-primary">REGISTRARSE</Button></Link>
+                    </div>
+                  </nav>
                 </SheetContent>
               </Sheet>
             </div>
@@ -460,7 +451,7 @@ export default function Home() {
             <div className="grid lg:grid-cols-5 gap-6 md:gap-10 items-center w-full max-w-[1000px] mx-auto py-6 md:py-10">
               <div className="lg:col-span-3 space-y-4 flex flex-col items-center lg:items-start text-center lg:text-left">
                 <div className="space-y-2 bg-white/10 backdrop-blur-2xl p-6 md:p-8 rounded-[2rem] border border-white/20 shadow-2xl inline-block">
-                  <div className="relative w-10 h-10 lg:w-12 lg:h-12 mx-auto lg:mx-0 mb-2"><Image src={logoImage?.imageUrl || ""} alt="Logo" fill className="object-contain" priority /></div>
+                  <div className="relative w-10 h-10 lg:w-12 lg:h-12 mx-auto lg:mx-0 mb-2"><Image src={logoUrl} alt="Logo" fill className="object-contain" priority /></div>
                   <h1 className="text-3xl md:text-[40px] font-black text-white tracking-tighter leading-none uppercase">PORTAL DE<br/><span className="text-[#4DCEE5]">PREINSCRIPCIÓN</span></h1>
                   <p className="text-[8px] md:text-[10px] text-white/95 font-black uppercase tracking-[0.4em] mt-2">Universidad Politécnica José Antonio Anzoátegui</p>
                 </div>
@@ -482,7 +473,12 @@ export default function Home() {
                 <DialogTrigger asChild>
                   <div className="group relative h-[500px] md:h-[750px] overflow-hidden cursor-pointer">
                     <div className="absolute inset-0 z-0">
-                      <Image src={benefit.image} alt={benefit.title} fill className="object-cover group-hover:scale-110 transition-transform duration-[3000ms]" />
+                      <Image 
+                        src={benefit.image || "https://picsum.photos/seed/institutional/800/600"} 
+                        alt={benefit.title} 
+                        fill 
+                        className="object-cover group-hover:scale-110 transition-transform duration-[3000ms]" 
+                      />
                       <div className={cn("absolute inset-0 bg-gradient-to-t mix-blend-multiply z-10 opacity-60", benefit.color)} />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent z-20" />
                     </div>
