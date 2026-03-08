@@ -47,7 +47,11 @@ import {
   Globe2,
   FileText,
   Calculator,
-  Scale
+  Scale,
+  Compass,
+  Palmtree,
+  Utensils,
+  Plane
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PlaceHolderImages, ImagePlaceholder } from "@/lib/placeholder-images";
@@ -565,6 +569,109 @@ export default function Home() {
                 </div>
               </div>
             </div>
+          ) : selectedPNF === "turismo" ? (
+            <div className="animate-in fade-in slide-in-from-right-8 duration-500 space-y-12">
+              <Button 
+                variant="ghost" 
+                onClick={() => setSelectedPNF(null)}
+                className="group flex items-center gap-2 text-primary font-black uppercase text-xs tracking-widest hover:bg-primary/5"
+              >
+                <ChevronLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" /> Volver al catálogo
+              </Button>
+
+              <div className="relative h-[300px] md:h-[500px] rounded-[3.5rem] overflow-hidden shadow-2xl border-[10px] border-white">
+                <Image 
+                  src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&q=80&w=1400" 
+                  alt="Turismo Sustentable" 
+                  fill 
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/20 to-transparent" />
+                <div className="absolute bottom-10 left-10 space-y-4">
+                  <div className="p-4 bg-accent rounded-2xl w-fit shadow-2xl"><Compass className="h-10 w-10 text-white" /></div>
+                  <h4 className="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter leading-none">
+                    PNF EN <br/> <span className="text-accent italic">TURISMO</span>
+                  </h4>
+                </div>
+              </div>
+
+              <div className="grid lg:grid-cols-3 gap-10">
+                <div className="lg:col-span-2 space-y-10">
+                  <section className="space-y-6">
+                    <h5 className="text-3xl font-black text-primary uppercase tracking-tighter flex items-center gap-3">
+                      <Globe className="h-8 w-8 text-accent" /> Hospitalidad y Sostenibilidad
+                    </h5>
+                    <p className="text-xl font-bold text-muted-foreground leading-relaxed">
+                      El Programa Nacional de Formación en Turismo está orientado a la formación de profesionales capaces de planificar, gestionar y promocionar destinos y servicios turísticos bajo un enfoque de desarrollo endógeno y sustentable. Integramos la hospitalidad de alta gama con la preservación del patrimonio natural y cultural del país.
+                    </p>
+                  </section>
+
+                  <section className="grid sm:grid-cols-2 gap-6">
+                    {[
+                      { icon: <Palmtree />, title: "Ecoturismo", desc: "Gestión de destinos naturales y turismo de aventura sustentable." },
+                      { icon: <Briefcase />, title: "Gestión Hotelera", desc: "Administración eficiente de servicios de alojamiento y cruceros." },
+                      { icon: <Utensils />, title: "Gastronomía", desc: "Cultura culinaria nacional e internacional y gestión de alimentos." },
+                      { icon: <Plane />, title: "Logística", desc: "Planificación de rutas, transporte y guiatura especializada." }
+                    ].map((item, i) => (
+                      <div key={i} className="p-8 bg-primary/5 rounded-[2.5rem] border-2 border-primary/5 hover:border-accent transition-all group">
+                        <div className="p-4 bg-primary/10 rounded-2xl w-fit text-primary mb-4 group-hover:bg-accent group-hover:text-white transition-all">
+                          {item.icon}
+                        </div>
+                        <h6 className="text-xl font-black text-primary uppercase tracking-tighter mb-2">{item.title}</h6>
+                        <p className="text-muted-foreground font-bold text-sm leading-tight">{item.desc}</p>
+                      </div>
+                    ))}
+                  </section>
+
+                  <section className="bg-primary p-10 rounded-[3rem] text-white space-y-6">
+                    <h5 className="text-3xl font-black uppercase tracking-tighter">¿Qué vas a aprender?</h5>
+                    <div className="grid gap-4">
+                      {[
+                        "Diseño y planificación de proyectos turísticos sustentables.",
+                        "Gestión de servicios de hospitalidad y atención al cliente premium.",
+                        "Promoción y marketing de destinos a nivel global.",
+                        "Legislación turística y ética profesional del sector.",
+                        "Preservación de patrimonios culturales y naturales."
+                      ].map((item, i) => (
+                        <div key={i} className="flex items-center gap-4 text-lg font-bold">
+                          <CheckCircle2 className="h-6 w-6 text-accent shrink-0" />
+                          <span>{item}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+                </div>
+
+                <div className="space-y-8">
+                  <div className="bg-white rounded-[2.5rem] border-4 border-gray-50 p-8 shadow-xl space-y-6 sticky top-8">
+                    <h5 className="text-2xl font-black text-primary uppercase tracking-tighter">Impacto del Sector</h5>
+                    <div className="space-y-6">
+                      <div className="flex justify-between items-end border-b-2 border-dashed pb-4">
+                        <span className="text-muted-foreground font-black uppercase text-[10px]">Empleabilidad</span>
+                        <span className="text-3xl font-black text-accent">92%</span>
+                      </div>
+                      <div className="flex justify-between items-end border-b-2 border-dashed pb-4">
+                        <span className="text-muted-foreground font-black uppercase text-[10px]">Alianzas Hoteleras</span>
+                        <span className="text-3xl font-black text-primary">10+</span>
+                      </div>
+                      <div className="flex justify-between items-end border-b-2 border-dashed pb-4">
+                        <span className="text-muted-foreground font-black uppercase text-[10px]">Laboratorios</span>
+                        <span className="text-3xl font-black text-accent">5</span>
+                      </div>
+                    </div>
+                    <div className="pt-4">
+                      <Image 
+                        src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80&w=600" 
+                        alt="Luxury Resort" 
+                        width={400} 
+                        height={300} 
+                        className="rounded-2xl shadow-lg border-2 border-primary/5"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           ) : (
             <>
               <div className="text-center space-y-4">
@@ -620,7 +727,7 @@ export default function Home() {
                 ].map((pnf) => (
                   <div 
                     key={pnf.id} 
-                    onClick={() => (pnf.id === "informatica" || pnf.id === "administracion" || pnf.id === "contaduria") && setSelectedPNF(pnf.id)}
+                    onClick={() => (pnf.id === "informatica" || pnf.id === "administracion" || pnf.id === "contaduria" || pnf.id === "turismo") && setSelectedPNF(pnf.id)}
                     className="group relative rounded-[2.5rem] overflow-hidden bg-white border-2 border-primary/5 shadow-xl hover:scale-[1.02] transition-all duration-500 cursor-pointer"
                   >
                     <div className="relative h-56 w-full">
@@ -645,7 +752,7 @@ export default function Home() {
                           <span className="text-[10px] font-black text-primary uppercase">+1200 Estudiantes</span>
                         </div>
                         <div className="flex items-center gap-2 text-accent font-black text-xs uppercase tracking-widest group-hover:gap-4 transition-all">
-                          {(pnf.id === "informatica" || pnf.id === "administracion" || pnf.id === "contaduria") ? "Ver Detalles" : "Próximamente"} <ArrowRight className="h-4 w-4" />
+                          {(pnf.id === "informatica" || pnf.id === "administracion" || pnf.id === "contaduria" || pnf.id === "turismo") ? "Ver Detalles" : "Próximamente"} <ArrowRight className="h-4 w-4" />
                         </div>
                       </div>
                     </div>
