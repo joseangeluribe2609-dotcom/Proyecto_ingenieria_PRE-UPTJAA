@@ -271,7 +271,7 @@ export default function Home() {
                     onClick={handleStatusCheck}
                     size="lg" 
                     variant="outline" 
-                    className="w-full sm:w-auto h-12 md:h-14 text-sm md:text-base font-black rounded-xl border-2 border-primary/10 bg-white hover:bg-primary/5 transition-all hover:scale-[1.05] shadow-xl"
+                    className="w-full sm:w-auto h-12 md:h-14 text-sm md:text-base font-black rounded-xl border-2 border-primary/10 bg-white hover:bg-primary/5 transition-all hover:scale-[1.05] shadow-xl text-[#284D99] hover:text-[#284D99] active:text-[#284D99]"
                   >
                     Ver Mi Estatus
                   </Button>
