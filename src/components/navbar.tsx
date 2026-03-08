@@ -4,7 +4,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { LogOut, User, LayoutDashboard, Settings, RefreshCw, Settings2 } from "lucide-react";
+import { LogOut, LayoutDashboard, Settings, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { usePathname, useRouter } from "next/navigation";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
@@ -12,7 +12,6 @@ import { useAuth, useUser, useDoc, useMemoFirebase, useFirestore } from "@/fireb
 import { signOut } from "firebase/auth";
 import { doc } from "firebase/firestore";
 import { useToast } from "@/hooks/use-toast";
-import { cn } from "@/lib/utils";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -61,7 +60,7 @@ export function Navbar() {
   if (isAuthPage) return null;
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 w-full border-b bg-white/95 backdrop-blur-xl shadow-md h-16 md:h-20">
+    <nav className="fixed top-0 left-0 right-0 z-50 w-full border-b bg-white/95 backdrop-blur-xl shadow-md h-14 md:h-16">
       <div className="container mx-auto px-4 h-full flex items-center justify-between gap-4">
         <Link href="/dashboard" className="flex items-center gap-2 md:gap-3 shrink-0 group">
           <div className="relative w-8 h-8 md:w-10 md:h-10">
@@ -99,24 +98,16 @@ export function Navbar() {
             ) : null}
 
             <Button 
-              variant="outline" 
-              onClick={handleRefresh} 
-              className="hidden lg:flex items-center gap-2 font-black border-2 border-accent text-accent hover:bg-accent hover:text-white transition-all h-10 md:h-12 px-4 md:px-6 rounded-xl shadow-sm"
-            >
-              <RefreshCw className="h-4 w-4 animate-spin-slow" />
-              REINICIAR SISTEMA
-            </Button>
-
-            <Button 
               variant="ghost" 
               size="icon" 
               onClick={handleRefresh} 
-              className="lg:hidden text-accent h-9 w-9"
+              className="text-accent h-9 w-9"
+              title="Reiniciar Sistema"
             >
               <RefreshCw className="h-4 w-4" />
             </Button>
 
-            <Button variant="ghost" size="icon" onClick={handleLogout} className="text-destructive h-9 w-9 md:h-10 md:w-10">
+            <Button variant="ghost" size="icon" onClick={handleLogout} className="text-destructive h-9 w-9 md:h-10 md:w-10" title="Cerrar Sesión">
               <LogOut className="h-4 w-4 md:h-5 md:w-5" />
             </Button>
           </div>

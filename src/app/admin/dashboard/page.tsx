@@ -173,6 +173,16 @@ export default function AdminDashboard() {
     toast({ title: "Guardado", description: "Expediente actualizado correctamente." });
   };
 
+  const handleSystemReset = () => {
+    toast({
+      title: "Reiniciando Sistema...",
+      description: "Restableciendo conexión con los servidores de la UPTJAA.",
+    });
+    setTimeout(() => {
+      window.location.reload();
+    }, 800);
+  };
+
   if (!isClient || isUserLoading || loadingRole || loadingStudent || (isAuthorized && loadingRegs)) {
     return <div className="min-h-screen flex items-center justify-center bg-white"><Loader2 className="h-12 w-12 animate-spin text-primary" /></div>;
   }
@@ -186,13 +196,23 @@ export default function AdminDashboard() {
             <h1 className="text-4xl font-black text-primary tracking-tight uppercase">Panel de Admisiones</h1>
             <p className="text-primary/60 font-medium italic">Gestión Institucional UPTJAA</p>
           </div>
-          <Button 
-            onClick={() => window.location.reload()}
-            className="bg-accent text-white font-black h-14 px-8 rounded-xl shadow-xl flex items-center gap-3 border-b-4 border-accent-foreground/20 hover:scale-105 transition-all"
-          >
-            <RefreshCw className="h-6 w-6" />
-            SINCRONIZAR SISTEMA
-          </Button>
+          <div className="flex items-center gap-4">
+            <Button 
+              onClick={() => window.location.reload()}
+              className="bg-accent text-white font-black h-14 px-8 rounded-xl shadow-xl flex items-center gap-3 border-b-4 border-accent-foreground/20 hover:scale-105 transition-all"
+            >
+              <RefreshCw className="h-6 w-6" />
+              SINCRONIZAR SISTEMA
+            </Button>
+            <Button 
+              variant="outline"
+              onClick={handleSystemReset}
+              className="border-2 border-accent text-accent font-black h-14 px-8 rounded-xl shadow-xl flex items-center gap-3 hover:bg-accent hover:text-white transition-all group"
+            >
+              <RefreshCw className="h-6 w-6 group-hover:rotate-180 transition-transform duration-500" />
+              REINICIAR SISTEMA
+            </Button>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-10">
