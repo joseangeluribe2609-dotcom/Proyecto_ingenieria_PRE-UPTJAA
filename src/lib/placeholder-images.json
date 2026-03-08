@@ -101,6 +101,42 @@
       "description": "Turismo Global",
       "imageUrl": "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "luxury travel"
+    },
+    {
+      "id": "tech-software",
+      "description": "Desarrollo de Software Avanzado",
+      "imageUrl": "https://picsum.photos/seed/software-tech/800/600",
+      "imageHint": "software coding"
+    },
+    {
+      "id": "tech-vr",
+      "description": "Realidad Virtual e Inmersiva",
+      "imageUrl": "https://picsum.photos/seed/vr-tech/800/600",
+      "imageHint": "virtual reality"
+    },
+    {
+      "id": "tech-pc",
+      "description": "Estaciones de Trabajo de Alto Nivel",
+      "imageUrl": "https://picsum.photos/seed/pc-tech/800/600",
+      "imageHint": "gaming computer"
+    },
+    {
+      "id": "tech-ai",
+      "description": "Inteligencia Artificial y Redes",
+      "imageUrl": "https://picsum.photos/seed/ai-tech/800/600",
+      "imageHint": "artificial intelligence"
+    },
+    {
+      "id": "tech-networking",
+      "description": "Redes y Servidores",
+      "imageUrl": "https://picsum.photos/seed/network-tech/800/600",
+      "imageHint": "server room"
+    },
+    {
+      "id": "tech-cyber",
+      "description": "Seguridad Informática",
+      "imageUrl": "https://picsum.photos/seed/cyber-tech/800/600",
+      "imageHint": "cyber security"
     }
   ]
 }
