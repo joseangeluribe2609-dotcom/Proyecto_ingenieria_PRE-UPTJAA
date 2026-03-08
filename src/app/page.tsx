@@ -44,7 +44,10 @@ import {
   TrendingUp,
   BarChart3,
   PieChart,
-  Globe2
+  Globe2,
+  FileText,
+  Calculator,
+  Scale
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PlaceHolderImages, ImagePlaceholder } from "@/lib/placeholder-images";
@@ -146,7 +149,7 @@ export default function Home() {
                 <span className="text-2xl md:text-4xl font-black text-primary uppercase tracking-tighter">Primeros Pasos (1977)</span>
               </div>
               <p className="text-lg md:text-xl font-medium text-muted-foreground leading-relaxed">
-                Las clases iniciaron en 1977. Empezamos en instalaciones temporales, pero con una ambición infinita. Mientras los cimientos de nuestras sedes actuales se levantaban, ya estábamos forjando el futuro.
+                Las clases iniciaron in 1977. Empezamos en instalaciones temporales, pero con una ambición infinita. Mientras los cimientos de nuestras sedes actuales se levantaban, ya estábamos forjando el futuro.
               </p>
             </div>
             <Dialog>
@@ -459,6 +462,109 @@ export default function Home() {
                 </div>
               </div>
             </div>
+          ) : selectedPNF === "contaduria" ? (
+            <div className="animate-in fade-in slide-in-from-right-8 duration-500 space-y-12">
+              <Button 
+                variant="ghost" 
+                onClick={() => setSelectedPNF(null)}
+                className="group flex items-center gap-2 text-primary font-black uppercase text-xs tracking-widest hover:bg-primary/5"
+              >
+                <ChevronLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" /> Volver al catálogo
+              </Button>
+
+              <div className="relative h-[300px] md:h-[500px] rounded-[3.5rem] overflow-hidden shadow-2xl border-[10px] border-white">
+                <Image 
+                  src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&q=80&w=1400" 
+                  alt="Contaduría Pública" 
+                  fill 
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/20 to-transparent" />
+                <div className="absolute bottom-10 left-10 space-y-4">
+                  <div className="p-4 bg-accent rounded-2xl w-fit shadow-2xl"><Calculator className="h-10 w-10 text-white" /></div>
+                  <h4 className="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter leading-none">
+                    PNF EN <br/> <span className="text-accent italic">CONTADURÍA</span>
+                  </h4>
+                </div>
+              </div>
+
+              <div className="grid lg:grid-cols-3 gap-10">
+                <div className="lg:col-span-2 space-y-10">
+                  <section className="space-y-6">
+                    <h5 className="text-3xl font-black text-primary uppercase tracking-tighter flex items-center gap-3">
+                      <Scale className="h-8 w-8 text-accent" /> Transparencia y Ética
+                    </h5>
+                    <p className="text-xl font-bold text-muted-foreground leading-relaxed">
+                      El PNF en Contaduría Pública de la UPTJAA forma expertos capaces de gestionar, controlar y auditar la información financiera con los más altos estándares éticos. En la era digital, integramos herramientas tecnológicas para garantizar la soberanía económica y la eficiencia administrativa tanto en el sector público como privado.
+                    </p>
+                  </section>
+
+                  <section className="grid sm:grid-cols-2 gap-6">
+                    {[
+                      { icon: <BarChart3 />, title: "Auditoría Digital", desc: "Examen crítico de estados financieros mediante software avanzado." },
+                      { icon: <Database />, title: "Blockchain Financiero", desc: "Integridad de registros y transacciones seguras." },
+                      { icon: <FileText />, title: "Gestión Tributaria", desc: "Planificación fiscal y cumplimiento legal institucional." },
+                      { icon: <PieChart />, title: "Costos Estratégicos", desc: "Análisis de viabilidad para la optimización de recursos." }
+                    ].map((item, i) => (
+                      <div key={i} className="p-8 bg-primary/5 rounded-[2.5rem] border-2 border-primary/5 hover:border-accent transition-all group">
+                        <div className="p-4 bg-primary/10 rounded-2xl w-fit text-primary mb-4 group-hover:bg-accent group-hover:text-white transition-all">
+                          {item.icon}
+                        </div>
+                        <h6 className="text-xl font-black text-primary uppercase tracking-tighter mb-2">{item.title}</h6>
+                        <p className="text-muted-foreground font-bold text-sm leading-tight">{item.desc}</p>
+                      </div>
+                    ))}
+                  </section>
+
+                  <section className="bg-primary p-10 rounded-[3rem] text-white space-y-6">
+                    <h5 className="text-3xl font-black uppercase tracking-tighter">¿Qué vas a aprender?</h5>
+                    <div className="grid gap-4">
+                      {[
+                        "Principios de Contabilidad Generalmente Aceptados (PCGA).",
+                        "Auditoría Forense y detección de fraudes financieros.",
+                        "Contabilidad Gubernamental y Control Interno.",
+                        "Análisis de Estados Financieros bajo normas NIFF.",
+                        "Sistemas Informáticos Contables y Big Data Financiero."
+                      ].map((item, i) => (
+                        <div key={i} className="flex items-center gap-4 text-lg font-bold">
+                          <CheckCircle2 className="h-6 w-6 text-accent shrink-0" />
+                          <span>{item}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+                </div>
+
+                <div className="space-y-8">
+                  <div className="bg-white rounded-[2.5rem] border-4 border-gray-50 p-8 shadow-xl space-y-6 sticky top-8">
+                    <h5 className="text-2xl font-black text-primary uppercase tracking-tighter">Métricas Profesionales</h5>
+                    <div className="space-y-6">
+                      <div className="flex justify-between items-end border-b-2 border-dashed pb-4">
+                        <span className="text-muted-foreground font-black uppercase text-[10px]">Demanda Laboral</span>
+                        <span className="text-3xl font-black text-accent">96%</span>
+                      </div>
+                      <div className="flex justify-between items-end border-b-2 border-dashed pb-4">
+                        <span className="text-muted-foreground font-black uppercase text-[10px]">Duración (Lic)</span>
+                        <span className="text-3xl font-black text-primary">4 Años</span>
+                      </div>
+                      <div className="flex justify-between items-end border-b-2 border-dashed pb-4">
+                        <span className="text-muted-foreground font-black uppercase text-[10px]">Convenios Colegios</span>
+                        <span className="text-3xl font-black text-accent">4+</span>
+                      </div>
+                    </div>
+                    <div className="pt-4">
+                      <Image 
+                        src="https://images.unsplash.com/photo-1454165833767-027ff33027b4?auto=format&fit=crop&q=80&w=600" 
+                        alt="Financial Analysis" 
+                        width={400} 
+                        height={300} 
+                        className="rounded-2xl shadow-lg border-2 border-primary/5"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           ) : (
             <>
               <div className="text-center space-y-4">
@@ -514,7 +620,7 @@ export default function Home() {
                 ].map((pnf) => (
                   <div 
                     key={pnf.id} 
-                    onClick={() => (pnf.id === "informatica" || pnf.id === "administracion") && setSelectedPNF(pnf.id)}
+                    onClick={() => (pnf.id === "informatica" || pnf.id === "administracion" || pnf.id === "contaduria") && setSelectedPNF(pnf.id)}
                     className="group relative rounded-[2.5rem] overflow-hidden bg-white border-2 border-primary/5 shadow-xl hover:scale-[1.02] transition-all duration-500 cursor-pointer"
                   >
                     <div className="relative h-56 w-full">
@@ -539,7 +645,7 @@ export default function Home() {
                           <span className="text-[10px] font-black text-primary uppercase">+1200 Estudiantes</span>
                         </div>
                         <div className="flex items-center gap-2 text-accent font-black text-xs uppercase tracking-widest group-hover:gap-4 transition-all">
-                          {(pnf.id === "informatica" || pnf.id === "administracion") ? "Ver Detalles" : "Próximamente"} <ArrowRight className="h-4 w-4" />
+                          {(pnf.id === "informatica" || pnf.id === "administracion" || pnf.id === "contaduria") ? "Ver Detalles" : "Próximamente"} <ArrowRight className="h-4 w-4" />
                         </div>
                       </div>
                     </div>
@@ -810,7 +916,7 @@ export default function Home() {
           
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-0 divide-y-2 lg:divide-y-0 lg:divide-x-2 divide-white border-y-2 border-white shadow-2xl w-full">
             {BENEFITS_DATA.map((benefit, idx) => (
-              <Dialog key={idx} onOpenChange={(open) => !open && setSelectedPNF(null)}>
+              <Dialog key={idx}>
                 <DialogTrigger asChild>
                   <div className="group relative h-[500px] md:h-[750px] overflow-hidden cursor-pointer transition-all duration-700">
                     <div className="absolute inset-0 z-0">
