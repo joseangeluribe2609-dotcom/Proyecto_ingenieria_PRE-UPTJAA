@@ -57,8 +57,13 @@ import { Separator } from "@/components/ui/separator";
 
 const OFFICIAL_DOC_IMAGE = "https://i.postimg.cc/MHpM84JS/Opera-Instantanea-2025-05-29-155822-es-scribd-com.png";
 
-export default function CareerDetailPage(props: { params: Promise<{ id: string }> }) {
-  const { id } = React.use(props.params);
+type PageProps = {
+  params: Promise<{ id: string }>
+}
+
+export default function CareerDetailPage({ params }: PageProps) {
+  // En Next.js 15, params es una promesa y debe desempaquetarse con use()
+  const { id } = React.use(params);
   
   const { toast } = useToast();
   const db = useFirestore();
