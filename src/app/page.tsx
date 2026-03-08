@@ -154,7 +154,7 @@ export default function Home() {
 
           <div className="flex items-center gap-4 md:gap-6">
             <Link href="/login" className="text-xs md:text-sm font-black uppercase tracking-widest text-[#284D99] hover:text-[#4DCEE5] transition-all hidden sm:block">
-              Entrar
+              Iniciar Sesión
             </Link>
             <Link href="/register">
               <Button className="bg-primary hover:bg-primary/90 rounded-xl px-4 md:px-8 h-10 md:h-12 text-xs md:text-sm font-black shadow-md uppercase tracking-widest">
@@ -174,11 +174,11 @@ export default function Home() {
           <div className="container mx-auto px-4 md:px-6 py-6 flex flex-col items-center text-center gap-10">
             <div className="w-full max-w-4xl space-y-8 animate-in fade-in slide-in-from-bottom-8 duration-1000">
               <div className="space-y-6">
-                {/* Logo Estetico y Original - Ajustado +10% de la versión reducida */}
+                {/* Logo Estetico y Original */}
                 <div className="relative w-24 h-24 md:w-32 md:h-32 mx-auto mb-4 animate-in fade-in zoom-in duration-1000">
                   <Image src={logoImage?.imageUrl || ""} alt="Logo" fill className="object-contain" priority />
                 </div>
-                {/* Titulo Principal - Ajustado +10% de la versión reducida */}
+                {/* Titulo Principal */}
                 <h1 className="text-4xl md:text-6xl lg:text-7xl font-black text-[#284D99] tracking-tighter leading-tight uppercase">
                   PREINSCRIPCIONES<br/>
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#4DCEE5] to-[#284D99] animate-pulse">UPTJAA</span>
@@ -209,7 +209,7 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Imagen Hero - Ajustada +10% de la versión reducida */}
+            {/* Imagen Hero */}
             <div className="w-full max-w-4xl relative animate-in fade-in zoom-in-95 duration-1000 delay-300 mt-8">
               <div className="relative w-full aspect-[21/9] rounded-[2rem] overflow-hidden shadow-[0_25px_50px_-12px_rgba(40,77,153,0.3)] border-[6px] md:border-[10px] border-white group">
                 <Image src={heroImage?.imageUrl || ""} alt="Hero" fill className="object-cover group-hover:scale-105 transition-transform duration-1000" priority />
