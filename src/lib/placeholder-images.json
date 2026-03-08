@@ -103,40 +103,28 @@
       "imageHint": "luxury travel"
     },
     {
-      "id": "tech-software",
-      "description": "Desarrollo de Software Avanzado",
-      "imageUrl": "https://picsum.photos/seed/software-tech/800/600",
-      "imageHint": "software coding"
+      "id": "tech-custom-1",
+      "description": "Innovación de Software",
+      "imageUrl": "https://i.postimg.cc/yxvL4mQr/5b099a67537bf_1214x607.jpg",
+      "imageHint": "software code"
     },
     {
-      "id": "tech-vr",
-      "description": "Realidad Virtual e Inmersiva",
-      "imageUrl": "https://picsum.photos/seed/vr-tech/800/600",
-      "imageHint": "virtual reality"
+      "id": "tech-custom-2",
+      "description": "Dispositivos Electrónicos Avanzados",
+      "imageUrl": "https://i.postimg.cc/RhXg57sD/80346_verde_luz_dispositivo_electronico_dispositivo_de_entrada_instrumento_electronico_3840x2160.jpg",
+      "imageHint": "hardware device"
     },
     {
-      "id": "tech-pc",
-      "description": "Estaciones de Trabajo de Alto Nivel",
-      "imageUrl": "https://picsum.photos/seed/pc-tech/800/600",
-      "imageHint": "gaming computer"
+      "id": "tech-custom-3",
+      "description": "Sistemas Modernos",
+      "imageUrl": "https://i.postimg.cc/T1CtMV7t/images_(1).jpg",
+      "imageHint": "computer system"
     },
     {
-      "id": "tech-ai",
-      "description": "Inteligencia Artificial y Redes",
-      "imageUrl": "https://picsum.photos/seed/ai-tech/800/600",
-      "imageHint": "artificial intelligence"
-    },
-    {
-      "id": "tech-networking",
-      "description": "Redes y Servidores",
-      "imageUrl": "https://picsum.photos/seed/network-tech/800/600",
-      "imageHint": "server room"
-    },
-    {
-      "id": "tech-cyber",
-      "description": "Seguridad Informática",
-      "imageUrl": "https://picsum.photos/seed/cyber-tech/800/600",
-      "imageHint": "cyber security"
+      "id": "tech-custom-4",
+      "description": "Inteligencia y Redes",
+      "imageUrl": "https://i.postimg.cc/6qYMJrjj/istockphoto_1543131173_640x640.jpg",
+      "imageHint": "cyber tech"
     }
   ]
 }
