@@ -373,8 +373,8 @@ export default function Home() {
                           {[
                             { title: "Trabajo Remoto", desc: "Colabora con empresas de todo el mundo desde casa." },
                             { title: "Salarios Premium", desc: "Accede a las escalas salariales más altas del mercado." },
-                            { title: "Innovación Constante", desc: "Sé el primero en aplicar tecnologías emergentes." },
-                            { title: "Impacto Masivo", desc: "Crea soluciones que afectan a millones de personas." }
+                            { title: "Innovación Constante", desc: "Accede a tecnologías emergentes." },
+                            { title: "Impacto Masivo", desc: "Crea soluciones para millones." }
                           ].map((item, i) => (
                             <li key={i} className="space-y-1">
                               <div className="flex items-center gap-3 font-black uppercase text-xs tracking-widest text-[#4DCEE5]">
@@ -384,16 +384,6 @@ export default function Home() {
                             </li>
                           ))}
                         </ul>
-                        
-                        <div className="space-y-4 pt-6">
-                          <div className="p-6 bg-white/10 rounded-2xl border border-white/20 flex items-center gap-4">
-                            <Lightbulb className="h-8 w-8 text-[#4DCEE5] animate-pulse" />
-                            <p className="text-[10px] font-bold uppercase tracking-widest leading-tight">
-                              La informática no es el futuro, es el presente que tú tienes el poder de programar.
-                            </p>
-                          </div>
-                        </div>
-
                         <Button onClick={() => router.push("/register")} className="w-full bg-[#4DCEE5] text-primary font-black rounded-2xl h-20 text-xl hover:scale-105 transition-all shadow-2xl shadow-black/20">
                           PREINSCRIBIRSE AHORA
                         </Button>
@@ -444,7 +434,7 @@ export default function Home() {
                             : '"Formamos líderes corporativos capaces de dirigir la expansión y el éxito de grandes empresas mediante estrategias de alta rentabilidad y eficiencia global."'}
                         </p>
                         <p className="text-lg font-medium text-primary/80 leading-relaxed bg-gray-50 p-8 rounded-[2.5rem] border-l-[10px] border-accent">
-                          El Programa Nacional de Formación en {selectedPNF === "administracion" ? "Administración" : "Administración de Empresas"} de la UPTJAA forma líderes estratégicos capaces de diagnosticar, planificar y ejecutar soluciones. Enfrentamos la era digital con herramientas de análisis de datos, ética profesional y compromiso social.
+                          El Programa Nacional de Formación en {selectedPNF === "administracion" ? "Administración" : "Administración de Empresas"} de la UPTJAA forma líderes estratégicos capaces de diagnosticar, planificar y ejecutar soluciones organizacionales de alto impacto.
                         </p>
                       </section>
 
@@ -523,7 +513,7 @@ export default function Home() {
                         <ul className="space-y-6">
                           {[
                             { title: "Ascenso Rápido", desc: "Escala posiciones gerenciales en tiempo récord." },
-                            { title: "Versatilidad Social", desc: "Aplica tus conocimientos en cualquier sector económico." },
+                            { title: "Versatilidad Social", desc: "Aplica conocimientos en cualquier sector económico." },
                             { title: "Independencia", desc: "Crea tu propia firma de consultoría o empresa." },
                             { title: "Visión Global", desc: "Prepárate para estándares internacionales ISO y NIIF." }
                           ].map((item, i) => (
@@ -535,16 +525,6 @@ export default function Home() {
                             </li>
                           ))}
                         </ul>
-                        
-                        <div className="space-y-4 pt-6">
-                          <div className="p-6 bg-white/10 rounded-2xl border border-white/20 flex items-center gap-4">
-                            <Lightbulb className="h-8 w-8 text-accent animate-pulse" />
-                            <p className="text-[10px] font-bold uppercase tracking-widest leading-tight">
-                              Estudiar administración es adquirir el "superpoder" de organizar el caos en éxito.
-                            </p>
-                          </div>
-                        </div>
-
                         <Button onClick={() => router.push("/register")} className="w-full bg-accent text-white font-black rounded-2xl h-20 text-xl hover:scale-105 transition-all shadow-2xl shadow-black/20">
                           PREINSCRIBIRSE AHORA
                         </Button>
@@ -580,7 +560,7 @@ export default function Home() {
                           "La contaduría es el lenguaje de los negocios y el pilar de la confianza en las instituciones públicas y privadas del país."
                         </p>
                         <p className="text-lg font-medium text-primary/80 leading-relaxed bg-gray-50 p-8 rounded-[2.5rem] border-l-[10px] border-accent">
-                          El Programa Nacional de Formación en Contaduría Pública de la UPTJAA forma profesionales altamente competentes en el manejo de información financiera, auditoría y tributos. Preparamos a nuestros estudiantes para aplicar estándares internacionales (NIFF) con un alto sentido de responsabilidad social.
+                          El Programa Nacional de Formación en Contaduría Pública de la UPTJAA forma profesionales altamente competentes en el manejo de información financiera, auditoría y tributos. Preparamos a nuestros estudiantes para aplicar estándares internacionales (NIFF).
                         </p>
                       </section>
 
@@ -671,16 +651,6 @@ export default function Home() {
                             </li>
                           ))}
                         </ul>
-                        
-                        <div className="space-y-4 pt-6">
-                          <div className="p-6 bg-white/10 rounded-2xl border border-white/20 flex items-center gap-4">
-                            <Lightbulb className="h-8 w-8 text-accent animate-pulse" />
-                            <p className="text-[10px] font-bold uppercase tracking-widest leading-tight">
-                              Un contador de la UPTJAA es el guardián de la prosperidad y la transparencia nacional.
-                            </p>
-                          </div>
-                        </div>
-
                         <Button onClick={() => router.push("/register")} className="w-full bg-accent text-white font-black rounded-2xl h-20 text-xl hover:scale-105 transition-all shadow-2xl shadow-black/20">
                           PREINSCRIBIRSE AHORA
                         </Button>
@@ -716,7 +686,7 @@ export default function Home() {
                           "El turismo es la industria de la felicidad y el motor del desarrollo sostenible para nuestra nación."
                         </p>
                         <p className="text-lg font-medium text-primary/80 leading-relaxed bg-gray-50 p-8 rounded-[2.5rem] border-l-[10px] border-accent">
-                          El Programa Nacional de Formación en Turismo forma profesionales capaces de planificar, gestionar y promocionar destinos turísticos con estándares internacionales. Nuestro enfoque integra la sostenibilidad ambiental, el respeto cultural y la excelencia en el servicio para potenciar la marca país.
+                          El Programa Nacional de Formación en Turismo forma profesionales capaces de planificar, gestionar y promocionar destinos turísticos con estándares internacionales.
                         </p>
                       </section>
 
@@ -807,16 +777,6 @@ export default function Home() {
                             </li>
                           ))}
                         </ul>
-                        
-                        <div className="space-y-4 pt-6">
-                          <div className="p-6 bg-white/10 rounded-2xl border border-white/20 flex items-center gap-4">
-                            <Lightbulb className="h-8 w-8 text-accent animate-pulse" />
-                            <p className="text-[10px] font-bold uppercase tracking-widest leading-tight">
-                              En el turismo, cada encuentro es una oportunidad de mostrar lo mejor de nuestro país.
-                            </p>
-                          </div>
-                        </div>
-
                         <Button onClick={() => router.push("/register")} className="w-full bg-accent text-white font-black rounded-2xl h-20 text-xl hover:scale-105 transition-all shadow-2xl shadow-black/20">
                           PREINSCRIBIRSE AHORA
                         </Button>
@@ -852,7 +812,7 @@ export default function Home() {
                           "La educación inicial es la etapa más importante de la vida humana; aquí se construye la base de la sociedad del mañana."
                         </p>
                         <p className="text-lg font-medium text-primary/80 leading-relaxed bg-gray-50 p-8 rounded-[2.5rem] border-l-[10px] border-accent">
-                          El Programa Nacional de Formación en Educación Inicial de la UPTJAA prepara educadores con una visión humanista y científica. Nuestros egresados dominan estrategias pedagógicas de vanguardia, neurodidáctica y atención integral para niños y niñas de 0 a 6 años, garantizando un desarrollo cognitivo y emocional óptimo.
+                          El Programa Nacional de Formación en Educación Inicial de la UPTJAA prepara educadores con una visión humanista y científica.
                         </p>
                       </section>
 
@@ -943,16 +903,6 @@ export default function Home() {
                             </li>
                           ))}
                         </ul>
-                        
-                        <div className="space-y-4 pt-6">
-                          <div className="p-6 bg-white/10 rounded-2xl border border-white/20 flex items-center gap-4">
-                            <Lightbulb className="h-8 w-8 text-accent animate-pulse" />
-                            <p className="text-[10px] font-bold uppercase tracking-widest leading-tight">
-                              La educación de un niño comienza cien años antes de su nacimiento. Tú eres el arquitecto.
-                            </p>
-                          </div>
-                        </div>
-
                         <Button onClick={() => router.push("/register")} className="w-full bg-accent text-white font-black rounded-2xl h-20 text-xl hover:scale-105 transition-all shadow-2xl shadow-black/20">
                           PREINSCRIBIRSE AHORA
                         </Button>
@@ -1015,73 +965,82 @@ export default function Home() {
       imageHint: "students collaboration",
       modalContent: (
         <div className="space-y-20 pb-20">
-          <div className="relative text-center space-y-6">
-            <span className="absolute -top-12 left-1/2 -translate-x-1/2 text-[100px] md:text-[180px] font-black text-primary/5 select-none pointer-events-none tracking-tighter uppercase">HONOR</span>
-            <div className="relative z-10 space-y-4">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-accent/10 rounded-full border border-accent/20">
-                <ShieldCheck className="h-4 w-4 text-accent" />
-                <span className="text-[10px] font-black text-accent uppercase tracking-[0.3em]">NUESTRO CÓDIGO</span>
+          <div className="relative h-[400px] md:h-[500px] rounded-[4rem] overflow-hidden shadow-2xl mb-10">
+            <Image 
+              src={getImgUrl("university-hero")} 
+              alt="Valores UPTJAA" 
+              fill 
+              className="object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/40 to-transparent flex items-end p-12">
+              <div className="space-y-4">
+                <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-accent/20 backdrop-blur-md rounded-full border border-white/20">
+                  <ShieldCheck className="h-4 w-4 text-white" />
+                  <span className="text-[10px] font-black text-white uppercase tracking-[0.3em]">MANIFIESTO INSTITUCIONAL</span>
+                </div>
+                <h4 className="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter leading-none">EL ADN DE LA <br/> <span className="text-accent italic">EXCELENCIA</span></h4>
               </div>
-              <h4 className="text-5xl md:text-8xl font-black text-primary uppercase tracking-tighter leading-none">EL ADN DE LA <br/> <span className="text-accent italic">EXCELENCIA</span></h4>
-              <p className="text-xl md:text-3xl font-bold text-muted-foreground max-w-3xl mx-auto leading-tight">
-                No solo formamos profesionales; forjamos los cimientos del desarrollo nacional con principios inquebrantables.
-              </p>
             </div>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8 md:gap-12">
+          <div className="relative text-center space-y-6">
+            <span className="absolute -top-12 left-1/2 -translate-x-1/2 text-[100px] md:text-[180px] font-black text-primary/5 select-none pointer-events-none tracking-tighter uppercase">HONOR</span>
+            <p className="relative z-10 text-xl md:text-3xl font-bold text-muted-foreground max-w-3xl mx-auto leading-tight">
+              No solo formamos profesionales; forjamos los cimientos del desarrollo nacional con principios inquebrantables.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-12">
             {[
               { 
                 v: "Aprender Haciendo", 
                 icon: <Zap className="h-10 w-10" />, 
                 keyword: "PRAXIS",
-                desc: "Nuestra metodología rompe las barreras del aula. Aquí, el conocimiento se valida en la acción, transformando la teoría en soluciones tangibles para el mundo real.",
-                color: "bg-blue-600"
+                desc: "Nuestra metodología rompe las barreras del aula. Aquí, el conocimiento se valida en la acción, transformando la teoría en soluciones tangibles.",
+                color: "bg-blue-600",
+                img: getImgUrl("gallery-3")
               },
               { 
                 v: "Compromiso Social", 
                 icon: <Users className="h-10 w-10" />, 
                 keyword: "UNIÓN",
-                desc: "Nuestra ciencia está al servicio del pueblo. Cada proyecto, cada investigación y cada egresado lleva consigo el mandato de mejorar la calidad de vida de su comunidad.",
-                color: "bg-accent"
+                desc: "Nuestra ciencia está al servicio del pueblo. Cada egresado lleva consigo el mandato de mejorar la calidad de vida de su comunidad.",
+                color: "bg-accent",
+                img: getImgUrl("history-expand")
               },
               { 
                 v: "Ética Integral", 
                 icon: <ShieldCheck className="h-10 w-10" />, 
                 keyword: "VALOR",
-                desc: "La honestidad y la transparencia no son opciones, son nuestro motor. Formamos ciudadanos cuya integridad es tan sólida como su conocimiento técnico.",
-                color: "bg-primary"
+                desc: "La honestidad y la transparencia no son opciones, son nuestro motor. Formamos ciudadanos cuya integridad es tan sólida como su saber.",
+                color: "bg-primary",
+                img: getImgUrl("admin-tech-4")
               },
               { 
                 v: "Soberanía País", 
                 icon: <Flag className="h-10 w-10" />, 
                 keyword: "LIBERTAD",
-                desc: "Buscamos la independencia tecnológica y el pensamiento crítico. Educamos para que nuestra nación sea dueña de su propio destino a través del saber.",
-                color: "bg-slate-900"
+                desc: "Buscamos la independencia tecnológica y el pensamiento crítico. Educamos para que nuestra nación sea dueña de su propio destino.",
+                color: "bg-slate-900",
+                img: getImgUrl("history-1976")
               }
             ].map((item, i) => (
-              <div key={i} className="group relative p-10 md:p-12 rounded-[3.5rem] bg-white border-2 border-primary/5 shadow-xl hover:shadow-2xl transition-all duration-500 overflow-hidden">
-                <div className={cn("absolute top-0 right-0 w-32 h-32 opacity-5 transition-transform duration-700 group-hover:scale-150 group-hover:rotate-12 flex items-center justify-center", item.color)}>
-                   {item.icon}
-                </div>
-                
-                <div className="relative z-10 space-y-6">
-                  <div className={cn("p-5 rounded-2xl w-fit text-white shadow-xl transition-transform group-hover:scale-110 group-hover:rotate-3", item.color)}>
-                    {item.icon}
+              <div key={i} className="group flex flex-col rounded-[3.5rem] bg-white border-2 border-primary/5 shadow-xl hover:shadow-2xl transition-all duration-500 overflow-hidden">
+                <div className="relative h-64 w-full overflow-hidden">
+                  <Image src={item.img} alt={item.v} fill className="object-cover group-hover:scale-110 transition-transform duration-[2s]" />
+                  <div className={cn("absolute inset-0 opacity-40", item.color)} />
+                  <div className="absolute top-6 left-8">
+                    <div className={cn("p-4 rounded-2xl text-white shadow-xl", item.color)}>
+                      {item.icon}
+                    </div>
                   </div>
-                  
+                </div>
+                <div className="p-10 md:p-12 space-y-6">
                   <div className="space-y-2">
                     <span className="text-[10px] font-black uppercase tracking-[0.4em] text-accent">{item.keyword}</span>
                     <h5 className="text-3xl md:text-4xl font-black text-primary uppercase tracking-tighter leading-none">{item.v}</h5>
                   </div>
-                  
                   <p className="text-muted-foreground font-bold text-lg leading-relaxed">{item.desc}</p>
-                  
-                  <div className="pt-4 flex items-center gap-2">
-                    <div className="h-1 flex-1 bg-gray-100 rounded-full overflow-hidden">
-                      <div className={cn("h-full w-0 group-hover:w-full transition-all duration-1000", item.color)} />
-                    </div>
-                  </div>
                 </div>
               </div>
             ))}
@@ -1095,12 +1054,11 @@ export default function Home() {
               className="object-cover opacity-20 scale-110"
             />
             <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary/80 to-transparent" />
-            
             <div className="relative z-10 grid lg:grid-cols-2 gap-12 items-center">
               <div className="space-y-8">
                 <h4 className="text-4xl md:text-6xl font-black uppercase tracking-tighter leading-none">NUESTRA <br/><span className="text-accent italic">PROMESA</span></h4>
                 <p className="text-xl md:text-2xl font-bold leading-tight text-white/90">
-                  "En la UPTJAA, no solo entregamos un título; entregamos una antorcha de conocimiento que iluminará el camino hacia una Venezuela potencia, productiva y soberana."
+                  "En la UPTJAA, no solo entregamos un título; entregamos una antorcha de conocimiento que iluminará el camino hacia una Venezuela potencia."
                 </p>
                 <div className="flex flex-wrap gap-4">
                   {[
@@ -1115,7 +1073,6 @@ export default function Home() {
                   ))}
                 </div>
               </div>
-              
               <div className="bg-white/5 backdrop-blur-xl p-8 md:p-12 rounded-[3rem] border border-white/10 space-y-8">
                 <div className="flex items-center gap-4 border-b border-white/10 pb-6">
                   <div className="h-16 w-16 rounded-full bg-accent flex items-center justify-center font-black text-2xl shadow-2xl text-white">25</div>
@@ -1124,10 +1081,9 @@ export default function Home() {
                     <p className="text-xl font-bold">Consolidando el modelo PNF</p>
                   </div>
                 </div>
-                
                 <div className="space-y-6">
                   <p className="text-lg font-medium italic text-white/80">
-                    "La educación es el arma más poderosa para cambiar el mundo, y en Anzoátegui, nosotros somos el arsenal de esa transformación."
+                    "La educación es el arma más poderosa para cambiar el mundo, nosotros somos el arsenal de esa transformación."
                   </p>
                   <div className="flex items-center gap-3">
                     <div className="h-1 w-12 bg-accent rounded-full" />
