@@ -262,7 +262,7 @@ export default function Home() {
       <div className="h-40 md:h-52 shrink-0"></div>
 
       <main className="flex-1">
-        <section id="inicio" className="relative min-h-[95vh] flex items-center overflow-hidden bg-black">
+        <section id="inicio" className="relative min-h-[85vh] flex items-center overflow-hidden bg-black">
           <div className="absolute inset-0 z-0">
             {sliderImages.map((img, index) => (
               <div 
@@ -288,35 +288,35 @@ export default function Home() {
           </div>
 
           <div className="container mx-auto px-6 md:px-12 relative z-30">
-            <div className="grid lg:grid-cols-5 gap-16 lg:gap-24 items-center w-full max-w-[1500px] mx-auto py-20 md:py-32">
-              <div className="lg:col-span-3 space-y-12 flex flex-col items-center lg:items-start text-center lg:text-left animate-in fade-in slide-in-from-left-12 duration-1000">
-                <div className="space-y-6 bg-white/10 backdrop-blur-2xl p-10 md:p-14 rounded-[4rem] border border-white/20 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.5)] inline-block">
-                  <div className="relative w-20 h-20 lg:w-28 lg:h-28 mx-auto lg:mx-0 mb-6">
+            <div className="grid lg:grid-cols-5 gap-10 lg:gap-16 items-center w-full max-w-[1300px] mx-auto py-10 md:py-20">
+              <div className="lg:col-span-3 space-y-8 flex flex-col items-center lg:items-start text-center lg:text-left animate-in fade-in slide-in-from-left-12 duration-1000">
+                <div className="space-y-4 bg-white/10 backdrop-blur-2xl p-8 md:p-10 rounded-[3rem] border border-white/20 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.5)] inline-block">
+                  <div className="relative w-16 h-16 lg:w-20 lg:h-20 mx-auto lg:mx-0 mb-4">
                     <Image src={logoImage?.imageUrl || ""} alt="Logo" fill className="object-contain" priority />
                   </div>
-                  <h1 className="text-5xl md:text-8xl font-black text-white tracking-tighter leading-[0.85] uppercase drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]">
+                  <h1 className="text-4xl md:text-7xl font-black text-white tracking-tighter leading-[0.85] uppercase drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]">
                     PORTAL DE<br/>
                     <span className="text-[#4DCEE5]">PREINSCRIPCIÓN</span>
                   </h1>
-                  <p className="text-[14px] md:text-[16px] text-white/95 font-black uppercase tracking-[0.5em] mt-6">
+                  <p className="text-[12px] md:text-[14px] text-white/95 font-black uppercase tracking-[0.4em] mt-4">
                     Universidad Politécnica José Antonio Anzoátegui
                   </p>
                 </div>
 
-                <p className="text-lg md:text-2xl text-white font-bold max-w-2xl leading-relaxed bg-black/30 backdrop-blur-2xl p-12 rounded-[3.5rem] border border-white/10 shadow-2xl">
-                  Bienvenido al sistema oficial de gestión de nuevos ingresos. Inicia tu trayectoria académica hoy mismo con tecnología de vanguardia.
+                <p className="text-base md:text-xl text-white font-bold max-w-xl leading-relaxed bg-black/30 backdrop-blur-2xl p-8 md:p-10 rounded-[2.5rem] border border-white/10 shadow-2xl">
+                  Bienvenido al sistema oficial de gestión de nuevos ingresos. Inicia tu trayectoria académica hoy mismo.
                 </p>
 
-                <div className="flex flex-wrap justify-center lg:justify-start gap-8 pt-8 w-full">
+                <div className="flex flex-wrap justify-center lg:justify-start gap-6 pt-4 w-full">
                   <Link href="/register" className="w-full sm:w-auto">
-                    <Button size="lg" className="w-full h-18 md:h-24 text-2xl font-black rounded-[2.5rem] bg-primary hover:scale-[1.05] transition-all flex justify-between items-center gap-10 px-16 shadow-[0_20px_40px_-10px_rgba(40,77,153,0.5)] uppercase tracking-widest">
-                      EMPEZAR <ArrowRight className="h-10 w-10" />
+                    <Button size="lg" className="w-full h-16 md:h-20 text-xl font-black rounded-3xl bg-primary hover:scale-[1.05] transition-all flex justify-between items-center gap-8 px-12 shadow-[0_20px_40px_-10px_rgba(40,77,153,0.5)] uppercase tracking-widest">
+                      EMPEZAR <ArrowRight className="h-8 w-8" />
                     </Button>
                   </Link>
                   <Button 
                     onClick={handleStatusCheck}
                     size="lg" 
-                    className="w-full sm:w-auto h-18 md:h-24 text-2xl font-black rounded-[2.5rem] border-2 border-white/40 bg-white/10 backdrop-blur-3xl hover:bg-white/20 transition-all hover:scale-[1.05] shadow-2xl text-white hover:text-white uppercase tracking-widest px-14"
+                    className="w-full sm:w-auto h-16 md:h-20 text-xl font-black rounded-3xl border-2 border-white/40 bg-white/10 backdrop-blur-3xl hover:bg-white/20 transition-all hover:scale-[1.05] shadow-2xl text-white hover:text-white uppercase tracking-widest px-10"
                   >
                     Ver Mi Estatus
                   </Button>
@@ -325,35 +325,35 @@ export default function Home() {
 
               <div className="lg:col-span-2 flex justify-center lg:justify-end animate-in fade-in slide-in-from-right-12 duration-1000 delay-300">
                 {globalSettings?.startDate && globalSettings?.endDate ? (
-                  <div className="relative group">
-                    <div className="absolute -inset-6 bg-[#4DCEE5]/30 rounded-[5rem] blur-[80px] opacity-60 group-hover:opacity-80 transition duration-1000"></div>
-                    <div className="relative bg-white/95 backdrop-blur-3xl p-12 md:p-16 rounded-[4rem] shadow-[0_48px_96px_-24px_rgba(0,0,0,0.3)] border-t-[16px] border-[#4DCEE5] flex flex-col items-center text-center gap-8 min-w-[380px] aspect-square justify-center overflow-hidden">
-                      <div className="p-8 bg-[#4DCEE5]/10 rounded-3xl animate-bounce">
-                        <CalendarDays className="h-14 w-14 text-[#4DCEE5]" />
+                  <div className="relative group scale-90 lg:scale-100 origin-center lg:origin-right">
+                    <div className="absolute -inset-4 bg-[#4DCEE5]/30 rounded-[4rem] blur-[60px] opacity-60 group-hover:opacity-80 transition duration-1000"></div>
+                    <div className="relative bg-white/95 backdrop-blur-3xl p-10 md:p-12 rounded-[3.5rem] shadow-[0_48px_96px_-24px_rgba(0,0,0,0.3)] border-t-[12px] border-[#4DCEE5] flex flex-col items-center text-center gap-6 min-w-[340px] aspect-square justify-center overflow-hidden">
+                      <div className="p-6 bg-[#4DCEE5]/10 rounded-2xl animate-bounce">
+                        <CalendarDays className="h-10 w-10 text-[#4DCEE5]" />
                       </div>
-                      <div className="space-y-3">
-                        <p className="text-[14px] font-black text-muted-foreground uppercase tracking-[0.3em]">Periodo Académico</p>
-                        <h2 className="text-2xl md:text-3xl font-black text-[#284D99] uppercase tracking-tighter">Inscripciones Abiertas</h2>
+                      <div className="space-y-2">
+                        <p className="text-[12px] font-black text-muted-foreground uppercase tracking-[0.2em]">Periodo Académico</p>
+                        <h2 className="text-xl md:text-2xl font-black text-[#284D99] uppercase tracking-tighter">Inscripciones Abiertas</h2>
                       </div>
                       <div className="w-full h-px bg-gradient-to-r from-transparent via-[#4DCEE5]/30 to-transparent"></div>
-                      <div className="space-y-2">
-                        <p className="text-7xl md:text-9xl font-black text-[#284D99] tracking-tighter">
-                          {format(new Date(globalSettings.startDate), 'dd')} <span className="text-[#4DCEE5] text-4xl font-bold">AL</span> {format(new Date(globalSettings.endDate), 'dd')}
+                      <div className="space-y-1">
+                        <p className="text-6xl md:text-8xl font-black text-[#284D99] tracking-tighter">
+                          {format(new Date(globalSettings.startDate), 'dd')} <span className="text-[#4DCEE5] text-3xl font-bold">AL</span> {format(new Date(globalSettings.endDate), 'dd')}
                         </p>
-                        <p className="text-3xl md:text-4xl font-black text-[#4DCEE5] uppercase tracking-[0.2em]">
+                        <p className="text-2xl md:text-3xl font-black text-[#4DCEE5] uppercase tracking-[0.1em]">
                           {format(new Date(globalSettings.endDate), 'MMMM', {locale: es})}
                         </p>
-                        <p className="text-[16px] font-black text-[#284D99]/60 mt-6 uppercase tracking-widest">
+                        <p className="text-[14px] font-black text-[#284D99]/60 mt-4 uppercase tracking-widest">
                           Año Escolar {format(new Date(globalSettings.endDate), 'yyyy')}
                         </p>
                       </div>
                     </div>
                   </div>
                 ) : (
-                  <div className="bg-white/10 backdrop-blur-3xl p-16 rounded-[5rem] border-4 border-dashed border-white/20 flex flex-col items-center gap-8 text-center aspect-square justify-center min-w-[380px] shadow-2xl">
-                    <Clock className="h-28 w-28 text-white/30" />
-                    <p className="font-black text-white/50 uppercase tracking-[0.4em] text-[16px]">Próximamente</p>
-                    <p className="text-[16px] font-bold text-white/40 leading-tight">El calendario de admisiones será publicado oficialmente en este panel.</p>
+                  <div className="bg-white/10 backdrop-blur-3xl p-12 rounded-[4rem] border-4 border-dashed border-white/20 flex flex-col items-center gap-6 text-center aspect-square justify-center min-w-[340px] shadow-2xl scale-90 lg:scale-100">
+                    <Clock className="h-20 w-20 text-white/30" />
+                    <p className="font-black text-white/50 uppercase tracking-[0.3em] text-[14px]">Próximamente</p>
+                    <p className="text-[14px] font-bold text-white/40 leading-tight">El calendario de admisiones será publicado oficialmente.</p>
                   </div>
                 )}
               </div>
