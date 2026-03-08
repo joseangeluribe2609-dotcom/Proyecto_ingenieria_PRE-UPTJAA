@@ -196,7 +196,7 @@ export default function Home() {
     <div className="flex flex-col min-h-screen bg-[#F8FAFC] overflow-x-hidden scroll-smooth">
       <header className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-7xl h-14 md:h-18 bg-white/80 backdrop-blur-xl border border-gray-100 shadow-2xl rounded-full transition-all duration-500">
         <div className="h-full px-6 md:px-12 flex justify-between items-center gap-12">
-          <Link href="/" className="flex items-center gap-3 md:gap-5 group md:ml-1">
+          <Link href="/" className="flex items-center gap-1.5 md:gap-2 group md:ml-1">
             <div className="relative w-9 h-9 md:w-11 md:h-11 shrink-0 transition-transform group-hover:scale-110 duration-500">
               <Image src={logoImage?.imageUrl || ""} alt="Logo" fill className="object-contain" priority />
             </div>
