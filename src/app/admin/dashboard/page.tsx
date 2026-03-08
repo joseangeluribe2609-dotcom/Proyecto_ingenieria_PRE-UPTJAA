@@ -313,18 +313,19 @@ export default function AdminDashboard() {
                 </CardHeader>
                 <div className="h-[450px] w-full">
                   <ResponsiveContainer width="100%" height="100%">
-                    <PieChart>
+                    <PieChart margin={{ top: 20, bottom: 20, left: 20, right: 20 }}>
                       <Pie
                         data={chartData.ingreso}
                         cx="50%"
                         cy="50%"
-                        innerRadius={100}
-                        outerRadius={140}
+                        innerRadius={80}
+                        outerRadius={120}
                         paddingAngle={5}
                         dataKey="value"
+                        labelLine={true}
                         label={({ name, value }) => {
                           const percentage = stats.total > 0 ? ((value / stats.total) * 100).toFixed(1) : 0;
-                          return `${name}: ${percentage}%`;
+                          return `${name} (${percentage}%)`;
                         }}
                       >
                         {chartData.ingreso.map((entry, index) => (
