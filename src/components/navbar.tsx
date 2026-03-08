@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -59,10 +60,10 @@ export function Navbar() {
   if (isAuthPage) return null;
 
   return (
-    <nav className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-7xl border bg-white/90 backdrop-blur-xl shadow-2xl h-20 rounded-full transition-all">
-      <div className="container mx-auto px-6 h-full flex items-center justify-between gap-4">
-        <Link href="/dashboard" className="flex items-center gap-2 md:gap-4 shrink-0 group">
-          <div className="relative w-10 h-10 md:w-12 md:h-12">
+    <nav className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-6xl border bg-white/90 backdrop-blur-xl shadow-2xl h-16 rounded-full transition-all">
+      <div className="container mx-auto px-4 h-full flex items-center justify-between gap-4">
+        <Link href="/dashboard" className="flex items-center gap-2 md:gap-3 shrink-0 group">
+          <div className="relative w-8 h-8 md:w-10 md:h-10">
             <Image 
               src={logoImage?.imageUrl || ""} 
               alt="Logo" 
@@ -70,25 +71,25 @@ export function Navbar() {
               className="object-contain"
             />
           </div>
-          <span className="font-headline font-black text-xl md:text-2xl tracking-tighter text-primary whitespace-nowrap uppercase">
+          <span className="font-headline font-black text-lg md:text-xl tracking-tighter text-primary whitespace-nowrap uppercase">
             PREINSCRIPCIONES-<span className="text-transparent bg-clip-text bg-gradient-to-r from-accent to-primary">UPTJAA</span>
           </span>
         </Link>
 
-        <div className="flex items-center gap-3 md:gap-6">
-          <div className="flex items-center gap-2 md:gap-4">
+        <div className="flex items-center gap-2 md:gap-4">
+          <div className="flex items-center gap-2 md:gap-3">
             {!isAdminPath ? (
               <>
                 <Link href="/dashboard" className="hidden sm:block">
-                  <Button variant="ghost" className="flex items-center gap-3 font-black text-base md:text-lg rounded-full h-12">
-                    <LayoutDashboard className="h-5 w-5" />
+                  <Button variant="ghost" className="flex items-center gap-2 font-black text-sm md:text-base rounded-full h-10 px-4">
+                    <LayoutDashboard className="h-4 w-4" />
                     Catálogo
                   </Button>
                 </Link>
                 {isAdminUser && (
                   <Link href="/admin/dashboard" className="hidden sm:block">
-                    <Button variant="outline" className="flex items-center gap-3 font-black text-base md:text-lg border-accent text-accent rounded-full h-12">
-                      <Settings className="h-5 w-5" />
+                    <Button variant="outline" className="flex items-center gap-2 font-black text-sm md:text-base border-accent text-accent rounded-full h-10 px-4">
+                      <Settings className="h-4 w-4" />
                       Admin
                     </Button>
                   </Link>
@@ -100,14 +101,14 @@ export function Navbar() {
               variant="ghost" 
               size="icon" 
               onClick={handleRefresh} 
-              className="text-accent h-11 w-11 rounded-full"
+              className="text-accent h-9 w-9 rounded-full"
               title="Reiniciar Sistema"
             >
-              <RefreshCw className="h-5 w-5" />
+              <RefreshCw className="h-4 w-4" />
             </Button>
 
-            <Button variant="ghost" size="icon" onClick={handleLogout} className="text-destructive h-11 w-11 md:h-12 md:w-12 rounded-full" title="Cerrar Sesión">
-              <LogOut className="h-5 w-5 md:h-6 md:w-6" />
+            <Button variant="ghost" size="icon" onClick={handleLogout} className="text-destructive h-9 w-9 md:h-10 md:w-10 rounded-full" title="Cerrar Sesión">
+              <LogOut className="h-4 w-4 md:h-5 md:w-5" />
             </Button>
           </div>
         </div>
