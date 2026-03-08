@@ -238,9 +238,39 @@ export default function Home() {
       <div className="h-20 md:h-24 shrink-0"></div>
 
       <main className="flex-1">
-        {/* Seccion Inicio - Hero rediseñado con fechas a la derecha */}
-        <section id="inicio" className="min-h-[75vh] flex items-center bg-gradient-to-b from-white to-[#F8FAFC] py-10 scroll-mt-24">
-          <div className="container mx-auto px-4 md:px-6">
+        {/* Seccion Inicio - Fondo Universitario y Tecnológico */}
+        <section id="inicio" className="relative min-h-[75vh] flex items-center py-10 scroll-mt-24 overflow-hidden">
+          {/* Capas de Fondo Estilizadas */}
+          <div className="absolute inset-0 z-0">
+            {/* Gradiente Base */}
+            <div className="absolute inset-0 bg-gradient-to-b from-white via-white/95 to-[#F8FAFC]" />
+            
+            {/* Imagen Universitaria Tenue */}
+            <div className="absolute inset-0 opacity-[0.04]">
+              <Image 
+                src={heroImage?.imageUrl || ""} 
+                alt="Fondo Universitario" 
+                fill 
+                className="object-cover scale-110 blur-[2px]" 
+                priority
+              />
+            </div>
+
+            {/* Cuadrícula Tecnológica (Dot Grid) */}
+            <div 
+              className="absolute inset-0 opacity-[0.15]"
+              style={{
+                backgroundImage: `radial-gradient(#284D99 0.5px, transparent 0.5px)`,
+                backgroundSize: '24px 24px'
+              }}
+            />
+            
+            {/* Luces de Acento Tecnológico */}
+            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-accent/5 blur-[120px] rounded-full -translate-y-1/2 translate-x-1/4" />
+            <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-primary/5 blur-[100px] rounded-full translate-y-1/2 -translate-x-1/4" />
+          </div>
+
+          <div className="container mx-auto px-4 md:px-6 relative z-10">
             <div className="grid lg:grid-cols-5 gap-10 items-center w-full max-w-6xl mx-auto">
               {/* Columna Izquierda: Información Principal */}
               <div className="lg:col-span-3 space-y-6 flex flex-col items-center lg:items-start text-center lg:text-left animate-in fade-in slide-in-from-left-8 duration-1000">
@@ -285,7 +315,7 @@ export default function Home() {
                     {/* Efecto de resplandor de fondo */}
                     <div className="absolute -inset-1 bg-gradient-to-r from-[#4DCEE5] to-[#284D99] rounded-[2.5rem] blur opacity-25 group-hover:opacity-50 transition duration-1000"></div>
                     
-                    <div className="relative bg-white p-8 md:p-10 rounded-[2rem] shadow-2xl border-t-[10px] border-accent flex flex-col items-center text-center gap-5 min-w-[280px] aspect-square justify-center overflow-hidden">
+                    <div className="relative bg-white/95 backdrop-blur-sm p-8 md:p-10 rounded-[2rem] shadow-2xl border-t-[10px] border-accent flex flex-col items-center text-center gap-5 min-w-[280px] aspect-square justify-center overflow-hidden">
                       <div className="p-4 bg-accent/10 rounded-2xl animate-bounce">
                         <CalendarDays className="h-10 w-10 text-accent" />
                       </div>
