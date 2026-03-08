@@ -27,7 +27,10 @@ import {
   Globe,
   Award,
   Zap,
-  ImageIcon
+  ImageIcon,
+  Sparkles,
+  Rocket,
+  Flag
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PlaceHolderImages, ImagePlaceholder } from "@/lib/placeholder-images";
@@ -53,39 +56,79 @@ import { cn } from "@/lib/utils";
 
 const BENEFITS_DATA = [
   {
-    icon: <Award className="h-8 w-8 text-white" />,
+    icon: <History className="h-8 w-8 text-white" />,
     title: "Nuestra Historia",
     desc: "Desde 1977 transformando el futuro técnico de la nación.",
-    color: "from-[#284D99]/90 to-[#284D99]/40",
+    color: "from-[#284D99] via-[#4DCEE5] to-[#284D99]",
     image: "https://i.postimg.cc/05K3LcyB/fachada_uptjaa_jpg.jpg",
     imageHint: "university history",
     modalContent: (
-      <div className="space-y-8">
-        <div className="space-y-4 text-sm md:text-base text-[#284D99]/80 leading-relaxed font-medium text-justify">
-          <p>
-            La primera <strong>Universidad José Antonio Anzoátegui</strong> fue fundada el <strong>22 de abril de 1976</strong> por Decreto Presidencial, durante el gobierno del presidente Carlos Andrés Pérez. El nombre de la universidad honra la memoria de José Antonio Anzoátegui, uno de los próceres más importantes del estado Anzoátegui.
-          </p>
-          <p>
-            Las primeras clases de la (UJAA) se iniciaron en <strong>1977</strong> con una matrícula inicial de estudiantes con varios programas de pregrado. La universidad comenzó sus operaciones en instalaciones temporales mientras se construían las sedes permanentes que hoy conocemos.
-          </p>
-          <p>
-            Durante la década de 1980, se llevaron a cabo importantes obras de expansión. El campus principal se consolidó en la ciudad de <strong>El Tigre</strong> (Avenida Francisco de Miranda, Sector Pueblo Nuevo), estableciendo sedes estratégicas en Barcelona, Pariaguán, Clarines y Anaco.
-          </p>
-          <p>
-            En los años 90, la institución experimentó un crecimiento significativo en su oferta académica, introduciendo programas de posgrado y maestrías para abordar las necesidades de investigación de la región oriental.
-          </p>
-          <div className="bg-primary/5 p-6 rounded-2xl border-l-4 border-primary">
-            <p className="italic text-primary font-bold">
-              "En el año 2013, el instituto elevó su nivel académico a Universidad Politécnica Territorial (UPT), permitiendo a los estudiantes obtener títulos de ingenieros y licenciados bajo el nuevo modelo educativo nacional."
-            </p>
+      <div className="space-y-16 py-8">
+        <div className="relative">
+          <span className="absolute -top-12 -left-4 text-[120px] font-black text-primary/5 select-none pointer-events-none">1976</span>
+          <div className="relative z-10 space-y-6">
+            <h4 className="text-4xl md:text-6xl font-black text-primary uppercase tracking-tighter leading-none">
+              EL ORIGEN DE <br/> <span className="text-accent italic">UNA LEYENDA</span>
+            </h4>
+            <div className="max-w-2xl bg-gradient-to-r from-primary/5 to-transparent p-6 rounded-3xl border-l-8 border-accent">
+              <p className="text-lg md:text-xl font-bold text-primary/80 leading-tight">
+                Todo comenzó el <span className="text-accent">22 de abril de 1976</span>. Por Decreto Presidencial del presidente Carlos Andrés Pérez, nació un sueño para honrar a nuestro prócer <span className="underline decoration-accent decoration-4">José Antonio Anzoátegui</span>.
+              </p>
+            </div>
           </div>
         </div>
 
-        <div className="space-y-4">
-          <h4 className="font-black text-primary uppercase text-xs tracking-widest flex items-center gap-2">
-            <ImageIcon className="h-4 w-4 text-accent" /> Galería Institucional
+        <div className="grid md:grid-cols-2 gap-10 items-center">
+          <div className="space-y-4 order-2 md:order-1">
+            <div className="flex items-center gap-3">
+              <div className="h-12 w-12 rounded-2xl bg-accent flex items-center justify-center text-white shadow-xl rotate-3">
+                <Flag className="h-6 w-6" />
+              </div>
+              <span className="text-2xl font-black text-primary uppercase tracking-tighter">Primeros Pasos (1977)</span>
+            </div>
+            <p className="text-lg font-medium text-muted-foreground leading-relaxed">
+              Las clases iniciaron en 1977. Empezamos en instalaciones temporales, pero con una ambición infinita. Mientras los cimientos de nuestras sedes actuales se levantaban, ya estábamos forjando el futuro.
+            </p>
+          </div>
+          <div className="relative h-64 rounded-[3rem] overflow-hidden shadow-2xl order-1 md:order-2 border-4 border-white">
+            <Image src="https://i.postimg.cc/t4BgVLKx/Uptjaa-El-Tigre.jpg" alt="Historia" fill className="object-cover" />
+          </div>
+        </div>
+
+        <div className="bg-primary p-10 rounded-[4rem] text-white relative overflow-hidden group">
+          <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:scale-150 transition-transform duration-1000">
+            <Rocket className="h-40 w-40" />
+          </div>
+          <div className="relative z-10 space-y-6">
+            <h4 className="text-3xl md:text-5xl font-black uppercase tracking-tighter leading-none">La Expansión <br/><span className="text-accent">Dorada</span></h4>
+            <p className="text-lg font-bold text-white/80 max-w-xl">
+              En los 80s y 90s, el campus de El Tigre se convirtió en el epicentro. Nos expandimos a Barcelona, Pariaguán, Clarines y Anaco, creando una red imparable de conocimiento.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              {["Masterías", "Doctorados", "Investigación", "Soberanía"].map(tag => (
+                <span key={tag} className="px-4 py-2 bg-white/10 backdrop-blur-md rounded-full text-xs font-black uppercase tracking-widest">{tag}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="text-center space-y-8">
+          <div className="inline-block p-4 bg-accent/10 rounded-full animate-pulse">
+            <Sparkles className="h-12 w-12 text-accent" />
+          </div>
+          <h4 className="text-5xl md:text-8xl font-black text-primary uppercase tracking-tighter leading-none">
+            2013: <span className="text-accent">UPT</span>
           </h4>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+          <p className="text-xl md:text-2xl font-black text-muted-foreground max-w-3xl mx-auto italic">
+            "Elevamos nuestro nivel. De instituto a Universidad Politécnica Territorial. Ingeniería, Licenciatura y el poder del 'Aprender Haciendo' para toda la nación."
+          </p>
+        </div>
+
+        <div className="space-y-6">
+          <h4 className="font-black text-primary uppercase text-xs tracking-[0.5em] flex items-center gap-2 justify-center">
+            <ImageIcon className="h-4 w-4 text-accent" /> Álbum del Legado
+          </h4>
+          <div className="columns-2 md:columns-3 gap-4 space-y-4">
             {[
               "https://i.postimg.cc/t4BgVLKx/Uptjaa-El-Tigre.jpg",
               "https://i.postimg.cc/6QS5MC5x/descarga-(1).jpg",
@@ -93,12 +136,13 @@ const BENEFITS_DATA = [
               "https://i.postimg.cc/PJCJtK3p/Airbrush-IMAGE-ENHANCER-1772923842050-1772923842051.jpg",
               "https://i.postimg.cc/tTS7Q85x/Airbrush-IMAGE-ENHANCER-1772923763587-1772923763587.jpg"
             ].map((img, i) => (
-              <div key={i} className="relative aspect-video rounded-xl overflow-hidden border shadow-sm group">
+              <div key={i} className="relative rounded-3xl overflow-hidden border-2 border-primary/5 shadow-xl group cursor-crosshair">
                 <Image 
                   src={img} 
                   alt={`Historia UPTJAA ${i+1}`} 
-                  fill 
-                  className="object-cover group-hover:scale-110 transition-transform duration-500"
+                  width={600}
+                  height={400}
+                  className="w-full h-auto group-hover:scale-105 transition-transform duration-700"
                 />
               </div>
             ))}
@@ -111,15 +155,24 @@ const BENEFITS_DATA = [
     icon: <Globe className="h-8 w-8 text-white" />,
     title: "PNFs Disponibles",
     desc: "Carreras innovadoras diseñadas para el mercado global actual.",
-    color: "from-[#4DCEE5]/90 to-[#284D99]/40",
+    color: "from-[#4DCEE5] to-[#284D99]",
     image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHxlfHxkZXZlbG9wbWVudCUyMHRlY2hub2xvZ3l8ZW58MHx8fHwxNzcyNTAyNDE1fDA&ixlib=rb-4.1.0&q=80&w=1080",
     imageHint: "technology education",
     modalContent: (
-      <div className="space-y-4">
-        <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest border-b pb-2">Programas Nacionales</p>
-        <div className="grid gap-2">
-          {["Informática", "Administración", "Contaduría", "Turismo", "Educación Inicial"].map((name) => (
-            <div key={name} className="bg-blue-50/50 p-3 rounded-xl border border-blue-100 font-bold text-[#284D99]">{name}</div>
+      <div className="space-y-8 py-8">
+        <h4 className="text-4xl font-black text-primary uppercase tracking-tighter">Nuestra Oferta</h4>
+        <div className="grid gap-4">
+          {[
+            { name: "Informática", desc: "Software, redes y ciberseguridad." },
+            { name: "Administración", desc: "Gestión estratégica y liderazgo." },
+            { name: "Contaduría", desc: "Finanzas y auditoría global." },
+            { name: "Turismo", desc: "Gestión sustentable y hotelería." },
+            { name: "Educación Inicial", desc: "Pedagogía para el futuro." }
+          ].map((pnf) => (
+            <div key={pnf.name} className="group bg-blue-50/50 p-6 rounded-3xl border-2 border-transparent hover:border-accent transition-all cursor-default">
+              <h5 className="text-xl font-black text-primary group-hover:text-accent transition-colors">{pnf.name}</h5>
+              <p className="text-muted-foreground font-medium">{pnf.desc}</p>
+            </div>
           ))}
         </div>
       </div>
@@ -129,15 +182,23 @@ const BENEFITS_DATA = [
     icon: <Zap className="h-8 w-8 text-white" />,
     title: "Nuestros Valores",
     desc: "Ética, compromiso social y excelencia en cada proyecto.",
-    color: "from-[#1e3a8a]/90 to-[#4DCEE5]/40",
+    color: "from-[#1e3a8a] to-[#4DCEE5]",
     image: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzdHVkZW50cyUyMGNvbGxhYm9yYXRpb258ZW58MHx8fHwxNzcyNTAyNDE1fDA&ixlib=rb-4.1.0&q=80&w=1080",
     imageHint: "students collaboration",
     modalContent: (
-      <div className="space-y-4">
-        <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest border-b pb-2">Valores</p>
-        <div className="grid gap-2">
-          {["Aprender Haciendo", "Compromiso Social", "Ética", "Soberanía"].map((v) => (
-            <div key={v} className="bg-blue-50/50 p-3 rounded-xl border border-blue-100 font-bold text-[#284D99]">{v}</div>
+      <div className="space-y-8 py-8">
+        <h4 className="text-4xl font-black text-primary uppercase tracking-tighter">ADN Institucional</h4>
+        <div className="grid grid-cols-2 gap-4">
+          {[
+            { v: "Aprender Haciendo", icon: <Zap className="h-5 w-5" /> },
+            { v: "Compromiso Social", icon: <Users className="h-5 w-5" /> },
+            { v: "Ética Integral", icon: <ShieldCheck className="h-5 w-5" /> },
+            { v: "Soberanía País", icon: <Flag className="h-5 w-5" /> }
+          ].map((item) => (
+            <div key={item.v} className="bg-primary p-6 rounded-[2.5rem] text-white flex flex-col gap-3 items-center text-center">
+              <div className="p-3 bg-white/10 rounded-2xl">{item.icon}</div>
+              <span className="font-black uppercase tracking-tighter text-sm">{item.v}</span>
+            </div>
           ))}
         </div>
       </div>
