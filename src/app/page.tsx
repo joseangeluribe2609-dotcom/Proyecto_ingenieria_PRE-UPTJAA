@@ -107,11 +107,14 @@ export default function Home() {
 
   const [isStatusDialogOpen, setIsStatusDialogOpen] = useState(false);
 
-  // Carrusel de fondo - Full Width Slideshow
+  // Carrusel de fondo - Slideshow con 7 imágenes relacionadas a carreras y fachada
   const sliderImages = useMemo(() => [
     PlaceHolderImages.find(img => img.id === "university-hero"),
     PlaceHolderImages.find(img => img.id === "informatica"),
     PlaceHolderImages.find(img => img.id === "turismo"),
+    PlaceHolderImages.find(img => img.id === "contaduria"),
+    PlaceHolderImages.find(img => img.id === "administracion"),
+    PlaceHolderImages.find(img => img.id === "educacion-inicial"),
     PlaceHolderImages.find(img => img.id === "administracion-empresas"),
   ].filter(Boolean) as ImagePlaceholder[], []);
 
@@ -123,14 +126,6 @@ export default function Home() {
     }, 8000);
     return () => clearInterval(timer);
   }, [sliderImages.length]);
-
-  const handlePrevSlide = () => {
-    setActiveSlide((prev) => (prev === 0 ? sliderImages.length - 1 : prev - 1));
-  };
-
-  const handleNextSlide = () => {
-    setActiveSlide((prev) => (prev + 1) % sliderImages.length);
-  };
 
   // Cargar configuraciones globales (fechas)
   const settingsRef = useMemoFirebase(() => db ? doc(db, "appSettings", "enrollment") : null, [db]);
