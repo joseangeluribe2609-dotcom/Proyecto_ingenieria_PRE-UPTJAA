@@ -2,7 +2,7 @@
 "use client";
 
 import * as React from "react";
-import { useState, use } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Navbar } from "@/components/navbar";
@@ -34,15 +34,11 @@ import {
   AlertCircle,
   CheckCircle2,
   Upload,
-  Mail,
-  IdCard,
   Info,
   MapPin,
   UserCircle,
   File as FileIcon,
   Loader2,
-  Camera,
-  ImageIcon,
   Home,
   Sparkles,
   Zap,
@@ -50,7 +46,6 @@ import {
 } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { useToast } from "@/hooks/use-toast";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
 import { format } from "date-fns";
@@ -62,8 +57,8 @@ import { Separator } from "@/components/ui/separator";
 
 const OFFICIAL_DOC_IMAGE = "https://i.postimg.cc/MHpM84JS/Opera-Instantanea-2025-05-29-155822-es-scribd-com.png";
 
-export default function CareerDetailPage({ params: paramsPromise }: { params: Promise<{ id: string }> }) {
-  const { id } = use(paramsPromise);
+export default function CareerDetailPage(props: { params: Promise<{ id: string }> }) {
+  const { id } = React.use(props.params);
   
   const { toast } = useToast();
   const db = useFirestore();
@@ -173,7 +168,6 @@ export default function CareerDetailPage({ params: paramsPromise }: { params: Pr
       console.error("Error submitting application: ", error);
       toast({ variant: "destructive", title: "Error de Conexión", description: "No se pudo conectar con la base de datos." });
     } finally {
-      } finally {
       setLoading(false);
     }
   };
@@ -202,7 +196,6 @@ export default function CareerDetailPage({ params: paramsPromise }: { params: Pr
         </Link>
 
         <div className="space-y-12">
-          {/* Header Section Dynamic */}
           <div className="relative h-[450px] md:h-[550px] rounded-[3rem] overflow-hidden shadow-2xl border-[12px] border-white animate-in fade-in zoom-in duration-1000 group">
             <Image
               src={careerImg?.imageUrl || "https://picsum.photos/seed/career-detail/1200/800"}
@@ -224,11 +217,8 @@ export default function CareerDetailPage({ params: paramsPromise }: { params: Pr
             </div>
           </div>
 
-          {/* Main Content Grid */}
           <div className="grid lg:grid-cols-12 gap-12">
             <div className="lg:col-span-8 space-y-12">
-              
-              {/* Profile Card */}
               <section className="bg-white p-12 rounded-[3.5rem] shadow-xl border-2 border-primary/5 space-y-8 animate-in fade-in slide-in-from-bottom-8 duration-1000">
                 <div className="flex items-center gap-4">
                   <div className="p-4 bg-primary/5 rounded-[1.5rem] text-primary">
@@ -244,7 +234,6 @@ export default function CareerDetailPage({ params: paramsPromise }: { params: Pr
                 </p>
               </section>
 
-              {/* Enrollment Dates - Elevated Section */}
               <section className="bg-[#284D99] p-12 rounded-[3.5rem] text-white space-y-10 shadow-2xl relative overflow-hidden animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-200">
                 <div className="absolute top-0 right-0 p-12 opacity-5 rotate-12 pointer-events-none">
                   <CalendarIcon className="h-64 w-64" />
@@ -286,7 +275,6 @@ export default function CareerDetailPage({ params: paramsPromise }: { params: Pr
                 </div>
               </section>
 
-              {/* Digital Enrollment Form - Dynamic View */}
               <div id="preinscripcion-section" className="scroll-mt-24">
                 {!isSubmitted ? (
                   <Card className="shadow-[0_20px_50px_rgba(0,0,0,0.1)] border-none overflow-hidden rounded-[4rem] bg-white animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-400">
@@ -307,7 +295,6 @@ export default function CareerDetailPage({ params: paramsPromise }: { params: Pr
                     
                     <CardContent className="p-12 space-y-12">
                       <form id="enrollment-form" onSubmit={handleSubmit} className="space-y-12">
-                        {/* Phase 1: Personal Data */}
                         <div className="space-y-8">
                            <div className="flex items-center gap-4 border-b-4 border-primary/5 pb-6">
                              <div className="h-10 w-10 rounded-full bg-accent flex items-center justify-center font-black text-white text-lg">1</div>
@@ -442,7 +429,6 @@ export default function CareerDetailPage({ params: paramsPromise }: { params: Pr
                           </div>
                         </div>
 
-                        {/* Phase 2: Documents */}
                         <div className="space-y-8 pt-6">
                            <div className="flex items-center gap-4 border-b-4 border-primary/5 pb-6">
                              <div className="h-10 w-10 rounded-full bg-accent flex items-center justify-center font-black text-white text-lg">2</div>
@@ -563,10 +549,8 @@ export default function CareerDetailPage({ params: paramsPromise }: { params: Pr
               </div>
             </div>
 
-            {/* Sidebar Sticky Refined */}
             <div className="lg:col-span-4 space-y-8">
               <div className="sticky top-24 space-y-8">
-                {/* Assurance Card */}
                 <div className="p-10 bg-white rounded-[3.5rem] shadow-xl border-2 border-primary/5 space-y-8 group hover:-translate-y-2 transition-transform duration-500 animate-in fade-in slide-in-from-right-8 duration-1000">
                   <div className="flex items-center gap-4">
                     <div className="p-3 bg-accent/10 rounded-2xl text-accent">
@@ -591,7 +575,6 @@ export default function CareerDetailPage({ params: paramsPromise }: { params: Pr
                   </ul>
                 </div>
 
-                {/* Support Card */}
                 <div className="p-10 bg-slate-900 rounded-[3.5rem] shadow-2xl text-white space-y-8 overflow-hidden relative group hover:scale-[1.02] transition-all duration-500 animate-in fade-in slide-in-from-right-8 duration-1000 delay-200">
                   <div className="absolute -right-16 -bottom-16 opacity-10 group-hover:scale-110 transition-transform duration-1000">
                     <MapPin className="h-64 w-64 text-accent" />
