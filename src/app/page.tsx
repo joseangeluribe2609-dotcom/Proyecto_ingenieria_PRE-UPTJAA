@@ -18,6 +18,8 @@ import {
   Phone,
   Instagram,
   Facebook,
+  Twitter,
+  Youtube,
   Menu,
   Clock,
   CalendarDays,
@@ -52,7 +54,8 @@ import {
   Handshake,
   Lightbulb,
   Heart,
-  Smile
+  Smile,
+  Share2
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
@@ -1131,6 +1134,10 @@ export default function Home() {
         Ubícanos Aquí
         {!mobile && <span className="absolute -bottom-1 left-0 w-0 h-1 bg-[#4DCEE5] transition-all group-hover:w-full rounded-full"></span>}
       </Link>
+      <Link href="#redes-sociales" className={cn("text-[10px] md:text-xs font-black text-[#284D99] uppercase tracking-widest hover:text-[#4DCEE5] transition-all relative group flex items-center gap-2", mobile && "text-lg py-3 border-b w-full text-left")}>
+        Redes Sociales
+        {!mobile && <span className="absolute -bottom-1 left-0 w-0 h-1 bg-[#4DCEE5] transition-all group-hover:w-full rounded-full"></span>}
+      </Link>
     </>
   );
 
@@ -1300,6 +1307,46 @@ export default function Home() {
                   </div>
                 </div>
               </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="redes-sociales" className="py-24 md:py-40 bg-[#0F172A] text-white overflow-hidden relative scroll-mt-24">
+          <div className="absolute inset-0 opacity-20 pointer-events-none">
+            <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-accent rounded-full blur-[150px]"></div>
+            <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-[#284D99] rounded-full blur-[100px]"></div>
+          </div>
+
+          <div className="container mx-auto px-6 relative z-10">
+            <div className="text-center space-y-6 mb-20">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-accent/20 backdrop-blur-md rounded-full border border-white/10">
+                <Share2 className="h-4 w-4 text-accent" />
+                <span className="text-[10px] font-black text-accent uppercase tracking-[0.5em]">Ecosistema Digital</span>
+              </div>
+              <h2 className="text-4xl md:text-7xl font-black uppercase tracking-tighter leading-none">NUESTRA <br/><span className="text-[#4DCEE5] italic">COMUNIDAD</span></h2>
+              <p className="text-lg md:text-xl font-medium text-white/60 max-w-2xl mx-auto">Síguenos en nuestras plataformas oficiales para estar al día con los procesos de admisión, eventos y logros institucionales.</p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+              {[
+                { name: "Instagram", icon: <Instagram className="h-10 w-10" />, handle: "@uptjaa_oficial", color: "hover:bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7]" },
+                { name: "Facebook", icon: <Facebook className="h-10 w-10" />, handle: "UPTJAA Oficial", color: "hover:bg-[#1877F2]" },
+                { name: "Twitter / X", icon: <Twitter className="h-10 w-10" />, handle: "@uptjaa", color: "hover:bg-black" },
+                { name: "YouTube", icon: <Youtube className="h-10 w-10" />, handle: "UPTJAA TV", color: "hover:bg-[#FF0000]" },
+              ].map((social, i) => (
+                <Link key={i} href="#" className={cn("group p-10 rounded-[3rem] bg-white/5 border border-white/10 backdrop-blur-xl transition-all duration-500 flex flex-col items-center justify-center gap-8 text-center", social.color)}>
+                  <div className="p-6 rounded-[1.5rem] bg-white/10 group-hover:bg-white group-hover:text-primary transition-all duration-500 scale-110">
+                    {social.icon}
+                  </div>
+                  <div className="space-y-2">
+                    <h4 className="font-black uppercase text-xs tracking-[0.3em] text-accent group-hover:text-white transition-colors">{social.name}</h4>
+                    <p className="font-bold text-xl group-hover:scale-105 transition-transform tracking-tight">{social.handle}</p>
+                  </div>
+                  <div className="pt-4 opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-white">
+                    Ver Perfil <ArrowRight className="h-3 w-3" />
+                  </div>
+                </Link>
+              ))}
             </div>
           </div>
         </section>
