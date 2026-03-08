@@ -242,24 +242,24 @@ export default function Home() {
         <section id="inicio" className="relative min-h-[75vh] flex items-center py-10 scroll-mt-24 overflow-hidden">
           {/* Capas de Fondo Estilizadas y Profesionales */}
           <div className="absolute inset-0 z-0">
-            {/* Imagen Universitaria de Fondo con Opacidad Controlada */}
+            {/* Imagen Universitaria de Fondo con Visibilidad Mejorada */}
             <div className="absolute inset-0">
               <Image 
                 src={heroImage?.imageUrl || ""} 
                 alt="Fachada Institucional UPTJAA" 
                 fill 
-                className="object-cover opacity-[0.22] scale-105" 
+                className="object-cover opacity-40 scale-105" 
                 priority
               />
             </div>
 
-            {/* Gradientes de Claridad y Enfoque */}
-            <div className="absolute inset-0 bg-gradient-to-r from-white via-white/80 to-transparent" />
-            <div className="absolute inset-0 bg-gradient-to-b from-white/30 via-transparent to-[#F8FAFC]" />
+            {/* Gradientes de Claridad y Enfoque - Ajustados para que se vea más el fondo */}
+            <div className="absolute inset-0 bg-gradient-to-r from-white/90 via-white/50 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-b from-white/20 via-transparent to-[#F8FAFC]" />
             
             {/* Capa de Refinado Tecnológico (Cuadrícula Sutil) */}
             <div 
-              className="absolute inset-0 opacity-[0.08]"
+              className="absolute inset-0 opacity-[0.05]"
               style={{
                 backgroundImage: `radial-gradient(#284D99 0.8px, transparent 0.8px)`,
                 backgroundSize: '32px 32px'
@@ -267,7 +267,7 @@ export default function Home() {
             />
             
             {/* Efectos de Luz de Acento Profesional */}
-            <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-accent/10 blur-[130px] rounded-full -translate-y-1/2 translate-x-1/4" />
+            <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-accent/5 blur-[130px] rounded-full -translate-y-1/2 translate-x-1/4" />
             <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-primary/5 blur-[120px] rounded-full translate-y-1/2 -translate-x-1/4" />
           </div>
 
@@ -279,22 +279,22 @@ export default function Home() {
                   <div className="relative w-16 h-16 lg:w-20 lg:h-20 mx-auto lg:mx-0 mb-3">
                     <Image src={logoImage?.imageUrl || ""} alt="Logo" fill className="object-contain" priority />
                   </div>
-                  <h1 className="text-3xl md:text-5xl lg:text-6xl font-black text-[#284D99] tracking-tighter leading-tight uppercase">
+                  <h1 className="text-3xl md:text-5xl lg:text-5xl font-black text-[#284D99] tracking-tighter leading-tight uppercase">
                     PREINSCRIPCIONES<br/>
                     <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#4DCEE5] to-[#284D99]">UPTJAA</span>
                   </h1>
-                  <p className="text-[10px] md:text-xs text-[#284D99]/40 font-black uppercase tracking-[0.4em]">
+                  <p className="text-[10px] md:text-xs text-[#284D99]/50 font-black uppercase tracking-[0.4em]">
                     Forjando el futuro profesional
                   </p>
                 </div>
 
-                <p className="text-base md:text-lg text-[#284D99]/70 font-medium max-w-lg leading-relaxed bg-white/40 backdrop-blur-sm p-4 rounded-2xl border border-white/50">
+                <p className="text-sm md:text-base text-[#284D99]/80 font-medium max-w-lg leading-relaxed bg-white/60 backdrop-blur-md p-5 rounded-2xl border border-white/80 shadow-sm">
                   Inicia tu preinscripción digital de forma rápida y segura en la universidad politécnica líder del estado Anzoátegui.
                 </p>
 
                 <div className="flex flex-wrap justify-center lg:justify-start gap-4 pt-3 w-full">
                   <Link href="/register" className="w-full sm:w-auto">
-                    <Button size="lg" className="w-full h-12 md:h-14 text-sm md:text-base font-black rounded-xl bg-primary hover:scale-[1.05] transition-all flex justify-between items-center gap-6 px-8 shadow-2xl shadow-primary/30 border-b-4 border-primary-foreground/10">
+                    <Button size="lg" className="w-full h-12 md:h-13 text-sm font-black rounded-xl bg-primary hover:scale-[1.05] transition-all flex justify-between items-center gap-6 px-8 shadow-2xl shadow-primary/30 border-b-4 border-primary-foreground/10">
                       EMPEZAR PREINSCRIPCIÓN <ArrowRight className="h-5 w-5" />
                     </Button>
                   </Link>
@@ -302,7 +302,7 @@ export default function Home() {
                     onClick={handleStatusCheck}
                     size="lg" 
                     variant="outline" 
-                    className="w-full sm:w-auto h-12 md:h-14 text-sm md:text-base font-black rounded-xl border-2 border-primary/10 bg-white hover:bg-primary/5 transition-all hover:scale-[1.05] shadow-xl text-[#284D99] hover:text-[#284D99] active:text-[#284D99]"
+                    className="w-full sm:w-auto h-12 md:h-13 text-sm font-black rounded-xl border-2 border-primary/10 bg-white/80 backdrop-blur-sm hover:bg-primary/5 transition-all hover:scale-[1.05] shadow-xl text-[#284D99] hover:text-[#284D99] active:text-[#284D99]"
                   >
                     Ver Mi Estatus
                   </Button>
@@ -316,14 +316,14 @@ export default function Home() {
                     {/* Efecto de resplandor de fondo */}
                     <div className="absolute -inset-1 bg-gradient-to-r from-[#4DCEE5] to-[#284D99] rounded-[2.5rem] blur opacity-25 group-hover:opacity-50 transition duration-1000"></div>
                     
-                    <div className="relative bg-white/95 backdrop-blur-sm p-8 md:p-10 rounded-[2rem] shadow-2xl border-t-[10px] border-accent flex flex-col items-center text-center gap-5 min-w-[280px] aspect-square justify-center overflow-hidden">
+                    <div className="relative bg-white/90 backdrop-blur-md p-8 md:p-10 rounded-[2rem] shadow-2xl border-t-[10px] border-accent flex flex-col items-center text-center gap-5 min-w-[280px] aspect-square justify-center overflow-hidden">
                       <div className="p-4 bg-accent/10 rounded-2xl animate-bounce">
-                        <CalendarDays className="h-10 w-10 text-accent" />
+                        <CalendarDays className="h-8 w-8 text-accent" />
                       </div>
                       
                       <div className="space-y-1">
                         <p className="text-[9px] font-black text-muted-foreground uppercase tracking-widest">Periodo Académico</p>
-                        <h2 className="text-xl font-black text-primary uppercase tracking-tighter">Inscripciones Abiertas</h2>
+                        <h2 className="text-lg font-black text-primary uppercase tracking-tighter">Inscripciones Abiertas</h2>
                       </div>
 
                       <div className="w-full h-px bg-gradient-to-r from-transparent via-gray-200 to-transparent"></div>
@@ -332,10 +332,10 @@ export default function Home() {
                         <p className="text-3xl md:text-4xl font-black text-[#284D99] tracking-tighter">
                           {format(new Date(globalSettings.startDate), 'dd')} <span className="text-accent text-lg font-bold uppercase">AL</span> {format(new Date(globalSettings.endDate), 'dd')}
                         </p>
-                        <p className="text-lg font-black text-accent uppercase tracking-widest">
+                        <p className="text-base font-black text-accent uppercase tracking-widest">
                           {format(new Date(globalSettings.endDate), 'MMMM', {locale: es})}
                         </p>
-                        <p className="text-xs font-bold text-muted-foreground mt-1">
+                        <p className="text-[10px] font-bold text-muted-foreground mt-1">
                           Año Escolar {format(new Date(globalSettings.endDate), 'yyyy')}
                         </p>
                       </div>
@@ -352,14 +352,6 @@ export default function Home() {
                     <p className="text-[10px] font-medium text-gray-400">Las fechas serán publicadas pronto.</p>
                   </div>
                 )}
-              </div>
-            </div>
-
-            {/* Imagen Hero Inferior (Fachada Secundaría) */}
-            <div className="w-full max-w-4xl relative animate-in fade-in zoom-in-95 duration-1000 delay-500 mt-16 mx-auto">
-              <div className="relative w-full aspect-[21/9] rounded-[2rem] overflow-hidden shadow-[0_25px_50px_-12px_rgba(40,77,153,0.25)] border-[6px] border-white group">
-                <Image src={heroImage?.imageUrl || ""} alt="Hero" fill className="object-cover group-hover:scale-110 transition-transform duration-1000" priority />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#284D99]/40 via-transparent to-transparent"></div>
               </div>
             </div>
           </div>
