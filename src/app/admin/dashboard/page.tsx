@@ -27,7 +27,7 @@ import { Calendar as CalendarUI } from "@/components/ui/calendar";
 import { cn } from "@/lib/utils";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { 
-  PieChart, Pie, Cell, ResponsiveContainer, ChartTooltip, Legend,
+  PieChart, Pie, Cell, ResponsiveContainer, Tooltip as RechartsTooltip, Legend,
   BarChart, Bar, XAxis, YAxis, CartesianGrid, LabelList
 } from 'recharts';
 
@@ -331,7 +331,7 @@ export default function AdminDashboard() {
                           <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                         ))}
                       </Pie>
-                      <ChartTooltip />
+                      <RechartsTooltip />
                       <Legend verticalAlign="bottom" />
                     </PieChart>
                   </ResponsiveContainer>
@@ -352,7 +352,7 @@ export default function AdminDashboard() {
                       <CartesianGrid strokeDasharray="3 3" horizontal={true} vertical={false} />
                       <XAxis type="number" hide />
                       <YAxis dataKey="name" type="category" axisLine={false} tickLine={false} tick={{ fill: '#6B7280', fontSize: 11, fontWeight: 700 }} width={100} />
-                      <ChartTooltip />
+                      <RechartsTooltip />
                       <Bar dataKey="total" fill="#284D99" radius={[0, 10, 10, 0]}>
                         <LabelList dataKey="total" position="right" formatter={(v: number) => `${v} (${stats.total > 0 ? ((v/stats.total)*100).toFixed(1) : 0}%)`} style={{ fill: '#284D99', fontSize: 11, fontWeight: 'bold' }} />
                       </Bar>
@@ -374,7 +374,7 @@ export default function AdminDashboard() {
                       <CartesianGrid strokeDasharray="3 3" vertical={false} />
                       <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fontSize: 11, fontWeight: 700 }} />
                       <YAxis axisLine={false} tickLine={false} />
-                      <ChartTooltip />
+                      <RechartsTooltip />
                       <Bar dataKey="total" fill="#4DCEE5" radius={[10, 10, 0, 0]}>
                         <LabelList dataKey="total" position="top" style={{ fontSize: 12, fontWeight: 'bold' }} />
                       </Bar>
