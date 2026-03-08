@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect, useMemo } from "react";
@@ -153,7 +154,7 @@ export default function Home() {
                 <span className="text-2xl md:text-4xl font-black text-primary uppercase tracking-tighter">Primeros Pasos (1977)</span>
               </div>
               <p className="text-lg md:text-xl font-medium text-muted-foreground leading-relaxed">
-                Las clases iniciaron in 1977. Empezamos en instalaciones temporales, pero con una ambición infinita. Mientras los cimientos de nuestras sedes actuales se levantaban, ya estábamos forjando el futuro.
+                Las clases iniciaron en 1977. Empezamos en instalaciones temporales, pero con una ambición infinita. Mientras los cimientos de nuestras sedes actuales se levantaban, ya estábamos forjando el futuro.
               </p>
             </div>
             <Dialog>
@@ -1023,7 +1024,7 @@ export default function Home() {
           
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-0 divide-y-2 lg:divide-y-0 lg:divide-x-2 divide-white border-y-2 border-white shadow-2xl w-full">
             {BENEFITS_DATA.map((benefit, idx) => (
-              <Dialog key={idx}>
+              <Dialog key={idx} onOpenChange={(open) => { if(!open) setSelectedPNF(null); }}>
                 <DialogTrigger asChild>
                   <div className="group relative h-[500px] md:h-[750px] overflow-hidden cursor-pointer transition-all duration-700">
                     <div className="absolute inset-0 z-0">
