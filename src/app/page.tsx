@@ -46,7 +46,12 @@ import {
   Plane,
   Server,
   Database,
-  Zap
+  Zap,
+  Building2,
+  Rocket,
+  ShieldAlert,
+  Handshake,
+  Lightbulb
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
@@ -330,50 +335,98 @@ export default function Home() {
               )}
 
               {selectedPNF === "administracion" && (
-                <div className="space-y-12">
-                  <div className="relative h-[300px] md:h-[500px] rounded-[3.5rem] overflow-hidden shadow-2xl border-[10px] border-white group">
-                    <Image src={getImgUrl("pnf-admin-hero")} alt="Hero PNF Administración" fill className="object-cover group-hover:scale-105 transition-transform duration-[5s]" />
+                <div className="space-y-12 pb-24">
+                  {/* Hero Section */}
+                  <div className="relative h-[400px] md:h-[600px] rounded-[3.5rem] overflow-hidden shadow-2xl border-[12px] border-white group">
+                    <Image src={getImgUrl("pnf-admin-hero")} alt="Hero PNF Administración" fill className="object-cover group-hover:scale-105 transition-transform duration-[10s]" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
-                    <div className="absolute bottom-10 left-10 space-y-4">
-                      <div className="p-4 bg-accent rounded-2xl w-fit shadow-2xl"><Briefcase className="h-10 w-10 text-white" /></div>
-                      <h4 className="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter leading-none drop-shadow-2xl">PNF EN <br/> <span className="text-accent italic">ADMINISTRACIÓN</span></h4>
+                    <div className="absolute bottom-12 left-12 space-y-6">
+                      <div className="flex gap-4">
+                        <div className="p-4 bg-accent rounded-2xl w-fit shadow-2xl"><Briefcase className="h-10 w-10 text-white" /></div>
+                        <div className="p-4 bg-white/20 backdrop-blur-md rounded-2xl w-fit border border-white/30"><TrendingUp className="h-10 w-10 text-white" /></div>
+                      </div>
+                      <h4 className="text-5xl md:text-8xl font-black text-white uppercase tracking-tighter leading-none drop-shadow-2xl">PNF EN <br/> <span className="text-accent italic">ADMINISTRACIÓN</span></h4>
                     </div>
                   </div>
+
                   <div className="grid lg:grid-cols-3 gap-12">
-                    <div className="lg:col-span-2 space-y-12">
-                      <section className="space-y-6">
-                        <h5 className="text-4xl font-black text-primary uppercase tracking-tighter">Gerencia <span className="text-accent">Estratégica</span></h5>
-                        <p className="text-xl font-bold text-muted-foreground leading-relaxed">Formamos líderes capaces de transformar organizaciones mediante la gestión eficiente de recursos, innovación en procesos y toma de decisiones basadas en Business Intelligence.</p>
-                      </section>
-                      <section className="grid sm:grid-cols-2 gap-8">
-                        {[
-                          { icon: <TrendingUp />, title: "Business Intelligence", desc: "Usa datos masivos para optimizar la rentabilidad organizacional." },
-                          { icon: <BarChart3 />, title: "Finanzas Corporativas", desc: "Gestiona presupuestos y planes de inversión de alto nivel." },
-                          { icon: <Globe2 />, title: "Logística Global", desc: "Domina las cadenas de suministro internacionales." },
-                          { icon: <Users />, title: "Talento Humano 4.0", desc: "Lidera equipos multidisciplinarios en entornos digitales." }
-                        ].map((item, i) => (
-                          <div key={i} className="p-8 bg-primary/5 rounded-[2.5rem] border-2 border-primary/5 hover:border-accent transition-all group">
-                            <div className="p-4 bg-primary/10 rounded-2xl w-fit text-primary mb-4 group-hover:bg-accent group-hover:text-white transition-all">{item.icon}</div>
-                            <h6 className="text-xl font-black text-primary uppercase tracking-tighter mb-2">{item.title}</h6>
-                            <p className="text-muted-foreground font-bold text-sm leading-tight">{item.desc}</p>
-                          </div>
-                        ))}
-                      </section>
+                    <div className="lg:col-span-2 space-y-16">
+                      {/* Resumen de la Carrera */}
                       <section className="space-y-8">
-                        <h5 className="text-3xl font-black text-primary uppercase tracking-tighter flex items-center gap-3"><ImageIcon className="h-8 w-8 text-accent" /> Galería Tecnológica</h5>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div className="inline-flex items-center gap-2 px-4 py-2 bg-accent/10 rounded-full border border-accent/20">
+                          <Rocket className="h-5 w-5 text-accent" />
+                          <span className="text-xs font-black text-accent uppercase tracking-widest">Impacto y Propósito</span>
+                        </div>
+                        <h5 className="text-4xl md:text-6xl font-black text-primary uppercase tracking-tighter leading-none">EL CORAZÓN DE <br/><span className="text-accent">LAS ORGANIZACIONES</span></h5>
+                        <p className="text-xl md:text-2xl font-bold text-muted-foreground leading-tight italic">
+                          "La administración no es solo manejar papeles; es el arte de coordinar el talento humano y los recursos tecnológicos para cambiar el rumbo de la economía nacional."
+                        </p>
+                        <p className="text-lg font-medium text-primary/80 leading-relaxed bg-gray-50 p-8 rounded-[2.5rem] border-l-[10px] border-accent">
+                          El Programa Nacional de Formación en Administración de la UPTJAA forma líderes estratégicos capaces de diagnosticar, planificar y ejecutar soluciones en el sector público y privado. Enfrentamos la era digital con herramientas de análisis de datos, ética profesional y compromiso social.
+                        </p>
+                      </section>
+
+                      {/* Qué se puede llegar a hacer */}
+                      <section className="space-y-8">
+                        <div className="flex items-center gap-4">
+                          <div className="h-12 w-12 rounded-2xl bg-primary flex items-center justify-center text-white shadow-xl"><BrainCircuit className="h-6 w-6" /></div>
+                          <h5 className="text-3xl font-black text-primary uppercase tracking-tighter">¿Qué serás capaz de hacer?</h5>
+                        </div>
+                        <div className="grid sm:grid-cols-2 gap-8">
+                          {[
+                            { icon: <Target />, title: "Liderazgo Estratégico", desc: "Dirigirás departamentos y empresas enteras con una visión de futuro clara." },
+                            { icon: <Scale />, title: "Gestión de Recursos", desc: "Optimizarás presupuestos millonarios y recursos técnicos con eficiencia total." },
+                            { icon: <Handshake />, title: "Negociación Global", desc: "Cerrarás tratos y convenios nacionales e internacionales de alto impacto." },
+                            { icon: <ShieldAlert />, title: "Gestión de Crisis", desc: "Resolverás conflictos organizacionales y financieros bajo presión extrema." }
+                          ].map((item, i) => (
+                            <div key={i} className="group p-8 bg-white rounded-[2.5rem] border-2 border-primary/5 hover:border-accent shadow-lg hover:shadow-2xl transition-all duration-500">
+                              <div className="p-4 bg-primary/5 rounded-2xl w-fit text-primary mb-6 group-hover:bg-accent group-hover:text-white transition-all">{item.icon}</div>
+                              <h6 className="text-xl font-black text-primary uppercase tracking-tighter mb-2">{item.title}</h6>
+                              <p className="text-muted-foreground font-bold text-sm leading-tight">{item.desc}</p>
+                            </div>
+                          ))}
+                        </div>
+                      </section>
+
+                      {/* Dónde podrás trabajar */}
+                      <section className="relative p-12 rounded-[3.5rem] bg-slate-900 text-white overflow-hidden shadow-2xl">
+                        <Image src="https://i.postimg.cc/YCk67nLT/premium_photo_1661490222612_f6702049e9d1.avif" alt="Campo Laboral" fill className="object-cover opacity-20" />
+                        <div className="relative z-10 space-y-8">
+                          <h5 className="text-4xl font-black uppercase tracking-tighter leading-none">CAMPO LABORAL <br/><span className="text-accent italic">SIN FRONTERAS</span></h5>
+                          <div className="grid grid-cols-2 gap-6">
+                            {[
+                              { area: "Banca y Finanzas", job: "Analista de Inversiones" },
+                              { area: "Sector Público", job: "Director Administrativo" },
+                              { area: "Emprendimiento", job: "Fundador de Startups" },
+                              { area: "Consultoría", job: "Consultor de Procesos" },
+                              { area: "Recursos Humanos", job: "Gerente de Talento" },
+                              { area: "Comercio Exterior", job: "Especialista en Aduanas" }
+                            ].map((item, i) => (
+                              <div key={i} className="p-6 bg-white/10 backdrop-blur-md rounded-2xl border border-white/20">
+                                <span className="block text-[10px] font-black uppercase tracking-widest text-accent mb-1">{item.area}</span>
+                                <span className="font-bold text-lg">{item.job}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      </section>
+
+                      {/* Galería Tecnológica */}
+                      <section className="space-y-8">
+                        <h5 className="text-3xl font-black text-primary uppercase tracking-tighter flex items-center gap-3"><ImageIcon className="h-8 w-8 text-accent" /> Galería Institucional</h5>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                           {[getImgUrl("admin-tech-1"), getImgUrl("admin-tech-2"), getImgUrl("admin-tech-3"), getImgUrl("admin-tech-4")].map((img, i) => (
                             <Dialog key={i}>
                               <DialogTrigger asChild>
-                                <div className="relative aspect-video rounded-[2rem] overflow-hidden border-4 border-white shadow-xl cursor-zoom-in group">
-                                  <Image src={img} alt="Admin Tech Gallery" fill className="object-cover group-hover:scale-110 transition-transform duration-700" />
-                                  <div className="absolute inset-0 bg-accent/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"><Sparkles className="text-white h-10 w-10 animate-pulse" /></div>
+                                <div className="relative aspect-video rounded-[3rem] overflow-hidden border-8 border-white shadow-2xl cursor-zoom-in group">
+                                  <Image src={img} alt="Admin Tech Gallery" fill className="object-cover group-hover:scale-110 transition-transform duration-[1.5s]" />
+                                  <div className="absolute inset-0 bg-accent/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"><Sparkles className="text-white h-12 w-12 animate-pulse" /></div>
                                 </div>
                               </DialogTrigger>
                               <DialogContent className="max-w-[90vw] w-fit p-0 border-none bg-transparent shadow-none">
                                 <DialogTitle className="sr-only">Zoom Imagen Administrativa</DialogTitle>
                                 <div className="relative overflow-hidden rounded-[2rem] shadow-2xl">
-                                  <Image src={img} alt="Zoom Admin" width={1200} height={800} className="max-h-[85vh] w-auto border-4 border-white/20" />
+                                  <Image src={img} alt="Zoom Admin" width={1400} height={900} className="max-h-[85vh] w-auto border-8 border-white/50" />
                                 </div>
                               </DialogContent>
                             </Dialog>
@@ -381,15 +434,42 @@ export default function Home() {
                         </div>
                       </section>
                     </div>
+
+                    {/* Sidebar / Oportunidades */}
                     <div className="space-y-8">
-                      <div className="p-8 bg-slate-900 rounded-[3rem] text-white space-y-6 shadow-2xl sticky top-8">
-                        <h5 className="text-2xl font-black uppercase tracking-tighter border-b border-white/20 pb-4">Plan de Carrera</h5>
-                        <ul className="space-y-4">
-                          {["Planificación Estratégica", "Marketing Digital", "Derecho Mercantil", "Gestión de Proyectos", "Economía Digital", "Auditoría Administrativa"].map((item, i) => (
-                            <li key={i} className="flex items-center gap-3 font-bold text-sm"><div className="h-2 w-2 rounded-full bg-accent" />{item}</li>
+                      <div className="p-10 bg-primary rounded-[3.5rem] text-white space-y-8 shadow-2xl sticky top-24 border-[6px] border-white">
+                        <div className="space-y-2">
+                          <span className="text-[10px] font-black uppercase tracking-[0.3em] text-accent">Tu Futuro</span>
+                          <h5 className="text-3xl font-black uppercase tracking-tighter border-b border-white/20 pb-4">Oportunidades de Crecimiento</h5>
+                        </div>
+                        <ul className="space-y-6">
+                          {[
+                            { title: "Ascenso Rápido", desc: "Escala posiciones gerenciales en tiempo récord." },
+                            { title: "Versatilidad Social", desc: "Aplica tus conocimientos en cualquier sector económico." },
+                            { title: "Independencia", desc: "Crea tu propia firma de consultoría o empresa." },
+                            { title: "Visión Global", desc: "Prepárate para estándares internacionales ISO y NIIF." }
+                          ].map((item, i) => (
+                            <li key={i} className="space-y-1">
+                              <div className="flex items-center gap-3 font-black uppercase text-xs tracking-widest text-accent">
+                                <CheckCircle2 className="h-4 w-4" /> {item.title}
+                              </div>
+                              <p className="text-white/70 font-bold text-xs pl-7">{item.desc}</p>
+                            </li>
                           ))}
                         </ul>
-                        <Button onClick={() => router.push("/register")} className="w-full bg-accent text-white font-black rounded-2xl h-14 hover:bg-white hover:text-primary transition-all shadow-xl">PREINSCRIBIRSE AHORA</Button>
+                        
+                        <div className="space-y-4 pt-6">
+                          <div className="p-6 bg-white/10 rounded-2xl border border-white/20 flex items-center gap-4">
+                            <Lightbulb className="h-8 w-8 text-accent animate-pulse" />
+                            <p className="text-[10px] font-bold uppercase tracking-widest leading-tight">
+                              Estudiar administración es adquirir el "superpoder" de organizar el caos en éxito.
+                            </p>
+                          </div>
+                        </div>
+
+                        <Button onClick={() => router.push("/register")} className="w-full bg-accent text-white font-black rounded-2xl h-20 text-xl hover:scale-105 transition-all shadow-2xl shadow-black/20">
+                          PREINSCRIBIRSE AHORA
+                        </Button>
                       </div>
                     </div>
                   </div>
