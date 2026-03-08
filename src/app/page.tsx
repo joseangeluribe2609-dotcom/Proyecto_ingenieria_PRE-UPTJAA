@@ -10,7 +10,7 @@ import {
   BookOpen, 
   History, 
   Users, 
-  CheckCircle2,
+  CheckCircle2, 
   AlertCircle,
   CalendarRange,
   Loader2,
@@ -1331,7 +1331,7 @@ export default function Home() {
               {[
                 { name: "Instagram", icon: <Instagram className="h-10 w-10" />, handle: "@uptjaa_oficial", color: "hover:bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7]" },
                 { name: "Facebook", icon: <Facebook className="h-10 w-10" />, handle: "UPTJAA Oficial", color: "hover:bg-[#1877F2]" },
-                { name: "Twitter / X", icon: <Twitter className="h-10 w-10" />, handle: "@uptjaa", color: "hover:bg-black" },
+                { name: "Twitter / X", icon: <svg className="h-10 w-10" viewBox="0 0 24 24" fill="currentColor"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-9.56-6.638 9.56H.474l8.6-9.83L0 1.154h7.594l5.243 6.932 6.064-6.932zm-1.292 19.49h2.039L6.486 3.24H4.298l13.311 17.403z"/></svg>, handle: "@uptjaa", color: "hover:bg-black" },
                 { name: "YouTube", icon: <Youtube className="h-10 w-10" />, handle: "UPTJAA TV", color: "hover:bg-[#FF0000]" },
               ].map((social, i) => (
                 <Link key={i} href="#" className={cn("group p-10 rounded-[3rem] bg-white/5 border border-white/10 backdrop-blur-xl transition-all duration-500 flex flex-col items-center justify-center gap-8 text-center", social.color)}>
@@ -1369,7 +1369,7 @@ export default function Home() {
             </div>
           </div>
           <div className="text-center opacity-40">
-            <p className="text-[10px] md:text-sm font-black text-[#284D99] uppercase tracking-[0.5em]">&copy; {currentYear} Universidad Politécnica Territorial José Antonio Anzoátegui. Todos los derechos reservados.</p>
+            <p className="text-[10px] md:sm font-black text-[#284D99] uppercase tracking-[0.5em]">&copy; {currentYear} Universidad Politécnica Territorial José Antonio Anzoátegui. Todos los derechos reservados.</p>
           </div>
         </div>
       </footer>
