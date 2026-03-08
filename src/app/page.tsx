@@ -236,27 +236,27 @@ export default function Home() {
         {/* Seccion Inicio con Logo y Titulo Central */}
         <section id="inicio" className="min-h-[75vh] flex items-center bg-gradient-to-b from-white to-[#F8FAFC] pt-6 md:pt-0 scroll-mt-32">
           <div className="container mx-auto px-4 md:px-6 py-6 flex flex-col items-center text-center gap-10">
-            <div className="w-full max-w-4xl space-y-10 animate-in fade-in slide-in-from-bottom-8 duration-1000">
-              <div className="space-y-8">
+            <div className="w-full max-w-5xl space-y-10 animate-in fade-in slide-in-from-bottom-8 duration-1000 flex flex-col items-center">
+              <div className="space-y-8 w-full text-center">
                 {/* Logo Estetico y Original */}
                 <div className="relative w-32 h-32 md:w-40 md:h-40 mx-auto mb-6 animate-in fade-in zoom-in duration-1000">
                   <Image src={logoImage?.imageUrl || ""} alt="Logo" fill className="object-contain" priority />
                 </div>
-                {/* Titulo Principal */}
-                <h1 className="text-6xl md:text-8xl lg:text-9xl font-black text-[#284D99] tracking-tighter leading-tight uppercase">
+                {/* Titulo Principal - Centrado */}
+                <h1 className="text-6xl md:text-8xl lg:text-9xl font-black text-[#284D99] tracking-tighter leading-tight uppercase text-center mx-auto">
                   PREINSCRIPCIONES<br/>
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#4DCEE5] to-[#284D99] animate-pulse">UPTJAA</span>
                 </h1>
-                <p className="text-xl md:text-3xl text-[#284D99]/40 font-black uppercase tracking-[0.3em] mb-4">
+                <p className="text-xl md:text-3xl text-[#284D99]/40 font-black uppercase tracking-[0.3em] mb-4 text-center">
                   Forjando el futuro profesional
                 </p>
               </div>
 
-              <p className="text-xl md:text-3xl text-[#284D99]/60 font-medium max-w-3xl mx-auto leading-relaxed">
+              <p className="text-xl md:text-3xl text-[#284D99]/60 font-medium max-w-3xl mx-auto leading-relaxed text-center">
                 Inicia tu preinscripción digital de forma rápida y segura en la universidad politécnica líder del estado Anzoátegui.
               </p>
 
-              <div className="flex flex-col sm:flex-row justify-center gap-8 pt-10">
+              <div className="flex flex-col sm:flex-row justify-center gap-8 pt-10 w-full max-w-2xl">
                 <Link href="/register" className="w-full sm:w-auto">
                   <Button size="lg" className="w-full h-16 md:h-20 text-lg md:text-2xl font-black rounded-3xl bg-primary hover:scale-[1.05] transition-all flex justify-between items-center gap-6 px-10 shadow-2xl shadow-primary/30 border-b-8 border-primary-foreground/10">
                     EMPEZAR PREINSCRIPCIÓN <ArrowRight className="h-6 w-6 md:h-8 md:w-8" />
