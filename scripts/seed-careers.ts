@@ -1,3 +1,4 @@
+
 import { initializeApp } from "firebase/app";
 import { getFirestore, collection, addDoc, getDocs } from "firebase/firestore";
 import * as dotenv from "dotenv";
@@ -27,11 +28,19 @@ const careersToSeed = [
     },
     {
         id: 'administracion',
-        name: 'Administración de Empresas',
+        name: 'Administración',
         description: 'Gestión eficiente de recursos y planificación estratégica en organizaciones.',
-        longDescription: 'El PNF en Administración de Empresas busca formar profesionales con una visión estratégica y gerencial, capaces de liderar organizaciones, optimizar procesos y tomar decisiones basadas en análisis financieros y de mercado.',
+        longDescription: 'El PNF en Administración busca formar profesionales con una visión estratégica y gerencial, capaces de liderar organizaciones, optimizar procesos y tomar decisiones basadas en análisis financieros y de mercado.',
         enrollmentDates: 'Del 16 al 30 de Septiembre, 2024',
         imageKey: 'administracion'
+    },
+    {
+        id: 'administracion-empresas',
+        name: 'Administración de Empresas',
+        description: 'Liderazgo y gestión avanzada en entornos corporativos competitivos.',
+        longDescription: 'Este PNF especializa a los profesionales en la alta gerencia corporativa, enfocándose en la rentabilidad, la expansión de negocios y la dirección estratégica de grandes organizaciones.',
+        enrollmentDates: 'Del 16 al 30 de Septiembre, 2024',
+        imageKey: 'administracion-empresas'
     },
     {
         id: 'contaduria',

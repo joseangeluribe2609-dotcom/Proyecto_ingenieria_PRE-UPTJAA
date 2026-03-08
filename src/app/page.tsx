@@ -522,7 +522,8 @@ export default function Home() {
               <div className="grid md:grid-cols-2 gap-8">
                 {[
                   { id: "informatica", name: "Informática", desc: "Arquitectura de software, redes neuronales y transformación digital.", img: getImgUrl("informatica") },
-                  { id: "administracion", name: "Administración", desc: "Inteligencia de negocios, marketing exponencial y gerencia 4.0.", img: pnfImages.administracion },
+                  { id: "administracion", name: "Administración", desc: "Inteligencia de negocios, marketing exponencial y gerencia 4.0.", img: getImgUrl("administracion") },
+                  { id: "administracion-empresas", name: "Adm. de Empresas", desc: "Liderazgo corporativo, expansión de negocios y alta gerencia.", img: getImgUrl("administracion-empresas") },
                   { id: "contaduria", name: "Contaduría", desc: "Blockchain aplicada, auditoría digital y finanzas algorítmicas.", img: pnfImages.contaduria },
                   { id: "turismo", name: "Turismo", desc: "Ecoturismo de alta gama, gestión de cruceros y destinos inteligentes.", img: pnfImages.turismo },
                   { id: "educacion-inicial", name: "Educación Inicial", desc: "Neurodidáctica, entornos virtuales y pedagogía del siglo XXI.", img: pnfImages.educacionInicial }
