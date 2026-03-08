@@ -58,9 +58,8 @@ import { Separator } from "@/components/ui/separator";
 
 const OFFICIAL_DOC_IMAGE = "https://i.postimg.cc/MHpM84JS/Opera-Instantanea-2025-05-29-155822-es-scribd-com.png";
 
-export default function CareerDetailPage(props: { params: Promise<{ id: string }> }) {
-  const params = use(props.params);
-  const id = params.id;
+export default function CareerDetailPage({ params: paramsPromise }: { params: Promise<{ id: string }> }) {
+  const { id } = use(paramsPromise);
   
   const { toast } = useToast();
   const db = useFirestore();
