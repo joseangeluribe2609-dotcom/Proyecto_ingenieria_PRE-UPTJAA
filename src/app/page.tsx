@@ -405,7 +405,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="nuestra-institucion" className="py-20 md:py-32 container mx-auto px-4 md:px-6 scroll-mt-24">
+        <section id="nuestra-institucion" className="py-20 md:py-32 max-w-[1400px] mx-auto px-4 md:px-6 scroll-mt-24">
           <div className="text-center mb-12 space-y-3 animate-in fade-in slide-in-from-bottom-4 duration-1000">
             <span className="text-[10px] font-black text-accent uppercase tracking-[0.5em]">Excelencia Académica</span>
             <h2 className="text-3xl md:text-5xl font-black text-[#284D99] uppercase tracking-tighter leading-none">Nuestra Institución</h2>
@@ -444,7 +444,7 @@ export default function Home() {
                     </div>
                   </div>
                 </DialogTrigger>
-                <DialogContent className="w-[95vw] max-w-2xl rounded-[3rem] p-0 overflow-hidden border-none shadow-2xl max-h-[90vh] flex flex-col">
+                <DialogContent className="w-[95vw] max-w-4xl rounded-[3rem] p-0 overflow-hidden border-none shadow-2xl max-h-[90vh] flex flex-col">
                   <div className={cn("p-8 md:p-12 bg-gradient-to-br text-white shrink-0", benefit.color)}>
                     <div className="flex items-center gap-5 mb-6">
                       <div className="p-5 bg-white/10 backdrop-blur-xl rounded-[1.2rem] border border-white/20 shadow-2xl">{benefit.icon}</div>
