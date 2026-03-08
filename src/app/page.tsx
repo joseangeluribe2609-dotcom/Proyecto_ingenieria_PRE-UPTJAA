@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useMemo, useCallback } from "react";
+import { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -20,9 +20,7 @@ import {
   Facebook,
   Menu,
   Clock,
-  CalendarDays,
-  ChevronLeft,
-  ChevronRight
+  CalendarDays
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PlaceHolderImages, ImagePlaceholder } from "@/lib/placeholder-images";
@@ -122,14 +120,6 @@ export default function Home() {
       setActiveSlide((prev) => (prev + 1) % sliderImages.length);
     }, 7000);
     return () => clearInterval(timer);
-  }, [sliderImages.length]);
-
-  const handlePrevSlide = useCallback(() => {
-    setActiveSlide((prev) => (prev - 1 + sliderImages.length) % sliderImages.length);
-  }, [sliderImages.length]);
-
-  const handleNextSlide = useCallback(() => {
-    setActiveSlide((prev) => (prev + 1) % sliderImages.length);
   }, [sliderImages.length]);
 
   // Cargar configuraciones globales (fechas)
@@ -287,25 +277,6 @@ export default function Home() {
             <div className="absolute inset-0 bg-gradient-to-r from-white/70 via-white/40 to-transparent z-10" />
             <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#F8FAFC] z-10" />
             
-            <div className="absolute inset-0 z-20 flex items-center justify-between px-4 md:px-10 pointer-events-none">
-              <Button 
-                variant="ghost" 
-                size="icon" 
-                onClick={handlePrevSlide}
-                className="pointer-events-auto h-12 w-12 rounded-full bg-white/20 backdrop-blur-md text-primary hover:bg-white/40 border border-white/40 transition-all"
-              >
-                <ChevronLeft className="h-6 w-6" />
-              </Button>
-              <Button 
-                variant="ghost" 
-                size="icon" 
-                onClick={handleNextSlide}
-                className="pointer-events-auto h-12 w-12 rounded-full bg-white/20 backdrop-blur-md text-primary hover:bg-white/40 border border-white/40 transition-all"
-              >
-                <ChevronRight className="h-6 w-6" />
-              </Button>
-            </div>
-
             <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex gap-2">
               {sliderImages.map((_, index) => (
                 <button
