@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -178,58 +177,58 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen bg-background flex flex-col items-center justify-center p-4">
-      <Link href="/" className="mb-8 flex items-center gap-2 text-primary hover:text-accent transition-colors self-start sm:self-center">
+      <Link href="/" className="mb-4 flex items-center gap-2 text-primary hover:text-accent transition-colors self-start sm:self-center">
         <ArrowLeft className="h-4 w-4" />
-        Volver al inicio
+        <span className="text-xs font-bold uppercase tracking-widest">Volver al inicio</span>
       </Link>
 
-      <Card className="w-full max-w-md shadow-xl border-none">
-        <CardHeader className="text-center space-y-1">
-          <div className="flex justify-center mb-4">
-            <div className="relative w-32 h-32">
+      <Card className="w-full max-w-sm shadow-xl border-none">
+        <CardHeader className="text-center p-6 pb-2 space-y-1">
+          <div className="flex justify-center mb-2">
+            <div className="relative w-24 h-24">
               <Image src={logoImage?.imageUrl || ""} alt="Logo Institucional" fill className="object-contain" />
             </div>
           </div>
-          <CardTitle className="text-3xl font-black text-primary tracking-tight uppercase">ACCESO AL PORTAL</CardTitle>
-          <CardDescription className="text-base font-medium">Ingresa tu cédula y clave registrada</CardDescription>
+          <CardTitle className="text-2xl font-black text-primary tracking-tight uppercase">ACCESO AL PORTAL</CardTitle>
+          <CardDescription className="text-sm font-medium">Ingresa tu cédula y clave registrada</CardDescription>
         </CardHeader>
-        <CardContent>
-          <form onSubmit={handleLogin} className="space-y-6">
-            <div className="space-y-2">
-              <Label htmlFor="cedula">Cédula de Identidad</Label>
+        <CardContent className="p-6 pt-4">
+          <form onSubmit={handleLogin} className="space-y-4">
+            <div className="space-y-1.5">
+              <Label htmlFor="cedula" className="text-xs font-bold uppercase text-muted-foreground">Cédula de Identidad</Label>
               <div className="flex gap-2">
                 <Select value={nationality} onValueChange={setNationality}>
-                  <SelectTrigger className="w-[80px] h-12 rounded-xl"><SelectValue placeholder="V/E" /></SelectTrigger>
+                  <SelectTrigger className="w-[70px] h-10 rounded-xl text-xs"><SelectValue placeholder="V/E" /></SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="V">V</SelectItem>
-                    <SelectItem value="E">E</SelectItem>
+                    <SelectItem value="V" className="text-xs">V</SelectItem>
+                    <SelectItem value="E" className="text-xs">E</SelectItem>
                   </SelectContent>
                 </Select>
                 <div className="relative flex-1">
-                  <Input id="cedula" placeholder="Ej: 31964109" required className="pl-10 h-12 rounded-xl" value={cedula} maxLength={10} onChange={(e) => setCedula(e.target.value.replace(/[^0-9]/g, '').slice(0, 10))} />
-                  <IdCard className="absolute left-3 top-3.5 h-5 w-5 text-muted-foreground" />
+                  <Input id="cedula" placeholder="Ej: 31964109" required className="pl-9 h-10 rounded-xl text-sm" value={cedula} maxLength={10} onChange={(e) => setCedula(e.target.value.replace(/[^0-9]/g, '').slice(0, 10))} />
+                  <IdCard className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
                 </div>
               </div>
             </div>
             
-            <div className="space-y-2">
-              <Label htmlFor="password">Contraseña</Label>
+            <div className="space-y-1.5">
+              <Label htmlFor="password" className="text-xs font-bold uppercase text-muted-foreground">Contraseña</Label>
               <div className="relative">
-                <Input id="password" type={showPassword ? "text" : "password"} required placeholder="••••••••" className="pl-10 pr-10 h-12 rounded-xl" value={password} onChange={(e) => setPassword(e.target.value)} />
-                <Lock className="absolute left-3 top-3.5 h-5 w-5 text-muted-foreground" />
-                <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-3.5 text-muted-foreground">
-                  {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+                <Input id="password" type={showPassword ? "text" : "password"} required placeholder="••••••••" className="pl-9 pr-9 h-10 rounded-xl text-sm" value={password} onChange={(e) => setPassword(e.target.value)} />
+                <Lock className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
+                <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-2.5 text-muted-foreground">
+                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
               </div>
             </div>
 
-            <Button type="submit" className="w-full bg-primary font-black text-lg h-14 rounded-xl shadow-lg shadow-primary/20" disabled={loading}>
-              {loading ? <Loader2 className="h-6 w-6 animate-spin mr-2" /> : "Entrar al Sistema"}
+            <Button type="submit" className="w-full bg-primary font-black text-base h-11 rounded-xl shadow-lg shadow-primary/20 mt-2" disabled={loading}>
+              {loading ? <Loader2 className="h-5 w-5 animate-spin mr-2" /> : "Entrar al Sistema"}
             </Button>
           </form>
         </CardContent>
-        <CardFooter className="flex flex-col gap-4 text-center">
-          <p className="text-sm font-medium text-muted-foreground">
+        <CardFooter className="flex flex-col gap-3 text-center p-6 pt-0">
+          <p className="text-xs font-bold text-muted-foreground">
             ¿Aún no tienes cuenta?{" "}
             <Link href="/register" className="text-accent font-black hover:underline uppercase tracking-tighter">Regístrate aquí</Link>
           </p>
