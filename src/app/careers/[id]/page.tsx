@@ -2,7 +2,7 @@
 "use client";
 
 import * as React from "react";
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Navbar } from "@/components/navbar";
@@ -62,7 +62,6 @@ type PageProps = {
 }
 
 export default function CareerDetailPage({ params }: PageProps) {
-  // En Next.js 15, params es una promesa y debe desempaquetarse con use()
   const { id } = React.use(params);
   
   const { toast } = useToast();
@@ -71,6 +70,9 @@ export default function CareerDetailPage({ params }: PageProps) {
   
   const careerRef = useMemoFirebase(() => (db && id) ? doc(db, "careers", id) : null, [db, id]);
   const { data: career, isLoading: pageLoading } = useDoc(careerRef);
+
+  const studentDocRef = useMemoFirebase(() => (user && db) ? doc(db, "students", user.uid) : null, [db, user]);
+  const { data: studentProfile } = useDoc(studentDocRef);
 
   const settingsRef = useMemoFirebase(() => db ? doc(db, "appSettings", "enrollment") : null, [db]);
   const { data: globalSettings } = useDoc(settingsRef);
@@ -93,6 +95,27 @@ export default function CareerDetailPage({ params }: PageProps) {
   const formattedEnrollmentDates = globalSettings?.startDate && globalSettings?.endDate 
     ? `Del ${format(new Date(globalSettings.startDate), 'dd')} al ${format(new Date(globalSettings.endDate), 'dd')} de ${format(new Date(globalSettings.endDate), 'MMMM', {locale: es})}, ${format(new Date(globalSettings.endDate), 'yyyy')}`
     : career?.enrollmentDates || "Fechas por confirmar";
+
+  // Desglosar datos del perfil para pre-llenado
+  const prefilledData = useMemo(() => {
+    if (!studentProfile) return null;
+    
+    const cedulaParts = studentProfile.cedulaNumber?.split('-') || [];
+    const nationality = cedulaParts[0] || "V";
+    const cedula = cedulaParts[1] || "";
+    
+    const phonePrefix = studentProfile.phoneNumber?.substring(0, 4) || "0412";
+    const phone = studentProfile.phoneNumber?.substring(4) || "";
+
+    return {
+      firstName: studentProfile.firstName || "",
+      lastName: studentProfile.lastName || "",
+      nationality,
+      cedula,
+      phonePrefix,
+      phone
+    };
+  }, [studentProfile]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -310,14 +333,14 @@ export default function CareerDetailPage({ params }: PageProps) {
                             <div className="space-y-3 group">
                               <Label htmlFor="firstname" className="font-black uppercase text-[10px] tracking-[0.2em] text-muted-foreground ml-2 group-focus-within:text-accent transition-colors">Nombre(s) Completos</Label>
                               <div className="relative">
-                                <Input name="firstname" id="firstname" required className="h-16 rounded-[1.5rem] border-2 bg-slate-50/50 font-bold text-lg focus:ring-4 focus:ring-accent/10 focus:border-accent transition-all px-6" placeholder="Juan Antonio" />
+                                <Input name="firstname" id="firstname" required className="h-16 rounded-[1.5rem] border-2 bg-slate-50/50 font-bold text-lg focus:ring-4 focus:ring-accent/10 focus:border-accent transition-all px-6" placeholder="Juan Antonio" defaultValue={prefilledData?.firstName} />
                                 <UserCircle className="absolute right-6 top-1/2 -translate-y-1/2 h-6 w-6 text-slate-300" />
                               </div>
                             </div>
                             <div className="space-y-3 group">
                               <Label htmlFor="lastname" className="font-black uppercase text-[10px] tracking-[0.2em] text-muted-foreground ml-2 group-focus-within:text-accent transition-colors">Apellido(s) Completos</Label>
                               <div className="relative">
-                                <Input name="lastname" id="lastname" required className="h-16 rounded-[1.5rem] border-2 bg-slate-50/50 font-bold text-lg focus:ring-4 focus:ring-accent/10 focus:border-accent transition-all px-6" placeholder="Pérez Rodríguez" />
+                                <Input name="lastname" id="lastname" required className="h-16 rounded-[1.5rem] border-2 bg-slate-50/50 font-bold text-lg focus:ring-4 focus:ring-accent/10 focus:border-accent transition-all px-6" placeholder="Pérez Rodríguez" defaultValue={prefilledData?.lastName} />
                                 <UserCircle className="absolute right-6 top-1/2 -translate-y-1/2 h-6 w-6 text-slate-300" />
                               </div>
                             </div>
@@ -327,7 +350,7 @@ export default function CareerDetailPage({ params }: PageProps) {
                             <div className="space-y-3">
                               <Label htmlFor="cedula" className="font-black uppercase text-[10px] tracking-[0.2em] text-muted-foreground ml-2">Cédula de Identidad</Label>
                               <div className="flex gap-4">
-                                <Select name="nationality" defaultValue="V">
+                                <Select name="nationality" defaultValue={prefilledData?.nationality || "V"}>
                                   <SelectTrigger className="w-[110px] h-16 rounded-[1.5rem] border-2 bg-slate-50 font-black text-xl shadow-sm">
                                     <SelectValue />
                                   </SelectTrigger>
@@ -346,6 +369,7 @@ export default function CareerDetailPage({ params }: PageProps) {
                                     maxLength={10} 
                                     onKeyPress={(e) => { if (!/[0-9]/.test(e.key)) e.preventDefault(); }}
                                     onChange={(e) => { e.target.value = e.target.value.replace(/[^0-9]/g, '').slice(0, 10); }}
+                                    defaultValue={prefilledData?.cedula}
                                   />
                                 </div>
                               </div>
@@ -396,7 +420,7 @@ export default function CareerDetailPage({ params }: PageProps) {
                             <div className="space-y-3">
                               <Label htmlFor="phone" className="font-black uppercase text-[10px] tracking-[0.2em] text-muted-foreground ml-2">Teléfono Móvil</Label>
                               <div className="flex gap-4">
-                                <Select name="phonePrefix" defaultValue="0412">
+                                <Select name="phonePrefix" defaultValue={prefilledData?.phonePrefix || "0412"}>
                                   <SelectTrigger className="w-[120px] h-16 rounded-[1.5rem] border-2 bg-slate-50 font-black text-lg shadow-sm">
                                     <SelectValue placeholder="0412" />
                                   </SelectTrigger>
@@ -419,6 +443,7 @@ export default function CareerDetailPage({ params }: PageProps) {
                                     inputMode="tel"
                                     onKeyPress={(e) => { if (!/[0-9]/.test(e.key)) e.preventDefault(); }}
                                     onChange={(e) => { e.target.value = e.target.value.replace(/[^0-9]/g, ''); }}
+                                    defaultValue={prefilledData?.phone}
                                   />
                                 </div>
                               </div>
