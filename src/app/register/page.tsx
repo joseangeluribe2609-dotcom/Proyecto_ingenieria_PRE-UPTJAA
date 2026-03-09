@@ -51,23 +51,25 @@ export default function RegisterPage() {
     e.preventDefault();
     if (!db || !auth) return;
     
-    // Saneamiento de datos: eliminar espacios en blanco accidentales
-    const email = formData.email.trim();
+    // Saneamiento riguroso de datos
+    const email = formData.email.trim().toLowerCase();
     const password = formData.password.trim();
+    const confirmPassword = formData.confirmPassword.trim();
 
-    if (password !== formData.confirmPassword.trim()) {
-      toast({ variant: "destructive", title: "Error", description: "Las contraseñas no coinciden." });
+    if (password !== confirmPassword) {
+      toast({ variant: "destructive", title: "Contraseñas no coinciden", description: "Asegúrate de escribir la misma clave en ambos campos." });
       return;
     }
 
     if (password.length < 6) {
-      toast({ variant: "destructive", title: "Error", description: "La contraseña debe tener al menos 6 caracteres." });
+      toast({ variant: "destructive", title: "Contraseña muy corta", description: "La clave debe tener al menos 6 caracteres por seguridad." });
       return;
     }
 
     setLoading(true);
 
     try {
+      // Intento de creación de usuario en Firebase Auth
       const userCredential = await createUserWithEmailAndPassword(auth, email, password);
       const user = userCredential.user;
 
@@ -75,28 +77,29 @@ export default function RegisterPage() {
       const fullPhone = `${formData.phonePrefix}${formData.phone}`;
       const isActuallyAdmin = formData.cedula === "31964109" || ADMIN_CEDULAS.includes(formData.cedula);
       
+      // Guardar perfil de estudiante
       const studentRef = doc(db, "students", user.uid);
       setDocumentNonBlocking(studentRef, {
         id: user.uid,
-        firstName: formData.name,
-        lastName: formData.lastname,
+        firstName: formData.name.trim(),
+        lastName: formData.lastname.trim(),
         email: email,
         phoneNumber: fullPhone,
         cedulaNumber: fullCedula,
         registrationDateTime: new Date().toISOString()
       }, { merge: true });
       
+      // Si es administrador por cédula, crear también su rol administrativo
       if (isActuallyAdmin) {
         const adminRef = doc(db, "roles_admin", user.uid);
         setDocumentNonBlocking(adminRef, {
           uid: user.uid,
-          name: formData.name,
-          lastname: formData.lastname,
-          fullName: `${formData.name} ${formData.lastname}`,
+          name: formData.name.trim(),
+          lastname: formData.lastname.trim(),
+          fullName: `${formData.name.trim()} ${formData.lastname.trim()}`,
           cedula: fullCedula,
           email: email,
           phone: fullPhone,
-          password: password,
           role: "admin",
           isSuperior: formData.cedula === "31964109",
           createdAt: new Date().toISOString()
@@ -117,23 +120,27 @@ export default function RegisterPage() {
       }
       
     } catch (error: any) {
-      console.error("Registration error:", error);
-      let message = "Hubo un problema al crear tu cuenta.";
+      // Manejo centralizado de errores de Firebase Auth
+      let title = "Error en Registro";
+      let message = "Hubo un problema al crear tu cuenta. Intenta de nuevo más tarde.";
       
-      // Manejo específico de errores de Firebase para mejorar la UX
       if (error.code === 'auth/email-already-in-use') {
-        message = "Este correo electrónico ya está en uso.";
+        title = "Correo ya registrado";
+        message = "Este correo electrónico ya está asociado a una cuenta. ¿Deseas iniciar sesión?";
       } else if (error.code === 'auth/invalid-email') {
-        message = "El formato del correo electrónico no es válido. Verifica que no existan espacios.";
+        title = "Correo inválido";
+        message = "El formato del correo electrónico no es correcto. Verifica que no tenga espacios.";
       } else if (error.code === 'auth/weak-password') {
-        message = "La contraseña elegida es muy débil (mínimo 6 caracteres).";
+        title = "Contraseña débil";
+        message = "La clave es demasiado sencilla. Usa al menos 6 caracteres combinados.";
       } else if (error.code === 'auth/network-request-failed') {
-        message = "Error de conexión. Verifica tu internet e intenta de nuevo.";
+        title = "Error de red";
+        message = "No se pudo conectar con el servidor. Revisa tu conexión a internet.";
       }
       
       toast({
         variant: "destructive",
-        title: "Error en Registro",
+        title: title,
         description: message,
       });
     } finally {
@@ -181,14 +188,14 @@ export default function RegisterPage() {
             <div className="space-y-2">
               <Label htmlFor="name">Nombre</Label>
               <div className="relative">
-                <Input id="name" required className="pl-10 h-12 rounded-xl" value={formData.name} onChange={handleInputChange} />
+                <Input id="name" required className="pl-10 h-12 rounded-xl" value={formData.name} onChange={handleInputChange} placeholder="Ej: Juan" />
                 <User className="absolute left-3 top-3.5 h-5 w-5 text-muted-foreground" />
               </div>
             </div>
             <div className="space-y-2">
               <Label htmlFor="lastname">Apellido</Label>
               <div className="relative">
-                <Input id="lastname" required className="pl-10 h-12 rounded-xl" value={formData.lastname} onChange={handleInputChange} />
+                <Input id="lastname" required className="pl-10 h-12 rounded-xl" value={formData.lastname} onChange={handleInputChange} placeholder="Ej: Perez" />
                 <User className="absolute left-3 top-3.5 h-5 w-5 text-muted-foreground" />
               </div>
             </div>
@@ -220,11 +227,7 @@ export default function RegisterPage() {
                     value={formData.phone} 
                     onChange={handleInputChange} 
                     maxLength={7}
-                    onKeyPress={(e) => {
-                      if (!/[0-9]/.test(e.key)) {
-                        e.preventDefault();
-                      }
-                    }}
+                    placeholder="1234567"
                   />
                   <Phone className="absolute left-3 top-3.5 h-5 w-5 text-muted-foreground" />
                 </div>
@@ -250,11 +253,7 @@ export default function RegisterPage() {
                     value={formData.cedula} 
                     onChange={handleInputChange} 
                     maxLength={10}
-                    onKeyPress={(e) => {
-                      if (!/[0-9]/.test(e.key)) {
-                        e.preventDefault();
-                      }
-                    }}
+                    placeholder="Ej: 31964109"
                   />
                   <IdCard className="absolute left-3 top-3.5 h-5 w-5 text-muted-foreground" />
                 </div>
@@ -263,16 +262,16 @@ export default function RegisterPage() {
             <div className="space-y-2 sm:col-span-2">
               <Label htmlFor="email">Correo Electrónico</Label>
               <div className="relative">
-                <Input id="email" type="email" required className="pl-10 h-12 rounded-xl" value={formData.email} onChange={handleInputChange} />
+                <Input id="email" type="email" required className="pl-10 h-12 rounded-xl" value={formData.email} onChange={handleInputChange} placeholder="usuario@ejemplo.com" />
                 <Mail className="absolute left-3 top-3.5 h-5 w-5 text-muted-foreground" />
               </div>
             </div>
             <div className="space-y-2 sm:col-span-2">
               <Label htmlFor="password">Contraseña (Mín. 6 caracteres)</Label>
               <div className="relative">
-                <Input id="password" type={showPassword ? "text" : "password"} required className="pl-10 pr-10 h-12 rounded-xl" value={formData.password} onChange={handleInputChange} />
+                <Input id="password" type={showPassword ? "text" : "password"} required className="pl-10 pr-10 h-12 rounded-xl" value={formData.password} onChange={handleInputChange} placeholder="••••••••" />
                 <Lock className="absolute left-3 top-3.5 h-5 w-5 text-muted-foreground" />
-                <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-3.5 text-muted-foreground">
+                <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-3.5 text-muted-foreground hover:text-primary transition-colors">
                   {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
                 </button>
               </div>
@@ -280,21 +279,21 @@ export default function RegisterPage() {
             <div className="space-y-2 sm:col-span-2">
               <Label htmlFor="confirmPassword">Confirmar Contraseña</Label>
               <div className="relative">
-                <Input id="confirmPassword" type={showConfirmPassword ? "text" : "password"} required className="pl-10 pr-10 h-12 rounded-xl" value={formData.confirmPassword} onChange={handleInputChange} />
+                <Input id="confirmPassword" type={showConfirmPassword ? "text" : "password"} required className="pl-10 pr-10 h-12 rounded-xl" value={formData.confirmPassword} onChange={handleInputChange} placeholder="Repite tu contraseña" />
                 <Lock className="absolute left-3 top-3.5 h-5 w-5 text-muted-foreground" />
-                <button type="button" onClick={() => setShowConfirmPassword(!showConfirmPassword)} className="absolute right-3 top-3.5 text-muted-foreground">
+                <button type="button" onClick={() => setShowConfirmPassword(!showConfirmPassword)} className="absolute right-3 top-3.5 text-muted-foreground hover:text-primary transition-colors">
                   {showConfirmPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
                 </button>
               </div>
             </div>
-            <Button type="submit" className="w-full bg-primary sm:col-span-2 mt-4 font-black h-16 text-xl rounded-2xl shadow-xl transition-all" disabled={loading}>
+            <Button type="submit" className="w-full bg-primary sm:col-span-2 mt-4 font-black h-16 text-xl rounded-2xl shadow-xl hover:scale-[1.01] transition-all" disabled={loading}>
               {loading ? <Loader2 className="h-6 w-6 animate-spin mr-2" /> : "Registrar y Acceder al Sistema"}
             </Button>
           </form>
         </CardContent>
         <CardFooter className="flex justify-center pb-8">
           <p className="text-sm font-bold text-muted-foreground">
-            ¿Ya tienes cuenta? <Link href="/login" className="text-accent hover:underline uppercase tracking-tighter">Inicia Sesión aquí</Link>
+            ¿Ya tienes cuenta? <Link href="/login" className="text-accent hover:underline uppercase tracking-tighter ml-1">Inicia Sesión aquí</Link>
           </p>
         </CardFooter>
       </Card>
