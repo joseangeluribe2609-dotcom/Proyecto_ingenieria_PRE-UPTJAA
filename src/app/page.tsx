@@ -969,68 +969,68 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="ubicanos-aqui" className="py-24 md:py-40 bg-slate-50 relative overflow-hidden scroll-mt-24">
+        <section id="ubicanos-aqui" className="py-12 md:py-24 bg-slate-50 relative overflow-hidden scroll-mt-24">
           <div className="absolute top-0 left-0 w-full h-full opacity-[0.03] pointer-events-none select-none">
              <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(#284D99_1px,transparent_1px)] [background-size:40px_40px]"></div>
           </div>
 
           <div className="container mx-auto px-6 relative z-10">
-            <div className="flex flex-col lg:flex-row gap-16 items-center lg:items-start">
-              <div className="w-full lg:w-1/2 space-y-10">
-                <div className="space-y-4">
+            <div className="flex flex-col lg:flex-row gap-10 items-center lg:items-start">
+              <div className="w-full lg:w-1/2 space-y-8">
+                <div className="space-y-3">
                   <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-accent/10 rounded-full border border-accent/20">
                     <MapPin className="h-4 w-4 text-accent" />
                     <span className="text-[10px] font-black text-accent uppercase tracking-[0.4em]">Hub Geográfico</span>
                   </div>
-                  <h2 className="text-4xl md:text-7xl font-black text-primary uppercase tracking-tighter leading-none">
+                  <h2 className="text-3xl md:text-5xl font-black text-primary uppercase tracking-tighter leading-none">
                     NUESTRA <br/><span className="text-accent italic">UBICACIÓN</span>
                   </h2>
-                  <p className="text-lg md:text-xl font-medium text-muted-foreground max-w-xl leading-tight">
+                  <p className="text-base font-medium text-muted-foreground max-w-xl leading-tight">
                     Encuentra el epicentro de la formación tecnológica en el sur de Anzoátegui. Nuestra sede principal está estratégicamente posicionada para el desarrollo regional.
                   </p>
                 </div>
 
-                <div className="grid sm:grid-cols-2 gap-6">
-                  <div className="p-8 bg-white rounded-[2.5rem] border-2 border-primary/5 shadow-xl space-y-4">
-                    <div className="p-3 bg-primary/5 rounded-2xl w-fit text-primary"><Building2 className="h-6 w-6" /></div>
-                    <div className="space-y-1">
-                      <h4 className="font-black text-primary uppercase text-sm tracking-widest">Sede Principal</h4>
-                      <p className="text-muted-foreground font-bold text-xs leading-tight">San José de Guanipa, Sector Los Potocos.</p>
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <div className="p-6 bg-white rounded-[2rem] border-2 border-primary/5 shadow-xl space-y-3">
+                    <div className="p-2.5 bg-primary/5 rounded-2xl w-fit text-primary"><Building2 className="h-5 w-5" /></div>
+                    <div className="space-y-0.5">
+                      <h4 className="font-black text-primary uppercase text-[10px] tracking-widest">Sede Principal</h4>
+                      <p className="text-muted-foreground font-bold text-[9px] leading-tight">San José de Guanipa, Sector Los Potocos.</p>
                     </div>
                   </div>
-                  <div className="p-8 bg-white rounded-[2.5rem] border-2 border-primary/5 shadow-xl space-y-4">
-                    <div className="p-3 bg-accent/5 rounded-2xl w-fit text-accent"><Globe2 className="h-6 w-6" /></div>
-                    <div className="space-y-1">
-                      <h4 className="font-black text-primary uppercase text-sm tracking-widest">Coordenadas</h4>
-                      <p className="text-muted-foreground font-bold text-xs leading-tight">Lat: 8.87351°<br/>Long: -64.13535°</p>
+                  <div className="p-6 bg-white rounded-[2rem] border-2 border-primary/5 shadow-xl space-y-3">
+                    <div className="p-2.5 bg-accent/5 rounded-2xl w-fit text-accent"><Globe2 className="h-5 w-5" /></div>
+                    <div className="space-y-0.5">
+                      <h4 className="font-black text-primary uppercase text-[10px] tracking-widest">Coordenadas</h4>
+                      <p className="text-muted-foreground font-bold text-[9px] leading-tight">Lat: 8.87351°<br/>Long: -64.13535°</p>
                     </div>
                   </div>
-                  <div className="p-8 bg-white rounded-[2.5rem] border-2 border-primary/5 shadow-xl space-y-4 sm:col-span-2">
-                    <div className="p-3 bg-green-50 rounded-2xl w-fit text-green-600"><Clock className="h-6 w-6" /></div>
-                    <div className="space-y-1">
-                      <h4 className="font-black text-primary uppercase text-sm tracking-widest">Horario de Atención</h4>
-                      <p className="text-muted-foreground font-bold text-xs leading-tight text-balance">Lunes a Viernes: 08:00 AM - 04:00 PM (Jornada de Preinscripción Continua)</p>
+                  <div className="p-6 bg-white rounded-[2rem] border-2 border-primary/5 shadow-xl space-y-3 sm:col-span-2">
+                    <div className="p-2.5 bg-green-50 rounded-2xl w-fit text-green-600"><Clock className="h-5 w-5" /></div>
+                    <div className="space-y-0.5">
+                      <h4 className="font-black text-primary uppercase text-[10px] tracking-widest">Horario de Atención</h4>
+                      <p className="text-muted-foreground font-bold text-[9px] leading-tight text-balance">Lunes a Viernes: 08:00 AM - 04:00 PM (Jornada de Preinscripción Continua)</p>
                     </div>
                   </div>
                 </div>
 
                 <Link href="https://maps.app.goo.gl/F7Aoyrjg8mY5LUYd9" target="_blank" rel="noopener noreferrer">
-                  <Button className="h-20 w-full bg-primary text-white font-black rounded-2xl text-lg shadow-2xl hover:scale-[1.02] transition-all group border-b-8 border-primary-foreground/10">
-                    OBTENER RUTA GPS <Compass className="ml-3 h-6 w-6 group-hover:rotate-12 transition-transform" />
+                  <Button className="h-14 w-full bg-primary text-white font-black rounded-2xl text-md shadow-2xl hover:scale-[1.02] transition-all group border-b-4 border-primary-foreground/10">
+                    OBTENER RUTA GPS <Compass className="ml-2 h-5 w-5 group-hover:rotate-12 transition-transform" />
                   </Button>
                 </Link>
               </div>
 
               <div className="w-full lg:w-1/2 relative group">
                 <div className="absolute -inset-4 bg-accent/20 rounded-[4.5rem] blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-1000"></div>
-                <div className="relative h-[500px] md:h-[700px] rounded-[4rem] overflow-hidden border-[16px] border-white shadow-2xl bg-white">
+                <div className="relative h-[400px] md:h-[500px] rounded-[3rem] overflow-hidden border-[12px] border-white shadow-2xl bg-white">
                   <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3946.064560410453!2d-64.13535942416187!3d8.873516591181825!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8c460f852e9e6f3d%3A0x6b77c5e9334586d0!2sUniversidad%20Polit%C3%A9cnica%20Territorial%20Jos%C3%A9%20Antonio%20Anzo%C3%A1tegui!5e0!3m2!1ses!2sve!4v1717000000000!5m2!1ses!2sve" width="100%" height="100%" style={{ border: 0 }} allowFullScreen={false} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="grayscale contrast-125 hover:grayscale-0 transition-all duration-[2000ms] scale-105 group-hover:scale-100" />
                   
-                  <div className="absolute top-8 right-8 p-6 bg-white/90 backdrop-blur-xl rounded-3xl border border-white/20 shadow-2xl space-y-2 max-w-[200px] pointer-events-none">
-                    <span className="text-[8px] font-black text-primary/40 uppercase tracking-widest block">Status del Servidor</span>
-                    <div className="flex items-center gap-2">
-                      <div className="h-2 w-2 rounded-full bg-green-500 animate-pulse"></div>
-                      <span className="text-[10px] font-black text-primary uppercase">Sede Online</span>
+                  <div className="absolute top-6 right-6 p-4 bg-white/90 backdrop-blur-xl rounded-2xl border border-white/20 shadow-2xl space-y-1 max-w-[150px] pointer-events-none">
+                    <span className="text-[7px] font-black text-primary/40 uppercase tracking-widest block">Status del Servidor</span>
+                    <div className="flex items-center gap-1.5">
+                      <div className="h-1.5 w-1.5 rounded-full bg-green-500 animate-pulse"></div>
+                      <span className="text-[9px] font-black text-primary uppercase">Sede Online</span>
                     </div>
                   </div>
                 </div>
@@ -1039,38 +1039,38 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="redes-sociales" className="py-24 md:py-40 bg-[#0F172A] text-white overflow-hidden relative scroll-mt-24">
+        <section id="redes-sociales" className="py-12 md:py-24 bg-[#0F172A] text-white overflow-hidden relative scroll-mt-24">
           <div className="absolute inset-0 opacity-20 pointer-events-none">
             <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-accent rounded-full blur-[150px]"></div>
             <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-[#284D99] rounded-full blur-[100px]"></div>
           </div>
 
           <div className="container mx-auto px-6 relative z-10">
-            <div className="text-center space-y-6 mb-20">
+            <div className="text-center space-y-4 mb-16">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-accent/20 backdrop-blur-md rounded-full border border-white/10">
                 <Share2 className="h-4 w-4 text-accent" />
                 <span className="text-[10px] font-black text-accent uppercase tracking-[0.5em]">Ecosistema Digital</span>
               </div>
-              <h2 className="text-4xl md:text-7xl font-black uppercase tracking-tighter leading-none">NUESTRA <br/><span className="text-[#4DCEE5] italic">COMUNIDAD</span></h2>
-              <p className="text-lg md:text-xl font-medium text-white/60 max-w-2xl mx-auto">Síguenos en nuestras plataformas oficiales para estar al día con los procesos de admisión, eventos y logros institucionales.</p>
+              <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tighter leading-none">NUESTRA <br/><span className="text-[#4DCEE5] italic">COMUNIDAD</span></h2>
+              <p className="text-base md:text-lg font-medium text-white/60 max-w-2xl mx-auto">Síguenos en nuestras plataformas oficiales para estar al día con los procesos de admisión.</p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
               {[
-                { name: "Instagram", icon: <Instagram className="h-10 w-10" />, handle: "@uptjaa.oficial", url: "https://www.instagram.com/uptjaa.oficial/", color: "hover:bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7]" },
-                { name: "Facebook", icon: <Facebook className="h-10 w-10" />, handle: "UPTJAA Oficial", url: "https://www.facebook.com/p/UPT-Jos%C3%A9-Antonio-Anzo%C3%A1tegui-Uptjaa-100064183145081/", color: "hover:bg-[#1877F2]" },
-                { name: "Twitter / X", icon: <svg className="h-10 w-10" viewBox="0 0 24 24" fill="currentColor"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-9.56-6.638 9.56H.474l8.6-9.83L0 1.154h7.594l5.243 6.932 6.064-6.932zm-1.292 19.49h2.039L6.486 3.24H4.298l13.311 17.403z"/></svg>, handle: "@UPTJAAOficial", url: "https://x.com/UPTJAAOficial", color: "hover:bg-black" },
-                { name: "YouTube", icon: <Youtube className="h-10 w-10" />, handle: "UPTJAA TV", url: "https://www.youtube.com/@uptjaaoficial5828", color: "hover:bg-[#FF0000]" },
+                { name: "Instagram", icon: <Instagram className="h-8 w-8" />, handle: "@uptjaa.oficial", url: "https://www.instagram.com/uptjaa.oficial/", color: "hover:bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7]" },
+                { name: "Facebook", icon: <Facebook className="h-8 w-8" />, handle: "UPTJAA Oficial", url: "https://www.facebook.com/p/UPT-Jos%C3%A9-Antonio-Anzo%C3%A1tegui-Uptjaa-100064183145081/", color: "hover:bg-[#1877F2]" },
+                { name: "Twitter / X", icon: <svg className="h-8 w-8" viewBox="0 0 24 24" fill="currentColor"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-9.56-6.638 9.56H.474l8.6-9.83L0 1.154h7.594l5.243 6.932 6.064-6.932zm-1.292 19.49h2.039L6.486 3.24H4.298l13.311 17.403z"/></svg>, handle: "@UPTJAAOficial", url: "https://x.com/UPTJAAOficial", color: "hover:bg-black" },
+                { name: "YouTube", icon: <Youtube className="h-8 w-8" />, handle: "UPTJAA TV", url: "https://www.youtube.com/@uptjaaoficial5828", color: "hover:bg-[#FF0000]" },
               ].map((social, i) => (
-                <Link key={i} href={social.url} target="_blank" rel="noopener noreferrer" className={cn("group p-10 rounded-[3rem] bg-white/5 border border-white/10 backdrop-blur-xl transition-all duration-500 flex flex-col items-center justify-center gap-8 text-center", social.color)}>
-                  <div className="p-6 rounded-[1.5rem] bg-white/10 group-hover:bg-white group-hover:text-primary transition-all duration-500 scale-110">
+                <Link key={i} href={social.url} target="_blank" rel="noopener noreferrer" className={cn("group p-6 rounded-[2.5rem] bg-white/5 border border-white/10 backdrop-blur-xl transition-all duration-500 flex flex-col items-center justify-center gap-6 text-center", social.color)}>
+                  <div className="p-4 rounded-[1.5rem] bg-white/10 group-hover:bg-white group-hover:text-primary transition-all duration-500 scale-110">
                     {social.icon}
                   </div>
-                  <div className="space-y-2">
-                    <h4 className="font-black uppercase text-xs tracking-[0.3em] text-accent group-hover:text-white transition-colors">{social.name}</h4>
-                    <p className="font-bold text-xl group-hover:scale-105 transition-transform tracking-tight">{social.handle}</p>
+                  <div className="space-y-1">
+                    <h4 className="font-black uppercase text-[10px] tracking-[0.3em] text-accent group-hover:text-white transition-colors">{social.name}</h4>
+                    <p className="font-bold text-lg group-hover:scale-105 transition-transform tracking-tight">{social.handle}</p>
                   </div>
-                  <div className="pt-4 opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-white">
+                  <div className="pt-2 opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-2 text-[9px] font-black uppercase tracking-widest text-white">
                     Ver Perfil <ArrowRight className="h-3 w-3" />
                   </div>
                 </Link>
@@ -1080,9 +1080,9 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="bg-white border-t pt-20 pb-10">
+      <footer className="bg-white border-t pt-12 pb-8">
         <div className="container mx-auto px-6">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-10 border-b border-dashed pb-10 mb-10">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-8 border-b border-dashed pb-8 mb-8">
             <div className="flex items-center gap-3">
               <div className="space-y-0.5">
                 <h4 className="font-black text-primary uppercase tracking-tighter leading-none">UPTJAA</h4>
