@@ -160,15 +160,15 @@ export default function RegisterPage() {
 
   return (
     <div className="min-h-screen bg-background flex flex-col items-center justify-center p-4">
-      <Link href="/" className="mb-4 flex items-center gap-2 text-primary hover:text-accent transition-colors self-start sm:self-center">
+      <Link href="/" className="mb-3 flex items-center gap-2 text-primary hover:text-accent transition-colors self-start sm:self-center">
         <ArrowLeft className="h-4 w-4" />
-        <span className="text-xs font-bold uppercase tracking-widest">Volver al inicio</span>
+        <span className="text-[10px] font-bold uppercase tracking-widest">Volver al inicio</span>
       </Link>
 
-      <Card className="w-full max-w-xl shadow-xl border-none">
-        <CardHeader className="text-center space-y-2 p-6 pb-2">
+      <Card className="w-full max-w-lg shadow-xl border-none">
+        <CardHeader className="text-center space-y-1.5 p-5 pb-1">
           <div className="flex justify-center mb-1">
-            <div className="relative w-24 h-24">
+            <div className="relative w-20 h-20">
               <Image 
                 src={logoImage?.imageUrl || ""} 
                 alt="Logo Institucional" 
@@ -177,35 +177,35 @@ export default function RegisterPage() {
               />
             </div>
           </div>
-          <CardTitle className="text-2xl font-black text-primary tracking-tighter uppercase">CREAR EXPEDIENTE DIGITAL</CardTitle>
-          <CardDescription className="text-sm font-medium">
+          <CardTitle className="text-xl font-black text-primary tracking-tighter uppercase">CREAR EXPEDIENTE DIGITAL</CardTitle>
+          <CardDescription className="text-xs font-medium">
             Completa tus datos para formalizar tu solicitud.
           </CardDescription>
         </CardHeader>
-        <CardContent className="p-6 pt-2">
-          <form onSubmit={handleRegister} className="grid sm:grid-cols-2 gap-4">
-            <div className="space-y-1.5">
-              <Label htmlFor="name" className="text-xs font-bold uppercase text-muted-foreground">Nombre</Label>
+        <CardContent className="p-5 pt-2">
+          <form onSubmit={handleRegister} className="grid sm:grid-cols-2 gap-3">
+            <div className="space-y-1">
+              <Label htmlFor="name" className="text-[10px] font-bold uppercase text-muted-foreground">Nombre</Label>
               <div className="relative">
-                <Input id="name" required className="pl-9 h-10 rounded-xl text-sm" value={formData.name} onChange={handleInputChange} placeholder="Ej: Juan" />
-                <User className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
+                <Input id="name" required className="pl-8 h-9 rounded-lg text-xs" value={formData.name} onChange={handleInputChange} placeholder="Ej: Juan" />
+                <User className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-muted-foreground" />
               </div>
             </div>
-            <div className="space-y-1.5">
-              <Label htmlFor="lastname" className="text-xs font-bold uppercase text-muted-foreground">Apellido</Label>
+            <div className="space-y-1">
+              <Label htmlFor="lastname" className="text-[10px] font-bold uppercase text-muted-foreground">Apellido</Label>
               <div className="relative">
-                <Input id="lastname" required className="pl-9 h-10 rounded-xl text-sm" value={formData.lastname} onChange={handleInputChange} placeholder="Ej: Perez" />
-                <User className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
+                <Input id="lastname" required className="pl-8 h-9 rounded-lg text-xs" value={formData.lastname} onChange={handleInputChange} placeholder="Ej: Perez" />
+                <User className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-muted-foreground" />
               </div>
             </div>
-            <div className="space-y-1.5">
-              <Label htmlFor="phone" className="text-xs font-bold uppercase text-muted-foreground">Teléfono</Label>
-              <div className="flex gap-2">
+            <div className="space-y-1">
+              <Label htmlFor="phone" className="text-[10px] font-bold uppercase text-muted-foreground">Teléfono</Label>
+              <div className="flex gap-1.5">
                 <Select 
                   value={formData.phonePrefix} 
                   onValueChange={(val) => setFormData(prev => ({ ...prev, phonePrefix: val }))}
                 >
-                  <SelectTrigger className="w-[85px] h-10 rounded-xl text-xs">
+                  <SelectTrigger className="w-[75px] h-9 rounded-lg text-[10px]">
                     <SelectValue placeholder="0412" />
                   </SelectTrigger>
                   <SelectContent>
@@ -221,22 +221,22 @@ export default function RegisterPage() {
                   <Input 
                     id="phone" 
                     required 
-                    className="pl-9 h-10 rounded-xl text-sm" 
+                    className="pl-8 h-9 rounded-lg text-xs" 
                     inputMode="tel" 
                     value={formData.phone} 
                     onChange={handleInputChange} 
                     maxLength={7}
                     placeholder="1234567"
                   />
-                  <Phone className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
+                  <Phone className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-muted-foreground" />
                 </div>
               </div>
             </div>
-            <div className="space-y-1.5">
-              <Label htmlFor="cedula" className="text-xs font-bold uppercase text-muted-foreground">Cédula</Label>
-              <div className="flex gap-2">
+            <div className="space-y-1">
+              <Label htmlFor="cedula" className="text-[10px] font-bold uppercase text-muted-foreground">Cédula</Label>
+              <div className="flex gap-1.5">
                 <Select value={nationality} onValueChange={setNationality}>
-                  <SelectTrigger className="w-[70px] h-10 rounded-xl text-xs">
+                  <SelectTrigger className="w-[60px] h-9 rounded-lg text-[10px]">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -248,50 +248,50 @@ export default function RegisterPage() {
                   <Input 
                     id="cedula" 
                     required 
-                    className="pl-9 h-10 rounded-xl text-sm" 
+                    className="pl-8 h-9 rounded-lg text-xs" 
                     value={formData.cedula} 
                     onChange={handleInputChange} 
                     maxLength={10}
                     placeholder="Ej: 31964109"
                   />
-                  <IdCard className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
+                  <IdCard className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-muted-foreground" />
                 </div>
               </div>
             </div>
-            <div className="space-y-1.5 sm:col-span-2">
-              <Label htmlFor="email" className="text-xs font-bold uppercase text-muted-foreground">Correo Electrónico</Label>
+            <div className="space-y-1 sm:col-span-2">
+              <Label htmlFor="email" className="text-[10px] font-bold uppercase text-muted-foreground">Correo Electrónico</Label>
               <div className="relative">
-                <Input id="email" type="email" required className="pl-9 h-10 rounded-xl text-sm" value={formData.email} onChange={handleInputChange} placeholder="usuario@ejemplo.com" />
-                <Mail className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
+                <Input id="email" type="email" required className="pl-8 h-9 rounded-lg text-xs" value={formData.email} onChange={handleInputChange} placeholder="usuario@ejemplo.com" />
+                <Mail className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-muted-foreground" />
               </div>
             </div>
-            <div className="space-y-1.5 sm:col-span-2">
-              <Label htmlFor="password" className="text-xs font-bold uppercase text-muted-foreground">Contraseña (Mín. 6 caracteres)</Label>
+            <div className="space-y-1 sm:col-span-2">
+              <Label htmlFor="password" className="text-[10px] font-bold uppercase text-muted-foreground">Contraseña (Mín. 6 caracteres)</Label>
               <div className="relative">
-                <Input id="password" type={showPassword ? "text" : "password"} required className="pl-9 pr-9 h-10 rounded-xl text-sm" value={formData.password} onChange={handleInputChange} placeholder="••••••••" />
-                <Lock className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
-                <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-2.5 text-muted-foreground hover:text-primary transition-colors">
-                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                <Input id="password" type={showPassword ? "text" : "password"} required className="pl-8 pr-8 h-9 rounded-lg text-xs" value={formData.password} onChange={handleInputChange} placeholder="••••••••" />
+                <Lock className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-muted-foreground" />
+                <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-2.5 top-2.5 text-muted-foreground hover:text-primary transition-colors">
+                  {showPassword ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
                 </button>
               </div>
             </div>
-            <div className="space-y-1.5 sm:col-span-2">
-              <Label htmlFor="confirmPassword" className="text-xs font-bold uppercase text-muted-foreground">Confirmar Contraseña</Label>
+            <div className="space-y-1 sm:col-span-2">
+              <Label htmlFor="confirmPassword" className="text-[10px] font-bold uppercase text-muted-foreground">Confirmar Contraseña</Label>
               <div className="relative">
-                <Input id="confirmPassword" type={showConfirmPassword ? "text" : "password"} required className="pl-9 pr-9 h-10 rounded-xl text-sm" value={formData.confirmPassword} onChange={handleInputChange} placeholder="Repite tu contraseña" />
-                <Lock className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
-                <button type="button" onClick={() => setShowConfirmPassword(!showConfirmPassword)} className="absolute right-3 top-2.5 text-muted-foreground hover:text-primary transition-colors">
-                  {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                <Input id="confirmPassword" type={showConfirmPassword ? "text" : "password"} required className="pl-8 pr-8 h-9 rounded-lg text-xs" value={formData.confirmPassword} onChange={handleInputChange} placeholder="Repite tu contraseña" />
+                <Lock className="absolute left-2.5 top-2.5 h-3.5 w-3.5 text-muted-foreground" />
+                <button type="button" onClick={() => setShowConfirmPassword(!showConfirmPassword)} className="absolute right-2.5 top-2.5 text-muted-foreground hover:text-primary transition-colors">
+                  {showConfirmPassword ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
                 </button>
               </div>
             </div>
-            <Button type="submit" className="w-full bg-primary sm:col-span-2 mt-2 font-black h-12 text-base rounded-xl shadow-lg shadow-primary/20 hover:scale-[1.01] transition-all" disabled={loading}>
-              {loading ? <Loader2 className="h-5 w-5 animate-spin mr-2" /> : "Registrar y Acceder"}
+            <Button type="submit" className="w-full bg-primary sm:col-span-2 mt-1 font-black h-10 text-sm rounded-xl shadow-lg shadow-primary/20 hover:scale-[1.01] transition-all" disabled={loading}>
+              {loading ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : "Registrar y Acceder"}
             </Button>
           </form>
         </CardContent>
-        <CardFooter className="flex justify-center pb-6">
-          <p className="text-xs font-bold text-muted-foreground">
+        <CardFooter className="flex justify-center pb-5">
+          <p className="text-[10px] font-bold text-muted-foreground">
             ¿Ya tienes cuenta? <Link href="/login" className="text-accent hover:underline uppercase tracking-tighter ml-1">Inicia Sesión aquí</Link>
           </p>
         </CardFooter>
