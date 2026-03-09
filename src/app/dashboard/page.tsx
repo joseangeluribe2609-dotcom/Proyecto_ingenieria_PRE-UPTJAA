@@ -109,8 +109,8 @@ function DashboardContent() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="flex flex-col items-center gap-4 text-center p-6">
-          <Loader2 className="h-12 w-12 animate-spin text-primary" />
-          <p className="text-primary font-bold animate-pulse uppercase tracking-tighter">Sincronizando con Firestore Cloud...</p>
+          <Loader2 className="h-10 w-10 animate-spin text-primary" />
+          <p className="text-primary font-bold animate-pulse uppercase tracking-tighter text-xs">Sincronizando con Firestore Cloud...</p>
         </div>
       </div>
     );
@@ -120,56 +120,56 @@ function DashboardContent() {
     <div className="min-h-screen flex flex-col bg-background overflow-x-hidden">
       <Navbar />
       
-      <main className="flex-1 container mx-auto px-4 pt-24 pb-8">
+      <main className="flex-1 container mx-auto px-4 pt-20 pb-6">
         {myRegistrations && myRegistrations.length > 0 && (
-          <div className="mb-12 animate-in slide-in-from-top-4 duration-1000">
-            <h2 className="text-xl md:text-2xl font-black text-primary mb-6 flex items-center gap-3">
-              <CheckCircle2 className="h-6 w-6 md:h-7 md:w-7 text-accent" />
+          <div className="mb-8 animate-in slide-in-from-top-4 duration-1000">
+            <h2 className="text-lg md:text-xl font-black text-primary mb-4 flex items-center gap-2">
+              <CheckCircle2 className="h-5 w-5 md:h-6 md:w-6 text-accent" />
               Estado de mi Preinscripción
             </h2>
-            <div className="grid gap-6">
+            <div className="grid gap-4">
               {myRegistrations.map((reg) => (
-                <Card key={reg.id} className="border-none shadow-xl md:shadow-2xl rounded-[1.5rem] md:rounded-[2.5rem] overflow-hidden bg-white group relative">
+                <Card key={reg.id} className="border-none shadow-lg rounded-2xl overflow-hidden bg-white group relative">
                   <div className="grid grid-cols-1 md:grid-cols-4">
                     <div className={cn(
-                      "p-6 md:p-8 flex flex-col items-center justify-center text-white text-center gap-2",
+                      "p-4 md:p-6 flex flex-col items-center justify-center text-white text-center gap-1",
                       reg.status === 'Aprobado' ? 'bg-blue-600' : 
                       reg.status === 'Rechazado' ? 'bg-red-600' : 'bg-gray-500'
                     )}>
-                      {reg.status === 'Aprobado' ? <CheckCircle2 className="h-10 w-10 md:h-12 md:w-12 mb-2" /> : 
-                       reg.status === 'Rechazado' ? <AlertCircle className="h-10 w-10 md:h-12 md:w-12 mb-2" /> : 
-                       <Clock className="h-10 w-10 md:h-12 md:w-12 mb-2" />}
-                      <p className="font-black text-[10px] uppercase tracking-[0.2em]">Estatus Actual</p>
-                      <h3 className="text-xl md:text-2xl font-black">{reg.status}</h3>
+                      {reg.status === 'Aprobado' ? <CheckCircle2 className="h-8 w-8 mb-1" /> : 
+                       reg.status === 'Rechazado' ? <AlertCircle className="h-8 w-8 mb-1" /> : 
+                       <Clock className="h-8 w-8 mb-1" />}
+                      <p className="font-black text-[8px] uppercase tracking-[0.2em]">Estatus Actual</p>
+                      <h3 className="text-lg md:text-xl font-black">{reg.status}</h3>
                     </div>
-                    <div className="md:col-span-3 p-6 md:p-8">
-                      <div className="flex flex-col lg:flex-row justify-between items-start gap-6 relative">
-                        <div className="space-y-4 flex-1 w-full">
+                    <div className="md:col-span-3 p-4 md:p-6">
+                      <div className="flex flex-col lg:flex-row justify-between items-start gap-4 relative">
+                        <div className="space-y-3 flex-1 w-full">
                           <div>
-                            <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-1">Carrera Seleccionada</p>
-                            <h4 className="text-lg md:text-2xl font-black text-primary">{reg.careerName}</h4>
+                            <p className="text-[8px] font-black uppercase tracking-widest text-muted-foreground mb-0.5">Carrera Seleccionada</p>
+                            <h4 className="text-md md:text-lg font-black text-primary">{reg.careerName}</h4>
                           </div>
                           
                           {reg.notes && (
-                            <div className="bg-orange-50 p-4 md:p-6 rounded-xl md:rounded-2xl border-2 border-dashed border-orange-200 w-full">
-                              <div className="flex items-center gap-2 text-orange-700 font-black text-[10px] md:text-xs uppercase tracking-widest mb-2">
-                                <MessageSquare className="h-4 w-4" /> Observaciones del Administrador
+                            <div className="bg-orange-50 p-3 md:p-4 rounded-xl border-2 border-dashed border-orange-200 w-full">
+                              <div className="flex items-center gap-2 text-orange-700 font-black text-[8px] md:text-[10px] uppercase tracking-widest mb-1.5">
+                                <MessageSquare className="h-3 w-3" /> Observaciones del Administrador
                               </div>
-                              <p className="text-orange-900 font-medium text-sm md:text-base">{reg.notes}</p>
+                              <p className="text-orange-900 font-medium text-xs md:text-sm">{reg.notes}</p>
                             </div>
                           )}
                         </div>
 
-                        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 w-full lg:w-auto">
+                        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 w-full lg:w-auto">
                           {reg.appointmentDate && (
-                            <div className="bg-blue-50 p-4 md:p-6 rounded-xl md:rounded-[2rem] border-2 border-blue-100 w-full sm:min-w-[240px]">
-                              <div className="flex items-center gap-2 text-blue-700 font-black text-[10px] md:text-xs uppercase tracking-widest mb-3">
-                                <CalendarRange className="h-5 w-5" /> Cita Presencial
+                            <div className="bg-blue-50 p-3 md:p-4 rounded-xl border-2 border-blue-100 w-full sm:min-w-[200px]">
+                              <div className="flex items-center gap-2 text-blue-700 font-black text-[8px] md:text-[10px] uppercase tracking-widest mb-2">
+                                <CalendarRange className="h-4 w-4" /> Cita Presencial
                               </div>
-                              <p className="text-2xl md:text-3xl font-black text-primary tracking-tighter">
+                              <p className="text-xl md:text-2xl font-black text-primary tracking-tighter">
                                 {format(new Date(reg.appointmentDate), 'dd/MM/yyyy')}
                               </p>
-                              <p className="text-[10px] md:text-xs font-bold text-blue-600/60 mt-1 uppercase tracking-tighter">Acude a la sede con tus documentos</p>
+                              <p className="text-[8px] md:text-[10px] font-bold text-blue-600/60 mt-0.5 uppercase tracking-tighter">Acude a la sede con tus documentos</p>
                             </div>
                           )}
                           
@@ -180,7 +180,7 @@ function DashboardContent() {
                             className="text-muted-foreground hover:text-destructive hover:bg-destructive/10 rounded-full transition-all absolute top-0 right-0 md:static"
                             title="Eliminar preinscripción"
                           >
-                            <X className="h-5 w-5 md:h-6 md:w-6" />
+                            <X className="h-4 w-4 md:h-5 md:w-5" />
                           </Button>
                         </div>
                       </div>
@@ -192,42 +192,42 @@ function DashboardContent() {
           </div>
         )}
 
-        <header className="mb-12">
-          <div className="flex items-center gap-2 text-accent mb-2">
-            <span className="font-bold uppercase tracking-widest text-[10px] md:text-xs">Oferta Académica Digital</span>
+        <header className="mb-8">
+          <div className="flex items-center gap-2 text-accent mb-1.5">
+            <span className="font-bold uppercase tracking-widest text-[8px] md:text-[10px]">Oferta Académica Digital</span>
           </div>
-          <h1 className="text-3xl md:text-5xl font-black text-primary mb-4 tracking-tight">Catálogo de Carreras (PNF)</h1>
-          <p className="text-muted-foreground max-w-2xl mb-8 text-base md:text-lg">
+          <h1 className="text-2xl md:text-3xl font-black text-primary mb-2 tracking-tight uppercase">Catálogo de Carreras (PNF)</h1>
+          <p className="text-muted-foreground max-w-xl mb-6 text-sm md:text-base">
             Explora nuestra oferta académica gestionada en tiempo real por la UPTJAA. Selecciona tu programa para iniciar tu preinscripción digital.
           </p>
           
-          <div className="relative max-w-xl group w-full">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 md:h-6 md:w-6 text-muted-foreground group-focus-within:text-accent transition-colors" />
+          <div className="relative max-w-lg group w-full">
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 md:h-5 md:w-5 text-muted-foreground group-focus-within:text-accent transition-colors" />
             <Input 
               placeholder="¿Qué carrera deseas estudiar?" 
-              className="pl-12 pr-12 h-12 md:h-14 rounded-xl md:rounded-2xl border-2 shadow-sm focus-visible:ring-accent text-base md:text-lg w-full" 
+              className="pl-10 pr-10 h-10 md:h-12 rounded-xl border-2 shadow-sm focus-visible:ring-accent text-sm md:text-base w-full" 
               value={searchTerm}
               onChange={(e) => handleSearchChange(e.target.value)}
             />
             {searchTerm && (
               <button 
                 onClick={clearSearch}
-                className="absolute right-4 top-1/2 -translate-y-1/2 p-1 hover:bg-secondary rounded-full text-muted-foreground hover:text-primary transition-all"
+                className="absolute right-3.5 top-1/2 -translate-y-1/2 p-1 hover:bg-secondary rounded-full text-muted-foreground hover:text-primary transition-all"
               >
-                <X className="h-4 w-4 md:h-5 md:w-5" />
+                <X className="h-3.5 w-3.5 md:h-4 md:w-4" />
               </button>
             )}
           </div>
         </header>
 
         {filteredCareers.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
             {filteredCareers.map((career) => {
               const specificImg = PlaceHolderImages.find(img => img.id === career.imageKey);
               
               return (
-                <Card key={career.id} className="group overflow-hidden border-none shadow-md md:shadow-lg hover:shadow-2xl transition-all flex flex-col hover:-translate-y-2 duration-500 rounded-[1.5rem] md:rounded-[2rem]">
-                  <div className="relative h-48 md:h-56 overflow-hidden">
+                <Card key={career.id} className="group overflow-hidden border-none shadow-md hover:shadow-xl transition-all flex flex-col hover:-translate-y-1.5 duration-500 rounded-2xl">
+                  <div className="relative h-40 md:h-44 overflow-hidden">
                     <Image
                       src={specificImg?.imageUrl || "https://picsum.photos/seed/career/600/400"}
                       alt={career.name}
@@ -235,31 +235,31 @@ function DashboardContent() {
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                       className="object-cover group-hover:scale-110 transition-transform duration-700"
                     />
-                    <div className="absolute top-4 right-4">
-                      <span className="bg-white/90 text-primary text-[8px] md:text-[10px] font-black uppercase tracking-wider px-3 md:px-4 py-1.5 rounded-full backdrop-blur-md shadow-lg border border-primary/10">
+                    <div className="absolute top-3 right-3">
+                      <span className="bg-white/90 text-primary text-[7px] md:text-[9px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full backdrop-blur-md shadow-lg border border-primary/10">
                         Admisión Abierta
                       </span>
                     </div>
                   </div>
-                  <CardHeader className="pb-2">
-                    <CardTitle className="text-xl md:text-2xl text-primary font-black group-hover:text-accent transition-colors">
+                  <CardHeader className="p-4 pb-1">
+                    <CardTitle className="text-lg md:text-xl text-primary font-black group-hover:text-accent transition-colors uppercase tracking-tight">
                       {career.name}
                     </CardTitle>
-                    <CardDescription className="line-clamp-2 text-sm md:text-base leading-relaxed">
+                    <CardDescription className="line-clamp-2 text-xs md:text-sm leading-relaxed min-h-[2.5rem]">
                       {career.description}
                     </CardDescription>
                   </CardHeader>
-                  <CardContent className="flex-1">
-                    <div className="flex items-center gap-2 md:gap-3 text-xs md:text-sm text-primary/70 bg-secondary/30 p-2 md:p-3 rounded-xl border border-dashed border-accent/20">
-                      <CalendarDays className="h-4 w-4 md:h-5 md:w-5 text-accent" />
+                  <CardContent className="p-4 pt-2 flex-1">
+                    <div className="flex items-center gap-2 text-[10px] md:text-xs text-primary/70 bg-secondary/30 p-2 rounded-lg border border-dashed border-accent/20">
+                      <CalendarDays className="h-3.5 w-3.5 text-accent" />
                       <span className="font-bold">Jornada: {globalSettings?.startDate ? formattedDates : career.enrollmentDates}</span>
                     </div>
                   </CardContent>
-                  <CardFooter className="pt-4">
+                  <CardFooter className="p-4 pt-0">
                     <Link href={`/careers/${career.id}`} className="w-full">
-                      <Button className="w-full bg-primary hover:bg-primary/90 flex items-center justify-between group/btn px-6 md:px-8 py-6 md:py-7 rounded-xl md:rounded-2xl text-lg md:text-xl font-black shadow-xl shadow-primary/10 transition-all">
+                      <Button className="w-full h-10 md:h-12 bg-primary hover:bg-primary/90 flex items-center justify-between group/btn px-4 md:px-6 rounded-xl text-md md:text-lg font-black shadow-lg shadow-primary/10 transition-all uppercase tracking-tighter">
                         Preinscribirse
-                        <ArrowRight className="h-5 w-5 md:h-6 md:w-6 transition-transform group-hover/btn:translate-x-2" />
+                        <ArrowRight className="h-4 w-4 md:h-5 md:w-5 transition-transform group-hover/btn:translate-x-1.5" />
                       </Button>
                     </Link>
                   </CardFooter>
@@ -268,35 +268,35 @@ function DashboardContent() {
             })}
           </div>
         ) : (
-          <div className="text-center py-16 md:py-24 animate-in zoom-in-95 duration-700 flex flex-col items-center p-4">
-            <div className="bg-secondary/40 p-8 md:p-10 rounded-full mb-6 md:mb-8 relative">
-              <Search className="h-16 w-16 md:h-20 md:w-20 text-muted-foreground opacity-30" />
+          <div className="text-center py-12 md:py-16 animate-in zoom-in-95 duration-700 flex flex-col items-center p-4">
+            <div className="bg-secondary/40 p-6 md:p-8 rounded-full mb-4 md:mb-6 relative">
+              <Search className="h-12 w-12 md:h-16 md:w-16 text-muted-foreground opacity-30" />
             </div>
-            <p className="text-2xl md:text-3xl font-black text-primary mb-2 md:mb-4">No se encontraron resultados</p>
-            <p className="text-base md:text-xl text-muted-foreground mb-8 md:mb-10 max-w-md">
+            <p className="text-xl md:text-2xl font-black text-primary mb-1.5 md:mb-2">No se encontraron resultados</p>
+            <p className="text-sm md:text-base text-muted-foreground mb-6 md:mb-8 max-w-md">
               Prueba con otro término o limpia los filtros.
             </p>
-            <Button onClick={clearSearch} variant="outline" className="border-accent text-accent hover:bg-accent hover:text-white rounded-xl md:rounded-2xl px-8 md:px-12 h-14 md:h-16 text-lg md:text-xl font-black transition-all">
+            <Button onClick={clearSearch} variant="outline" className="border-accent text-accent hover:bg-accent hover:text-white rounded-xl px-6 md:px-8 h-10 md:h-12 text-sm md:text-base font-black transition-all">
               Ver Todas las Carreras
             </Button>
           </div>
         )}
       </main>
 
-      <footer className="border-t py-12 md:py-16 bg-white/50 backdrop-blur-md mt-12 md:mt-20">
+      <footer className="border-t py-8 md:py-10 bg-white/50 backdrop-blur-md mt-8">
         <div className="container mx-auto px-4 text-center">
-          <div className="inline-flex flex-col md:flex-row items-center justify-center gap-6 md:gap-16 p-6 md:p-8 rounded-[2rem] md:rounded-[3rem] bg-secondary/10 border border-accent/5 shadow-inner w-full max-w-3xl">
-            <div className="flex items-center gap-4">
-              <div className="p-3 bg-accent/10 rounded-2xl">
-                <Phone className="h-6 w-6 md:h-8 md:w-8 text-accent" />
+          <div className="inline-flex flex-col md:flex-row items-center justify-center gap-4 md:gap-10 p-4 md:p-6 rounded-2xl md:rounded-[2rem] bg-secondary/10 border border-accent/5 shadow-inner w-full max-w-2xl">
+            <div className="flex items-center gap-3">
+              <div className="p-2.5 bg-accent/10 rounded-xl">
+                <Phone className="h-5 w-5 md:h-6 md:w-6 text-accent" />
               </div>
               <div className="text-left">
-                <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">Soporte Técnico</p>
-                <span className="text-xl md:text-2xl text-primary font-black">0412-312-9614</span>
+                <p className="text-[8px] font-black text-muted-foreground uppercase tracking-widest">Soporte Técnico</p>
+                <span className="text-lg md:text-xl text-primary font-black">0412-312-9614</span>
               </div>
             </div>
           </div>
-          <p className="mt-8 md:mt-12 text-xs md:text-sm text-muted-foreground/60 font-medium">
+          <p className="mt-6 md:mt-8 text-[10px] md:text-xs text-muted-foreground/60 font-medium">
             &copy; {new Date().getFullYear()} UPTJAA - Portal Conectado a Firestore Cloud Database.
           </p>
         </div>
@@ -309,9 +309,9 @@ export default function DashboardPage() {
   return (
     <Suspense fallback={
       <div className="min-h-screen flex items-center justify-center bg-background">
-        <div className="flex flex-col items-center gap-4 p-6 text-center">
-          <Loader2 className="h-12 w-12 animate-spin text-primary" />
-          <p className="text-primary font-bold italic text-sm md:text-base">Iniciando sesión segura...</p>
+        <div className="flex flex-col items-center gap-3 p-6 text-center">
+          <Loader2 className="h-10 w-10 animate-spin text-primary" />
+          <p className="text-primary font-bold italic text-xs">Iniciando sesión segura...</p>
         </div>
       </div>
     }>
