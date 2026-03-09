@@ -303,7 +303,7 @@ export default function Home() {
                           "Formamos a los arquitectos que construyen el mundo del mañana a través del código y la inteligencia."
                         </p>
                         <p className="text-base font-medium text-primary/80 leading-relaxed bg-gray-50 p-6 rounded-[2rem] border-l-[8px] border-accent">
-                          El Programa Nacional de Formación en Informática es la punta de lanza tecnológica de nuestra institución. Aquí, los estudiantes dominan desde la algoritmia básica hasta los sistemas complejos de IA.
+                          El Programa Nacional de Formación en Informática es la punta de lanza tecnológica de nuestra institution. Aquí, los estudiantes dominan desde la algoritmia básica hasta los sistemas complejos de IA.
                         </p>
                       </section>
 
@@ -844,7 +844,6 @@ export default function Home() {
     <div className="flex flex-col min-h-screen bg-[#F8FAFC] overflow-x-hidden scroll-smooth">
       <header className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-[1100px] h-14 md:h-16 bg-white/95 backdrop-blur-2xl border border-gray-100 shadow-2xl rounded-full transition-all duration-500">
         <div className="h-full px-5 md:px-8 flex justify-between items-center gap-4">
-          {/* Logo Section */}
           <div className="flex justify-start">
             <Link href="/" className="flex items-center gap-3 shrink-0 group">
               <div className="relative w-10 h-10">
@@ -859,12 +858,10 @@ export default function Home() {
             </Link>
           </div>
 
-          {/* Nav Section */}
           <nav className="hidden lg:flex items-center gap-8 xl:gap-12">
             <NavLinks />
           </nav>
 
-          {/* Auth Section */}
           <div className="flex items-center gap-4">
             <div className="hidden sm:flex items-center gap-8">
               <Link href="/login" className="text-[10px] md:text-xs font-black uppercase tracking-widest text-[#284D99] hover:text-[#4DCEE5] transition-all">Iniciar Sesión</Link>
@@ -1039,38 +1036,38 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="redes-sociales" className="py-12 md:py-24 bg-[#0F172A] text-white overflow-hidden relative scroll-mt-24">
+        <section id="redes-sociales" className="py-10 md:py-16 bg-[#0F172A] text-white overflow-hidden relative scroll-mt-24">
           <div className="absolute inset-0 opacity-20 pointer-events-none">
             <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-accent rounded-full blur-[150px]"></div>
             <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-[#284D99] rounded-full blur-[100px]"></div>
           </div>
 
           <div className="container mx-auto px-6 relative z-10">
-            <div className="text-center space-y-4 mb-16">
+            <div className="text-center space-y-3 mb-12">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-accent/20 backdrop-blur-md rounded-full border border-white/10">
                 <Share2 className="h-4 w-4 text-accent" />
                 <span className="text-[10px] font-black text-accent uppercase tracking-[0.5em]">Ecosistema Digital</span>
               </div>
-              <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tighter leading-none">NUESTRA <br/><span className="text-[#4DCEE5] italic">COMUNIDAD</span></h2>
-              <p className="text-base md:text-lg font-medium text-white/60 max-w-2xl mx-auto">Síguenos en nuestras plataformas oficiales para estar al día con los procesos de admisión.</p>
+              <h2 className="text-2xl md:text-4xl font-black uppercase tracking-tighter leading-none">NUESTRA <br/><span className="text-[#4DCEE5] italic">COMUNIDAD</span></h2>
+              <p className="text-sm md:text-base font-medium text-white/60 max-w-2xl mx-auto">Síguenos en nuestras plataformas oficiales para estar al día con los procesos de admisión.</p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
               {[
-                { name: "Instagram", icon: <Instagram className="h-8 w-8" />, handle: "@uptjaa.oficial", url: "https://www.instagram.com/uptjaa.oficial/", color: "hover:bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7]" },
-                { name: "Facebook", icon: <Facebook className="h-8 w-8" />, handle: "UPTJAA Oficial", url: "https://www.facebook.com/p/UPT-Jos%C3%A9-Antonio-Anzo%C3%A1tegui-Uptjaa-100064183145081/", color: "hover:bg-[#1877F2]" },
-                { name: "Twitter / X", icon: <svg className="h-8 w-8" viewBox="0 0 24 24" fill="currentColor"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-9.56-6.638 9.56H.474l8.6-9.83L0 1.154h7.594l5.243 6.932 6.064-6.932zm-1.292 19.49h2.039L6.486 3.24H4.298l13.311 17.403z"/></svg>, handle: "@UPTJAAOficial", url: "https://x.com/UPTJAAOficial", color: "hover:bg-black" },
-                { name: "YouTube", icon: <Youtube className="h-8 w-8" />, handle: "UPTJAA TV", url: "https://www.youtube.com/@uptjaaoficial5828", color: "hover:bg-[#FF0000]" },
+                { name: "Instagram", icon: <Instagram className="h-7 w-7" />, handle: "@uptjaa.oficial", url: "https://www.instagram.com/uptjaa.oficial/", color: "hover:bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7]" },
+                { name: "Facebook", icon: <Facebook className="h-7 w-7" />, handle: "UPTJAA Oficial", url: "https://www.facebook.com/p/UPT-Jos%C3%A9-Antonio-Anzo%C3%A1tegui-Uptjaa-100064183145081/", color: "hover:bg-[#1877F2]" },
+                { name: "Twitter / X", icon: <svg className="h-7 w-7" viewBox="0 0 24 24" fill="currentColor"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-9.56-6.638 9.56H.474l8.6-9.83L0 1.154h7.594l5.243 6.932 6.064-6.932zm-1.292 19.49h2.039L6.486 3.24H4.298l13.311 17.403z"/></svg>, handle: "@UPTJAAOficial", url: "https://x.com/UPTJAAOficial", color: "hover:bg-black" },
+                { name: "YouTube", icon: <Youtube className="h-7 w-7" />, handle: "UPTJAA TV", url: "https://www.youtube.com/@uptjaaoficial5828", color: "hover:bg-[#FF0000]" },
               ].map((social, i) => (
-                <Link key={i} href={social.url} target="_blank" rel="noopener noreferrer" className={cn("group p-6 rounded-[2.5rem] bg-white/5 border border-white/10 backdrop-blur-xl transition-all duration-500 flex flex-col items-center justify-center gap-6 text-center", social.color)}>
-                  <div className="p-4 rounded-[1.5rem] bg-white/10 group-hover:bg-white group-hover:text-primary transition-all duration-500 scale-110">
+                <Link key={i} href={social.url} target="_blank" rel="noopener noreferrer" className={cn("group p-5 rounded-[2.5rem] bg-white/5 border border-white/10 backdrop-blur-xl transition-all duration-500 flex flex-col items-center justify-center gap-5 text-center", social.color)}>
+                  <div className="p-3 rounded-[1.2rem] bg-white/10 group-hover:bg-white group-hover:text-primary transition-all duration-500 scale-110">
                     {social.icon}
                   </div>
                   <div className="space-y-1">
-                    <h4 className="font-black uppercase text-[10px] tracking-[0.3em] text-accent group-hover:text-white transition-colors">{social.name}</h4>
-                    <p className="font-bold text-lg group-hover:scale-105 transition-transform tracking-tight">{social.handle}</p>
+                    <h4 className="font-black uppercase text-[9px] tracking-[0.3em] text-accent group-hover:text-white transition-colors">{social.name}</h4>
+                    <p className="font-bold text-base group-hover:scale-105 transition-transform tracking-tight">{social.handle}</p>
                   </div>
-                  <div className="pt-2 opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-2 text-[9px] font-black uppercase tracking-widest text-white">
+                  <div className="pt-1 opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-2 text-[8px] font-black uppercase tracking-widest text-white">
                     Ver Perfil <ArrowRight className="h-3 w-3" />
                   </div>
                 </Link>
