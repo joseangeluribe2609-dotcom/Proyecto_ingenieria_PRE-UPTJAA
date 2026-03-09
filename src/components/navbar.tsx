@@ -4,7 +4,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { LogOut, LayoutDashboard, Settings, RefreshCw } from "lucide-react";
+import { LogOut, LayoutDashboard, Settings, RefreshCw, Home, Users, MapPin, Share2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { usePathname, useRouter } from "next/navigation";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
@@ -65,31 +65,46 @@ export function Navbar() {
   if (isAuthPage) return null;
 
   return (
-    <nav className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-6xl border bg-white/90 backdrop-blur-xl shadow-2xl h-16 rounded-full transition-all">
-      <div className="container mx-auto px-4 h-full flex items-center justify-between gap-8 md:gap-12 overflow-hidden">
+    <nav className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-7xl border bg-white/90 backdrop-blur-xl shadow-2xl h-16 rounded-full transition-all">
+      <div className="container mx-auto px-4 h-full flex items-center justify-between gap-4 overflow-hidden">
         <Link href="/dashboard" className="flex items-center gap-2 md:gap-3 shrink-0 group">
           <div className="relative w-8 h-8 md:w-10 md:h-10">
             <Image src={logoImage?.imageUrl || ""} alt="Logo" fill className="object-contain" />
           </div>
           <span className="font-headline font-black text-lg md:text-xl tracking-tighter text-primary whitespace-nowrap uppercase hidden sm:inline">
-            PREINSCRIPCIONES-<span className="text-transparent bg-clip-text bg-gradient-to-r from-accent to-primary">UPTJAA</span>
+            UPTJAA
           </span>
-          <span className="font-headline font-black text-lg tracking-tighter text-primary sm:hidden">UPTJAA</span>
         </Link>
 
-        <div className="flex items-center gap-2 md:gap-6 overflow-x-auto no-scrollbar">
-          <div className="flex items-center gap-2 md:gap-5 whitespace-nowrap">
+        {/* Enlaces de Navegación Institucional */}
+        <div className="hidden lg:flex items-center gap-6 xl:gap-8 px-6 border-x border-gray-100 mx-2">
+          <Link href="/#inicio" className="text-[10px] font-black text-primary uppercase tracking-widest hover:text-accent transition-colors flex items-center gap-2">
+            <Home className="h-3 w-3" /> Inicio
+          </Link>
+          <Link href="/#nuestra-institucion" className="text-[10px] font-black text-primary uppercase tracking-widest hover:text-accent transition-colors flex items-center gap-2">
+            <Users className="h-3 w-3" /> Institución
+          </Link>
+          <Link href="/#ubicanos-aqui" className="text-[10px] font-black text-primary uppercase tracking-widest hover:text-accent transition-colors flex items-center gap-2">
+            <MapPin className="h-3 w-3" /> Ubicación
+          </Link>
+          <Link href="/#redes-sociales" className="text-[10px] font-black text-primary uppercase tracking-widest hover:text-accent transition-colors flex items-center gap-2">
+            <Share2 className="h-3 w-3" /> Redes
+          </Link>
+        </div>
+
+        <div className="flex items-center gap-2 md:gap-4 overflow-x-auto no-scrollbar">
+          <div className="flex items-center gap-2 md:gap-3 whitespace-nowrap">
             {!isAdminPath ? (
               <>
-                <Link href="/dashboard" className="hidden xs:block">
-                  <Button variant="ghost" className="flex items-center gap-2 font-black text-xs md:text-base rounded-full h-10 px-3 md:px-4">
+                <Link href="/dashboard">
+                  <Button variant="ghost" className="flex items-center gap-2 font-black text-[10px] md:text-xs rounded-full h-9 px-3">
                     <LayoutDashboard className="h-4 w-4" />
-                    <span className="hidden md:inline">Catálogo</span>
+                    <span className="hidden sm:inline">Catálogo</span>
                   </Button>
                 </Link>
                 {isAdminUser && (
                   <Link href="/admin/dashboard">
-                    <Button variant="outline" className="flex items-center gap-2 font-black text-xs md:text-base border-accent text-accent rounded-full h-10 px-3 md:px-4">
+                    <Button variant="outline" className="flex items-center gap-2 font-black text-[10px] md:text-xs border-accent text-accent rounded-full h-9 px-3">
                       <Settings className="h-4 w-4" />
                       <span>Admin</span>
                     </Button>
