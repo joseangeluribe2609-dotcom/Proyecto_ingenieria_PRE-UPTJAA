@@ -82,13 +82,13 @@ export function Navbar() {
             <Home className="h-3 w-3" /> Inicio
           </Link>
           <Link href="/#nuestra-institucion" className="text-[10px] font-black text-primary uppercase tracking-widest hover:text-accent transition-colors flex items-center gap-2">
-            <Users className="h-3 w-3" /> Institución
+            <Users className="h-3 w-3" /> Nuestra Institución
           </Link>
           <Link href="/#ubicanos-aqui" className="text-[10px] font-black text-primary uppercase tracking-widest hover:text-accent transition-colors flex items-center gap-2">
-            <MapPin className="h-3 w-3" /> Ubicación
+            <MapPin className="h-3 w-3" /> Ubícanos Aquí
           </Link>
           <Link href="/#redes-sociales" className="text-[10px] font-black text-primary uppercase tracking-widest hover:text-accent transition-colors flex items-center gap-2">
-            <Share2 className="h-3 w-3" /> Redes
+            <Share2 className="h-3 w-3" /> Redes Sociales
           </Link>
         </div>
 
