@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState, useMemo } from "react";
@@ -221,38 +220,38 @@ export default function AdminPlusPage() {
   return (
     <div className="min-h-screen bg-[#F0F4F8]">
       <Navbar />
-      <main className="container mx-auto px-6 pt-24 pb-10 space-y-10">
+      <main className="container mx-auto px-4 pt-20 pb-6 space-y-6">
         <div className="flex justify-between items-center">
           <div>
-            <h1 className="text-4xl font-black text-primary tracking-tight uppercase flex items-center gap-3">
-              <Settings2 className="h-10 w-10 text-accent" />
+            <h1 className="text-2xl font-black text-primary tracking-tight uppercase flex items-center gap-2">
+              <Settings2 className="h-6 w-6 text-accent" />
               ADMIN+ CONFIGURACIÓN
             </h1>
-            <p className="text-primary/60 font-medium italic">Gestión de Personal y Parámetros Globales</p>
+            <p className="text-[10px] text-primary/60 font-medium italic">Gestión de Personal y Parámetros Globales</p>
           </div>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-10">
-          <Card className="border-none shadow-2xl rounded-[3rem] bg-white p-10 space-y-8 h-fit">
+        <div className="grid lg:grid-cols-2 gap-6">
+          <Card className="border-none shadow-lg rounded-2xl bg-white p-6 space-y-4 h-fit">
             <div>
-              <h3 className="text-3xl font-black text-primary uppercase tracking-tighter flex items-center gap-3">
-                <UserPlus className="h-10 w-10 text-accent" />
+              <h3 className="text-xl font-black text-primary uppercase tracking-tighter flex items-center gap-2">
+                <UserPlus className="h-6 w-6 text-accent" />
                 Nuevo Administrador
               </h3>
-              <p className="text-muted-foreground font-medium">Registro de personal para la gestión de admisiones.</p>
+              <p className="text-[10px] text-muted-foreground font-medium">Registro de personal para la gestión de admisiones.</p>
             </div>
 
-            <form onSubmit={handleRegisterNewAdmin} className="grid grid-cols-2 gap-6">
-              <div className="space-y-2">
-                <Label className="font-bold text-xs uppercase tracking-widest text-muted-foreground">Nombre</Label>
-                <Input required placeholder="Ej: Juan" value={newAdmin.name} onChange={e => setNewAdmin({...newAdmin, name: e.target.value})} className="h-12 rounded-xl" />
+            <form onSubmit={handleRegisterNewAdmin} className="grid grid-cols-2 gap-4">
+              <div className="space-y-1">
+                <Label className="font-bold text-[8px] uppercase tracking-widest text-muted-foreground">Nombre</Label>
+                <Input required placeholder="Ej: Juan" value={newAdmin.name} onChange={e => setNewAdmin({...newAdmin, name: e.target.value})} className="h-9 rounded-lg text-xs" />
               </div>
-              <div className="space-y-2">
-                <Label className="font-bold text-xs uppercase tracking-widest text-muted-foreground">Apellido</Label>
-                <Input required placeholder="Ej: Perez" value={newAdmin.lastname} onChange={e => setNewAdmin({...newAdmin, lastname: e.target.value})} className="h-12 rounded-xl" />
+              <div className="space-y-1">
+                <Label className="font-bold text-[8px] uppercase tracking-widest text-muted-foreground">Apellido</Label>
+                <Input required placeholder="Ej: Perez" value={newAdmin.lastname} onChange={e => setNewAdmin({...newAdmin, lastname: e.target.value})} className="h-9 rounded-lg text-xs" />
               </div>
-              <div className="space-y-2">
-                <Label className="font-bold text-xs uppercase tracking-widest text-muted-foreground">Teléfono</Label>
+              <div className="space-y-1">
+                <Label className="font-bold text-[8px] uppercase tracking-widest text-muted-foreground">Teléfono</Label>
                 <Input 
                   required 
                   placeholder="0412..." 
@@ -261,16 +260,16 @@ export default function AdminPlusPage() {
                     const val = e.target.value.replace(/[^0-9]/g, '');
                     setNewAdmin({...newAdmin, phone: val.slice(0, 13)});
                   }} 
-                  className="h-12 rounded-xl"
+                  className="h-9 rounded-lg text-xs"
                   inputMode="tel"
                   maxLength={13}
                 />
               </div>
-              <div className="space-y-2">
-                <Label className="font-bold text-xs uppercase tracking-widest text-muted-foreground">Cédula</Label>
-                <div className="flex gap-2">
+              <div className="space-y-1">
+                <Label className="font-bold text-[8px] uppercase tracking-widest text-muted-foreground">Cédula</Label>
+                <div className="flex gap-1.5">
                   <Select value={newAdmin.nationality} onValueChange={v => setNewAdmin({...newAdmin, nationality: v})}>
-                    <SelectTrigger className="w-20 h-12 rounded-xl"><SelectValue /></SelectTrigger>
+                    <SelectTrigger className="w-14 h-9 rounded-lg text-xs"><SelectValue /></SelectTrigger>
                     <SelectContent>
                       <SelectItem value="V">V</SelectItem>
                       <SelectItem value="E">E</SelectItem>
@@ -281,144 +280,144 @@ export default function AdminPlusPage() {
                     placeholder="31..." 
                     value={newAdmin.cedula} 
                     onChange={e => setNewAdmin({...newAdmin, cedula: e.target.value.replace(/[^0-9]/g, '').slice(0, 10)})} 
-                    className="h-12 rounded-xl flex-1" 
+                    className="h-9 rounded-lg flex-1 text-xs" 
                     maxLength={10}
                   />
                 </div>
               </div>
-              <div className="space-y-2 col-span-2">
-                <Label className="font-bold text-xs uppercase tracking-widest text-muted-foreground">Correo Electrónico</Label>
-                <Input required type="email" placeholder="admin@uptjaa.edu.ve" value={newAdmin.email} onChange={e => setNewAdmin({...newAdmin, email: e.target.value})} className="h-12 rounded-xl" />
+              <div className="space-y-1 col-span-2">
+                <Label className="font-bold text-[8px] uppercase tracking-widest text-muted-foreground">Correo Electrónico</Label>
+                <Input required type="email" placeholder="admin@uptjaa.edu.ve" value={newAdmin.email} onChange={e => setNewAdmin({...newAdmin, email: e.target.value})} className="h-9 rounded-lg text-xs" />
               </div>
-              <div className="space-y-2">
-                <Label className="font-bold text-xs uppercase tracking-widest text-muted-foreground">Contraseña (6 dígitos)</Label>
+              <div className="space-y-1">
+                <Label className="font-bold text-[8px] uppercase tracking-widest text-muted-foreground">Contraseña (6 dígitos)</Label>
                 <div className="relative">
-                  <Input required type={showPassword ? "text" : "password"} placeholder="••••••" value={newAdmin.password} onChange={e => setNewAdmin({...newAdmin, password: e.target.value})} className="h-12 rounded-xl pr-10" />
-                  <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-primary">
-                    {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+                  <Input required type={showPassword ? "text" : "password"} placeholder="••••••" value={newAdmin.password} onChange={e => setNewAdmin({...newAdmin, password: e.target.value})} className="h-9 rounded-lg pr-8 text-xs" />
+                  <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-primary">
+                    {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
                 </div>
               </div>
-              <div className="space-y-2">
-                <Label className="font-bold text-xs uppercase tracking-widest text-muted-foreground">Repetir Contraseña</Label>
+              <div className="space-y-1">
+                <Label className="font-bold text-[8px] uppercase tracking-widest text-muted-foreground">Repetir Contraseña</Label>
                 <div className="relative">
-                  <Input required type={showConfirmPassword ? "text" : "password"} placeholder="••••••" value={newAdmin.confirmPassword} onChange={e => setNewAdmin({...newAdmin, confirmPassword: e.target.value})} className="h-12 rounded-xl pr-10" />
-                  <button type="button" onClick={() => setShowConfirmPassword(!showConfirmPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-primary">
-                    {showConfirmPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+                  <Input required type={showConfirmPassword ? "text" : "password"} placeholder="••••••" value={newAdmin.confirmPassword} onChange={e => setNewAdmin({...newAdmin, confirmPassword: e.target.value})} className="h-9 rounded-lg pr-8 text-xs" />
+                  <button type="button" onClick={() => setShowConfirmPassword(!showConfirmPassword)} className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-primary">
+                    {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
                 </div>
               </div>
-              <Button disabled={registeringAdmin} type="submit" className="col-span-2 h-16 bg-primary text-white font-black text-lg rounded-2xl shadow-xl hover:scale-[1.02] transition-all">
-                {registeringAdmin ? <Loader2 className="animate-spin h-6 w-6" /> : "REGISTRAR ADMINISTRADOR"}
+              <Button disabled={registeringAdmin} type="submit" className="col-span-2 h-12 bg-primary text-white font-black text-sm rounded-xl shadow-md hover:scale-[1.02] transition-all">
+                {registeringAdmin ? <Loader2 className="animate-spin h-5 w-5" /> : "REGISTRAR ADMINISTRADOR"}
               </Button>
             </form>
           </Card>
 
-          <Card className="border-none shadow-xl rounded-[3rem] bg-white p-10 h-fit">
-            <h3 className="text-2xl font-black text-primary uppercase tracking-tighter mb-6 flex items-center gap-3">
-              <Users className="h-8 w-8 text-accent" />
+          <Card className="border-none shadow-lg rounded-2xl bg-white p-6 h-fit">
+            <h3 className="text-xl font-black text-primary uppercase tracking-tighter mb-4 flex items-center gap-2">
+              <Users className="h-6 w-6 text-accent" />
               Equipo Administrativo ({uniqueAdminList.length})
             </h3>
-            <div className="space-y-4">
-              {uniqueAdminList.map((admin) => (
-                <div key={admin.id} className="group relative">
-                  <div 
-                    onClick={() => setSelectedAdminDetail(admin)}
-                    className={cn("flex items-center justify-between p-6 rounded-2xl border-2 transition-all cursor-pointer", admin.isDisabled ? "bg-red-50/50 border-red-100 opacity-70" : "bg-gray-50 border-transparent hover:border-accent")}
-                  >
-                    <div className="flex items-center gap-4">
-                      <div className={cn("h-12 w-12 rounded-full flex items-center justify-center font-black text-xl", admin.isDisabled ? "bg-red-100 text-red-600" : "bg-accent/10 text-accent")}>
-                        {(admin.name || admin.email || "?")[0].toUpperCase()}
-                      </div>
-                      <div>
-                        <div className="flex items-center gap-2">
-                          <p className="font-black text-primary text-lg leading-none">
-                            {admin.name ? `${admin.name} ${admin.lastname || ''}` : admin.email || 'Administrador'}
-                          </p>
-                          {admin.isDisabled && <Badge className="bg-red-600 text-white text-[8px] h-4 uppercase px-1">Inactivo</Badge>}
+            <ScrollArea className="h-[400px]">
+              <div className="space-y-2 pr-4">
+                {uniqueAdminList.map((admin) => (
+                  <div key={admin.id} className="group relative">
+                    <div 
+                      onClick={() => setSelectedAdminDetail(admin)}
+                      className={cn("flex items-center justify-between p-3 rounded-xl border transition-all cursor-pointer", admin.isDisabled ? "bg-red-50/50 border-red-100 opacity-70" : "bg-gray-50 border-transparent hover:border-accent")}
+                    >
+                      <div className="flex items-center gap-3">
+                        <div className={cn("h-8 w-8 rounded-full flex items-center justify-center font-black text-sm", admin.isDisabled ? "bg-red-100 text-red-600" : "bg-accent/10 text-accent")}>
+                          {(admin.name || admin.email || "?")[0].toUpperCase()}
                         </div>
-                        <p className="text-xs font-bold text-muted-foreground uppercase mt-1">C.I: {admin.cedula}</p>
+                        <div>
+                          <div className="flex items-center gap-1.5">
+                            <p className="font-black text-primary text-sm leading-none">
+                              {admin.name ? `${admin.name} ${admin.lastname || ''}` : admin.email || 'Administrador'}
+                            </p>
+                            {admin.isDisabled && <Badge className="bg-red-600 text-white text-[6px] h-3 uppercase px-1">Inactivo</Badge>}
+                          </div>
+                          <p className="text-[8px] font-bold text-muted-foreground uppercase mt-0.5">C.I: {admin.cedula}</p>
+                        </div>
                       </div>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Button 
-                        onClick={(e) => { e.stopPropagation(); setSelectedAdminHistoryId(admin.id); }}
-                        variant="ghost" 
-                        size="icon" 
-                        title="Ver Historial de Actividad"
-                        className="text-primary hover:text-accent hover:bg-accent/10"
-                      >
-                        <History className="h-5 w-5" />
-                      </Button>
-                      {isSuperAdmin && admin.cedula !== "V-31964109" && (
+                      <div className="flex items-center gap-1">
                         <Button 
-                          onClick={(e) => { e.stopPropagation(); handleToggleAdminStatus(admin); }}
+                          onClick={(e) => { e.stopPropagation(); setSelectedAdminHistoryId(admin.id); }}
                           variant="ghost" 
                           size="icon" 
-                          title={admin.isDisabled ? "Habilitar Acceso" : "Inhabilitar Acceso"}
-                          className={cn(admin.isDisabled ? "text-green-500 hover:text-green-700 hover:bg-green-50" : "text-red-400 hover:text-red-600 hover:bg-red-50")}
+                          className="h-7 w-7 text-primary hover:text-accent hover:bg-accent/10"
                         >
-                          {admin.isDisabled ? <UserCheck className="h-5 w-5" /> : <UserX className="h-5 w-5" />}
+                          <History className="h-4 w-4" />
                         </Button>
-                      )}
+                        {isSuperAdmin && admin.cedula !== "V-31964109" && (
+                          <Button 
+                            onClick={(e) => { e.stopPropagation(); handleToggleAdminStatus(admin); }}
+                            variant="ghost" 
+                            size="icon" 
+                            className={cn("h-7 w-7", admin.isDisabled ? "text-green-500 hover:text-green-700" : "text-red-400 hover:text-red-600")}
+                          >
+                            {admin.isDisabled ? <UserCheck className="h-4 w-4" /> : <UserX className="h-4 w-4" />}
+                          </Button>
+                        )}
+                      </div>
                     </div>
                   </div>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            </ScrollArea>
           </Card>
         </div>
 
-        <Card className="border-none shadow-2xl rounded-[3rem] bg-white p-12 space-y-10">
-          <div className="text-center space-y-2">
-            <h3 className="text-3xl font-black text-primary uppercase tracking-tighter flex items-center justify-center gap-3">
-              <CalendarRange className="h-10 w-10 text-accent" />
+        <Card className="border-none shadow-lg rounded-2xl bg-white p-8 space-y-6">
+          <div className="text-center space-y-1">
+            <h3 className="text-xl font-black text-primary uppercase tracking-tighter flex items-center justify-center gap-2">
+              <CalendarRange className="h-6 w-6 text-accent" />
               Periodo de Inscripciones
               <Tooltip>
                 <TooltipTrigger asChild>
                   <div className="p-1 bg-accent/10 rounded-full cursor-help hover:bg-accent/20 transition-colors">
-                    <Info className="h-6 w-6 text-accent" />
+                    <Info className="h-4 w-4 text-accent" />
                   </div>
                 </TooltipTrigger>
-                <TooltipContent className="p-4 rounded-xl border-none shadow-xl bg-primary text-white max-w-xs text-center font-bold">
-                  <p>Define las fechas para la jornada de inscripción presencial.</p>
+                <TooltipContent className="p-3 rounded-lg border-none shadow-xl bg-primary text-white max-w-xs text-center font-bold text-[10px]">
+                  <p>Define las fechas para la jornada presencial.</p>
                 </TooltipContent>
               </Tooltip>
             </h3>
           </div>
           
           <div className="flex justify-center">
-            <div className="border rounded-[3rem] p-10 bg-gray-50 shadow-inner w-full max-w-5xl">
-              <CalendarUI mode="range" selected={dateRange} onSelect={setDateRange} numberOfMonths={2} locale={es} captionLayout="dropdown" className="rounded-xl w-full" />
+            <div className="border rounded-2xl p-4 bg-gray-50 shadow-inner w-full max-w-2xl overflow-x-auto">
+              <CalendarUI mode="range" selected={dateRange} onSelect={setDateRange} numberOfMonths={2} locale={es} captionLayout="dropdown" className="rounded-lg scale-90" />
             </div>
           </div>
 
-          <div className="max-w-2xl mx-auto">
-            <Button onClick={handleSaveGlobalSettings} disabled={savingSettings} className="w-full h-24 bg-accent text-white font-black text-2xl rounded-[2rem] shadow-2xl hover:scale-[1.01] transition-all border-b-8 border-accent-foreground/20">
-              {savingSettings ? <Loader2 className="animate-spin h-10 w-10" /> : "PUBLICAR PERIODO EN EL SISTEMA"}
+          <div className="max-w-md mx-auto">
+            <Button onClick={handleSaveGlobalSettings} disabled={savingSettings} className="w-full h-12 bg-accent text-white font-black text-sm rounded-xl shadow-md hover:scale-[1.01] transition-all border-b-4 border-accent-foreground/20">
+              {savingSettings ? <Loader2 className="animate-spin h-6 w-6" /> : "PUBLICAR PERIODO"}
             </Button>
           </div>
         </Card>
 
         {/* Modal de Historial de Auditoría */}
         <Dialog open={!!selectedAdminHistoryId} onOpenChange={() => setSelectedAdminHistoryId(null)}>
-          <DialogContent className="rounded-[2.5rem] border-none shadow-2xl p-0 overflow-hidden max-w-2xl">
-            <div className="bg-accent p-8 text-white">
-              <div className="p-4 bg-white/10 rounded-2xl w-fit mb-4"><History className="h-8 w-8 text-white" /></div>
-              <DialogTitle className="text-3xl font-black uppercase tracking-tight">Historial de Auditoría</DialogTitle>
-              <DialogDescription className="text-white/70 font-bold uppercase tracking-widest text-xs mt-1">
+          <DialogContent className="rounded-3xl border-none shadow-2xl p-0 overflow-hidden max-w-xl">
+            <div className="bg-accent p-6 text-white">
+              <div className="p-3 bg-white/10 rounded-xl w-fit mb-3"><History className="h-6 w-6 text-white" /></div>
+              <DialogTitle className="text-xl font-black uppercase tracking-tight">Historial de Auditoría</DialogTitle>
+              <DialogDescription className="text-white/70 font-bold uppercase tracking-widest text-[8px] mt-0.5">
                 Actividad de {historyAdmin?.fullName || historyAdmin?.email}
               </DialogDescription>
             </div>
-            <div className="p-8 space-y-6">
-              <div className="grid grid-cols-2 gap-4">
-                <div className="p-6 bg-gray-50 rounded-2xl border text-center">
-                  <Label className="text-[10px] font-black uppercase text-muted-foreground block mb-1">Alumnos Gestionados</Label>
-                  <p className="text-4xl font-black text-primary">{adminActivityHistory?.length || 0}</p>
+            <div className="p-6 space-y-4">
+              <div className="grid grid-cols-2 gap-3">
+                <div className="p-4 bg-gray-50 rounded-xl border text-center">
+                  <Label className="text-[8px] font-black uppercase text-muted-foreground block mb-0.5">Alumnos Gestionados</Label>
+                  <p className="text-2xl font-black text-primary">{adminActivityHistory?.length || 0}</p>
                 </div>
-                <div className="p-6 bg-gray-50 rounded-2xl border text-center">
-                  <Label className="text-[10px] font-black uppercase text-muted-foreground block mb-1">Última Actividad</Label>
-                  <p className="font-black text-primary uppercase text-xs">
+                <div className="p-4 bg-gray-50 rounded-xl border text-center">
+                  <Label className="text-[8px] font-black uppercase text-muted-foreground block mb-0.5">Última Actividad</Label>
+                  <p className="font-black text-primary uppercase text-[9px]">
                     {adminActivityHistory && adminActivityHistory.length > 0 
                       ? format(new Date(adminActivityHistory[0].lastModifiedAt), "dd/MM/yyyy HH:mm") 
                       : 'Sin registros'}
@@ -426,76 +425,76 @@ export default function AdminPlusPage() {
                 </div>
               </div>
 
-              <div className="space-y-4">
-                <h4 className="font-black text-primary uppercase text-sm tracking-widest flex items-center gap-2">
-                  <BookOpen className="h-4 w-4 text-accent" /> Registros Modificados
+              <div className="space-y-3">
+                <h4 className="font-black text-primary uppercase text-[10px] tracking-widest flex items-center gap-2">
+                  <BookOpen className="h-3 w-3 text-accent" /> Registros Modificados
                 </h4>
-                <ScrollArea className="h-[300px] rounded-2xl border border-dashed p-4">
+                <ScrollArea className="h-[200px] rounded-xl border border-dashed p-3">
                   {loadingHistory ? (
                     <div className="h-full flex items-center justify-center"><Loader2 className="animate-spin text-accent" /></div>
                   ) : adminActivityHistory && adminActivityHistory.length > 0 ? (
-                    <div className="space-y-3">
+                    <div className="space-y-2">
                       {adminActivityHistory.map((reg: any) => (
-                        <div key={reg.id} className="p-4 bg-white border rounded-xl flex items-center justify-between group hover:shadow-md transition-all">
+                        <div key={reg.id} className="p-3 bg-white border rounded-lg flex items-center justify-between group hover:shadow-sm">
                           <div>
-                            <p className="font-black text-primary uppercase">{reg.applicationFirstName} {reg.applicationLastName}</p>
-                            <p className="text-[10px] font-bold text-muted-foreground uppercase">{reg.careerName}</p>
+                            <p className="font-black text-primary uppercase text-xs">{reg.applicationFirstName} {reg.applicationLastName}</p>
+                            <p className="text-[8px] font-bold text-muted-foreground uppercase">{reg.careerName}</p>
                           </div>
                           <div className="text-right">
-                            <Badge className={cn("text-[8px] h-5 uppercase font-black", 
+                            <Badge className={cn("text-[6px] h-4 uppercase font-black px-1.5", 
                               reg.status === 'Aprobado' ? 'bg-blue-100 text-blue-700' : 'bg-red-100 text-red-700'
                             )}>{reg.status}</Badge>
-                            <p className="text-[8px] font-bold text-muted-foreground mt-1">{format(new Date(reg.lastModifiedAt), "dd MMM, HH:mm", { locale: es })}</p>
+                            <p className="text-[6px] font-bold text-muted-foreground mt-0.5">{format(new Date(reg.lastModifiedAt), "dd MMM, HH:mm", { locale: es })}</p>
                           </div>
                         </div>
                       ))}
                     </div>
                   ) : (
-                    <div className="h-full flex flex-col items-center justify-center text-muted-foreground space-y-2">
-                      <Clock className="h-10 w-10 opacity-20" />
-                      <p className="font-bold text-xs uppercase tracking-widest">No hay actividad registrada</p>
+                    <div className="h-full flex flex-col items-center justify-center text-muted-foreground space-y-1">
+                      <Clock className="h-6 w-6 opacity-20" />
+                      <p className="font-bold text-[8px] uppercase tracking-widest">No hay actividad registrada</p>
                     </div>
                   )}
                 </ScrollArea>
               </div>
             </div>
-            <DialogFooter className="p-8 bg-gray-50 border-t">
-              <Button onClick={() => setSelectedAdminHistoryId(null)} className="w-full bg-primary font-bold rounded-xl h-12">Cerrar Auditoría</Button>
+            <DialogFooter className="p-6 bg-gray-50 border-t">
+              <Button onClick={() => setSelectedAdminHistoryId(null)} className="w-full bg-primary font-bold rounded-lg h-10 text-xs">Cerrar Auditoría</Button>
             </DialogFooter>
           </DialogContent>
         </Dialog>
 
         <Dialog open={!!selectedAdminDetail} onOpenChange={() => setSelectedAdminDetail(null)}>
-          <DialogContent className="rounded-[2.5rem] border-none shadow-2xl p-0 overflow-hidden max-w-md">
-            <div className="bg-primary p-8 text-white">
-              <div className="p-4 bg-white/10 rounded-2xl w-fit mb-4"><User className="h-8 w-8 text-accent" /></div>
-              <DialogTitle className="text-3xl font-black uppercase tracking-tight">
+          <DialogContent className="rounded-3xl border-none shadow-2xl p-0 overflow-hidden max-w-sm">
+            <div className="bg-primary p-6 text-white">
+              <div className="p-3 bg-white/10 rounded-xl w-fit mb-3"><User className="h-6 w-6 text-accent" /></div>
+              <DialogTitle className="text-xl font-black uppercase tracking-tight">
                 {selectedAdminDetail?.fullName || selectedAdminDetail?.name || 'Administrador'}
               </DialogTitle>
-              <DialogDescription className="text-white/60 font-bold uppercase tracking-widest text-xs mt-1">Expediente Administrativo</DialogDescription>
+              <DialogDescription className="text-white/60 font-bold uppercase tracking-widest text-[8px] mt-0.5">Expediente Administrativo</DialogDescription>
             </div>
-            <div className="p-8 space-y-6">
-              <div className="grid grid-cols-2 gap-4">
-                <div className="p-4 bg-gray-50 rounded-xl border">
-                  <Label className="text-[10px] font-black uppercase text-muted-foreground block mb-1">Cédula</Label>
-                  <p className="font-black text-primary">{selectedAdminDetail?.cedula}</p>
+            <div className="p-6 space-y-4">
+              <div className="grid grid-cols-2 gap-3">
+                <div className="p-3 bg-gray-50 rounded-lg border">
+                  <Label className="text-[8px] font-black uppercase text-muted-foreground block mb-0.5">Cédula</Label>
+                  <p className="font-black text-primary text-xs">{selectedAdminDetail?.cedula}</p>
                 </div>
-                <div className="p-4 bg-gray-50 rounded-xl border">
-                  <Label className="text-[10px] font-black uppercase text-muted-foreground block mb-1">Teléfono</Label>
-                  <p className="font-black text-primary">{selectedAdminDetail?.phone || 'No registrado'}</p>
+                <div className="p-3 bg-gray-50 rounded-lg border">
+                  <Label className="text-[8px] font-black uppercase text-muted-foreground block mb-0.5">Teléfono</Label>
+                  <p className="font-black text-primary text-xs">{selectedAdminDetail?.phone || 'No registrado'}</p>
                 </div>
               </div>
-              <div className="p-4 bg-gray-50 rounded-xl border">
-                <Label className="text-[10px] font-black uppercase text-muted-foreground block mb-1">Correo Institucional</Label>
-                <p className="font-black text-primary">{selectedAdminDetail?.email}</p>
+              <div className="p-3 bg-gray-50 rounded-lg border">
+                <Label className="text-[8px] font-black uppercase text-muted-foreground block mb-0.5">Correo Institucional</Label>
+                <p className="font-black text-primary text-xs truncate">{selectedAdminDetail?.email}</p>
               </div>
-              <div className={cn("p-4 rounded-xl border-2 border-dashed", selectedAdminDetail?.isDisabled ? "bg-red-50 border-red-200" : "bg-accent/5 border-accent/20")}>
-                <Label className={cn("text-[10px] font-black uppercase block mb-1", selectedAdminDetail?.isDisabled ? "text-red-600" : "text-accent")}>Estatus de Cuenta</Label>
-                <p className="font-black text-primary uppercase">{selectedAdminDetail?.isDisabled ? "INHABILITADO" : "ACTIVO"}</p>
+              <div className={cn("p-3 rounded-lg border-2 border-dashed", selectedAdminDetail?.isDisabled ? "bg-red-50 border-red-200" : "bg-accent/5 border-accent/20")}>
+                <Label className={cn("text-[8px] font-black uppercase block mb-0.5", selectedAdminDetail?.isDisabled ? "text-red-600" : "text-accent")}>Estatus de Cuenta</Label>
+                <p className="font-black text-primary uppercase text-xs">{selectedAdminDetail?.isDisabled ? "INHABILITADO" : "ACTIVO"}</p>
               </div>
             </div>
-            <DialogFooter className="p-8 bg-gray-50 border-t">
-              <Button onClick={() => setSelectedAdminDetail(null)} className="w-full bg-primary font-bold rounded-xl h-12">Cerrar Detalle</Button>
+            <DialogFooter className="p-6 bg-gray-50 border-t">
+              <Button onClick={() => setSelectedAdminDetail(null)} className="w-full bg-primary font-bold rounded-lg h-10 text-xs">Cerrar Detalle</Button>
             </DialogFooter>
           </DialogContent>
         </Dialog>
