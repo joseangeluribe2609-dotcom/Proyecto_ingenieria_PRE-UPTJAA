@@ -928,13 +928,17 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="nuestra-institucion" className="py-20 md:py-32 bg-white scroll-mt-24 overflow-hidden">
-          <div className="container mx-auto px-6 mb-16 text-center space-y-3"><span className="text-[10px] font-black text-accent uppercase tracking-[0.5em]">Excelencia Académica</span><h2 className="text-3xl md:text-5xl font-black text-[#284D99] uppercase tracking-tighter">Nuestra Institución</h2><div className="h-1.5 w-24 bg-accent mx-auto rounded-full"></div></div>
+        <section id="nuestra-institucion" className="py-12 md:py-24 bg-white scroll-mt-24 overflow-hidden">
+          <div className="container mx-auto px-6 mb-10 text-center space-y-2">
+            <span className="text-[10px] font-black text-accent uppercase tracking-[0.5em]">Excelencia Académica</span>
+            <h2 className="text-2xl md:text-4xl font-black text-[#284D99] uppercase tracking-tighter">Nuestra Institución</h2>
+            <div className="h-1 w-20 bg-accent mx-auto rounded-full"></div>
+          </div>
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-0 divide-y-2 lg:divide-y-0 lg:divide-x-2 divide-white border-y-2 border-white shadow-2xl w-full">
             {BENEFITS_DATA.map((benefit, idx) => (
               <Dialog key={idx} onOpenChange={(open) => { if(!open) setSelectedPNF(null); }}>
                 <DialogTrigger asChild>
-                  <div className="group relative h-[500px] md:h-[750px] overflow-hidden cursor-pointer">
+                  <div className="group relative h-[400px] md:h-[600px] overflow-hidden cursor-pointer">
                     <div className="absolute inset-0 z-0">
                       <Image 
                         src={benefit.image || "https://picsum.photos/seed/historia/1200/800"} 
@@ -944,9 +948,13 @@ export default function Home() {
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent z-20" />
                     </div>
-                    <div className="relative z-30 h-full p-10 flex flex-col justify-end">
-                      <div className="p-4 bg-white/10 backdrop-blur-xl rounded-[1.2rem] w-fit border border-white/20 shadow-2xl mb-4 group-hover:rotate-12 transition-all">{benefit.icon}</div>
-                      <div className="space-y-3"><h3 className="text-2xl md:text-4xl font-black text-white uppercase tracking-tighter leading-tight drop-shadow-lg">{benefit.title}</h3><p className="text-white/90 font-bold text-lg leading-relaxed drop-shadow-md">{benefit.desc}</p><div className="flex items-center gap-2 text-[#4DCEE5] font-black text-[10px] uppercase tracking-[0.4em] pt-3">Explorar más <ArrowRight className="h-4 w-4" /></div></div>
+                    <div className="relative z-30 h-full p-8 flex flex-col justify-end">
+                      <div className="p-3 bg-white/10 backdrop-blur-xl rounded-xl w-fit border border-white/20 shadow-2xl mb-3 group-hover:rotate-12 transition-all">{benefit.icon}</div>
+                      <div className="space-y-2">
+                        <h3 className="text-xl md:text-3xl font-black text-white uppercase tracking-tighter leading-tight drop-shadow-lg">{benefit.title}</h3>
+                        <p className="text-white/90 font-bold text-base leading-relaxed drop-shadow-md">{benefit.desc}</p>
+                        <div className="flex items-center gap-2 text-[#4DCEE5] font-black text-[10px] uppercase tracking-[0.4em] pt-2">Explorar más <ArrowRight className="h-4 w-4" /></div>
+                      </div>
                     </div>
                   </div>
                 </DialogTrigger>
