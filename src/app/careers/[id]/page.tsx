@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { useState, useMemo } from "react";
+import { use, useState, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Navbar } from "@/components/navbar";
@@ -55,8 +55,9 @@ import { useToast } from "@/hooks/use-toast";
 
 const OFFICIAL_DOC_IMAGE = "https://i.postimg.cc/MHpM84JS/Opera-Instantanea-2025-05-29-155822-es-scribd-com.png";
 
-export default function CareerDetailPage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = React.use(params);
+export default function CareerDetailPage(props: { params: Promise<{ id: string }> }) {
+  const resolvedParams = use(props.params);
+  const id = resolvedParams.id;
   
   const { toast } = useToast();
   const db = useFirestore();

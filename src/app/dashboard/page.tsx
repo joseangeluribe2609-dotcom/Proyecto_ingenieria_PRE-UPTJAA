@@ -1,4 +1,3 @@
-
 "use client";
 
 import Image from "next/image";
@@ -73,20 +72,20 @@ function DashboardContent() {
 
   const handleSearchChange = (term: string) => {
     setSearchTerm(term);
-    const params = new URLSearchParams(searchParams.toString());
+    const urlParams = new URLSearchParams(searchParams.toString());
     if (term) {
-      params.set("q", term);
+      urlParams.set("q", term);
     } else {
-      params.delete("q");
+      urlParams.delete("q");
     }
-    router.replace(`/dashboard?${params.toString()}`);
+    router.replace(`/dashboard?${urlParams.toString()}`);
   };
 
   const clearSearch = () => {
     setSearchTerm("");
-    const params = new URLSearchParams(searchParams.toString());
-    params.delete("q");
-    router.replace(`/dashboard?${params.toString()}`);
+    const urlParams = new URLSearchParams(searchParams.toString());
+    urlParams.delete("q");
+    router.replace(`/dashboard?${urlParams.toString()}`);
   };
 
   const handleDeleteRegistration = (regId: string) => {
