@@ -4,14 +4,15 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Lock, IdCard, Eye, EyeOff, Loader2 } from "lucide-react";
+import { ArrowLeft, Lock, IdCard, Eye, EyeOff, Loader2, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { useAuth, useFirestore, setDocumentNonBlocking } from "@/firebase";
-import { signInWithEmailAndPassword, createUserWithEmailAndPassword } from "firebase/auth";
+import { signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail } from "firebase/auth";
 import { collection, query, where, getDocs, doc } from "firebase/firestore";
 import { useToast } from "@/hooks/use-toast";
 import { 
@@ -30,10 +31,13 @@ export default function LoginPage() {
   const db = useFirestore();
   
   const [loading, setLoading] = useState(false);
+  const [resetLoading, setResetLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [nationality, setNationality] = useState("V");
   const [cedula, setCedula] = useState("");
   const [password, setPassword] = useState("");
+  const [resetEmail, setResetEmail] = useState("");
+  const [isResetOpen, setIsResetOpen] = useState(false);
   
   const logoImage = PlaceHolderImages.find(img => img.id === "university-logo");
 
@@ -57,7 +61,6 @@ export default function LoginPage() {
       if (!adminSnap.empty || isAdminByCedula) {
         let adminDataFromDB = adminSnap.empty ? null : adminSnap.docs[0].data();
         
-        // Verificar si la cuenta administrativa está inhabilitada
         if (adminDataFromDB?.isDisabled) {
           toast({ 
             variant: "destructive", 
@@ -120,7 +123,6 @@ export default function LoginPage() {
 
       // 2. INTENTO DE ACCESO ESTUDIANTIL
       let studentEmail = "";
-      
       const studentsRef = collection(db, "students");
       const studentQuery = query(studentsRef, where("cedulaNumber", "in", [fullCedula, cleanCedula]));
       const studentSnap = await getDocs(studentQuery);
@@ -131,10 +133,7 @@ export default function LoginPage() {
         const regsRef = collection(db, "preRegistrations");
         const regQuery = query(regsRef, where("applicationCedulaNumber", "in", [fullCedula, cleanCedula]));
         const regSnap = await getDocs(regQuery);
-        
-        if (!regSnap.empty) {
-          studentEmail = regSnap.docs[0].data().applicationEmail;
-        }
+        if (!regSnap.empty) studentEmail = regSnap.docs[0].data().applicationEmail;
       }
 
       if (studentEmail) {
@@ -175,6 +174,20 @@ export default function LoginPage() {
     }
   };
 
+  const handleResetPassword = async () => {
+    if (!auth || !resetEmail) return;
+    setResetLoading(true);
+    try {
+      await sendPasswordResetEmail(auth, resetEmail);
+      toast({ title: "Correo Enviado", description: "Revisa tu bandeja de entrada para restablecer tu contraseña." });
+      setIsResetOpen(false);
+    } catch (error: any) {
+      toast({ variant: "destructive", title: "Error", description: "No se pudo enviar el correo de recuperación." });
+    } finally {
+      setResetLoading(false);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-background flex flex-col items-center justify-center p-4">
       <Link href="/" className="mb-4 flex items-center gap-2 text-primary hover:text-accent transition-colors self-start sm:self-center">
@@ -212,7 +225,32 @@ export default function LoginPage() {
             </div>
             
             <div className="space-y-1.5">
-              <Label htmlFor="password" className="text-xs font-bold uppercase text-muted-foreground">Contraseña</Label>
+              <div className="flex justify-between items-center">
+                <Label htmlFor="password" className="text-xs font-bold uppercase text-muted-foreground">Contraseña</Label>
+                <Dialog open={isResetOpen} onOpenChange={setIsResetOpen}>
+                  <DialogTrigger asChild>
+                    <button type="button" className="text-[10px] font-black text-accent hover:underline uppercase tracking-tighter">¿Olvidaste tu contraseña?</button>
+                  </DialogTrigger>
+                  <DialogContent className="max-w-[350px] rounded-2xl">
+                    <DialogHeader>
+                      <DialogTitle className="text-lg font-black uppercase text-primary">Recuperar Acceso</DialogTitle>
+                      <DialogDescription className="text-xs">Ingresa tu correo electrónico registrado para enviarte un enlace de recuperación.</DialogDescription>
+                    </DialogHeader>
+                    <div className="space-y-3 py-2">
+                      <Label className="text-[10px] font-bold uppercase text-muted-foreground">Correo Electrónico</Label>
+                      <div className="relative">
+                        <Input type="email" placeholder="usuario@uptjaa.edu.ve" className="pl-9 h-10 text-xs rounded-xl" value={resetEmail} onChange={(e) => setResetEmail(e.target.value)} />
+                        <Mail className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+                      </div>
+                    </div>
+                    <DialogFooter>
+                      <Button onClick={handleResetPassword} disabled={resetLoading} className="w-full bg-primary font-black rounded-xl text-xs h-10">
+                        {resetLoading ? <Loader2 className="animate-spin h-4 w-4" /> : "Enviar Enlace"}
+                      </Button>
+                    </DialogFooter>
+                  </DialogContent>
+                </Dialog>
+              </div>
               <div className="relative">
                 <Input id="password" type={showPassword ? "text" : "password"} required placeholder="••••••••" className="pl-9 pr-9 h-10 rounded-xl text-sm" value={password} onChange={(e) => setPassword(e.target.value)} />
                 <Lock className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />

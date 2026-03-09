@@ -262,9 +262,9 @@ export default function Home() {
       )
     },
     {
-      id: "pnfs",
+      id: "pnf",
       icon: <Globe className="h-8 w-8 text-white" />,
-      title: "PNFs Disponibles",
+      title: "PNF Disponibles",
       desc: "Carreras innovadoras diseñadas para el mercado global actual.",
       color: "from-slate-950 to-black",
       image: getImgUrl("informatica"),
@@ -537,7 +537,7 @@ export default function Home() {
                       <section className="space-y-6">
                         <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-accent/10 rounded-full border border-accent/20">
                           <Palmtree className="h-4 w-4 text-accent" />
-                          <span className="text-[10px] font-black text-accent uppercase tracking-widest">Patrimonio y Excelencia</span>
+                          <span className="text-[10px] font-black text-accent uppercase tracking-[0.4em]">Patrimonio y Excelencia</span>
                         </div>
                         <h5 className="text-3xl md:text-5xl font-black text-primary uppercase tracking-tighter leading-none">GESTIÓN DE <br/><span className="text-accent">EXPERIENCIAS</span></h5>
                         <p className="text-base font-medium text-primary/80 leading-relaxed bg-gray-50 p-6 rounded-[2rem] border-l-[8px] border-accent">
