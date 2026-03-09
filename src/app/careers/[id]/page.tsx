@@ -202,7 +202,7 @@ export default function CareerDetailPage(props: { params: Promise<{ id: string }
     });
   };
 
-  if (pageLoading) return <div className="min-h-screen flex items-center justify-center bg-slate-50"><Loader2 className="h-16 w-16 animate-spin text-primary" /></div>;
+  if (pageLoading) return <div className="min-h-screen flex items-center justify-center bg-slate-50"><Loader2 className="h-12 w-12 animate-spin text-primary" /></div>;
   if (!career) return <div className="min-h-screen flex items-center justify-center"><Alert variant="destructive" className="max-w-md"><AlertTitle>Error</AlertTitle><AlertDescription>Carrera no encontrada.</AlertDescription></Alert></div>;
 
   const careerImg = PlaceHolderImages.find(img => img.id === career.imageKey) || PlaceHolderImages.find(img => img.id === "informatica");
@@ -211,14 +211,14 @@ export default function CareerDetailPage(props: { params: Promise<{ id: string }
     <div className="min-h-screen bg-slate-50/50">
       <Navbar />
       
-      <main className="container mx-auto px-4 pt-24 pb-12 max-w-6xl">
-        <Link href="/dashboard" className="inline-flex items-center gap-2 text-primary font-black uppercase text-[10px] tracking-widest hover:text-accent mb-8 transition-all group">
-          <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
+      <main className="container mx-auto px-4 pt-20 pb-8 max-w-5xl">
+        <Link href="/dashboard" className="inline-flex items-center gap-2 text-primary font-black uppercase text-[9px] tracking-widest hover:text-accent mb-6 transition-all group">
+          <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-1" />
           Volver al catálogo
         </Link>
 
-        <div className="space-y-12">
-          <div className="relative h-[450px] md:h-[550px] rounded-[3rem] overflow-hidden shadow-2xl border-[12px] border-white animate-in fade-in zoom-in duration-1000 group">
+        <div className="space-y-8">
+          <div className="relative h-[300px] md:h-[380px] rounded-[2rem] overflow-hidden shadow-xl border-[8px] border-white animate-in fade-in zoom-in duration-700 group">
             <Image
               src={careerImg?.imageUrl || "https://picsum.photos/seed/career-detail/1200/800"}
               alt={career.name}
@@ -226,72 +226,72 @@ export default function CareerDetailPage(props: { params: Promise<{ id: string }
               className="object-cover group-hover:scale-105 transition-transform duration-[10s]"
               priority
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent flex items-end p-12 md:p-20">
-              <div className="space-y-6 max-w-3xl">
-                <div className="inline-flex items-center gap-2 bg-accent text-white text-[10px] font-black uppercase tracking-[0.3em] px-6 py-2 rounded-full shadow-2xl border border-white/20 animate-in slide-in-from-left duration-700 delay-300">
-                  <Sparkles className="h-3 w-3" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent flex items-end p-8 md:p-12">
+              <div className="space-y-4 max-w-2xl">
+                <div className="inline-flex items-center gap-2 bg-accent text-white text-[8px] font-black uppercase tracking-[0.2em] px-4 py-1.5 rounded-full shadow-xl border border-white/20 animate-in slide-in-from-left duration-700 delay-200">
+                  <Sparkles className="h-2.5 w-2.5" />
                   Programa Nacional de Formación
                 </div>
-                <h1 className="text-5xl md:text-8xl font-black text-white uppercase tracking-tighter leading-[0.9] animate-in slide-in-from-bottom duration-1000 delay-500">
+                <h1 className="text-3xl md:text-5xl font-black text-white uppercase tracking-tighter leading-tight animate-in slide-in-from-bottom duration-700 delay-300">
                   {career.name}
                 </h1>
               </div>
             </div>
           </div>
 
-          <div className="grid lg:grid-cols-12 gap-12">
-            <div className="lg:col-span-8 space-y-12">
-              <section className="bg-white p-12 rounded-[3.5rem] shadow-xl border-2 border-primary/5 space-y-8 animate-in fade-in slide-in-from-bottom-8 duration-1000">
-                <div className="flex items-center gap-4">
-                  <div className="p-4 bg-primary/5 rounded-[1.5rem] text-primary">
-                    <FileCheck className="h-10 w-10 text-accent" />
+          <div className="grid lg:grid-cols-12 gap-8">
+            <div className="lg:col-span-8 space-y-8">
+              <section className="bg-white p-8 rounded-[2rem] shadow-lg border border-primary/5 space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-700">
+                <div className="flex items-center gap-3">
+                  <div className="p-3 bg-primary/5 rounded-2xl text-primary">
+                    <FileCheck className="h-7 w-7 text-accent" />
                   </div>
                   <div>
-                    <h2 className="text-3xl md:text-4xl font-black text-primary uppercase tracking-tighter">Perfil Profesional</h2>
-                    <p className="text-muted-foreground font-bold text-sm uppercase tracking-widest">¿Qué serás al graduarte?</p>
+                    <h2 className="text-2xl md:text-3xl font-black text-primary uppercase tracking-tighter">Perfil Profesional</h2>
+                    <p className="text-muted-foreground font-bold text-[10px] uppercase tracking-widest">¿Qué serás al graduarte?</p>
                   </div>
                 </div>
-                <p className="text-slate-600 leading-relaxed text-xl font-medium border-l-8 border-accent pl-8 py-2 bg-slate-50/50 rounded-r-[2rem]">
+                <p className="text-slate-600 leading-relaxed text-base font-medium border-l-4 border-accent pl-6 py-1 bg-slate-50/50 rounded-r-xl">
                   {career.longDescription || career.description}
                 </p>
               </section>
 
-              <section className="bg-[#284D99] p-12 rounded-[3.5rem] text-white space-y-10 shadow-2xl relative overflow-hidden animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-200">
-                <div className="absolute top-0 right-0 p-12 opacity-5 rotate-12 pointer-events-none">
-                  <CalendarIcon className="h-64 w-64" />
+              <section className="bg-[#284D99] p-8 rounded-[2rem] text-white space-y-8 shadow-xl relative overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-700 delay-100">
+                <div className="absolute top-0 right-0 p-8 opacity-5 rotate-12 pointer-events-none">
+                  <CalendarIcon className="h-40 w-40" />
                 </div>
                 
-                <div className="relative z-10 space-y-8">
-                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-                    <div className="space-y-2">
-                      <h2 className="text-3xl md:text-5xl font-black flex items-center gap-4 uppercase tracking-tighter">
-                        <CalendarIcon className="h-12 w-12 text-[#4DCEE5]" />
+                <div className="relative z-10 space-y-6">
+                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div className="space-y-1">
+                      <h2 className="text-2xl md:text-3xl font-black flex items-center gap-3 uppercase tracking-tighter">
+                        <CalendarIcon className="h-8 w-8 text-[#4DCEE5]" />
                         Jornada Presencial
                       </h2>
-                      <p className="text-white/70 text-lg font-bold">Formalización de inscripción en sede principal.</p>
+                      <p className="text-white/70 text-sm font-bold">Formalización de inscripción en sede principal.</p>
                     </div>
-                    <div className="bg-white/10 backdrop-blur-xl p-6 rounded-[2rem] border border-white/20 flex items-center gap-4 shadow-inner">
-                      <MapPin className="h-6 w-6 text-[#4DCEE5]" />
-                      <span className="font-black text-[10px] uppercase tracking-widest">San José de Guanipa</span>
+                    <div className="bg-white/10 backdrop-blur-xl px-4 py-2.5 rounded-xl border border-white/20 flex items-center gap-3 shadow-inner">
+                      <MapPin className="h-4 w-4 text-[#4DCEE5]" />
+                      <span className="font-black text-[9px] uppercase tracking-widest">San José de Guanipa</span>
                     </div>
                   </div>
                   
-                  <div className="bg-gradient-to-br from-white/20 to-transparent backdrop-blur-md p-10 rounded-[3rem] border border-white/30 flex flex-col md:flex-row items-center gap-8 shadow-2xl hover:scale-[1.01] transition-transform">
-                    <div className="p-6 bg-[#4DCEE5] rounded-[2rem] shadow-xl">
-                      <Info className="h-12 w-12 text-[#284D99]" />
+                  <div className="bg-gradient-to-br from-white/20 to-transparent backdrop-blur-md p-6 rounded-2xl border border-white/30 flex flex-col md:flex-row items-center gap-6 shadow-xl">
+                    <div className="p-4 bg-[#4DCEE5] rounded-xl shadow-lg">
+                      <Info className="h-8 w-8 text-[#284D99]" />
                     </div>
-                    <div className="text-center md:text-left space-y-1">
-                      <span className="text-[#4DCEE5] font-black text-xs uppercase tracking-[0.4em]">Periodo Institucional</span>
-                      <p className="text-3xl md:text-5xl font-black tracking-tighter text-white leading-none">
+                    <div className="text-center md:text-left space-y-0.5">
+                      <span className="text-[#4DCEE5] font-black text-[9px] uppercase tracking-[0.3em]">Periodo Institucional</span>
+                      <p className="text-2xl md:text-3xl font-black tracking-tighter text-white leading-none">
                         {formattedEnrollmentDates}
                       </p>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-3 bg-black/20 p-4 rounded-2xl w-fit">
-                    <ShieldCheck className="h-5 w-5 text-[#4DCEE5]" /> 
-                    <p className="text-[10px] md:text-xs font-black text-white/90 uppercase tracking-widest">
-                      Requisito obligatorio: Completar el expediente digital a continuación.
+                  <div className="flex items-center gap-2 bg-black/20 p-3 rounded-xl w-fit">
+                    <ShieldCheck className="h-4 w-4 text-[#4DCEE5]" /> 
+                    <p className="text-[9px] font-black text-white/90 uppercase tracking-widest">
+                      Requisito obligatorio: Completar el expediente digital.
                     </p>
                   </div>
                 </div>
@@ -299,56 +299,56 @@ export default function CareerDetailPage(props: { params: Promise<{ id: string }
 
               <div id="preinscripcion-section" className="scroll-mt-24">
                 {!isSubmitted ? (
-                  <Card className="shadow-[0_20px_50px_rgba(0,0,0,0.1)] border-none overflow-hidden rounded-[4rem] bg-white animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-400">
-                    <CardHeader className="bg-primary text-white p-12 relative">
-                      <div className="absolute top-0 right-0 p-8 opacity-10">
-                        <Zap className="h-32 w-32" />
+                  <Card className="shadow-xl border-none overflow-hidden rounded-[2rem] bg-white animate-in fade-in slide-in-from-bottom-4 duration-700 delay-200">
+                    <CardHeader className="bg-primary text-white p-8 relative">
+                      <div className="absolute top-0 right-0 p-6 opacity-10">
+                        <Zap className="h-20 w-20" />
                       </div>
-                      <div className="relative z-10 flex items-center gap-6">
-                        <div className="p-5 bg-white/10 rounded-[2rem] border border-white/20 shadow-2xl">
-                          <FileIcon className="h-12 w-12 text-accent" />
+                      <div className="relative z-10 flex items-center gap-4">
+                        <div className="p-3 bg-white/10 rounded-2xl border border-white/20 shadow-xl">
+                          <FileIcon className="h-8 w-8 text-accent" />
                         </div>
                         <div>
-                          <CardTitle className="text-4xl md:text-5xl font-black uppercase tracking-tighter leading-none">Expediente Digital</CardTitle>
-                          <CardDescription className="text-white/60 text-lg font-bold mt-2 uppercase tracking-widest">Registro de Preinscripción UPTJAA</CardDescription>
+                          <CardTitle className="text-2xl md:text-3xl font-black uppercase tracking-tighter leading-none">Expediente Digital</CardTitle>
+                          <CardDescription className="text-white/60 text-sm font-bold mt-1 uppercase tracking-widest">Registro de Preinscripción UPTJAA</CardDescription>
                         </div>
                       </div>
                     </CardHeader>
                     
-                    <CardContent className="p-12 space-y-12">
-                      <form id="enrollment-form" onSubmit={handleSubmit} className="space-y-12">
-                        <div className="space-y-8">
-                           <div className="flex items-center gap-4 border-b-4 border-primary/5 pb-6">
-                             <div className="h-10 w-10 rounded-full bg-accent flex items-center justify-center font-black text-white text-lg">1</div>
-                             <h3 className="font-black text-primary text-xl uppercase tracking-tighter">Identificación del Estudiante</h3>
+                    <CardContent className="p-8 space-y-8">
+                      <form id="enrollment-form" onSubmit={handleSubmit} className="space-y-8">
+                        <div className="space-y-6">
+                           <div className="flex items-center gap-3 border-b-2 border-primary/5 pb-4">
+                             <div className="h-8 w-8 rounded-full bg-accent flex items-center justify-center font-black text-white text-sm">1</div>
+                             <h3 className="font-black text-primary text-lg uppercase tracking-tighter">Identificación del Estudiante</h3>
                            </div>
                            
-                           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                            <div className="space-y-3 group">
-                              <Label htmlFor="firstname" className="font-black uppercase text-[10px] tracking-[0.2em] text-muted-foreground ml-2 group-focus-within:text-accent transition-colors">Nombre(s) Completos</Label>
+                           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div className="space-y-2 group">
+                              <Label htmlFor="firstname" className="font-black uppercase text-[9px] tracking-[0.15em] text-muted-foreground ml-1">Nombre(s) Completos</Label>
                               <div className="relative">
-                                <Input name="firstname" id="firstname" required className="h-16 rounded-[1.5rem] border-2 bg-slate-50/50 font-bold text-lg focus:ring-4 focus:ring-accent/10 focus:border-accent transition-all px-6" placeholder="Juan Antonio" defaultValue={prefilledData?.firstName} />
-                                <UserCircle className="absolute right-6 top-1/2 -translate-y-1/2 h-6 w-6 text-slate-300" />
+                                <Input name="firstname" id="firstname" required className="h-12 rounded-xl border-2 bg-slate-50/50 font-bold text-base focus:ring-4 focus:ring-accent/10 focus:border-accent transition-all px-4" placeholder="Juan Antonio" defaultValue={prefilledData?.firstName} />
+                                <UserCircle className="absolute right-4 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-300" />
                               </div>
                             </div>
-                            <div className="space-y-3 group">
-                              <Label htmlFor="lastname" className="font-black uppercase text-[10px] tracking-[0.2em] text-muted-foreground ml-2 group-focus-within:text-accent transition-colors">Apellido(s) Completos</Label>
+                            <div className="space-y-2 group">
+                              <Label htmlFor="lastname" className="font-black uppercase text-[9px] tracking-[0.15em] text-muted-foreground ml-1">Apellido(s) Completos</Label>
                               <div className="relative">
-                                <Input name="lastname" id="lastname" required className="h-16 rounded-[1.5rem] border-2 bg-slate-50/50 font-bold text-lg focus:ring-4 focus:ring-accent/10 focus:border-accent transition-all px-6" placeholder="Pérez Rodríguez" defaultValue={prefilledData?.lastName} />
-                                <UserCircle className="absolute right-6 top-1/2 -translate-y-1/2 h-6 w-6 text-slate-300" />
+                                <Input name="lastname" id="lastname" required className="h-12 rounded-xl border-2 bg-slate-50/50 font-bold text-base focus:ring-4 focus:ring-accent/10 focus:border-accent transition-all px-4" placeholder="Pérez Rodríguez" defaultValue={prefilledData?.lastName} />
+                                <UserCircle className="absolute right-4 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-300" />
                               </div>
                             </div>
                           </div>
 
-                          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                            <div className="space-y-3">
-                              <Label htmlFor="cedula" className="font-black uppercase text-[10px] tracking-[0.2em] text-muted-foreground ml-2">Cédula de Identidad</Label>
-                              <div className="flex gap-4">
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div className="space-y-2">
+                              <Label htmlFor="cedula" className="font-black uppercase text-[9px] tracking-[0.15em] text-muted-foreground ml-1">Cédula de Identidad</Label>
+                              <div className="flex gap-3">
                                 <Select name="nationality" defaultValue={prefilledData?.nationality || "V"}>
-                                  <SelectTrigger className="w-[110px] h-16 rounded-[1.5rem] border-2 bg-slate-50 font-black text-xl shadow-sm">
+                                  <SelectTrigger className="w-[85px] h-12 rounded-xl border-2 bg-slate-50 font-black text-lg shadow-sm">
                                     <SelectValue />
                                   </SelectTrigger>
-                                  <SelectContent className="rounded-2xl">
+                                  <SelectContent className="rounded-xl">
                                     <SelectItem value="V">V</SelectItem>
                                     <SelectItem value="E">E</SelectItem>
                                   </SelectContent>
@@ -359,7 +359,7 @@ export default function CareerDetailPage(props: { params: Promise<{ id: string }
                                     id="cedula" 
                                     placeholder="27123456" 
                                     required 
-                                    className="h-16 rounded-[1.5rem] border-2 bg-slate-50 font-black text-2xl px-6 focus:ring-4 focus:ring-accent/10 focus:border-accent transition-all" 
+                                    className="h-12 rounded-xl border-2 bg-slate-50 font-black text-lg px-4 focus:ring-4 focus:ring-accent/10 focus:border-accent transition-all" 
                                     maxLength={10} 
                                     onKeyPress={(e) => { if (!/[0-9]/.test(e.key)) e.preventDefault(); }}
                                     onChange={(e) => { e.target.value = e.target.value.replace(/[^0-9]/g, '').slice(0, 10); }}
@@ -368,13 +368,13 @@ export default function CareerDetailPage(props: { params: Promise<{ id: string }
                                 </div>
                               </div>
                             </div>
-                            <div className="space-y-3">
-                              <Label htmlFor="gender" className="font-black uppercase text-[10px] tracking-[0.2em] text-muted-foreground ml-2">Género</Label>
+                            <div className="space-y-2">
+                              <Label htmlFor="gender" className="font-black uppercase text-[9px] tracking-[0.15em] text-muted-foreground ml-1">Género</Label>
                               <Select name="gender" required>
-                                <SelectTrigger className="h-16 rounded-[1.5rem] border-2 bg-slate-50 font-bold text-lg px-6 shadow-sm">
+                                <SelectTrigger className="h-12 rounded-xl border-2 bg-slate-50 font-bold text-base px-4 shadow-sm">
                                   <SelectValue placeholder="Seleccionar género" />
                                 </SelectTrigger>
-                                <SelectContent className="rounded-2xl">
+                                <SelectContent className="rounded-xl">
                                   <SelectItem value="Masculino">Masculino</SelectItem>
                                   <SelectItem value="Femenino">Femenino</SelectItem>
                                 </SelectContent>
@@ -382,17 +382,17 @@ export default function CareerDetailPage(props: { params: Promise<{ id: string }
                             </div>
                           </div>
 
-                          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                            <div className="space-y-3">
-                              <Label className="font-black uppercase text-[10px] tracking-[0.2em] text-muted-foreground ml-2">Fecha de Nacimiento</Label>
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div className="space-y-2">
+                              <Label className="font-black uppercase text-[9px] tracking-[0.15em] text-muted-foreground ml-1">Fecha de Nacimiento</Label>
                               <Popover open={isCalendarOpen} onOpenChange={setIsCalendarOpen}>
                                 <PopoverTrigger asChild>
-                                  <Button variant="outline" className={cn("w-full h-16 rounded-[1.5rem] border-2 bg-slate-50 justify-start text-left font-bold text-lg px-6 group hover:bg-slate-100 transition-all", !date && "text-muted-foreground")}>
-                                    <CalendarIcon className="mr-3 h-6 w-6 text-accent transition-transform group-hover:scale-110" />
+                                  <Button variant="outline" className={cn("w-full h-12 rounded-xl border-2 bg-slate-50 justify-start text-left font-bold text-base px-4 group hover:bg-slate-100 transition-all", !date && "text-muted-foreground")}>
+                                    <CalendarIcon className="mr-2 h-5 w-5 text-accent transition-transform group-hover:scale-110" />
                                     {date ? format(date, "PPP", { locale: es }) : <span>Seleccionar fecha</span>}
                                   </Button>
                                 </PopoverTrigger>
-                                <PopoverContent className="w-auto p-0 flex flex-col rounded-[2.5rem] border-none shadow-[0_30px_60px_rgba(0,0,0,0.2)]" align="start">
+                                <PopoverContent className="w-auto p-0 flex flex-col rounded-2xl border-none shadow-2xl" align="start">
                                   <Calendar 
                                     mode="single" 
                                     selected={date} 
@@ -402,23 +402,23 @@ export default function CareerDetailPage(props: { params: Promise<{ id: string }
                                     captionLayout="dropdown" 
                                     startMonth={new Date(1950, 0)} 
                                     endMonth={new Date(minAllowedYear, 11)}
-                                    className="rounded-[2.5rem]"
+                                    className="rounded-2xl"
                                   />
-                                  <div className="p-6 border-t flex justify-end bg-slate-50/50">
-                                    <Button type="button" size="lg" className="bg-primary text-white font-black uppercase tracking-widest rounded-xl px-10 shadow-lg hover:scale-105 transition-all" onClick={() => setIsCalendarOpen(false)}>CONFIRMAR</Button>
+                                  <div className="p-4 border-t flex justify-end bg-slate-50/50">
+                                    <Button type="button" size="sm" className="bg-primary text-white font-black uppercase tracking-widest rounded-lg px-6 shadow-md hover:scale-105 transition-all" onClick={() => setIsCalendarOpen(false)}>CONFIRMAR</Button>
                                   </div>
                                 </PopoverContent>
                               </Popover>
                             </div>
 
-                            <div className="space-y-3">
-                              <Label htmlFor="phone" className="font-black uppercase text-[10px] tracking-[0.2em] text-muted-foreground ml-2">Teléfono Móvil</Label>
-                              <div className="flex gap-4">
+                            <div className="space-y-2">
+                              <Label htmlFor="phone" className="font-black uppercase text-[9px] tracking-[0.15em] text-muted-foreground ml-1">Teléfono Móvil</Label>
+                              <div className="flex gap-3">
                                 <Select name="phonePrefix" defaultValue={prefilledData?.phonePrefix || "0412"}>
-                                  <SelectTrigger className="w-[120px] h-16 rounded-[1.5rem] border-2 bg-slate-50 font-black text-lg shadow-sm">
+                                  <SelectTrigger className="w-[95px] h-12 rounded-xl border-2 bg-slate-50 font-black text-base shadow-sm">
                                     <SelectValue placeholder="0412" />
                                   </SelectTrigger>
-                                  <SelectContent className="rounded-2xl">
+                                  <SelectContent className="rounded-xl">
                                     <SelectItem value="0414">0414</SelectItem>
                                     <SelectItem value="0424">0424</SelectItem>
                                     <SelectItem value="0416">0416</SelectItem>
@@ -432,7 +432,7 @@ export default function CareerDetailPage(props: { params: Promise<{ id: string }
                                     id="phone" 
                                     required 
                                     placeholder="1234567" 
-                                    className="h-16 rounded-[1.5rem] border-2 bg-slate-50 font-black text-2xl px-6 focus:ring-4 focus:ring-accent/10 focus:border-accent transition-all" 
+                                    className="h-12 rounded-xl border-2 bg-slate-50 font-black text-lg px-4 focus:ring-4 focus:ring-accent/10 focus:border-accent transition-all" 
                                     maxLength={9} 
                                     inputMode="tel"
                                     onKeyPress={(e) => { if (!/[0-9]/.test(e.key)) e.preventDefault(); }}
@@ -444,43 +444,43 @@ export default function CareerDetailPage(props: { params: Promise<{ id: string }
                             </div>
                           </div>
 
-                          <div className="space-y-3 group">
-                            <Label htmlFor="address" className="font-black uppercase text-[10px] tracking-[0.2em] text-muted-foreground ml-2 group-focus-within:text-accent transition-colors">Dirección de Domicilio</Label>
+                          <div className="space-y-2 group">
+                            <Label htmlFor="address" className="font-black uppercase text-[9px] tracking-[0.15em] text-muted-foreground ml-1">Dirección de Domicilio</Label>
                             <div className="relative">
-                              <Textarea name="address" id="address" required placeholder="Ej: Av. Principal, Sector Los Potocos, Casa #15..." className="min-h-[140px] rounded-[2rem] border-2 bg-slate-50 font-medium text-xl p-8 focus:ring-4 focus:ring-accent/10 transition-all resize-none shadow-sm" />
-                              <Home className="absolute right-8 top-8 h-6 w-6 text-slate-300" />
+                              <Textarea name="address" id="address" required placeholder="Ej: Av. Principal, Sector Los Potocos, Casa #15..." className="min-h-[100px] rounded-2xl border-2 bg-slate-50 font-medium text-base p-4 focus:ring-4 focus:ring-accent/10 transition-all resize-none shadow-sm" />
+                              <Home className="absolute right-4 top-4 h-5 w-5 text-slate-300" />
                             </div>
                           </div>
                         </div>
 
-                        <div className="space-y-8 pt-6">
-                           <div className="flex items-center gap-4 border-b-4 border-primary/5 pb-6">
-                             <div className="h-10 w-10 rounded-full bg-accent flex items-center justify-center font-black text-white text-lg">2</div>
-                             <h3 className="font-black text-primary text-xl uppercase tracking-tighter">Digitalización de Expediente</h3>
+                        <div className="space-y-6 pt-4">
+                           <div className="flex items-center gap-3 border-b-2 border-primary/5 pb-4">
+                             <div className="h-8 w-8 rounded-full bg-accent flex items-center justify-center font-black text-white text-sm">2</div>
+                             <h3 className="font-black text-primary text-lg uppercase tracking-tighter">Digitalización de Expediente</h3>
                            </div>
                            
-                           <div className="bg-slate-50/80 p-10 rounded-[3rem] border-4 border-dashed border-primary/10 space-y-10 group hover:bg-slate-50 hover:border-accent/20 transition-all">
-                              <div className="space-y-4">
-                                <Label className="font-black text-primary uppercase text-[10px] tracking-[0.3em] ml-2 block">Documento Base (Requerido)</Label>
+                           <div className="bg-slate-50/80 p-6 rounded-[1.5rem] border-2 border-dashed border-primary/10 space-y-6 group">
+                              <div className="space-y-3">
+                                <Label className="font-black text-primary uppercase text-[9px] tracking-[0.2em] ml-1 block">Documento Base (Requerido)</Label>
                                 <Label 
                                   htmlFor="notas-upload" 
-                                  className="flex flex-col items-center justify-center w-full h-40 border-4 border-dashed border-blue-200 rounded-[2.5rem] bg-white hover:bg-blue-50 transition-all cursor-pointer group shadow-xl hover:scale-[1.01]"
+                                  className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-blue-200 rounded-2xl bg-white hover:bg-blue-50 transition-all cursor-pointer group shadow-lg"
                                 >
-                                  <div className="flex flex-col items-center justify-center text-center px-10">
+                                  <div className="flex flex-col items-center justify-center text-center px-6">
                                     {docs.notas ? (
-                                      <div className="flex items-center gap-4 text-green-600 animate-in zoom-in duration-500">
-                                        <div className="p-3 bg-green-100 rounded-full"><CheckCircle2 className="w-10 h-10" /></div>
+                                      <div className="flex items-center gap-3 text-green-600 animate-in zoom-in duration-500">
+                                        <div className="p-2 bg-green-100 rounded-full"><CheckCircle2 className="w-7 h-7" /></div>
                                         <div className="text-left">
-                                          <p className="font-black text-lg uppercase tracking-tighter leading-none">Notas Certificadas</p>
-                                          <p className="text-[10px] font-bold text-green-600/60 uppercase mt-1">Archivo Cargado con Éxito</p>
+                                          <p className="font-black text-sm uppercase tracking-tighter leading-none">Notas Certificadas</p>
+                                          <p className="text-[8px] font-bold text-green-600/60 uppercase mt-0.5">Archivo Cargado</p>
                                         </div>
                                       </div>
                                     ) : (
                                       <>
-                                        <div className="p-4 bg-blue-50 rounded-2xl mb-4 group-hover:scale-110 transition-transform group-hover:bg-accent/10">
-                                          <Upload className="w-10 h-10 text-blue-500" />
+                                        <div className="p-2.5 bg-blue-50 rounded-xl mb-2 group-hover:scale-110 transition-transform group-hover:bg-accent/10">
+                                          <Upload className="w-7 h-7 text-blue-500" />
                                         </div>
-                                        <p className="text-blue-600 font-black text-xs uppercase tracking-[0.2em]">Cargar imagen de Notas Certificadas</p>
+                                        <p className="text-blue-600 font-black text-[9px] uppercase tracking-[0.1em]">Cargar imagen de Notas Certificadas</p>
                                       </>
                                     )}
                                   </div>
@@ -488,39 +488,39 @@ export default function CareerDetailPage(props: { params: Promise<{ id: string }
                                 </Label>
                               </div>
 
-                              <Separator className="bg-primary/5 h-1 rounded-full" />
+                              <Separator className="bg-primary/5 h-0.5" />
 
-                              <div className="space-y-6">
-                                <div className="space-y-1 ml-2">
-                                  <Label className="font-black text-primary uppercase text-[10px] tracking-[0.3em] block">Modalidad de Ingreso</Label>
-                                  <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Selecciona y adjunta tu comprobante de asignación</p>
+                              <div className="space-y-4">
+                                <div className="space-y-0.5 ml-1">
+                                  <Label className="font-black text-primary uppercase text-[9px] tracking-[0.2em] block">Modalidad de Ingreso</Label>
+                                  <p className="text-[8px] font-bold text-muted-foreground uppercase tracking-widest">Adjunta tu comprobante de asignación</p>
                                 </div>
-                                <Accordion type="single" collapsible className="w-full space-y-4">
+                                <Accordion type="single" collapsible className="w-full space-y-2">
                                   {[
-                                    { key: 'opsu', title: 'Asignado por OPSU', desc: 'Planilla del Sistema Nacional de Ingreso (SNI).', icon: <Target className="h-5 w-5" /> },
-                                    { key: 'convenio', title: 'Asignado por Convenio', desc: 'Ingreso por programas especiales o gremiales.', icon: <Zap className="h-5 w-5" /> },
-                                    { key: 'equivalencia', title: 'Asignado por Equivalencia', desc: 'Validación de estudios previos o título TSU.', icon: <Sparkles className="h-5 w-5" /> }
+                                    { key: 'opsu', title: 'Asignado por OPSU', desc: 'Planilla del SNI.', icon: <Target className="h-4 w-4" /> },
+                                    { key: 'convenio', title: 'Asignado por Convenio', desc: 'Programas especiales.', icon: <Zap className="h-4 w-4" /> },
+                                    { key: 'equivalencia', title: 'Asignado por Equivalencia', desc: 'Título TSU previo.', icon: <Sparkles className="h-4 w-4" /> }
                                   ].map((docType) => (
-                                    <AccordionItem key={docType.key} value={docType.key} className="border-none bg-white rounded-[2rem] px-8 shadow-md hover:shadow-xl transition-all overflow-hidden">
-                                      <AccordionTrigger className="hover:no-underline py-6">
-                                        <div className="flex items-center gap-4">
-                                          <div className={cn("p-2 rounded-xl text-primary", docs[docType.key as keyof typeof docs] ? "bg-green-100 text-green-600" : "bg-slate-100")}>
+                                    <AccordionItem key={docType.key} value={docType.key} className="border-none bg-white rounded-xl px-4 shadow-sm hover:shadow-md transition-all overflow-hidden">
+                                      <AccordionTrigger className="hover:no-underline py-3">
+                                        <div className="flex items-center gap-3">
+                                          <div className={cn("p-1.5 rounded-lg text-primary", docs[docType.key as keyof typeof docs] ? "bg-green-100 text-green-600" : "bg-slate-100")}>
                                             {docType.icon}
                                           </div>
-                                          <span className="text-lg font-black uppercase text-primary tracking-tighter">{docType.title}</span>
-                                          {docs[docType.key as keyof typeof docs] && <CheckCircle2 className="h-6 w-6 text-green-500 animate-in zoom-in" />}
+                                          <span className="text-sm font-black uppercase text-primary tracking-tighter">{docType.title}</span>
+                                          {docs[docType.key as keyof typeof docs] && <CheckCircle2 className="h-4 w-4 text-green-500 ml-2" />}
                                         </div>
                                       </AccordionTrigger>
                                       <AccordionContent>
-                                        <div className="pb-8 space-y-6">
-                                          <p className="text-sm text-slate-500 font-bold italic leading-relaxed bg-slate-50 p-4 rounded-xl border-l-4 border-slate-200">{docType.desc}</p>
+                                        <div className="pb-4 space-y-4">
+                                          <p className="text-[10px] text-slate-500 font-bold italic bg-slate-50 p-3 rounded-lg border-l-2 border-slate-200">{docType.desc}</p>
                                           <Label 
                                             htmlFor={`${docType.key}-upload`} 
-                                            className="flex flex-col items-center justify-center w-full h-28 border-4 border-dashed border-blue-100 rounded-2xl bg-blue-50/20 hover:bg-blue-50 transition-all cursor-pointer group shadow-inner"
+                                            className="flex flex-col items-center justify-center w-full h-20 border-2 border-dashed border-blue-100 rounded-xl bg-blue-50/20 hover:bg-blue-50 transition-all cursor-pointer group shadow-inner"
                                           >
-                                            <div className="flex items-center gap-4">
-                                              <Upload className="w-6 h-6 text-blue-400 group-hover:scale-110 transition-transform" />
-                                              <p className="text-blue-500 font-black text-[10px] uppercase tracking-widest">Adjuntar documento (.jpg, .png)</p>
+                                            <div className="flex items-center gap-3">
+                                              <Upload className="w-5 h-5 text-blue-400 group-hover:scale-110 transition-transform" />
+                                              <p className="text-blue-500 font-black text-[9px] uppercase tracking-widest">Adjuntar documento</p>
                                             </div>
                                             <Input id={`${docType.key}-upload`} type="file" accept="image/*" onChange={() => handleFileChange(docType.key as keyof typeof docs)} className="hidden" />
                                           </Label>
@@ -535,64 +535,64 @@ export default function CareerDetailPage(props: { params: Promise<{ id: string }
                       </form>
                     </CardContent>
                     
-                    <CardFooter className="p-12 bg-slate-50/80 border-t flex flex-col gap-6">
-                      <Button form="enrollment-form" type="submit" className="w-full h-24 bg-accent hover:bg-accent/90 text-white font-black text-2xl md:text-3xl rounded-[2.5rem] shadow-[0_20px_40px_rgba(0,0,0,0.15)] transition-all hover:scale-[1.02] active:scale-95 border-b-[10px] border-accent-foreground/20 group" disabled={loading}>
-                        {loading ? <Loader2 className="mr-4 h-10 w-10 animate-spin" /> : (
-                          <div className="flex items-center gap-4">
+                    <CardFooter className="p-8 bg-slate-50/80 border-t flex flex-col gap-4">
+                      <Button form="enrollment-form" type="submit" className="w-full h-16 bg-accent hover:bg-accent/90 text-white font-black text-xl rounded-2xl shadow-xl transition-all hover:scale-[1.01] active:scale-95 border-b-4 border-accent-foreground/20 group" disabled={loading}>
+                        {loading ? <Loader2 className="mr-3 h-7 w-7 animate-spin" /> : (
+                          <div className="flex items-center gap-3">
                             ENVIAR PREINSCRIPCIÓN DIGITAL
-                            <ArrowRight className="h-8 w-8 transition-transform group-hover:translate-x-2" />
+                            <ArrowRight className="h-6 w-6 transition-transform group-hover:translate-x-1" />
                           </div>
                         )}
                       </Button>
-                      <div className="flex items-center justify-center gap-2 text-[10px] font-black text-slate-400 uppercase tracking-[0.3em]">
-                        <ShieldCheck className="h-4 w-4" />
-                        Procesado bajo estrictos estándares de seguridad institucional
+                      <div className="flex items-center justify-center gap-2 text-[8px] font-black text-slate-400 uppercase tracking-[0.2em]">
+                        <ShieldCheck className="h-3 w-3" />
+                        Procesado bajo estrictos estándares institucionales
                       </div>
                     </CardFooter>
                   </Card>
                 ) : (
-                  <div className="space-y-8 animate-in fade-in zoom-in duration-1000">
-                    <Alert className="bg-green-50 border-green-200 border-[6px] rounded-[4rem] p-16 text-center flex flex-col items-center shadow-2xl">
-                      <div className="p-8 bg-green-100 rounded-full mb-10 shadow-inner">
-                        <CheckCircle2 className="h-24 w-24 text-green-600" />
+                  <div className="space-y-6 animate-in fade-in zoom-in duration-700">
+                    <Alert className="bg-green-50 border-green-200 border-4 rounded-[2rem] p-10 text-center flex flex-col items-center shadow-xl">
+                      <div className="p-6 bg-green-100 rounded-full mb-6 shadow-inner">
+                        <CheckCircle2 className="h-16 w-16 text-green-600" />
                       </div>
-                      <AlertTitle className="text-5xl md:text-6xl font-black text-green-800 uppercase tracking-tighter mb-6 leading-none">¡Expediente Recibido!</AlertTitle>
-                      <AlertDescription className="text-green-700 text-2xl font-bold leading-tight max-w-2xl bg-white/50 p-8 rounded-[2rem] border border-green-100">
-                        Tu solicitud para el PNF en <span className="text-green-900 underline decoration-4">{career.name}</span> ha sido registrada con éxito en la plataforma de admisión de la UPTJAA.
+                      <AlertTitle className="text-3xl md:text-4xl font-black text-green-800 uppercase tracking-tighter mb-4 leading-none">¡Expediente Recibido!</AlertTitle>
+                      <AlertDescription className="text-green-700 text-lg font-bold leading-tight max-w-xl bg-white/50 p-6 rounded-2xl border border-green-100">
+                        Tu solicitud para el PNF en <span className="text-green-900 underline decoration-2">{career.name}</span> ha sido registrada con éxito.
                         <br/><br/>
-                        <div className="flex items-center justify-center gap-3 text-sm font-black uppercase text-green-600/80 tracking-widest pt-4">
-                          <Zap className="h-5 w-5" /> Revisa el estatus en tu panel de control personal.
+                        <div className="flex items-center justify-center gap-2 text-[10px] font-black uppercase text-green-600/80 tracking-widest pt-2">
+                          <Zap className="h-4 w-4" /> Revisa el estatus en tu panel personal.
                         </div>
                       </AlertDescription>
                     </Alert>
                     <Link href="/dashboard" className="block group">
-                      <Button className="w-full h-24 bg-primary text-white font-black text-2xl rounded-[2.5rem] shadow-2xl group-hover:scale-101 transition-all border-b-[10px] border-primary-foreground/10">VOLVER AL CATÁLOGO DE CARRERAS</Button>
+                      <Button className="w-full h-16 bg-primary text-white font-black text-xl rounded-2xl shadow-xl group-hover:scale-101 transition-all border-b-4 border-primary-foreground/10">VOLVER AL CATÁLOGO</Button>
                     </Link>
                   </div>
                 )}
               </div>
             </div>
 
-            <div className="lg:col-span-4 space-y-8">
-              <div className="sticky top-24 space-y-8">
-                <div className="p-10 bg-white rounded-[3.5rem] shadow-xl border-2 border-primary/5 space-y-8 group hover:-translate-y-2 transition-transform duration-500 animate-in fade-in slide-in-from-right-8 duration-1000">
-                  <div className="flex items-center gap-4">
-                    <div className="p-3 bg-accent/10 rounded-2xl text-accent">
-                      <ShieldCheck className="h-8 w-8" />
+            <div className="lg:col-span-4 space-y-6">
+              <div className="sticky top-24 space-y-6">
+                <div className="p-8 bg-white rounded-[2rem] shadow-lg border border-primary/5 space-y-6 group hover:-translate-y-1 transition-transform duration-500 animate-in fade-in slide-in-from-right-4 duration-700">
+                  <div className="flex items-center gap-3">
+                    <div className="p-2.5 bg-accent/10 rounded-xl text-accent">
+                      <ShieldCheck className="h-6 w-6" />
                     </div>
-                    <h4 className="text-2xl font-black text-primary uppercase tracking-tighter">Garantía UPTJAA</h4>
+                    <h4 className="text-xl font-black text-primary uppercase tracking-tighter">Garantía UPTJAA</h4>
                   </div>
-                  <ul className="space-y-6">
+                  <ul className="space-y-4">
                     {[
-                      { t: "Validez Nacional", d: "Título reconocido por el MPPEU para ejercicio legal.", icon: <CheckCircle2 className="h-4 w-4 text-green-500" /> },
-                      { t: "Excelencia", d: "Docencia de alto nivel con enfoque tecnológico.", icon: <CheckCircle2 className="h-4 w-4 text-green-500" /> },
-                      { t: "Tecnología", d: "Laboratorios equipados para formación práctica.", icon: <CheckCircle2 className="h-4 w-4 text-green-500" /> }
+                      { t: "Validez Nacional", d: "Título reconocido por el MPPEU.", icon: <CheckCircle2 className="h-3.5 w-3.5 text-green-500" /> },
+                      { t: "Excelencia", d: "Docencia de alto nivel tecnológico.", icon: <CheckCircle2 className="h-3.5 w-3.5 text-green-500" /> },
+                      { t: "Tecnología", d: "Laboratorios para formación práctica.", icon: <CheckCircle2 className="h-3.5 w-3.5 text-green-500" /> }
                     ].map((item, i) => (
-                      <li key={i} className="flex gap-4 group/item">
-                        <div className="mt-1 transition-transform group-hover/item:scale-125">{item.icon}</div>
+                      <li key={i} className="flex gap-3 group/item">
+                        <div className="mt-0.5 transition-transform group-hover/item:scale-110">{item.icon}</div>
                         <div>
-                          <p className="font-black text-sm text-primary uppercase tracking-tight leading-none mb-1">{item.t}</p>
-                          <p className="text-xs text-muted-foreground font-bold leading-relaxed">{item.d}</p>
+                          <p className="font-black text-[11px] text-primary uppercase tracking-tight leading-none mb-0.5">{item.t}</p>
+                          <p className="text-[10px] text-muted-foreground font-bold leading-tight">{item.d}</p>
                         </div>
                       </li>
                     ))}
