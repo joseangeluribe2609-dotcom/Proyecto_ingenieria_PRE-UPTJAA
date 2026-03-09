@@ -1,4 +1,3 @@
-
 "use client";
 
 import * as React from "react";
@@ -31,7 +30,6 @@ import {
   Calendar as CalendarIcon, 
   FileCheck, 
   ShieldCheck, 
-  AlertCircle,
   CheckCircle2,
   Upload,
   Info,
@@ -45,7 +43,6 @@ import {
   Target
 } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { useToast } from "@/hooks/use-toast";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
 import { format } from "date-fns";
@@ -54,14 +51,11 @@ import { cn } from "@/lib/utils";
 import { useFirestore, useDoc, useMemoFirebase, addDocumentNonBlocking, useUser } from "@/firebase";
 import { doc, collection } from "firebase/firestore";
 import { Separator } from "@/components/ui/separator";
+import { useToast } from "@/hooks/use-toast";
 
 const OFFICIAL_DOC_IMAGE = "https://i.postimg.cc/MHpM84JS/Opera-Instantanea-2025-05-29-155822-es-scribd-com.png";
 
-type PageProps = {
-  params: Promise<{ id: string }>
-}
-
-export default function CareerDetailPage({ params }: PageProps) {
+export default function CareerDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = React.use(params);
   
   const { toast } = useToast();
@@ -96,7 +90,6 @@ export default function CareerDetailPage({ params }: PageProps) {
     ? `Del ${format(new Date(globalSettings.startDate), 'dd')} al ${format(new Date(globalSettings.endDate), 'dd')} de ${format(new Date(globalSettings.endDate), 'MMMM', {locale: es})}, ${format(new Date(globalSettings.endDate), 'yyyy')}`
     : career?.enrollmentDates || "Fechas por confirmar";
 
-  // Desglosar datos del perfil para pre-llenado
   const prefilledData = useMemo(() => {
     if (!studentProfile) return null;
     
@@ -603,24 +596,6 @@ export default function CareerDetailPage({ params }: PageProps) {
                       </li>
                     ))}
                   </ul>
-                </div>
-
-                <div className="p-10 bg-slate-900 rounded-[3.5rem] shadow-2xl text-white space-y-8 overflow-hidden relative group hover:scale-[1.02] transition-all duration-500 animate-in fade-in slide-in-from-right-8 duration-1000 delay-200">
-                  <div className="absolute -right-16 -bottom-16 opacity-10 group-hover:scale-110 transition-transform duration-1000">
-                    <MapPin className="h-64 w-64 text-accent" />
-                  </div>
-                  <div className="relative z-10 space-y-6">
-                    <div className="p-4 bg-accent rounded-3xl w-fit shadow-2xl">
-                      <AlertCircle className="h-10 w-10 text-white" />
-                    </div>
-                    <div>
-                      <h4 className="text-3xl font-black uppercase tracking-tighter text-accent leading-none">¿Necesitas <br/>Asistencia?</h4>
-                      <p className="text-white/60 text-base font-bold leading-tight mt-4">Nuestros orientadores están disponibles para ayudarte en el proceso de carga de documentos.</p>
-                    </div>
-                    <Button variant="outline" className="w-full h-16 bg-white/10 border-white/20 text-white font-black uppercase text-xs tracking-widest rounded-[1.5rem] hover:bg-white hover:text-primary transition-all border-b-4 border-black/20">
-                      Asesoría en Línea
-                    </Button>
-                  </div>
                 </div>
               </div>
             </div>
