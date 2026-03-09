@@ -612,7 +612,7 @@ export default function Home() {
                       <section className="space-y-6">
                         <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-accent/10 rounded-full border border-accent/20">
                           <Users className="h-4 w-4 text-accent" />
-                          <span className="text-[10px] font-black text-accent uppercase tracking-widest">Sembrando el Futuro</span>
+                          <span className="text-[10px] font-black text-accent uppercase tracking-[0.5em]">Sembrando el Futuro</span>
                         </div>
                         <h5 className="text-3xl md:text-5xl font-black text-primary uppercase tracking-tighter leading-none">FORJADORES DE <br/><span className="text-accent">NUEVAS GENERACIONES</span></h5>
                         <p className="text-base font-medium text-primary/80 leading-relaxed bg-gray-50 p-6 rounded-[2rem] border-l-[8px] border-accent">
@@ -1082,7 +1082,7 @@ export default function Home() {
               </div>
             </div>
             <div className="flex items-center gap-8">
-              <Link href="#" className="text-muted-foreground hover:text-accent transition-colors text-xs font-black uppercase tracking-widest underline underline-offset-4">Portal de Ayuda</Link>
+              <Link href="file:///C:/Users/Usuario/Downloads/Manual_Usuario_Preinscripciones_Colorido.pdf" className="text-muted-foreground hover:text-accent transition-colors text-xs font-black uppercase tracking-widest underline underline-offset-4">Portal de Ayuda</Link>
             </div>
           </div>
           <div className="text-center opacity-40">
