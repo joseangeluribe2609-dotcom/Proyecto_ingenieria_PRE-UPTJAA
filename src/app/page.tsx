@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect, useMemo } from "react";
@@ -446,7 +447,7 @@ export default function Home() {
               {selectedPNF === "contaduria" && (
                 <div className="space-y-10 pb-16">
                   <div className="relative h-[300px] md:h-[450px] rounded-[2.5rem] overflow-hidden shadow-xl border-[8px] border-white group">
-                    <Image src={getImgUrl("pnf-cont-hero")} alt="Hero PNF Contaduría" fill className="object-cover group-hover:scale-105 transition-transform duration-[10s]" />
+                    <Image src={getImgUrl("pnf-cont-hero")} alt="Hero PNF Contaduría" fill className="object-cover group-hover:scale-110 transition-transform duration-[10s]" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
                     <div className="absolute bottom-8 left-8 space-y-4">
                       <div className="flex gap-3">
@@ -521,7 +522,7 @@ export default function Home() {
               {selectedPNF === "turismo" && (
                 <div className="space-y-10 pb-16">
                   <div className="relative h-[300px] md:h-[450px] rounded-[2.5rem] overflow-hidden shadow-xl border-[8px] border-white group">
-                    <Image src={getImgUrl("pnf-tur-hero")} alt="Hero PNF Turismo" fill className="object-cover group-hover:scale-105 transition-transform duration-[10s]" />
+                    <Image src={getImgUrl("pnf-tur-hero")} alt="Hero PNF Turismo" fill className="object-cover group-hover:scale-110 transition-transform duration-[10s]" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
                     <div className="absolute bottom-8 left-8 space-y-4">
                       <div className="flex gap-3">
@@ -596,7 +597,7 @@ export default function Home() {
               {selectedPNF === "educacion-inicial" && (
                 <div className="space-y-10 pb-16">
                   <div className="relative h-[300px] md:h-[450px] rounded-[2.5rem] overflow-hidden shadow-xl border-[8px] border-white group">
-                    <Image src={getImgUrl("educacion-inicial")} alt="Hero PNF Educación Inicial" fill className="object-cover group-hover:scale-105 transition-transform duration-[10s]" />
+                    <Image src={getImgUrl("educacion-inicial")} alt="Hero PNF Educación Inicial" fill className="object-cover group-hover:scale-110 transition-transform duration-[10s]" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
                     <div className="absolute bottom-8 left-8 space-y-4">
                       <div className="flex gap-3">
@@ -708,105 +709,6 @@ export default function Home() {
               </div>
             </>
           )}
-        </div>
-      )
-    },
-    {
-      id: "valores",
-      icon: <Zap className="h-8 w-8 text-white" />,
-      title: "Nuestros Valores",
-      desc: "Ética, compromiso social y excelencia en cada proyecto.",
-      color: "from-slate-950 to-black",
-      image: getImgUrl("contaduria"),
-      imageHint: "students collaboration",
-      modalContent: (
-        <div className="space-y-12 pb-16">
-          <div className="relative h-[300px] md:h-[400px] rounded-[3rem] overflow-hidden shadow-xl mb-8">
-            <Image 
-              src={getImgUrl("university-hero")} 
-              alt="Valores UPTJAA" 
-              fill 
-              className="object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/40 to-transparent flex items-end p-10">
-              <div className="space-y-3">
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-accent/20 backdrop-blur-md rounded-full border border-white/20">
-                  <ShieldCheck className="h-4 w-4 text-white" />
-                  <span className="text-[10px] font-black text-white uppercase tracking-[0.3em]">MANIFIESTO INSTITUCIONAL</span>
-                </div>
-                <h4 className="text-4xl md:text-5xl font-black text-white uppercase tracking-tighter leading-none">EL ADN DE LA <br/> <span className="text-accent italic">EXCELENCIA</span></h4>
-              </div>
-            </div>
-          </div>
-
-          <div className="relative text-center space-y-4">
-            <span className="absolute -top-10 left-1/2 -translate-x-1/2 text-[80px] md:text-[120px] font-black text-primary/5 select-none pointer-events-none tracking-tighter uppercase">HONOR</span>
-            <p className="relative z-10 text-lg md:text-2xl font-bold text-muted-foreground max-w-2xl mx-auto leading-tight">
-              No solo formamos profesionales; forjamos los cimientos del desarrollo nacional con principios inquebrantables.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-8">
-            {[
-              { 
-                v: "Aprender Haciendo", 
-                icon: <Zap className="h-8 w-8" />, 
-                keyword: "PRAXIS",
-                desc: "Aquí, el conocimiento se valida en la acción, transformando la teoría en soluciones tangibles.",
-                color: "bg-blue-600",
-                img: getImgUrl("gallery-3")
-              },
-              { 
-                v: "Compromiso Social", 
-                icon: <Users className="h-8 w-8" />, 
-                keyword: "UNIÓN",
-                desc: "Nuestra ciencia está al servicio del pueblo. Cada egresado mejora la calidad de vida de su comunidad.",
-                color: "bg-accent",
-                img: getImgUrl("history-expand")
-              },
-              { 
-                v: "Ética Integral", 
-                icon: <ShieldCheck className="h-8 w-8" />, 
-                keyword: "VALOR",
-                desc: "La honestidad no es opción, es motor. Formamos ciudadanos cuya integridad es tan sólida como su saber.",
-                color: "bg-primary",
-                img: getImgUrl("admin-tech-4")
-              },
-              { 
-                v: "Soberanía País", 
-                icon: <Flag className="h-8 w-8" />, 
-                keyword: "LIBERTAD",
-                desc: "Buscamos la independencia tecnológica. Educamos para que nuestra nación sea dueña de su propio destino.",
-                color: "bg-slate-900",
-                img: getImgUrl("history-1976")
-              }
-            ].map((item, i) => (
-              <div key={i} className="group flex flex-col rounded-[2.5rem] bg-white border-2 border-primary/5 shadow-lg hover:shadow-xl transition-all duration-500 overflow-hidden">
-                <div className="relative h-48 w-full overflow-hidden">
-                  <Image src={item.img} alt={item.v} fill className="object-cover group-hover:scale-110 transition-transform duration-[2s]" />
-                  <div className={cn("absolute inset-0 opacity-40", item.color)} />
-                  <div className="absolute top-4 left-6">
-                    <div className={cn("p-3 rounded-xl text-white shadow-lg", item.color)}>
-                      {item.icon}
-                    </div>
-                  </div>
-                </div>
-                <div className="p-8 space-y-4">
-                  <div className="space-y-1">
-                    <span className="text-[10px] font-black uppercase tracking-[0.4em] text-accent">{item.keyword}</span>
-                    <h5 className="text-2xl md:text-3xl font-black text-primary uppercase tracking-tighter leading-none">{item.v}</h5>
-                  </div>
-                  <p className="text-muted-foreground font-bold text-base leading-relaxed">{item.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="text-center pt-6">
-            <Button onClick={() => router.push("/register")} className="h-20 px-12 bg-accent text-white font-black text-2xl rounded-[2rem] shadow-xl hover:scale-105 transition-all group border-b-[6px] border-black/20">
-              SOLICITAR INGRESO <ArrowRight className="ml-3 h-6 w-6 group-hover:translate-x-2 transition-transform" />
-            </Button>
-          </div>
         </div>
       )
     }
@@ -1087,7 +989,7 @@ export default function Home() {
               </div>
             </div>
             <div className="flex items-center gap-8">
-              <Link href="file:///C:/Users/Usuario/Desktop/Manual_Usuario_Expandido%20(1).pdf" className="text-muted-foreground hover:text-accent transition-colors text-xs font-black uppercase tracking-widest underline underline-offset-4">Portal de Ayuda</Link>
+              <Link href="file:///C:/Users/Usuario/Desktop/Manual_Usuario_Expandido%20(1).pdf" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-accent transition-colors text-xs font-black uppercase tracking-widest underline underline-offset-4">Portal de Ayuda</Link>
             </div>
           </div>
           <div className="text-center opacity-40">
