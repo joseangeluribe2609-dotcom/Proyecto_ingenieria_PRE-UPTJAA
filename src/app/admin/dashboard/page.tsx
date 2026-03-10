@@ -7,13 +7,13 @@ import Image from "next/image";
 import { Navbar } from "@/components/navbar";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import {
-  Users, FileText, Calendar as CalendarIcon, TrendingUp, Eye, User, MessageSquare, Loader2, BookOpen, RefreshCw, PieChart as PieChartIcon, BarChart3, MapPin, Mail, Phone, Home, ChevronDown, IdCard, Lock, Settings2, ExternalLink
+  Users, FileText, Calendar as CalendarIcon, TrendingUp, Eye, User, MessageSquare, Loader2, BookOpen, RefreshCw, PieChart as PieChartIcon, BarChart3, MapPin, Mail, Phone, Home, ChevronDown, IdCard, Lock, Settings2, ExternalLink, X, ZoomIn
 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogClose } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -52,6 +52,9 @@ export default function AdminDashboard() {
 
   const [isExpedienteOpen, setIsExpedienteOpen] = useState(false);
   const [selectedRegistration, setSelectedRegistration] = useState<any>(null);
+  
+  // Nuevo estado para el visor de documentos interno
+  const [viewingDoc, setViewingDoc] = useState<{url: string, label: string} | null>(null);
 
   const [adminNotes, setAdminNotes] = useState("");
   const [appointmentDate, setAppointmentDate] = useState<Date | undefined>(undefined);
@@ -466,22 +469,21 @@ export default function AdminDashboard() {
                       { label: "Convenio", url: selectedRegistration?.convenioCertificateUrl },
                       { label: "Equivalencia", url: selectedRegistration?.equivalenciaCertificateUrl }
                     ].map((docItem, i) => docItem.url ? (
-                      <Link 
+                      <button 
                         key={i} 
-                        href={docItem.url} 
-                        target="_blank" 
-                        className="group relative aspect-[3/4] rounded-xl overflow-hidden border border-dashed bg-gray-50 hover:border-accent flex flex-col items-center justify-center p-3 text-center transition-all"
+                        onClick={() => setViewingDoc({ url: docItem.url, label: docItem.label })}
+                        className="group relative aspect-[3/4] rounded-xl overflow-hidden border border-dashed bg-gray-50 hover:border-accent flex flex-col items-center justify-center p-3 text-center transition-all cursor-pointer"
                       >
                         <div className="absolute inset-0 opacity-10 group-hover:opacity-30 transition-opacity">
                           <Image src={docItem.url} alt={docItem.label} fill className="object-cover" />
                         </div>
                         <div className="relative z-10 space-y-2">
                           <div className="p-3 bg-white rounded-xl shadow-md text-primary mx-auto w-fit group-hover:scale-110 transition-transform">
-                            <ExternalLink className="h-4 w-4" />
+                            <ZoomIn className="h-4 w-4" />
                           </div>
                           <p className="text-[8px] font-black uppercase text-primary leading-tight">{docItem.label}</p>
                         </div>
-                      </Link>
+                      </button>
                     ) : null)}
                   </div>
 
@@ -515,6 +517,42 @@ export default function AdminDashboard() {
               <Button className="bg-blue-600 h-10 px-8 font-black rounded-xl text-xs" onClick={() => handleUpdateStatus(selectedRegistration?.id, "Aprobado")}>Aprobar Aspirante</Button>
               <Button variant="outline" className="text-red-600 h-10 px-8 font-black rounded-xl text-xs" onClick={() => handleUpdateStatus(selectedRegistration?.id, "Rechazado")}>Rechazar</Button>
             </DialogFooter>
+          </DialogContent>
+        </Dialog>
+
+        {/* Visor de Documentos Local (Sin salir de la web) */}
+        <Dialog open={!!viewingDoc} onOpenChange={() => setViewingDoc(null)}>
+          <DialogContent className="max-w-[95vw] md:max-w-[800px] h-[90vh] p-0 flex flex-col rounded-3xl border-none shadow-2xl bg-black overflow-hidden">
+            <div className="absolute top-4 right-4 z-50">
+              <DialogClose className="p-2 bg-white/10 hover:bg-white/20 rounded-full backdrop-blur-md transition-colors">
+                <X className="h-6 w-6 text-white" />
+              </DialogClose>
+            </div>
+            <div className="bg-white/5 backdrop-blur-md p-4 flex items-center justify-between border-b border-white/10">
+              <div className="flex items-center gap-3">
+                <div className="p-2 bg-accent rounded-lg"><FileText className="h-5 w-5 text-white" /></div>
+                <div>
+                  <h3 className="text-white font-black uppercase text-xs tracking-widest">{viewingDoc?.label}</h3>
+                  <p className="text-white/40 text-[8px] font-bold uppercase">Expediente UPTJAA</p>
+                </div>
+              </div>
+            </div>
+            <div className="flex-1 relative bg-[#111] flex items-center justify-center p-4 md:p-8">
+              {viewingDoc && (
+                <div className="relative w-full h-full animate-in zoom-in-95 duration-300">
+                  <Image 
+                    src={viewingDoc.url} 
+                    alt={viewingDoc.label} 
+                    fill 
+                    className="object-contain drop-shadow-2xl"
+                    priority
+                  />
+                </div>
+              )}
+            </div>
+            <div className="p-4 bg-white/5 backdrop-blur-md flex justify-center border-t border-white/10">
+              <p className="text-white/60 font-bold uppercase text-[9px] tracking-[0.3em]">Vista de Documento Oficial</p>
+            </div>
           </DialogContent>
         </Dialog>
       </main>
