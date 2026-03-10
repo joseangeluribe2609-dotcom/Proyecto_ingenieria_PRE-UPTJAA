@@ -532,7 +532,7 @@ export default function AdminDashboard() {
               <div className="flex items-center gap-3">
                 <div className="p-2 bg-accent rounded-lg"><FileText className="h-5 w-5 text-white" /></div>
                 <div>
-                  <h3 className="text-white font-black uppercase text-xs tracking-widest">{viewingDoc?.label}</h3>
+                  <DialogTitle className="text-white font-black uppercase text-xs tracking-widest">{viewingDoc?.label}</DialogTitle>
                   <p className="text-white/40 text-[8px] font-bold uppercase">Expediente UPTJAA</p>
                 </div>
               </div>
