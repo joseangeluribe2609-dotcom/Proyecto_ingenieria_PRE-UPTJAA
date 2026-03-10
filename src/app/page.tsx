@@ -989,7 +989,7 @@ export default function Home() {
               </div>
             </div>
             <div className="flex items-center gap-8">
-              <Link href="file:///C:/Users/Usuario/Desktop/Manual_Usuario_Expandido%20(1).pdf" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-accent transition-colors text-xs font-black uppercase tracking-widest underline underline-offset-4">Portal de Ayuda</Link>
+              <Link href="https://drive.google.com/file/d/1skaiI1g9RDUvIrjH4brFCjUFUu_yW9zz/view?usp=drive_link" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-accent transition-colors text-xs font-black uppercase tracking-widest underline underline-offset-4">Portal de Ayuda</Link>
             </div>
           </div>
           <div className="text-center opacity-40">
