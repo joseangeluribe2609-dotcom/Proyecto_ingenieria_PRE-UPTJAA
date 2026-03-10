@@ -113,7 +113,7 @@ export default function Home() {
   useEffect(() => {
     const timer = setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % sliderImages.length);
-    }, 3000); // Cambio a 3 segundos (3000ms)
+    }, 3000); 
     return () => clearInterval(timer);
   }, [sliderImages.length]);
 
@@ -362,7 +362,7 @@ export default function Home() {
                       src={selectedPNF === "administracion" ? getImgUrl("pnf-admin-hero") : getImgUrl("administracion-empresas")} 
                       alt="Hero PNF Administración" 
                       fill 
-                      className="object-cover group-hover:scale-105 transition-transform duration-[10s]" 
+                      className="object-cover group-hover:scale-110 transition-transform duration-[10s]" 
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
                     <div className="absolute bottom-8 left-8 space-y-4">
@@ -1087,7 +1087,7 @@ export default function Home() {
               </div>
             </div>
             <div className="flex items-center gap-8">
-              <Link href="file:///C:/Users/Usuario/Downloads/Manual_Usuario_Preinscripciones_Colorido.pdf" className="text-muted-foreground hover:text-accent transition-colors text-xs font-black uppercase tracking-widest underline underline-offset-4">Portal de Ayuda</Link>
+              <Link href="file:///C:/Users/Usuario/Desktop/Manual_Usuario_Expandido%20(1).pdf" className="text-muted-foreground hover:text-accent transition-colors text-xs font-black uppercase tracking-widest underline underline-offset-4">Portal de Ayuda</Link>
             </div>
           </div>
           <div className="text-center opacity-40">
