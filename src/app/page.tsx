@@ -113,7 +113,7 @@ export default function Home() {
   useEffect(() => {
     const timer = setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % sliderImages.length);
-    }, 6000);
+    }, 3000); // Cambio a 3 segundos (3000ms)
     return () => clearInterval(timer);
   }, [sliderImages.length]);
 
