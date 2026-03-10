@@ -6,7 +6,7 @@ Este es un sistema integral para la gestión de nuevos ingresos de la Universida
 
 ### 🎓 Módulo de Estudiantes
 - **Inicio y Registro:** Portal de bienvenida y creación de perfil de usuario con validación de correo.
-- **Catálogo PNFs:** Visualización de todos los Programas Nacionales de Formación con motor de búsqueda.
+- **Catálogo PNF:** Visualización de todos los Programas Nacionales de Formación con motor de búsqueda.
 - **Detalles Académicos:** Información sobre perfil del egresado y fechas de inscripción.
 - **Formulario de Preinscripción:** Registro digital de datos y reserva de cupo por carrera.
 
