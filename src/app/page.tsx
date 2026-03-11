@@ -711,6 +711,56 @@ export default function Home() {
           )}
         </div>
       )
+    },
+    {
+      id: "valores",
+      icon: <ShieldCheck className="h-8 w-8 text-white" />,
+      title: "Nuestros Valores",
+      desc: "Ética, compromiso social y excelencia en cada proyecto.",
+      color: "from-slate-950 to-black",
+      image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixlib=rb-4.1.0&q=80&w=1080",
+      imageHint: "institutional values",
+      modalContent: (
+        <div className="space-y-12">
+          <div className="text-center space-y-4">
+            <h4 className="text-3xl md:text-5xl font-black text-primary uppercase tracking-tighter">EL ALMA DE LA <span className="text-accent italic">INSTITUCIÓN</span></h4>
+            <p className="text-lg font-bold text-muted-foreground max-w-2xl mx-auto">Nuestros valores no son solo palabras, son el motor de nuestra transformación tecnológica y social.</p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            {[
+              { icon: <Heart className="h-8 w-8" />, title: "Ética", desc: "Actuamos con transparencia y rectitud en cada proceso académico y administrativo.", color: "bg-blue-50 text-blue-600" },
+              { icon: <Handshake className="h-8 w-8" />, title: "Compromiso", desc: "Dedicación total al desarrollo de la nación y el bienestar de nuestra comunidad.", color: "bg-accent/10 text-accent" },
+              { icon: <Sparkles className="h-8 w-8" />, title: "Excelencia", desc: "Búsqueda incansable de la calidad superior en la formación técnica y humana.", color: "bg-primary/5 text-primary" }
+            ].map((valor, i) => (
+              <div key={i} className="p-8 bg-white rounded-[2.5rem] border-2 border-primary/5 shadow-xl hover:-translate-y-2 transition-all duration-500 text-center">
+                <div className={cn("p-4 rounded-2xl w-fit mx-auto mb-6 shadow-md", valor.color)}>{valor.icon}</div>
+                <h5 className="text-xl font-black text-primary uppercase tracking-tighter mb-2">{valor.title}</h5>
+                <p className="text-muted-foreground font-bold text-sm leading-tight">{valor.desc}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="bg-primary p-8 md:p-12 rounded-[3rem] text-white relative overflow-hidden group shadow-2xl">
+            <div className="absolute top-0 right-0 p-12 opacity-10 rotate-12 pointer-events-none group-hover:scale-110 transition-transform duration-[5s]">
+              <Target className="h-40 w-40" />
+            </div>
+            <div className="relative z-10 space-y-6">
+              <h4 className="text-2xl md:text-4xl font-black uppercase tracking-tighter leading-none">MISIÓN Y VISIÓN</h4>
+              <div className="grid md:grid-cols-2 gap-8">
+                <div className="space-y-3 bg-white/10 backdrop-blur-md p-6 rounded-[2rem] border border-white/20">
+                  <span className="text-[10px] font-black uppercase tracking-widest text-accent">Nuestra Misión</span>
+                  <p className="text-sm md:text-base font-medium leading-relaxed italic">"Transformar la realidad nacional a través de la educación técnica soberana, formando profesionales íntegros y altamente calificados."</p>
+                </div>
+                <div className="space-y-3 bg-white/10 backdrop-blur-md p-6 rounded-[2rem] border border-white/20">
+                  <span className="text-[10px] font-black uppercase tracking-widest text-accent">Nuestra Visión</span>
+                  <p className="text-sm md:text-base font-medium leading-relaxed italic">"Ser la referencia tecnológica líder en el continente, reconocida por su innovación, impacto social y excelencia académica."</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )
     }
   ];
 
