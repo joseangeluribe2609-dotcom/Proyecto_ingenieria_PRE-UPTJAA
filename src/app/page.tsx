@@ -281,7 +281,7 @@ export default function Home() {
               {selectedPNF === "informatica" && (
                 <div className="space-y-10 pb-16">
                   <div className="relative h-[300px] md:h-[450px] rounded-[2.5rem] overflow-hidden shadow-xl border-[8px] border-white group">
-                    <Image src={getImgUrl("pnf-info-hero")} alt="Hero PNF Informática" fill className="object-cover group-hover:scale-105 transition-transform duration-[10s]" />
+                    <Image src={getImgUrl("pnf-info-hero")} alt="Hero PNF Informática" fill className="object-cover group-hover:scale-110 transition-transform duration-[10s]" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
                     <div className="absolute bottom-8 left-8 space-y-4">
                       <div className="flex gap-3">
@@ -716,7 +716,7 @@ export default function Home() {
       id: "valores",
       icon: <ShieldCheck className="h-8 w-8 text-white" />,
       title: "Nuestros Valores",
-      desc: "Ética, compromiso social y excelencia en cada proyecto.",
+      desc: "Ética, innovación y compromiso social como pilares fundamentales.",
       color: "from-slate-950 to-black",
       image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixlib=rb-4.1.0&q=80&w=1080",
       imageHint: "institutional values",
@@ -727,11 +727,14 @@ export default function Home() {
             <p className="text-lg font-bold text-muted-foreground max-w-2xl mx-auto">Nuestros valores no son solo palabras, son el motor de nuestra transformación tecnológica y social.</p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
               { icon: <Heart className="h-8 w-8" />, title: "Ética", desc: "Actuamos con transparencia y rectitud en cada proceso académico y administrativo.", color: "bg-blue-50 text-blue-600" },
               { icon: <Handshake className="h-8 w-8" />, title: "Compromiso", desc: "Dedicación total al desarrollo de la nación y el bienestar de nuestra comunidad.", color: "bg-accent/10 text-accent" },
-              { icon: <Sparkles className="h-8 w-8" />, title: "Excelencia", desc: "Búsqueda incansable de la calidad superior en la formación técnica y humana.", color: "bg-primary/5 text-primary" }
+              { icon: <Sparkles className="h-8 w-8" />, title: "Excelencia", desc: "Búsqueda incansable de la calidad superior en la formación técnica y humana.", color: "bg-primary/5 text-primary" },
+              { icon: <Lightbulb className="h-8 w-8" />, title: "Innovación", desc: "Impulsamos la creación de soluciones creativas a los desafíos del mañana.", color: "bg-yellow-50 text-yellow-600" },
+              { icon: <Smile className="h-8 w-8" />, title: "Inclusión", desc: "Garantizamos igualdad de oportunidades para todos los aspirantes sin distinción.", color: "bg-green-50 text-green-600" },
+              { icon: <Target className="h-8 w-8" />, title: "Identidad", desc: "Fomentamos el orgullo y el sentido de pertenencia a la familia universitaria.", color: "bg-orange-50 text-orange-600" }
             ].map((valor, i) => (
               <div key={i} className="p-8 bg-white rounded-[2.5rem] border-2 border-primary/5 shadow-xl hover:-translate-y-2 transition-all duration-500 text-center">
                 <div className={cn("p-4 rounded-2xl w-fit mx-auto mb-6 shadow-md", valor.color)}>{valor.icon}</div>
@@ -1050,3 +1053,4 @@ export default function Home() {
     </div>
   );
 }
+    
