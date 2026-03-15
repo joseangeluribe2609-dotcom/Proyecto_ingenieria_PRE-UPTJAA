@@ -207,7 +207,7 @@ export default function Home() {
                 En los 80s y 90s, el campus de El Tigre se convirtió en el epicentro. Nos expandimos a Barcelona, Pariaguán, Clarines y Anaco, creando una red imparable de conocimiento.
               </p>
               <div className="flex flex-wrap gap-2">
-                {["Investigación", "Soberanía"].map(tag => (
+                {["Soberanía"].map(tag => (
                   <span key={tag} className="px-3 py-1 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-[10px] font-black uppercase tracking-widest text-white">{tag}</span>
                 ))}
               </div>
@@ -691,7 +691,7 @@ export default function Home() {
                 ].map((pnf) => (
                   <div key={pnf.id} onClick={() => setSelectedPNF(pnf.id)} className="group relative rounded-[2rem] overflow-hidden bg-white border-2 border-primary/5 shadow-lg hover:scale-[1.02] transition-all duration-500 cursor-pointer">
                     <div className="relative h-48 w-full">
-                      <Image src={pnf.img} alt={pnf.name} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover group-hover:scale-105 transition-transform duration-1000" />
+                      <Image src={pnf.img} alt={pnf.name} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover group-hover:scale-110 transition-transform duration-1000" />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
                       <div className="absolute bottom-4 left-6">
                         <span className="px-2 py-0.5 bg-accent text-white text-[8px] font-black uppercase rounded-full mb-1 inline-block">PNF</span>
