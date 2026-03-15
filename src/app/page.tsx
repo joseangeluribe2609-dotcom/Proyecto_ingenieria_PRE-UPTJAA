@@ -207,7 +207,7 @@ export default function Home() {
                 En los 80s y 90s, el campus de El Tigre se convirtió en el epicentro. Nos expandimos a Barcelona, Pariaguán, Clarines y Anaco, creando una red imparable de conocimiento.
               </p>
               <div className="flex flex-wrap gap-2">
-                {["Maestrías", "Doctorados", "Investigación", "Soberanía"].map(tag => (
+                {["Doctorados", "Investigación", "Soberanía"].map(tag => (
                   <span key={tag} className="px-3 py-1 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-[10px] font-black uppercase tracking-widest text-white">{tag}</span>
                 ))}
               </div>
@@ -718,7 +718,7 @@ export default function Home() {
       id: "valores",
       icon: <ShieldCheck className="h-8 w-8 text-white" />,
       title: "Nuestros Valores",
-      desc: "Ética, innovación y compromiso social como pilares fundamentales.",
+      desc: "Ética, compromiso social y excelencia en cada proyecto.",
       color: "from-slate-950 to-black",
       image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixlib=rb-4.1.0&q=80&w=1080",
       imageHint: "institutional values",
