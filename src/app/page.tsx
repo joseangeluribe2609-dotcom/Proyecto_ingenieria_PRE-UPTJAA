@@ -207,7 +207,7 @@ export default function Home() {
                 En los 80s y 90s, el campus de El Tigre se convirtió en el epicentro. Nos expandimos a Barcelona, Pariaguán, Clarines y Anaco, creando una red imparable de conocimiento.
               </p>
               <div className="flex flex-wrap gap-2">
-                {["Doctorados", "Investigación", "Soberanía"].map(tag => (
+                {["Investigación", "Soberanía"].map(tag => (
                   <span key={tag} className="px-3 py-1 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-[10px] font-black uppercase tracking-widest text-white">{tag}</span>
                 ))}
               </div>
@@ -364,7 +364,6 @@ export default function Home() {
                       src={selectedPNF === "administracion" ? getImgUrl("pnf-admin-hero") : getImgUrl("administracion-empresas")} 
                       alt="Hero PNF Administración" 
                       fill 
-                      sizes="100vw"
                       className="object-cover group-hover:scale-110 transition-transform duration-[10s]" 
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
@@ -449,7 +448,7 @@ export default function Home() {
               {selectedPNF === "contaduria" && (
                 <div className="space-y-10 pb-16">
                   <div className="relative h-[300px] md:h-[450px] rounded-[2.5rem] overflow-hidden shadow-xl border-[8px] border-white group">
-                    <Image src={getImgUrl("pnf-cont-hero")} alt="Hero PNF Contaduría" fill sizes="100vw" className="object-cover group-hover:scale-110 transition-transform duration-[10s]" />
+                    <Image src={getImgUrl("pnf-cont-hero")} alt="Hero PNF Contaduría" fill className="object-cover group-hover:scale-110 transition-transform duration-[10s]" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
                     <div className="absolute bottom-8 left-8 space-y-4">
                       <div className="flex gap-3">
@@ -524,7 +523,7 @@ export default function Home() {
               {selectedPNF === "turismo" && (
                 <div className="space-y-10 pb-16">
                   <div className="relative h-[300px] md:h-[450px] rounded-[2.5rem] overflow-hidden shadow-xl border-[8px] border-white group">
-                    <Image src={getImgUrl("pnf-tur-hero")} alt="Hero PNF Turismo" fill sizes="100vw" className="object-cover group-hover:scale-110 transition-transform duration-[10s]" />
+                    <Image src={getImgUrl("pnf-tur-hero")} alt="Hero PNF Turismo" fill className="object-cover group-hover:scale-110 transition-transform duration-[10s]" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
                     <div className="absolute bottom-8 left-8 space-y-4">
                       <div className="flex gap-3">
@@ -599,7 +598,7 @@ export default function Home() {
               {selectedPNF === "educacion-inicial" && (
                 <div className="space-y-10 pb-16">
                   <div className="relative h-[300px] md:h-[450px] rounded-[2.5rem] overflow-hidden shadow-xl border-[8px] border-white group">
-                    <Image src={getImgUrl("educacion-inicial")} alt="Hero PNF Educación Inicial" fill sizes="100vw" className="object-cover group-hover:scale-110 transition-transform duration-[10s]" />
+                    <Image src={getImgUrl("educacion-inicial")} alt="Hero PNF Educación Inicial" fill className="object-cover group-hover:scale-110 transition-transform duration-[10s]" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
                     <div className="absolute bottom-8 left-8 space-y-4">
                       <div className="flex gap-3">
@@ -808,8 +807,6 @@ export default function Home() {
                   src="https://i.postimg.cc/Pf3tX6W4/Gemini-Generated-Image-xf25esxf25esxf25.png" 
                   alt="Logo UPTJAA" 
                   fill 
-                  priority
-                  sizes="40px"
                   className="object-contain"
                 />
               </div>
@@ -862,14 +859,7 @@ export default function Home() {
           <div className="absolute inset-0 z-0">
             {sliderImages.map((img, index) => (
               <div key={img.id} className={cn("absolute inset-0 transition-opacity duration-[1500ms]", activeSlide === index ? "opacity-100" : "opacity-0")}>
-                <Image 
-                  src={img.imageUrl} 
-                  alt={img.description} 
-                  fill 
-                  priority={index === 0}
-                  sizes="100vw"
-                  className={cn("object-cover transition-transform duration-[8000ms]", activeSlide === index ? "scale-110" : "scale-100")} 
-                />
+                <Image src={img.imageUrl} alt={img.description} fill className={cn("object-cover transition-transform duration-[8000ms]", activeSlide === index ? "scale-110" : "scale-100")} priority={index === 0} />
               </div>
             ))}
             <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-black/20 to-transparent z-10" />
@@ -907,7 +897,6 @@ export default function Home() {
                         src={benefit.image || "https://picsum.photos/seed/historia/1200/800"} 
                         alt={benefit.title} 
                         fill 
-                        sizes="(max-width: 1024px) 100vw, 33vw"
                         className="object-cover group-hover:scale-110 transition-transform duration-[3000ms]" 
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent z-20" />
