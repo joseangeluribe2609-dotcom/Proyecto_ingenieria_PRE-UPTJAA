@@ -199,7 +199,14 @@ export default function LoginPage() {
         <CardHeader className="text-center p-6 pb-2 space-y-1">
           <div className="flex justify-center mb-2">
             <div className="relative w-24 h-24">
-              <Image src={logoImage?.imageUrl || ""} alt="Logo Institucional" fill className="object-contain" />
+              <Image 
+                src={logoImage?.imageUrl || ""} 
+                alt="Logo Institucional" 
+                fill 
+                priority
+                sizes="96px"
+                className="object-contain" 
+              />
             </div>
           </div>
           <CardTitle className="text-2xl font-black text-primary tracking-tight uppercase">ACCESO AL PORTAL</CardTitle>

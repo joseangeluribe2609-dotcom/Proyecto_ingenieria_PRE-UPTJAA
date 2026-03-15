@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect, useMemo } from "react";
@@ -175,7 +174,7 @@ export default function Home() {
             <Dialog>
               <DialogTrigger asChild>
                 <div className="relative h-[200px] md:h-[280px] rounded-[2rem] overflow-hidden shadow-xl border-[4px] border-white cursor-zoom-in group">
-                  <Image src="https://i.postimg.cc/tTS7Q85x/Airbrush_IMAGE_ENHANCER_1772923763587_1772923763587.jpg" alt="Fachada Principal" fill className="object-cover group-hover:scale-110 transition-transform duration-[1s]" />
+                  <Image src="https://i.postimg.cc/tTS7Q85x/Airbrush_IMAGE_ENHANCER_1772923763587_1772923763587.jpg" alt="Fachada Principal" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover group-hover:scale-110 transition-transform duration-[1s]" />
                   <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors" />
                   <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                     <Sparkles className="h-8 w-8 text-white animate-pulse" />
@@ -196,6 +195,7 @@ export default function Home() {
               src="https://i.postimg.cc/6QS5MC5x/descarga_(1).jpg" 
               alt="Fondo Expansión" 
               fill 
+              sizes="100vw"
               className="object-cover transition-transform duration-[2s] group-hover:scale-105"
             />
             
@@ -236,6 +236,7 @@ export default function Home() {
                         alt={`Historia UPTJAA ${i+1}`} 
                         width={500}
                         height={350}
+                        sizes="(max-width: 768px) 100vw, 50vw"
                         className="w-full h-auto group-hover:scale-105 transition-transform"
                       />
                       <div className="absolute inset-0 bg-black/10 group-hover:bg-black/40 transition-colors flex items-center justify-center opacity-0 group-hover:opacity-100">
@@ -281,7 +282,7 @@ export default function Home() {
               {selectedPNF === "informatica" && (
                 <div className="space-y-10 pb-16">
                   <div className="relative h-[300px] md:h-[450px] rounded-[2.5rem] overflow-hidden shadow-xl border-[8px] border-white group">
-                    <Image src={getImgUrl("pnf-info-hero")} alt="Hero PNF Informática" fill className="object-cover group-hover:scale-110 transition-transform duration-[10s]" />
+                    <Image src={getImgUrl("pnf-info-hero")} alt="Hero PNF Informática" fill sizes="100vw" className="object-cover group-hover:scale-110 transition-transform duration-[10s]" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
                     <div className="absolute bottom-8 left-8 space-y-4">
                       <div className="flex gap-3">
@@ -363,6 +364,7 @@ export default function Home() {
                       src={selectedPNF === "administracion" ? getImgUrl("pnf-admin-hero") : getImgUrl("administracion-empresas")} 
                       alt="Hero PNF Administración" 
                       fill 
+                      sizes="100vw"
                       className="object-cover group-hover:scale-110 transition-transform duration-[10s]" 
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
@@ -447,7 +449,7 @@ export default function Home() {
               {selectedPNF === "contaduria" && (
                 <div className="space-y-10 pb-16">
                   <div className="relative h-[300px] md:h-[450px] rounded-[2.5rem] overflow-hidden shadow-xl border-[8px] border-white group">
-                    <Image src={getImgUrl("pnf-cont-hero")} alt="Hero PNF Contaduría" fill className="object-cover group-hover:scale-110 transition-transform duration-[10s]" />
+                    <Image src={getImgUrl("pnf-cont-hero")} alt="Hero PNF Contaduría" fill sizes="100vw" className="object-cover group-hover:scale-110 transition-transform duration-[10s]" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
                     <div className="absolute bottom-8 left-8 space-y-4">
                       <div className="flex gap-3">
@@ -522,7 +524,7 @@ export default function Home() {
               {selectedPNF === "turismo" && (
                 <div className="space-y-10 pb-16">
                   <div className="relative h-[300px] md:h-[450px] rounded-[2.5rem] overflow-hidden shadow-xl border-[8px] border-white group">
-                    <Image src={getImgUrl("pnf-tur-hero")} alt="Hero PNF Turismo" fill className="object-cover group-hover:scale-110 transition-transform duration-[10s]" />
+                    <Image src={getImgUrl("pnf-tur-hero")} alt="Hero PNF Turismo" fill sizes="100vw" className="object-cover group-hover:scale-110 transition-transform duration-[10s]" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
                     <div className="absolute bottom-8 left-8 space-y-4">
                       <div className="flex gap-3">
@@ -597,7 +599,7 @@ export default function Home() {
               {selectedPNF === "educacion-inicial" && (
                 <div className="space-y-10 pb-16">
                   <div className="relative h-[300px] md:h-[450px] rounded-[2.5rem] overflow-hidden shadow-xl border-[8px] border-white group">
-                    <Image src={getImgUrl("educacion-inicial")} alt="Hero PNF Educación Inicial" fill className="object-cover group-hover:scale-110 transition-transform duration-[10s]" />
+                    <Image src={getImgUrl("educacion-inicial")} alt="Hero PNF Educación Inicial" fill sizes="100vw" className="object-cover group-hover:scale-110 transition-transform duration-[10s]" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
                     <div className="absolute bottom-8 left-8 space-y-4">
                       <div className="flex gap-3">
@@ -690,7 +692,7 @@ export default function Home() {
                 ].map((pnf) => (
                   <div key={pnf.id} onClick={() => setSelectedPNF(pnf.id)} className="group relative rounded-[2rem] overflow-hidden bg-white border-2 border-primary/5 shadow-lg hover:scale-[1.02] transition-all duration-500 cursor-pointer">
                     <div className="relative h-48 w-full">
-                      <Image src={pnf.img} alt={pnf.name} fill className="object-cover group-hover:scale-105 transition-transform duration-1000" />
+                      <Image src={pnf.img} alt={pnf.name} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover group-hover:scale-105 transition-transform duration-1000" />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
                       <div className="absolute bottom-4 left-6">
                         <span className="px-2 py-0.5 bg-accent text-white text-[8px] font-black uppercase rounded-full mb-1 inline-block">PNF</span>
@@ -806,6 +808,8 @@ export default function Home() {
                   src="https://i.postimg.cc/Pf3tX6W4/Gemini-Generated-Image-xf25esxf25esxf25.png" 
                   alt="Logo UPTJAA" 
                   fill 
+                  priority
+                  sizes="40px"
                   className="object-contain"
                 />
               </div>
@@ -858,7 +862,14 @@ export default function Home() {
           <div className="absolute inset-0 z-0">
             {sliderImages.map((img, index) => (
               <div key={img.id} className={cn("absolute inset-0 transition-opacity duration-[1500ms]", activeSlide === index ? "opacity-100" : "opacity-0")}>
-                <Image src={img.imageUrl} alt={img.description} fill className={cn("object-cover transition-transform duration-[8000ms]", activeSlide === index ? "scale-110" : "scale-100")} priority={index === 0} />
+                <Image 
+                  src={img.imageUrl} 
+                  alt={img.description} 
+                  fill 
+                  priority={index === 0}
+                  sizes="100vw"
+                  className={cn("object-cover transition-transform duration-[8000ms]", activeSlide === index ? "scale-110" : "scale-100")} 
+                />
               </div>
             ))}
             <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-black/20 to-transparent z-10" />
@@ -896,6 +907,7 @@ export default function Home() {
                         src={benefit.image || "https://picsum.photos/seed/historia/1200/800"} 
                         alt={benefit.title} 
                         fill 
+                        sizes="(max-width: 1024px) 100vw, 33vw"
                         className="object-cover group-hover:scale-110 transition-transform duration-[3000ms]" 
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent z-20" />
@@ -1053,4 +1065,3 @@ export default function Home() {
     </div>
   );
 }
-    

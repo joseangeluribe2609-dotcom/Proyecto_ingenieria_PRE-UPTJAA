@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -69,7 +68,14 @@ export function Navbar() {
       <div className="container mx-auto px-4 h-full flex items-center justify-between gap-4 overflow-hidden">
         <Link href="/dashboard" className="flex items-center gap-2 md:gap-3 shrink-0 group">
           <div className="relative w-8 h-8 md:w-10 md:h-10">
-            <Image src={logoImage?.imageUrl || ""} alt="Logo" fill className="object-contain" />
+            <Image 
+              src={logoImage?.imageUrl || ""} 
+              alt="Logo" 
+              fill 
+              priority
+              sizes="40px"
+              className="object-contain" 
+            />
           </div>
           <span className="font-headline font-black text-lg md:text-xl tracking-tighter text-primary whitespace-nowrap uppercase hidden sm:inline">
             UPTJAA
