@@ -22,6 +22,7 @@ import {
   DialogClose
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
 import { useFirestore, useCollection, useMemoFirebase, useDoc, useUser } from "@/firebase";
 import { collection, doc, query, orderBy } from "firebase/firestore";
 import { format } from 'date-fns';
@@ -38,6 +39,7 @@ export default function AppointmentsPage() {
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
   const [selectedStudent, setSelectedStudent] = useState<any | null>(null);
   const [viewingDoc, setViewingDoc] = useState<{url: string, label: string} | null>(null);
+  const [searchTerm, setSearchTerm] = useState("");
 
   const adminDocRef = useMemoFirebase(() => (user && db) ? doc(db, "roles_admin", user.uid) : null, [db, user]);
   const { data: adminRole, isLoading: loadingRole } = useDoc(adminDocRef);
@@ -71,10 +73,23 @@ export default function AppointmentsPage() {
     }
   }, [isClient, user, isUserLoading, adminRole, loadingRole, loadingStudent, studentProfile, router]);
 
-  const appointmentStats = useMemo(() => {
+  const filteredRegistrations = useMemo(() => {
     if (!registrations) return [];
+    if (!searchTerm.trim()) return registrations;
+
+    const term = searchTerm.toLowerCase();
+    return registrations.filter(r => {
+      const fullName = `${r.applicationFirstName} ${r.applicationLastName}`.toLowerCase();
+      const cedula = (r.applicationCedulaNumber || "").toLowerCase();
+      const dateStr = r.appointmentDate ? format(new Date(r.appointmentDate), "dd 'de' MMMM", { locale: es }).toLowerCase() : "";
+      
+      return fullName.includes(term) || cedula.includes(term) || dateStr.includes(term);
+    });
+  }, [registrations, searchTerm]);
+
+  const appointmentStats = useMemo(() => {
     const groups: Record<string, number> = {};
-    registrations.forEach(r => {
+    filteredRegistrations.forEach(r => {
       if (r.appointmentDate) {
         const date = format(new Date(r.appointmentDate), 'yyyy-MM-dd');
         groups[date] = (groups[date] || 0) + 1;
@@ -82,16 +97,26 @@ export default function AppointmentsPage() {
     });
     return Object.entries(groups)
       .map(([date, count]) => ({ date, count }))
-      .sort((a, b) => a.date.localeCompare(b.date)); // Orden cronológico ascendente para citas
-  }, [registrations]);
+      .sort((a, b) => a.date.localeCompare(b.date));
+  }, [filteredRegistrations]);
 
   const studentsOfSelectedDate = useMemo(() => {
     if (!selectedDate || !registrations) return [];
+    
+    // Aquí filtramos sobre TODOS los del día, pero tal vez queramos aplicar el search también aquí
     return registrations.filter(r => {
       if (!r.appointmentDate) return false;
-      return format(new Date(r.appointmentDate), 'yyyy-MM-dd') === selectedDate;
+      const isSameDate = format(new Date(r.appointmentDate), 'yyyy-MM-dd') === selectedDate;
+      
+      if (searchTerm.trim()) {
+        const term = searchTerm.toLowerCase();
+        const fullName = `${r.applicationFirstName} ${r.applicationLastName}`.toLowerCase();
+        return isSameDate && (fullName.includes(term) || (r.applicationCedulaNumber || "").toLowerCase().includes(term));
+      }
+      
+      return isSameDate;
     });
-  }, [selectedDate, registrations]);
+  }, [selectedDate, registrations, searchTerm]);
 
   if (!isClient || isUserLoading || loadingRole || loadingStudent || (isAuthorized && loadingRegs)) {
     return <div className="min-h-screen flex items-center justify-center bg-white"><Loader2 className="h-12 w-12 animate-spin text-primary" /></div>;
@@ -126,13 +151,34 @@ export default function AppointmentsPage() {
                 <div className="absolute top-0 right-0 p-8 opacity-10 rotate-12">
                   <CalendarIcon className="h-32 w-32" />
                 </div>
-                <div className="relative z-10 space-y-1">
-                  <CardTitle className="text-2xl font-black uppercase tracking-tight">Calendario de Citas</CardTitle>
-                  <CardDescription className="text-white/70 font-bold text-xs uppercase tracking-widest">Selecciona una fecha para ver el listado de atención</CardDescription>
+                <div className="relative z-10 space-y-4">
+                  <div className="space-y-1">
+                    <CardTitle className="text-2xl font-black uppercase tracking-tight">Calendario de Citas</CardTitle>
+                    <CardDescription className="text-white/70 font-bold text-xs uppercase tracking-widest">Selecciona una fecha para ver el listado de atención</CardDescription>
+                  </div>
+                  
+                  {/* Buscador Integrado */}
+                  <div className="relative max-w-md group">
+                    <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-white/50 group-focus-within:text-accent transition-colors" />
+                    <Input 
+                      placeholder="Buscar por nombre o fecha (ej: 15 de marzo)..." 
+                      className="pl-10 pr-10 h-11 bg-white/10 border-white/20 text-white placeholder:text-white/40 rounded-xl focus-visible:ring-accent focus-visible:bg-white/20 transition-all border-2"
+                      value={searchTerm}
+                      onChange={(e) => setSearchTerm(e.target.value)}
+                    />
+                    {searchTerm && (
+                      <button 
+                        onClick={() => setSearchTerm("")}
+                        className="absolute right-3.5 top-1/2 -translate-y-1/2 p-1 hover:bg-white/10 rounded-full text-white/50 transition-all"
+                      >
+                        <X className="h-4 w-4" />
+                      </button>
+                    )}
+                  </div>
                 </div>
               </CardHeader>
               <CardContent className="p-0">
-                <ScrollArea className="h-[calc(100vh-350px)] min-h-[400px]">
+                <ScrollArea className="h-[calc(100vh-400px)] min-h-[400px]">
                   <div className="p-6 space-y-3">
                     {appointmentStats.length > 0 ? (
                       appointmentStats.map((day, idx) => (
@@ -172,8 +218,15 @@ export default function AppointmentsPage() {
                       ))
                     ) : (
                       <div className="h-[300px] flex flex-col items-center justify-center text-center space-y-4 opacity-40">
-                        <CalendarIcon className="h-16 w-16" />
-                        <p className="font-black uppercase text-sm tracking-[0.3em]">No hay citas asignadas</p>
+                        {searchTerm ? <Search className="h-16 w-16" /> : <CalendarIcon className="h-16 w-16" />}
+                        <p className="font-black uppercase text-sm tracking-[0.3em]">
+                          {searchTerm ? "No se encontraron coincidencias" : "No hay citas asignadas"}
+                        </p>
+                        {searchTerm && (
+                          <Button variant="outline" onClick={() => setSearchTerm("")} className="rounded-xl font-bold uppercase text-[10px]">
+                            Limpiar Búsqueda
+                          </Button>
+                        )}
                       </div>
                     )}
                   </div>
@@ -197,7 +250,7 @@ export default function AppointmentsPage() {
                 <div className="p-6 bg-gray-50 rounded-3xl border-2 border-dashed flex flex-col items-center text-center group hover:bg-white hover:border-accent transition-all">
                   <span className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-1">Total Citados</span>
                   <span className="text-4xl font-black text-primary">
-                    {registrations?.filter(r => !!r.appointmentDate).length || 0}
+                    {filteredRegistrations.filter(r => !!r.appointmentDate).length}
                   </span>
                 </div>
               </div>
