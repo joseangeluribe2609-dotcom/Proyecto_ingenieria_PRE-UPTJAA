@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState, useMemo } from "react";
@@ -7,7 +8,7 @@ import Image from "next/image";
 import { Navbar } from "@/components/navbar";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import {
-  Users, FileText, Calendar as CalendarIcon, TrendingUp, Eye, User, MessageSquare, Loader2, BookOpen, RefreshCw, PieChart as PieChartIcon, BarChart3, MapPin, Mail, Phone, Home, ChevronDown, IdCard, Lock, Settings2, ExternalLink, X, ZoomIn
+  Users, FileText, Calendar as CalendarIcon, TrendingUp, Eye, User, MessageSquare, Loader2, BookOpen, RefreshCw, PieChart as PieChartIcon, BarChart3, MapPin, Mail, Phone, Home, ChevronDown, IdCard, Lock, Settings2, ExternalLink, X, ZoomIn, CalendarDays
 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -20,11 +21,12 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useToast } from "@/hooks/use-toast";
 import { useFirestore, useCollection, useMemoFirebase, updateDocumentNonBlocking, useDoc, useUser } from "@/firebase";
 import { collection, doc, query, orderBy } from "firebase/firestore";
-import { isToday } from 'date-fns';
+import { isToday, format } from 'date-fns';
 import { es } from 'date-fns/locale';
 import { Calendar as CalendarUI } from "@/components/ui/calendar";
 import { cn } from "@/lib/utils";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { 
   PieChart, Pie, Cell, ResponsiveContainer, Tooltip as RechartsTooltip, Legend,
   BarChart, Bar, XAxis, YAxis, CartesianGrid, LabelList
@@ -51,9 +53,9 @@ export default function AdminDashboard() {
   const { data: registrations, isLoading: loadingRegs } = useCollection(registrationsQuery);
 
   const [isExpedienteOpen, setIsExpedienteOpen] = useState(false);
+  const [isDailyDialogOpen, setIsDailyDialogOpen] = useState(false);
   const [selectedRegistration, setSelectedRegistration] = useState<any>(null);
   
-  // Nuevo estado para el visor de documentos interno
   const [viewingDoc, setViewingDoc] = useState<{url: string, label: string} | null>(null);
 
   const [adminNotes, setAdminNotes] = useState("");
@@ -99,6 +101,20 @@ export default function AdminDashboard() {
     const hoy = registrations.filter(r => r.submissionDateTime && isToday(new Date(r.submissionDateTime))).length;
     const aprobados = registrations.filter(r => r.status === 'Aprobado').length;
     return { total, hoy, citas: registrations.filter(r => !!r.appointmentDate).length, tasa: total > 0 ? Math.round((aprobados / total) * 100) : 0 };
+  }, [registrations]);
+
+  const dailyStats = useMemo(() => {
+    if (!registrations) return [];
+    const groups: Record<string, number> = {};
+    registrations.forEach(r => {
+      if (r.submissionDateTime) {
+        const date = format(new Date(r.submissionDateTime), 'yyyy-MM-dd');
+        groups[date] = (groups[date] || 0) + 1;
+      }
+    });
+    return Object.entries(groups)
+      .map(([date, count]) => ({ date, count }))
+      .sort((a, b) => b.date.localeCompare(a.date));
   }, [registrations]);
 
   const chartData = useMemo(() => {
@@ -227,12 +243,19 @@ export default function AdminDashboard() {
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
           {[
-            { title: "TOTAL ASPIRANTES", value: stats.total, icon: Users, color: "text-blue-600" },
+            { title: "TOTAL ASPIRANTES", value: stats.total, icon: Users, color: "text-blue-600", clickable: true },
             { title: "REGISTROS HOY", value: stats.hoy, icon: FileText, color: "text-gray-500" },
             { title: "CITAS ASIGNADAS", value: stats.citas, icon: CalendarIcon, color: "text-red-500" },
             { title: "TASA APROBACIÓN", value: `${stats.tasa}%`, icon: TrendingUp, color: "text-green-600" },
           ].map((stat, i) => (
-            <Card key={i} className="border-none shadow-md rounded-2xl p-4 bg-white">
+            <Card 
+              key={i} 
+              onClick={() => stat.clickable && setIsDailyDialogOpen(true)}
+              className={cn(
+                "border-none shadow-md rounded-2xl p-4 bg-white transition-all",
+                stat.clickable && "cursor-pointer hover:scale-[1.03] active:scale-95 border-2 border-transparent hover:border-accent/20"
+              )}
+            >
               <div className="p-2 bg-blue-50 rounded-lg w-fit mb-2"><stat.icon className="h-4 w-4 text-primary" /></div>
               <p className="text-[8px] font-black text-muted-foreground uppercase tracking-widest">{stat.title}</p>
               <p className="text-xl md:text-2xl font-black text-primary">{stat.value}</p>
@@ -520,6 +543,46 @@ export default function AdminDashboard() {
           </DialogContent>
         </Dialog>
 
+        {/* Modal de Inscripciones Diarias */}
+        <Dialog open={isDailyDialogOpen} onOpenChange={setIsDailyDialogOpen}>
+          <DialogContent className="rounded-3xl border-none shadow-2xl p-0 overflow-hidden max-w-sm">
+            <div className="bg-primary p-6 text-white">
+              <div className="p-3 bg-white/10 rounded-xl w-fit mb-3"><CalendarDays className="h-6 w-6 text-accent" /></div>
+              <DialogTitle className="text-xl font-black uppercase tracking-tight">Registros por Día</DialogTitle>
+              <DialogDescription className="text-white/60 font-bold uppercase tracking-widest text-[8px] mt-0.5">Historial de captación de aspirantes</DialogDescription>
+            </div>
+            <div className="p-6">
+              {dailyStats.length > 0 ? (
+                <ScrollArea className="h-[300px] pr-4">
+                  <div className="space-y-3">
+                    {dailyStats.map((day, idx) => (
+                      <div key={idx} className="flex items-center justify-between p-3 bg-gray-50 rounded-xl border border-transparent hover:border-accent/20 transition-all group">
+                        <div className="flex items-center gap-3">
+                          <div className="h-8 w-8 rounded-lg bg-white shadow-sm flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <CalendarIcon className="h-4 w-4 text-primary" />
+                          </div>
+                          <p className="font-bold text-primary text-sm uppercase">
+                            {format(new Date(day.date + 'T12:00:00'), "dd 'de' MMMM", { locale: es })}
+                          </p>
+                        </div>
+                        <Badge className="bg-accent text-white font-black px-3 h-6 flex items-center rounded-full border-none">{day.count}</Badge>
+                      </div>
+                    ))}
+                  </div>
+                </ScrollArea>
+              ) : (
+                <div className="h-[200px] flex flex-col items-center justify-center text-center space-y-2 opacity-40">
+                  <Loader2 className="h-8 w-8 animate-spin" />
+                  <p className="font-black uppercase text-[10px] tracking-widest">Cargando estadísticas...</p>
+                </div>
+              )}
+            </div>
+            <DialogFooter className="p-4 bg-gray-50 border-t">
+              <Button onClick={() => setIsDailyDialogOpen(false)} className="w-full bg-primary font-black rounded-xl h-10 text-xs">CERRAR HISTORIAL</Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+
         {/* Visor de Documentos Local (Sin salir de la web) */}
         <Dialog open={!!viewingDoc} onOpenChange={() => setViewingDoc(null)}>
           <DialogContent className="max-w-[95vw] md:max-w-[800px] h-[90vh] p-0 flex flex-col rounded-3xl border-none shadow-2xl bg-black overflow-hidden">
@@ -559,3 +622,4 @@ export default function AdminDashboard() {
     </div>
   );
 }
+    
