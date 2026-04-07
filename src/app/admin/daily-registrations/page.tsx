@@ -3,9 +3,10 @@
 
 import { useEffect, useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 import { Navbar } from "@/components/navbar";
 import {
-  CalendarDays, Loader2, ArrowLeft, TrendingUp, Calendar as CalendarIcon, Users, User, BookOpen, ChevronRight, Search, Clock, Mail, Phone, Home, IdCard, Info, FileText
+  CalendarDays, Loader2, ArrowLeft, TrendingUp, Calendar as CalendarIcon, Users, User, BookOpen, ChevronRight, Search, Clock, Mail, Phone, Home, IdCard, Info, FileText, X, ZoomIn
 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -17,7 +18,8 @@ import {
   DialogDescription, 
   DialogHeader, 
   DialogTitle,
-  DialogFooter
+  DialogFooter,
+  DialogClose
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { useFirestore, useCollection, useMemoFirebase, useDoc, useUser } from "@/firebase";
@@ -35,6 +37,7 @@ export default function DailyRegistrationsPage() {
   const [isAuthorized, setIsAuthorized] = useState<boolean | null>(null);
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
   const [selectedStudent, setSelectedStudent] = useState<any | null>(null);
+  const [viewingDoc, setViewingDoc] = useState<{url: string, label: string} | null>(null);
 
   const adminDocRef = useMemoFirebase(() => (user && db) ? doc(db, "roles_admin", user.uid) : null, [db, user]);
   const { data: adminRole, isLoading: loadingRole } = useDoc(adminDocRef);
@@ -382,23 +385,33 @@ export default function DailyRegistrationsPage() {
                   </div>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                     {[
-                      { label: "SNI / OPSU", active: !!selectedStudent?.opsuCertificateUrl },
-                      { label: "CONVENIO", active: !!selectedStudent?.convenioCertificateUrl },
-                      { label: "EQUIVALENCIA", active: !!selectedStudent?.equivalenciaCertificateUrl },
-                      { label: "NOTAS", active: !!selectedStudent?.notasCertificadasUrl },
+                      { label: "SNI / OPSU", active: !!selectedStudent?.opsuCertificateUrl, url: selectedStudent?.opsuCertificateUrl },
+                      { label: "CONVENIO", active: !!selectedStudent?.convenioCertificateUrl, url: selectedStudent?.convenioCertificateUrl },
+                      { label: "EQUIVALENCIA", active: !!selectedStudent?.equivalenciaCertificateUrl, url: selectedStudent?.equivalenciaCertificateUrl },
+                      { label: "NOTAS", active: !!selectedStudent?.notasCertificadasUrl, url: selectedStudent?.notasCertificadasUrl },
                     ].map((doc, i) => (
-                      <div key={i} className={cn(
-                        "p-4 rounded-2xl border-2 flex flex-col items-center justify-center text-center gap-2 transition-all",
-                        doc.active ? "bg-green-50 border-green-100 text-green-700" : "bg-gray-50 border-transparent text-gray-300 grayscale"
-                      )}>
-                        <div className={cn("p-2 rounded-xl", doc.active ? "bg-white shadow-sm" : "bg-transparent")}>
+                      <button 
+                        key={i} 
+                        disabled={!doc.active}
+                        onClick={() => doc.active && setViewingDoc({ url: doc.url, label: doc.label })}
+                        className={cn(
+                          "p-4 rounded-2xl border-2 flex flex-col items-center justify-center text-center gap-2 transition-all group",
+                          doc.active ? "bg-green-50 border-green-100 text-green-700 hover:border-accent hover:bg-white" : "bg-gray-50 border-transparent text-gray-300 grayscale cursor-not-allowed"
+                        )}
+                      >
+                        <div className={cn("p-2 rounded-xl relative", doc.active ? "bg-white shadow-sm" : "bg-transparent")}>
                           <FileText className="h-6 w-6" />
+                          {doc.active && (
+                            <div className="absolute inset-0 flex items-center justify-center bg-accent/10 opacity-0 group-hover:opacity-100 rounded-xl transition-opacity">
+                              <ZoomIn className="h-4 w-4 text-accent" />
+                            </div>
+                          )}
                         </div>
                         <p className="text-[8px] font-black uppercase tracking-tighter leading-none">{doc.label}</p>
                         <Badge className={cn("text-[6px] h-3 uppercase px-1.5 font-black", doc.active ? "bg-green-600" : "bg-gray-200")}>
-                          {doc.active ? 'Cargado' : 'Faltante'}
+                          {doc.active ? 'Ver Documento' : 'Faltante'}
                         </Badge>
-                      </div>
+                      </button>
                     ))}
                   </div>
                 </div>
@@ -418,8 +431,43 @@ export default function DailyRegistrationsPage() {
             </DialogFooter>
           </DialogContent>
         </Dialog>
+
+        {/* Visor de Documentos Local */}
+        <Dialog open={!!viewingDoc} onOpenChange={() => setViewingDoc(null)}>
+          <DialogContent className="max-w-[95vw] md:max-w-[800px] h-[90vh] p-0 flex flex-col rounded-3xl border-none shadow-2xl bg-black overflow-hidden">
+            <div className="absolute top-4 right-4 z-50">
+              <DialogClose className="p-2 bg-white/10 hover:bg-white/20 rounded-full backdrop-blur-md transition-colors">
+                <X className="h-6 w-6 text-white" />
+              </DialogClose>
+            </div>
+            <div className="bg-white/5 backdrop-blur-md p-4 flex items-center justify-between border-b border-white/10">
+              <div className="flex items-center gap-3">
+                <div className="p-2 bg-accent rounded-lg text-white"><FileText className="h-5 w-5" /></div>
+                <div>
+                  <DialogTitle className="text-white font-black uppercase text-xs tracking-widest">{viewingDoc?.label}</DialogTitle>
+                  <p className="text-white/40 text-[8px] font-bold uppercase">Expediente UPTJAA</p>
+                </div>
+              </div>
+            </div>
+            <div className="flex-1 relative bg-[#111] flex items-center justify-center p-4 md:p-8">
+              {viewingDoc && (
+                <div className="relative w-full h-full animate-in zoom-in-95 duration-300">
+                  <Image 
+                    src={viewingDoc.url} 
+                    alt={viewingDoc.label} 
+                    fill 
+                    className="object-contain drop-shadow-2xl"
+                    priority
+                  />
+                </div>
+              )}
+            </div>
+            <div className="p-4 bg-white/5 backdrop-blur-md flex justify-center border-t border-white/10">
+              <p className="text-white/60 font-bold uppercase text-[9px] tracking-[0.3em]">Vista de Documento Oficial</p>
+            </div>
+          </DialogContent>
+        </Dialog>
       </main>
     </div>
   );
 }
-    
