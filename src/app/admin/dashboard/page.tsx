@@ -230,7 +230,7 @@ export default function AdminDashboard() {
           {[
             { title: "TOTAL ASPIRANTES", value: stats.total, icon: Users, color: "text-blue-600", clickable: true, path: "/admin/daily-registrations" },
             { title: "REGISTROS HOY", value: stats.hoy, icon: FileText, color: "text-gray-500" },
-            { title: "CITAS ASIGNADAS", value: stats.citas, icon: CalendarIcon, color: "text-red-500" },
+            { title: "CITAS ASIGNADAS", value: stats.citas, icon: CalendarIcon, color: "text-red-500", clickable: true, path: "/admin/appointments" },
             { title: "TASA APROBACIÓN", value: `${stats.tasa}%`, icon: TrendingUp, color: "text-green-600" },
           ].map((stat, i) => (
             <Card 
@@ -538,7 +538,7 @@ export default function AdminDashboard() {
             </div>
             <div className="bg-white/5 backdrop-blur-md p-4 flex items-center justify-between border-b border-white/10">
               <div className="flex items-center gap-3">
-                <div className="p-2 bg-accent rounded-lg"><FileText className="h-5 w-5 text-white" /></div>
+                <div className="p-2 bg-accent rounded-lg"><FileText className="h-5 w-5" /></div>
                 <div>
                   <DialogTitle className="text-white font-black uppercase text-xs tracking-widest">{viewingDoc?.label}</DialogTitle>
                   <p className="text-white/40 text-[8px] font-bold uppercase">Expediente UPTJAA</p>
