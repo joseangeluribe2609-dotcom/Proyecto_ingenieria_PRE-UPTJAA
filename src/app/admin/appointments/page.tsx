@@ -103,7 +103,6 @@ export default function AppointmentsPage() {
   const studentsOfSelectedDate = useMemo(() => {
     if (!selectedDate || !registrations) return [];
     
-    // Aquí filtramos sobre TODOS los del día, pero tal vez queramos aplicar el search también aquí
     return registrations.filter(r => {
       if (!r.appointmentDate) return false;
       const isSameDate = format(new Date(r.appointmentDate), 'yyyy-MM-dd') === selectedDate;
@@ -111,7 +110,8 @@ export default function AppointmentsPage() {
       if (searchTerm.trim()) {
         const term = searchTerm.toLowerCase();
         const fullName = `${r.applicationFirstName} ${r.applicationLastName}`.toLowerCase();
-        return isSameDate && (fullName.includes(term) || (r.applicationCedulaNumber || "").toLowerCase().includes(term));
+        const cedula = (r.applicationCedulaNumber || "").toLowerCase();
+        return isSameDate && (fullName.includes(term) || cedula.includes(term));
       }
       
       return isSameDate;
@@ -161,7 +161,7 @@ export default function AppointmentsPage() {
                   <div className="relative max-w-md group">
                     <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-white/50 group-focus-within:text-accent transition-colors" />
                     <Input 
-                      placeholder="Buscar por nombre o fecha (ej: 15 de marzo)..." 
+                      placeholder="Buscar por nombre, cédula o fecha..." 
                       className="pl-10 pr-10 h-11 bg-white/10 border-white/20 text-white placeholder:text-white/40 rounded-xl focus-visible:ring-accent focus-visible:bg-white/20 transition-all border-2"
                       value={searchTerm}
                       onChange={(e) => setSearchTerm(e.target.value)}
