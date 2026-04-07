@@ -5,12 +5,20 @@ import { useEffect, useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { Navbar } from "@/components/navbar";
 import {
-  CalendarDays, Loader2, ArrowLeft, TrendingUp, Calendar as CalendarIcon, Users
+  CalendarDays, Loader2, ArrowLeft, TrendingUp, Calendar as CalendarIcon, Users, User, BookOpen, ChevronRight, Search, Clock
 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { 
+  Dialog, 
+  DialogContent, 
+  DialogDescription, 
+  DialogHeader, 
+  DialogTitle,
+  DialogFooter
+} from "@/components/ui/dialog";
 import { useFirestore, useCollection, useMemoFirebase, useDoc, useUser } from "@/firebase";
 import { collection, doc, query, orderBy } from "firebase/firestore";
 import { format } from 'date-fns';
@@ -24,6 +32,7 @@ export default function DailyRegistrationsPage() {
   
   const [isClient, setIsClient] = useState(false);
   const [isAuthorized, setIsAuthorized] = useState<boolean | null>(null);
+  const [selectedDate, setSelectedDate] = useState<string | null>(null);
 
   const adminDocRef = useMemoFirebase(() => (user && db) ? doc(db, "roles_admin", user.uid) : null, [db, user]);
   const { data: adminRole, isLoading: loadingRole } = useDoc(adminDocRef);
@@ -71,6 +80,14 @@ export default function DailyRegistrationsPage() {
       .sort((a, b) => b.date.localeCompare(a.date));
   }, [registrations]);
 
+  const studentsOfSelectedDate = useMemo(() => {
+    if (!selectedDate || !registrations) return [];
+    return registrations.filter(r => {
+      if (!r.submissionDateTime) return false;
+      return format(new Date(r.submissionDateTime), 'yyyy-MM-dd') === selectedDate;
+    });
+  }, [selectedDate, registrations]);
+
   if (!isClient || isUserLoading || loadingRole || loadingStudent || (isAuthorized && loadingRegs)) {
     return <div className="min-h-screen flex items-center justify-center bg-white"><Loader2 className="h-12 w-12 animate-spin text-primary" /></div>;
   }
@@ -106,7 +123,7 @@ export default function DailyRegistrationsPage() {
                 </div>
                 <div className="relative z-10 space-y-1">
                   <CardTitle className="text-2xl font-black uppercase tracking-tight">Registros Diarios</CardTitle>
-                  <CardDescription className="text-white/70 font-bold text-xs uppercase tracking-widest">Desglose cronológico de preinscripciones</CardDescription>
+                  <CardDescription className="text-white/70 font-bold text-xs uppercase tracking-widest">Presiona una fecha para ver los aspirantes</CardDescription>
                 </div>
               </CardHeader>
               <CardContent className="p-0">
@@ -114,7 +131,11 @@ export default function DailyRegistrationsPage() {
                   <div className="p-6 space-y-3">
                     {dailyStats.length > 0 ? (
                       dailyStats.map((day, idx) => (
-                        <div key={idx} className="flex items-center justify-between p-5 bg-gray-50 rounded-2xl border-2 border-transparent hover:border-accent/20 transition-all group hover:bg-white hover:shadow-lg">
+                        <div 
+                          key={idx} 
+                          onClick={() => setSelectedDate(day.date)}
+                          className="flex items-center justify-between p-5 bg-gray-50 rounded-2xl border-2 border-transparent hover:border-accent/40 transition-all group hover:bg-white hover:shadow-lg cursor-pointer active:scale-[0.98]"
+                        >
                           <div className="flex items-center gap-4">
                             <div className="h-12 w-12 rounded-xl bg-white shadow-md flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
                               <CalendarIcon className="h-6 w-6 text-primary" />
@@ -129,15 +150,18 @@ export default function DailyRegistrationsPage() {
                           <div className="text-right flex items-center gap-4">
                             <div className="hidden md:block">
                               <p className="text-[8px] font-black text-muted-foreground uppercase tracking-[0.2em] mb-0.5">Captación</p>
-                              <div className="flex gap-1">
+                              <div className="flex gap-1 justify-end">
                                 {Array.from({ length: Math.min(day.count, 5) }).map((_, i) => (
                                   <div key={i} className="h-1.5 w-4 bg-accent/30 rounded-full" />
                                 ))}
                               </div>
                             </div>
-                            <Badge className="bg-accent text-white font-black px-5 py-2 text-xl flex items-center rounded-2xl border-none shadow-lg shadow-accent/20">
-                              {day.count}
-                            </Badge>
+                            <div className="flex items-center gap-2">
+                              <Badge className="bg-accent text-white font-black px-5 py-2 text-xl flex items-center rounded-2xl border-none shadow-lg shadow-accent/20">
+                                {day.count}
+                              </Badge>
+                              <ChevronRight className="h-5 w-5 text-gray-300 group-hover:text-accent transition-colors" />
+                            </div>
                           </div>
                         </div>
                       ))
@@ -181,6 +205,81 @@ export default function DailyRegistrationsPage() {
             </Card>
           </div>
         </div>
+
+        {/* Modal de Detalle de Estudiantes por Fecha */}
+        <Dialog open={!!selectedDate} onOpenChange={() => setSelectedDate(null)}>
+          <DialogContent className="max-w-2xl rounded-3xl border-none shadow-2xl p-0 overflow-hidden">
+            <DialogHeader className="bg-accent p-6 text-white">
+              <div className="flex items-center gap-4">
+                <div className="p-3 bg-white/10 rounded-2xl">
+                  <Users className="h-8 w-8 text-white" />
+                </div>
+                <div>
+                  <DialogTitle className="text-2xl font-black uppercase tracking-tight leading-none">
+                    Aspirantes del Día
+                  </DialogTitle>
+                  <DialogDescription className="text-white/70 font-bold uppercase tracking-widest text-[10px] mt-1">
+                    {selectedDate ? format(new Date(selectedDate + 'T12:00:00'), "EEEE dd 'de' MMMM, yyyy", { locale: es }) : ''}
+                  </DialogDescription>
+                </div>
+              </div>
+            </DialogHeader>
+            
+            <div className="p-6">
+              <ScrollArea className="h-[400px] pr-4">
+                <div className="space-y-3">
+                  {studentsOfSelectedDate.length > 0 ? (
+                    studentsOfSelectedDate.map((reg) => (
+                      <div key={reg.id} className="p-4 bg-gray-50 border rounded-2xl flex items-center justify-between group hover:bg-white hover:border-accent hover:shadow-md transition-all">
+                        <div className="flex items-center gap-4">
+                          <div className="h-10 w-10 rounded-full bg-accent/10 flex items-center justify-center">
+                            <User className="h-5 w-5 text-accent" />
+                          </div>
+                          <div>
+                            <p className="font-black text-primary text-sm uppercase leading-none">
+                              {reg.applicationFirstName} {reg.applicationLastName}
+                            </p>
+                            <div className="flex items-center gap-2 mt-1">
+                              <p className="text-[9px] font-bold text-muted-foreground uppercase tracking-widest">C.I: {reg.applicationCedulaNumber}</p>
+                              <span className="text-muted-foreground/30">•</span>
+                              <div className="flex items-center gap-1">
+                                <BookOpen className="h-3 w-3 text-accent/60" />
+                                <p className="text-[9px] font-black text-accent uppercase">{reg.careerName}</p>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="text-right">
+                          <Badge className={cn("text-[8px] font-black uppercase px-2 py-0.5 rounded-lg border-none shadow-sm", 
+                            reg.status === 'Aprobado' ? 'bg-blue-100 text-blue-700' : 
+                            reg.status === 'Pendiente' ? 'bg-orange-100 text-orange-700' : 'bg-red-100 text-red-700'
+                          )}>
+                            {reg.status}
+                          </Badge>
+                          <p className="text-[8px] font-bold text-muted-foreground uppercase mt-1 flex items-center justify-end gap-1">
+                            <Clock className="h-2.5 w-2.5" />
+                            {format(new Date(reg.submissionDateTime), 'HH:mm')}
+                          </p>
+                        </div>
+                      </div>
+                    ))
+                  ) : (
+                    <div className="h-[200px] flex flex-col items-center justify-center opacity-30">
+                      <Search className="h-12 w-12 mb-2" />
+                      <p className="font-black text-xs uppercase tracking-widest">Sin datos registrados</p>
+                    </div>
+                  )}
+                </div>
+              </ScrollArea>
+            </div>
+
+            <DialogFooter className="p-6 bg-gray-50 border-t">
+              <Button onClick={() => setSelectedDate(null)} className="w-full bg-primary font-black rounded-xl h-12 uppercase tracking-widest shadow-lg">
+                Cerrar Detalle
+              </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
       </main>
     </div>
   );
