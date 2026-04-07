@@ -5,7 +5,7 @@ import { useEffect, useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { Navbar } from "@/components/navbar";
 import {
-  CalendarDays, Loader2, ArrowLeft, TrendingUp, Calendar as CalendarIcon, Users, User, BookOpen, ChevronRight, Search, Clock
+  CalendarDays, Loader2, ArrowLeft, TrendingUp, Calendar as CalendarIcon, Users, User, BookOpen, ChevronRight, Search, Clock, Mail, Phone, Home, IdCard, Info, FileText
 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -19,6 +19,7 @@ import {
   DialogTitle,
   DialogFooter
 } from "@/components/ui/dialog";
+import { Label } from "@/components/ui/label";
 import { useFirestore, useCollection, useMemoFirebase, useDoc, useUser } from "@/firebase";
 import { collection, doc, query, orderBy } from "firebase/firestore";
 import { format } from 'date-fns';
@@ -33,6 +34,7 @@ export default function DailyRegistrationsPage() {
   const [isClient, setIsClient] = useState(false);
   const [isAuthorized, setIsAuthorized] = useState<boolean | null>(null);
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
+  const [selectedStudent, setSelectedStudent] = useState<any | null>(null);
 
   const adminDocRef = useMemoFirebase(() => (user && db) ? doc(db, "roles_admin", user.uid) : null, [db, user]);
   const { data: adminRole, isLoading: loadingRole } = useDoc(adminDocRef);
@@ -230,13 +232,17 @@ export default function DailyRegistrationsPage() {
                 <div className="space-y-3">
                   {studentsOfSelectedDate.length > 0 ? (
                     studentsOfSelectedDate.map((reg) => (
-                      <div key={reg.id} className="p-4 bg-gray-50 border rounded-2xl flex items-center justify-between group hover:bg-white hover:border-accent hover:shadow-md transition-all">
+                      <div 
+                        key={reg.id} 
+                        onClick={() => setSelectedStudent(reg)}
+                        className="p-4 bg-gray-50 border rounded-2xl flex items-center justify-between group hover:bg-white hover:border-accent hover:shadow-md transition-all cursor-pointer"
+                      >
                         <div className="flex items-center gap-4">
                           <div className="h-10 w-10 rounded-full bg-accent/10 flex items-center justify-center">
                             <User className="h-5 w-5 text-accent" />
                           </div>
                           <div>
-                            <p className="font-black text-primary text-sm uppercase leading-none">
+                            <p className="font-black text-primary text-sm uppercase leading-none group-hover:text-accent transition-colors">
                               {reg.applicationFirstName} {reg.applicationLastName}
                             </p>
                             <div className="flex items-center gap-2 mt-1">
@@ -275,7 +281,139 @@ export default function DailyRegistrationsPage() {
 
             <DialogFooter className="p-6 bg-gray-50 border-t">
               <Button onClick={() => setSelectedDate(null)} className="w-full bg-primary font-black rounded-xl h-12 uppercase tracking-widest shadow-lg">
-                Cerrar Detalle
+                Cerrar Lista
+              </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+
+        {/* Modal de Expediente Completo del Aspirante */}
+        <Dialog open={!!selectedStudent} onOpenChange={() => setSelectedStudent(null)}>
+          <DialogContent className="max-w-3xl rounded-[2.5rem] border-none shadow-2xl p-0 overflow-hidden">
+            <DialogHeader className="bg-primary p-8 text-white">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-5">
+                  <div className="h-16 w-16 rounded-[1.5rem] bg-white/10 backdrop-blur-xl border border-white/20 flex items-center justify-center">
+                    <User className="h-8 w-8 text-accent" />
+                  </div>
+                  <div>
+                    <DialogTitle className="text-2xl md:text-3xl font-black uppercase tracking-tighter leading-none">
+                      {selectedStudent?.applicationFirstName} {selectedStudent?.applicationLastName}
+                    </DialogTitle>
+                    <div className="flex items-center gap-2 mt-2">
+                      <Badge className="bg-accent text-white font-black text-[9px] uppercase px-3 py-1 rounded-full">#{selectedStudent?.id?.slice(0, 8)}</Badge>
+                      <span className="text-white/40 font-bold text-[9px] uppercase tracking-widest">Expediente Institucional</span>
+                    </div>
+                  </div>
+                </div>
+                <div className="text-right hidden md:block">
+                  <p className="text-white/50 font-black text-[10px] uppercase tracking-widest">Estatus Actual</p>
+                  <p className="text-xl font-black text-accent uppercase leading-none mt-1">{selectedStudent?.status}</p>
+                </div>
+              </div>
+            </DialogHeader>
+
+            <ScrollArea className="max-h-[70vh]">
+              <div className="p-8 space-y-10">
+                {/* Sección: Datos Personales */}
+                <div className="space-y-6">
+                  <div className="flex items-center gap-3 border-b-2 border-primary/5 pb-3">
+                    <IdCard className="h-5 w-5 text-accent" />
+                    <h4 className="font-black text-primary uppercase text-sm tracking-tighter">Información del Aspirante</h4>
+                  </div>
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div className="p-4 bg-gray-50 rounded-2xl border-2 border-dashed">
+                      <Label className="text-[9px] font-black text-muted-foreground uppercase tracking-widest block mb-1">Cédula de Identidad</Label>
+                      <p className="text-lg font-black text-primary">{selectedStudent?.applicationCedulaNumber}</p>
+                    </div>
+                    <div className="p-4 bg-gray-50 rounded-2xl border-2 border-dashed">
+                      <Label className="text-[9px] font-black text-muted-foreground uppercase tracking-widest block mb-1">Género</Label>
+                      <p className="text-lg font-black text-primary uppercase">{selectedStudent?.applicationGender || 'No especificado'}</p>
+                    </div>
+                    <div className="p-4 bg-gray-50 rounded-2xl border-2 border-dashed">
+                      <Label className="text-[9px] font-black text-muted-foreground uppercase tracking-widest block mb-1">Fecha de Nacimiento</Label>
+                      <p className="text-lg font-black text-primary">
+                        {selectedStudent?.applicationBirthDate ? format(new Date(selectedStudent.applicationBirthDate), "dd 'de' MMMM, yyyy", { locale: es }) : 'N/A'}
+                      </p>
+                    </div>
+                    <div className="p-4 bg-gray-50 rounded-2xl border-2 border-dashed">
+                      <Label className="text-[9px] font-black text-muted-foreground uppercase tracking-widest block mb-1">Carrera / PNF</Label>
+                      <p className="text-lg font-black text-accent uppercase">{selectedStudent?.careerName}</p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Sección: Contacto */}
+                <div className="space-y-6">
+                  <div className="flex items-center gap-3 border-b-2 border-primary/5 pb-3">
+                    <Phone className="h-5 w-5 text-accent" />
+                    <h4 className="font-black text-primary uppercase text-sm tracking-tighter">Datos de Contacto</h4>
+                  </div>
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div className="p-4 bg-blue-50/50 rounded-2xl flex items-center gap-4 group">
+                      <div className="h-10 w-10 rounded-xl bg-white shadow-sm flex items-center justify-center group-hover:scale-110 transition-transform"><Mail className="h-5 w-5 text-primary" /></div>
+                      <div>
+                        <Label className="text-[8px] font-black text-muted-foreground uppercase tracking-widest block">Correo Electrónico</Label>
+                        <p className="text-sm font-bold text-primary truncate max-w-[200px]">{selectedStudent?.applicationEmail}</p>
+                      </div>
+                    </div>
+                    <div className="p-4 bg-blue-50/50 rounded-2xl flex items-center gap-4 group">
+                      <div className="h-10 w-10 rounded-xl bg-white shadow-sm flex items-center justify-center group-hover:scale-110 transition-transform"><Phone className="h-5 w-5 text-primary" /></div>
+                      <div>
+                        <Label className="text-[8px] font-black text-muted-foreground uppercase tracking-widest block">Teléfono Móvil</Label>
+                        <p className="text-sm font-bold text-primary">{selectedStudent?.applicationPhoneNumber}</p>
+                      </div>
+                    </div>
+                    <div className="md:col-span-2 p-4 bg-blue-50/50 rounded-2xl flex items-start gap-4 group">
+                      <div className="h-10 w-10 rounded-xl bg-white shadow-sm flex items-center justify-center group-hover:scale-110 transition-transform shrink-0"><Home className="h-5 w-5 text-primary" /></div>
+                      <div>
+                        <Label className="text-[8px] font-black text-muted-foreground uppercase tracking-widest block">Dirección de Domicilio</Label>
+                        <p className="text-sm font-bold text-primary leading-tight mt-1">{selectedStudent?.applicationAddress || 'Sin dirección registrada'}</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Sección: Documentación Digital */}
+                <div className="space-y-6 pb-6">
+                  <div className="flex items-center gap-3 border-b-2 border-primary/5 pb-3">
+                    <FileText className="h-5 w-5 text-accent" />
+                    <h4 className="font-black text-primary uppercase text-sm tracking-tighter">Documentación Registrada</h4>
+                  </div>
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    {[
+                      { label: "SNI / OPSU", active: !!selectedStudent?.opsuCertificateUrl },
+                      { label: "CONVENIO", active: !!selectedStudent?.convenioCertificateUrl },
+                      { label: "EQUIVALENCIA", active: !!selectedStudent?.equivalenciaCertificateUrl },
+                      { label: "NOTAS", active: !!selectedStudent?.notasCertificadasUrl },
+                    ].map((doc, i) => (
+                      <div key={i} className={cn(
+                        "p-4 rounded-2xl border-2 flex flex-col items-center justify-center text-center gap-2 transition-all",
+                        doc.active ? "bg-green-50 border-green-100 text-green-700" : "bg-gray-50 border-transparent text-gray-300 grayscale"
+                      )}>
+                        <div className={cn("p-2 rounded-xl", doc.active ? "bg-white shadow-sm" : "bg-transparent")}>
+                          <FileText className="h-6 w-6" />
+                        </div>
+                        <p className="text-[8px] font-black uppercase tracking-tighter leading-none">{doc.label}</p>
+                        <Badge className={cn("text-[6px] h-3 uppercase px-1.5 font-black", doc.active ? "bg-green-600" : "bg-gray-200")}>
+                          {doc.active ? 'Cargado' : 'Faltante'}
+                        </Badge>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </ScrollArea>
+
+            <DialogFooter className="p-8 bg-gray-50 border-t flex flex-col sm:flex-row gap-4">
+              <div className="flex-1 flex items-center gap-3">
+                <div className="p-2 bg-accent/10 rounded-lg"><Info className="h-4 w-4 text-accent" /></div>
+                <p className="text-[9px] font-bold text-muted-foreground uppercase leading-tight italic">
+                  Registrado el {selectedStudent?.submissionDateTime ? format(new Date(selectedStudent.submissionDateTime), "dd/MM/yyyy 'a las' HH:mm", { locale: es }) : 'N/A'}
+                </p>
+              </div>
+              <Button onClick={() => setSelectedStudent(null)} className="bg-primary hover:bg-primary/90 text-white font-black rounded-xl h-14 px-10 shadow-lg uppercase tracking-widest text-xs">
+                Cerrar Expediente
               </Button>
             </DialogFooter>
           </DialogContent>
@@ -284,3 +422,4 @@ export default function DailyRegistrationsPage() {
     </div>
   );
 }
+    
