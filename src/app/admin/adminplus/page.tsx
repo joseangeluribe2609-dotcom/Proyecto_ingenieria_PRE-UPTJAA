@@ -379,8 +379,9 @@ export default function AdminPlusPage() {
                     <Info className="h-4 w-4 text-accent" />
                   </div>
                 </TooltipTrigger>
-                <TooltipContent className="p-3 rounded-lg border-none shadow-xl bg-primary text-white max-w-xs text-center font-bold text-[10px]">
-                  <p>Define las fechas para la jornada presencial.</p>
+                <TooltipContent className="p-4 rounded-xl border-none shadow-2xl bg-primary text-white max-w-sm text-center font-medium text-xs leading-relaxed">
+                  <p className="font-black uppercase text-[10px] text-accent mb-1 tracking-widest">Periodo Institucional</p>
+                  <p>Establezca las fechas oficiales para la recepción de documentos en la sede. Este rango será visible para todos los aspirantes y les indicará cuándo deben acudir a la universidad.</p>
                 </TooltipContent>
               </Tooltip>
             </h3>
@@ -465,7 +466,7 @@ export default function AdminPlusPage() {
         </Dialog>
 
         <Dialog open={!!selectedAdminDetail} onOpenChange={() => setSelectedAdminDetail(null)}>
-          <DialogContent className="rounded-3xl border-none shadow-2xl p-0 overflow-hidden max-w-sm">
+          <DialogContent className="rounded-3xl border-none shadow-2xl p-0 overflow-hidden max-sm">
             <div className="bg-primary p-6 text-white">
               <div className="p-3 bg-white/10 rounded-xl w-fit mb-3"><User className="h-6 w-6 text-accent" /></div>
               <DialogTitle className="text-xl font-black uppercase tracking-tight">
