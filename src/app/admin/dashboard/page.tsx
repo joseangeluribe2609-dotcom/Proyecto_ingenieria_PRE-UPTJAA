@@ -8,7 +8,7 @@ import Image from "next/image";
 import { Navbar } from "@/components/navbar";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import {
-  Users, FileText, Calendar as CalendarIcon, TrendingUp, Eye, User, MessageSquare, Loader2, BookOpen, RefreshCw, PieChart as PieChartIcon, BarChart3, MapPin, Mail, Phone, Home, ChevronDown, IdCard, Lock, Settings2, ExternalLink, X, ZoomIn, CalendarDays, Search
+  Users, FileText, Calendar as CalendarIcon, TrendingUp, Eye, User, MessageSquare, Loader2, BookOpen, RefreshCw, PieChart as PieChartIcon, BarChart3, MapPin, Mail, Phone, Home, ChevronDown, IdCard, Lock, Settings2, ExternalLink, X, ZoomIn, CalendarDays, Search, Save
 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -20,7 +20,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useToast } from "@/hooks/use-toast";
-import { useFirestore, useCollection, useMemoFirebase, updateDocumentNonBlocking, useDoc, useUser } from "@/firebase";
+import { useFirestore, useCollection, useMemoFirebase, updateDocumentNonBlocking, useDoc, useUser, deleteDocumentNonBlocking } from "@/firebase";
 import { collection, doc, query, orderBy } from "firebase/firestore";
 import { isToday, format } from 'date-fns';
 import { es } from 'date-fns/locale';
@@ -44,6 +44,7 @@ export default function AdminDashboard() {
   const [isClient, setIsClient] = useState(false);
   const [isAuthorized, setIsAuthorized] = useState<boolean | null>(null);
   const [searchTerm, setSearchTerm] = useState("");
+  const [isCleaning, setIsCleaning] = useState(false);
 
   const adminDocRef = useMemoFirebase(() => (user && db) ? doc(db, "roles_admin", user.uid) : null, [db, user]);
   const { data: adminRole, isLoading: loadingRole } = useDoc(adminDocRef);
@@ -199,6 +200,34 @@ export default function AdminDashboard() {
     toast({ title: "Guardado", description: "Expediente actualizado correctamente." });
   };
 
+  const handleArchiveAndCleanup = () => {
+    if (!registrations || !db) return;
+    
+    const toClean = registrations.filter(r => r.status === 'Aprobado' || r.status === 'Rechazado');
+    
+    if (toClean.length === 0) {
+      toast({
+        title: "Nada que renovar",
+        description: "No hay aspirantes aprobados o rechazados para limpiar de la pantalla.",
+      });
+      return;
+    }
+
+    setIsCleaning(true);
+    
+    toClean.forEach(reg => {
+      deleteDocumentNonBlocking(doc(db, "preRegistrations", reg.id));
+    });
+
+    setTimeout(() => {
+      setIsCleaning(false);
+      toast({
+        title: "Sistema Renovado",
+        description: `Se han removido ${toClean.length} registros (aprobados y rechazados). Solo quedan los casos pendientes en pantalla.`,
+      });
+    }, 1000);
+  };
+
   const handleSystemReset = () => {
     toast({
       title: "Sincronizando y Reiniciando...",
@@ -286,27 +315,46 @@ export default function AdminDashboard() {
 
           <TabsContent value="list">
             <Card className="border-none shadow-lg rounded-2xl bg-white overflow-hidden">
-              <CardHeader className="p-4 border-b border-gray-100 flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <CardHeader className="p-4 border-b border-gray-100 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div>
-                  <CardTitle className="text-lg font-black text-primary uppercase">Aspirantes Registrados</CardTitle>
-                  <CardDescription className="text-xs">Lista completa de preinscripciones digitales</CardDescription>
+                  <CardTitle className="text-lg font-black text-primary uppercase leading-none">Aspirantes Registrados</CardTitle>
+                  <CardDescription className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mt-1">Lista completa de preinscripciones digitales</CardDescription>
                 </div>
-                <div className="relative w-full md:w-72 group">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-accent transition-colors" />
-                  <Input 
-                    placeholder="Buscar por nombre, cédula o PNF..." 
-                    className="pl-9 pr-9 h-9 rounded-xl text-xs border-2 focus-visible:ring-accent" 
-                    value={searchTerm}
-                    onChange={(e) => setSearchTerm(e.target.value)}
-                  />
-                  {searchTerm && (
-                    <button 
-                      onClick={() => setSearchTerm("")}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 p-1 hover:bg-gray-100 rounded-full text-muted-foreground transition-all"
-                    >
-                      <X className="h-3 w-3" />
-                    </button>
-                  )}
+                
+                <div className="flex flex-col sm:flex-row items-center gap-3 w-full lg:w-auto">
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Button 
+                        onClick={handleArchiveAndCleanup}
+                        disabled={isCleaning}
+                        className="bg-green-600 hover:bg-green-700 text-white font-black h-10 px-6 rounded-xl shadow-md flex items-center gap-2 transition-all text-[10px] uppercase tracking-widest border-b-4 border-green-800/30 w-full sm:w-auto"
+                      >
+                        {isCleaning ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
+                        GUARDAR Y RENOVAR
+                      </Button>
+                    </TooltipTrigger>
+                    <TooltipContent className="bg-primary text-white p-3 rounded-lg text-[9px] font-bold uppercase tracking-tighter max-w-[250px] text-center">
+                      <p>Elimina de pantalla a los alumnos ya inscritos (aprobados) y rechazados para dejar solo los casos pendientes por procesar.</p>
+                    </TooltipContent>
+                  </Tooltip>
+
+                  <div className="relative w-full sm:w-72 group">
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-accent transition-colors" />
+                    <Input 
+                      placeholder="Buscar por nombre, cédula o PNF..." 
+                      className="pl-9 pr-9 h-10 rounded-xl text-xs border-2 focus-visible:ring-accent w-full" 
+                      value={searchTerm}
+                      onChange={(e) => setSearchTerm(e.target.value)}
+                    />
+                    {searchTerm && (
+                      <button 
+                        onClick={() => setSearchTerm("")}
+                        className="absolute right-3 top-1/2 -translate-y-1/2 p-1 hover:bg-gray-100 rounded-full text-muted-foreground transition-all"
+                      >
+                        <X className="h-3 w-3" />
+                      </button>
+                    )}
+                  </div>
                 </div>
               </CardHeader>
               <Table>
