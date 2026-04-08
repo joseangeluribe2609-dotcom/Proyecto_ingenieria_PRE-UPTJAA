@@ -139,7 +139,7 @@ export default function ApprovalStatusPage() {
     };
   }, [filteredRegistrations]);
 
-  if (!isClient || isUserLoading || loadingRole || loadingStudent || (isAuthorized && loadingRegs)) {
+  if (!isClient || isUserLoading || loadingRole || loadingStudent || isAuthorized === null || (isAuthorized && loadingRegs)) {
     return <div className="min-h-screen flex items-center justify-center bg-white"><Loader2 className="h-12 w-12 animate-spin text-primary" /></div>;
   }
 
@@ -281,13 +281,13 @@ export default function ApprovalStatusPage() {
                 <div className="p-6 bg-gray-50 rounded-3xl border-2 border-dashed flex flex-col items-center text-center group hover:bg-white hover:border-accent transition-all">
                   <span className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-1">Tasa de Aprobación</span>
                   <span className="text-4xl font-black text-blue-600">
-                    {registrations!.length > 0 ? Math.round((registrations!.filter(r => r.status === 'Aprobado').length / registrations!.length) * 100) : 0}%
+                    {registrations && registrations.length > 0 ? Math.round((registrations.filter(r => r.status === 'Aprobado').length / registrations.length) * 100) : 0}%
                   </span>
                 </div>
                 <div className="p-6 bg-gray-50 rounded-3xl border-2 border-dashed flex flex-col items-center text-center group hover:bg-white hover:border-accent transition-all">
                   <span className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-1">Por Revisar</span>
                   <span className="text-4xl font-black text-gray-500">
-                    {registrations!.filter(r => r.status === 'Pendiente').length}
+                    {registrations ? registrations.filter(r => r.status === 'Pendiente').length : 0}
                   </span>
                 </div>
               </div>
