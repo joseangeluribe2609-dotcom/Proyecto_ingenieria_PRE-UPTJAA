@@ -231,7 +231,7 @@ export default function AdminDashboard() {
             { title: "TOTAL ASPIRANTES", value: stats.total, icon: Users, color: "text-blue-600", clickable: true, path: "/admin/daily-registrations" },
             { title: "REGISTROS HOY", value: stats.hoy, icon: FileText, color: "text-gray-500" },
             { title: "CITAS ASIGNADAS", value: stats.citas, icon: CalendarIcon, color: "text-red-500", clickable: true, path: "/admin/appointments" },
-            { title: "TASA APROBACIÓN", value: `${stats.tasa}%`, icon: TrendingUp, color: "text-green-600" },
+            { title: "TASA APROBACIÓN", value: `${stats.tasa}%`, icon: TrendingUp, color: "text-green-600", clickable: true, path: "/admin/approval-status" },
           ].map((stat, i) => (
             <Card 
               key={i} 
