@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { Navbar } from "@/components/navbar";
 import {
-  CalendarRange, Loader2, ArrowLeft, TrendingUp, Calendar as CalendarIcon, Users, User, BookOpen, ChevronRight, Search, Clock, Mail, Phone, Home, IdCard, Info, FileText, X, ZoomIn, MessageSquare
+  CalendarRange, Loader2, ArrowLeft, TrendingUp, Calendar as CalendarIcon, Users, User, BookOpen, ChevronRight, Search, Clock, Mail, Phone, Home, IdCard, Info, FileText, X, ZoomIn, MessageSquare, Save
 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -22,14 +22,17 @@ import {
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
-import { useFirestore, useCollection, useMemoFirebase, useDoc, useUser } from "@/firebase";
+import { Textarea } from "@/components/ui/textarea";
+import { useFirestore, useCollection, useMemoFirebase, useDoc, useUser, updateDocumentNonBlocking } from "@/firebase";
 import { collection, doc, query, orderBy } from "firebase/firestore";
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
 import { cn } from "@/lib/utils";
+import { useToast } from "@/hooks/use-toast";
 
 export default function AppointmentsPage() {
   const router = useRouter();
+  const { toast } = useToast();
   const db = useFirestore();
   const { user, isUserLoading } = useUser();
   
@@ -39,6 +42,10 @@ export default function AppointmentsPage() {
   const [selectedStudent, setSelectedStudent] = useState<any | null>(null);
   const [viewingDoc, setViewingDoc] = useState<{url: string, label: string} | null>(null);
   const [searchTerm, setSearchTerm] = useState("");
+
+  // Estado para edición de notas
+  const [adminNotes, setAdminNotes] = useState("");
+  const [isSavingNote, setIsSavingNote] = useState(false);
 
   const adminDocRef = useMemoFirebase(() => (user && db) ? doc(db, "roles_admin", user.uid) : null, [db, user]);
   const { data: adminRole, isLoading: loadingRole } = useDoc(adminDocRef);
@@ -71,6 +78,33 @@ export default function AppointmentsPage() {
       }
     }
   }, [isClient, user, isUserLoading, adminRole, loadingRole, loadingStudent, studentProfile, router]);
+
+  useEffect(() => {
+    if (selectedStudent) {
+      setAdminNotes(selectedStudent.notes || "");
+    }
+  }, [selectedStudent]);
+
+  const handleSaveNotes = () => {
+    if (!db || !selectedStudent || !user) return;
+    setIsSavingNote(true);
+    
+    updateDocumentNonBlocking(doc(db, "preRegistrations", selectedStudent.id), {
+      notes: adminNotes,
+      lastModifiedBy: user.uid,
+      lastModifiedByName: adminRole?.fullName || user.email,
+      lastModifiedAt: new Date().toISOString()
+    });
+
+    setTimeout(() => {
+      setIsSavingNote(false);
+      toast({ 
+        title: "Observación Actualizada", 
+        description: "Los cambios se han publicado exitosamente." 
+      });
+      setSelectedStudent(prev => ({ ...prev, notes: adminNotes }));
+    }, 500);
+  };
 
   const filteredRegistrations = useMemo(() => {
     if (!registrations) return [];
@@ -323,14 +357,24 @@ export default function AppointmentsPage() {
 
                         {/* Mostrar Observaciones si existen */}
                         {reg.notes && (
-                          <div className="p-2.5 bg-amber-50/50 border border-amber-100 rounded-xl group-hover:bg-amber-50/80 transition-colors">
-                            <div className="flex items-center gap-1.5 mb-1 text-amber-700">
-                              <MessageSquare className="h-3 w-3" />
-                              <span className="text-[8px] font-black uppercase tracking-widest">Observaciones de Revisión</span>
+                          <div className="p-2.5 bg-amber-50/50 border border-amber-100 rounded-xl group-hover:bg-amber-50/80 transition-colors flex items-start justify-between gap-4">
+                            <div className="flex-1">
+                              <div className="flex items-center gap-1.5 mb-1 text-amber-700">
+                                <MessageSquare className="h-3 w-3" />
+                                <span className="text-[8px] font-black uppercase tracking-widest">Observación de Revisión</span>
+                              </div>
+                              <p className="text-[10px] font-medium text-amber-900 leading-tight italic line-clamp-2">
+                                "{reg.notes}"
+                              </p>
                             </div>
-                            <p className="text-[10px] font-medium text-amber-900 leading-tight italic truncate">
-                              "{reg.notes}"
-                            </p>
+                            <Button 
+                              variant="ghost" 
+                              size="sm" 
+                              className="h-7 text-[8px] font-black text-amber-700 hover:bg-amber-100 uppercase tracking-widest shrink-0"
+                              onClick={(e) => { e.stopPropagation(); setSelectedStudent(reg); }}
+                            >
+                              EDITAR
+                            </Button>
                           </div>
                         )}
                       </div>
@@ -381,6 +425,32 @@ export default function AppointmentsPage() {
 
             <ScrollArea className="max-h-[70vh]">
               <div className="p-8 space-y-10">
+                {/* Sección: Gestión de Observación */}
+                <div className="p-6 bg-amber-50/50 rounded-3xl border-2 border-dashed border-amber-200 space-y-4">
+                  <div className="flex items-center gap-2 text-amber-700">
+                    <MessageSquare className="h-5 w-5" />
+                    <h4 className="font-black text-sm uppercase tracking-widest">Gestión de Observación</h4>
+                  </div>
+                  <div className="space-y-2">
+                    <Label className="text-[9px] font-black text-amber-800/60 uppercase tracking-widest ml-1">Observación para el alumno</Label>
+                    <Textarea 
+                      placeholder="Escribe aquí correcciones, notas o avisos para el aspirante..." 
+                      className="min-h-[100px] rounded-2xl border-amber-200 bg-white focus:ring-amber-500/20 text-xs font-medium"
+                      value={adminNotes}
+                      onChange={(e) => setAdminNotes(e.target.value)}
+                    />
+                  </div>
+                  <Button 
+                    onClick={handleSaveNotes} 
+                    disabled={isSavingNote}
+                    className="w-full bg-amber-600 hover:bg-amber-700 text-white font-black rounded-xl h-12 uppercase tracking-widest shadow-md flex items-center gap-2"
+                  >
+                    {isSavingNote ? <Loader2 className="animate-spin h-5 w-5" /> : <Save className="h-5 w-5" />}
+                    {isSavingNote ? "GUARDANDO..." : "GUARDAR OBSERVACIÓN"}
+                  </Button>
+                  <p className="text-[8px] font-bold text-amber-600/60 text-center uppercase tracking-tighter italic">Esta nota será visible para el alumno en tiempo real.</p>
+                </div>
+
                 <div className="space-y-6">
                   <div className="flex items-center gap-3 border-b-2 border-primary/5 pb-3">
                     <IdCard className="h-5 w-5 text-accent" />
