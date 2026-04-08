@@ -20,7 +20,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useToast } from "@/hooks/use-toast";
-import { useFirestore, useCollection, useMemoFirebase, updateDocumentNonBlocking, useDoc, useUser, deleteDocumentNonBlocking } from "@/firebase";
+import { useFirestore, useCollection, useMemoFirebase, updateDocumentNonBlocking, useDoc, useUser } from "@/firebase";
 import { collection, doc, query, orderBy } from "firebase/firestore";
 import { isToday, format } from 'date-fns';
 import { es } from 'date-fns/locale';
@@ -99,6 +99,7 @@ export default function AdminDashboard() {
 
   const stats = useMemo(() => {
     if (!registrations) return { total: 0, hoy: 0, citas: 0, tasa: 0 };
+    // Las estadísticas usan TODOS los registros para que los datos no se afecten al archivar
     const total = registrations.length;
     const hoy = registrations.filter(r => r.submissionDateTime && isToday(new Date(r.submissionDateTime))).length;
     const aprobados = registrations.filter(r => r.status === 'Aprobado').length;
@@ -107,9 +108,14 @@ export default function AdminDashboard() {
 
   const filteredRegistrations = useMemo(() => {
     if (!registrations) return [];
-    if (!searchTerm.trim()) return registrations;
+    
+    // Filtrar los que están archivados para limpiar la pantalla de aspirantes
+    let list = registrations.filter(r => !r.isArchived);
+
+    if (!searchTerm.trim()) return list;
+    
     const term = searchTerm.toLowerCase();
-    return registrations.filter(r => {
+    return list.filter(r => {
       const fullName = `${r.applicationFirstName} ${r.applicationLastName}`.toLowerCase();
       const cedula = (r.applicationCedulaNumber || "").toLowerCase();
       const career = (r.careerName || "").toLowerCase();
@@ -203,27 +209,34 @@ export default function AdminDashboard() {
   const handleArchiveAndCleanup = () => {
     if (!registrations || !db) return;
     
-    const toClean = registrations.filter(r => r.status === 'Aprobado' || r.status === 'Rechazado');
+    // Identificar aspirantes que pueden ser archivados (aprobados o rechazados) que aún no estén archivados
+    const toArchive = registrations.filter(r => (r.status === 'Aprobado' || r.status === 'Rechazado') && !r.isArchived);
     
-    if (toClean.length === 0) {
+    if (toArchive.length === 0) {
       toast({
         title: "Nada que renovar",
-        description: "No hay aspirantes aprobados o rechazados para limpiar de la pantalla.",
+        description: "No hay aspirantes aprobados o rechazados nuevos para limpiar de la pantalla.",
       });
       return;
     }
 
     setIsCleaning(true);
     
-    toClean.forEach(reg => {
-      deleteDocumentNonBlocking(doc(db, "preRegistrations", reg.id));
+    // Archivar lógicamente en lugar de borrar físicamente
+    toArchive.forEach(reg => {
+      updateDocumentNonBlocking(doc(db, "preRegistrations", reg.id), {
+        isArchived: true,
+        archivedAt: new Date().toISOString(),
+        archivedBy: user?.uid
+      });
     });
 
     setTimeout(() => {
-      setIsCleaning(false);
+      setIsCleaning(true);
+      setTimeout(() => setIsCleaning(false), 500);
       toast({
-        title: "Sistema Renovado",
-        description: `Se han removido ${toClean.length} registros (aprobados y rechazados). Solo quedan los casos pendientes en pantalla.`,
+        title: "Pantalla Renovada",
+        description: `Se han archivado ${toArchive.length} registros. Estos ya no aparecen en la lista pero se mantienen en las estadísticas permanentes.`,
       });
     }, 1000);
   };
@@ -317,8 +330,8 @@ export default function AdminDashboard() {
             <Card className="border-none shadow-lg rounded-2xl bg-white overflow-hidden">
               <CardHeader className="p-4 border-b border-gray-100 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div>
-                  <CardTitle className="text-lg font-black text-primary uppercase leading-none">Aspirantes Registrados</CardTitle>
-                  <CardDescription className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mt-1">Lista completa de preinscripciones digitales</CardDescription>
+                  <CardTitle className="text-lg font-black text-primary uppercase leading-none">Aspirantes Activos</CardTitle>
+                  <CardDescription className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mt-1">Gestión de preinscripciones pendientes por procesar</CardDescription>
                 </div>
                 
                 <div className="flex flex-col sm:flex-row items-center gap-3 w-full lg:w-auto">
@@ -334,7 +347,7 @@ export default function AdminDashboard() {
                       </Button>
                     </TooltipTrigger>
                     <TooltipContent className="bg-primary text-white p-3 rounded-lg text-[9px] font-bold uppercase tracking-tighter max-w-[250px] text-center">
-                      <p>Elimina de pantalla a los alumnos ya inscritos (aprobados) y rechazados para dejar solo los casos pendientes por procesar.</p>
+                      <p>Limpia la pantalla archivando a los alumnos aprobados y rechazados. No se borran de la base de datos ni afectan las estadísticas.</p>
                     </TooltipContent>
                   </Tooltip>
 
@@ -398,7 +411,7 @@ export default function AdminDashboard() {
               {filteredRegistrations.length === 0 && (
                 <div className="p-12 text-center opacity-40">
                   <Search className="h-12 w-12 mx-auto mb-2" />
-                  <p className="font-black text-xs uppercase tracking-widest">No se encontraron aspirantes</p>
+                  <p className="font-black text-xs uppercase tracking-widest">No se encontraron aspirantes activos</p>
                 </div>
               )}
             </Card>
