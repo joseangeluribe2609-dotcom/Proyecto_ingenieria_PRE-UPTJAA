@@ -8,7 +8,7 @@ import Image from "next/image";
 import { Navbar } from "@/components/navbar";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import {
-  Users, FileText, Calendar as CalendarIcon, TrendingUp, Eye, User, MessageSquare, Loader2, BookOpen, RefreshCw, PieChart as PieChartIcon, BarChart3, MapPin, Mail, Phone, Home, ChevronDown, IdCard, Lock, Settings2, ExternalLink, X, ZoomIn, CalendarDays
+  Users, FileText, Calendar as CalendarIcon, TrendingUp, Eye, User, MessageSquare, Loader2, BookOpen, RefreshCw, PieChart as PieChartIcon, BarChart3, MapPin, Mail, Phone, Home, ChevronDown, IdCard, Lock, Settings2, ExternalLink, X, ZoomIn, CalendarDays, Search
 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -16,6 +16,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogClose } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useToast } from "@/hooks/use-toast";
@@ -42,6 +43,7 @@ export default function AdminDashboard() {
   
   const [isClient, setIsClient] = useState(false);
   const [isAuthorized, setIsAuthorized] = useState<boolean | null>(null);
+  const [searchTerm, setSearchTerm] = useState("");
 
   const adminDocRef = useMemoFirebase(() => (user && db) ? doc(db, "roles_admin", user.uid) : null, [db, user]);
   const { data: adminRole, isLoading: loadingRole } = useDoc(adminDocRef);
@@ -101,6 +103,18 @@ export default function AdminDashboard() {
     const aprobados = registrations.filter(r => r.status === 'Aprobado').length;
     return { total, hoy, citas: registrations.filter(r => !!r.appointmentDate).length, tasa: total > 0 ? Math.round((aprobados / total) * 100) : 0 };
   }, [registrations]);
+
+  const filteredRegistrations = useMemo(() => {
+    if (!registrations) return [];
+    if (!searchTerm.trim()) return registrations;
+    const term = searchTerm.toLowerCase();
+    return registrations.filter(r => {
+      const fullName = `${r.applicationFirstName} ${r.applicationLastName}`.toLowerCase();
+      const cedula = (r.applicationCedulaNumber || "").toLowerCase();
+      const career = (r.careerName || "").toLowerCase();
+      return fullName.includes(term) || cedula.includes(term) || career.includes(term);
+    });
+  }, [registrations, searchTerm]);
 
   const chartData = useMemo(() => {
     if (!registrations) return { ingreso: [], zonas: [], carreras: [] };
@@ -272,9 +286,28 @@ export default function AdminDashboard() {
 
           <TabsContent value="list">
             <Card className="border-none shadow-lg rounded-2xl bg-white overflow-hidden">
-              <CardHeader className="p-4 border-b border-gray-100">
-                <CardTitle className="text-lg font-black text-primary uppercase">Aspirantes Registrados</CardTitle>
-                <CardDescription className="text-xs">Lista completa de preinscripciones digitales</CardDescription>
+              <CardHeader className="p-4 border-b border-gray-100 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                  <CardTitle className="text-lg font-black text-primary uppercase">Aspirantes Registrados</CardTitle>
+                  <CardDescription className="text-xs">Lista completa de preinscripciones digitales</CardDescription>
+                </div>
+                <div className="relative w-full md:w-72 group">
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-accent transition-colors" />
+                  <Input 
+                    placeholder="Buscar por nombre o cédula..." 
+                    className="pl-9 pr-9 h-9 rounded-xl text-xs border-2 focus-visible:ring-accent" 
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                  />
+                  {searchTerm && (
+                    <button 
+                      onClick={() => setSearchTerm("")}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 p-1 hover:bg-gray-100 rounded-full text-muted-foreground transition-all"
+                    >
+                      <X className="h-3 w-3" />
+                    </button>
+                  )}
+                </div>
               </CardHeader>
               <Table>
                 <TableHeader className="bg-gray-50/50">
@@ -286,7 +319,7 @@ export default function AdminDashboard() {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {registrations?.map((item) => (
+                  {filteredRegistrations?.map((item) => (
                     <TableRow key={item.id} className="hover:bg-gray-50/50 transition-colors cursor-pointer group" onClick={() => { setSelectedRegistration(item); setIsExpedienteOpen(true); }}>
                       <TableCell className="px-4 py-3">
                         <div className="flex flex-col">
@@ -314,6 +347,12 @@ export default function AdminDashboard() {
                   ))}
                 </TableBody>
               </Table>
+              {filteredRegistrations.length === 0 && (
+                <div className="p-12 text-center opacity-40">
+                  <Search className="h-12 w-12 mx-auto mb-2" />
+                  <p className="font-black text-xs uppercase tracking-widest">No se encontraron aspirantes</p>
+                </div>
+              )}
             </Card>
           </TabsContent>
 
