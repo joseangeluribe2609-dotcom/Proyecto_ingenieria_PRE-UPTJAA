@@ -294,7 +294,7 @@ export default function AdminDashboard() {
                 <div className="relative w-full md:w-72 group">
                   <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground group-focus-within:text-accent transition-colors" />
                   <Input 
-                    placeholder="Buscar por nombre o cédula..." 
+                    placeholder="Buscar por nombre, cédula o PNF..." 
                     className="pl-9 pr-9 h-9 rounded-xl text-xs border-2 focus-visible:ring-accent" 
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}

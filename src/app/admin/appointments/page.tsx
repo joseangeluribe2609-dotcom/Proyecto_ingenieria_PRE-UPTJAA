@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState, useMemo } from "react";
@@ -7,7 +8,7 @@ import { Navbar } from "@/components/navbar";
 import {
   CalendarRange, Loader2, ArrowLeft, TrendingUp, Calendar as CalendarIcon, Users, User, BookOpen, ChevronRight, Search, Clock, Mail, Phone, Home, IdCard, Info, FileText, X, ZoomIn, MessageSquare, Save
 } from "lucide-react";
-import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardDescription as CardDesc } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -114,9 +115,10 @@ export default function AppointmentsPage() {
     return registrations.filter(r => {
       const fullName = `${r.applicationFirstName} ${r.applicationLastName}`.toLowerCase();
       const cedula = (r.applicationCedulaNumber || "").toLowerCase();
+      const career = (r.careerName || "").toLowerCase();
       const dateStr = r.appointmentDate ? format(new Date(r.appointmentDate), "dd 'de' MMMM", { locale: es }).toLowerCase() : "";
       
-      return fullName.includes(term) || cedula.includes(term) || dateStr.includes(term);
+      return fullName.includes(term) || cedula.includes(term) || career.includes(term) || dateStr.includes(term);
     });
   }, [registrations, searchTerm]);
 
@@ -144,7 +146,8 @@ export default function AppointmentsPage() {
         const term = searchTerm.toLowerCase();
         const fullName = `${r.applicationFirstName} ${r.applicationLastName}`.toLowerCase();
         const cedula = (r.applicationCedulaNumber || "").toLowerCase();
-        return isSameDate && (fullName.includes(term) || cedula.includes(term));
+        const career = (r.careerName || "").toLowerCase();
+        return isSameDate && (fullName.includes(term) || cedula.includes(term) || career.includes(term));
       }
       
       return isSameDate;
@@ -194,7 +197,7 @@ export default function AppointmentsPage() {
                   <div className="relative max-w-md group">
                     <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-white/50 group-focus-within:text-accent transition-colors" />
                     <Input 
-                      placeholder="Buscar por nombre, cédula o fecha..." 
+                      placeholder="Buscar por nombre, cédula, PNF o fecha..." 
                       className="pl-10 pr-10 h-11 bg-white/10 border-white/20 text-white placeholder:text-white/40 rounded-xl focus-visible:ring-accent focus-visible:bg-white/20 transition-all border-2"
                       value={searchTerm}
                       onChange={(e) => setSearchTerm(e.target.value)}
