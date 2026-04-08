@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState, useMemo } from "react";
@@ -6,7 +5,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { Navbar } from "@/components/navbar";
 import {
-  CalendarDays, Loader2, ArrowLeft, TrendingUp, Calendar as CalendarIcon, Users, User, BookOpen, ChevronRight, Search, Clock, Mail, Phone, Home, IdCard, Info, FileText, X, ZoomIn
+  CalendarDays, Loader2, ArrowLeft, TrendingUp, Calendar as CalendarIcon, Users, User, BookOpen, ChevronRight, Search, Clock, Mail, Phone, Home, IdCard, Info, FileText, X, ZoomIn, MessageSquare
 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -238,38 +237,53 @@ export default function DailyRegistrationsPage() {
                       <div 
                         key={reg.id} 
                         onClick={() => setSelectedStudent(reg)}
-                        className="p-4 bg-gray-50 border rounded-2xl flex items-center justify-between group hover:bg-white hover:border-accent hover:shadow-md transition-all cursor-pointer"
+                        className="p-4 bg-gray-50 border rounded-2xl flex flex-col gap-3 group hover:bg-white hover:border-accent hover:shadow-md transition-all cursor-pointer"
                       >
-                        <div className="flex items-center gap-4">
-                          <div className="h-10 w-10 rounded-full bg-accent/10 flex items-center justify-center">
-                            <User className="h-5 w-5 text-accent" />
-                          </div>
-                          <div>
-                            <p className="font-black text-primary text-sm uppercase leading-none group-hover:text-accent transition-colors">
-                              {reg.applicationFirstName} {reg.applicationLastName}
-                            </p>
-                            <div className="flex items-center gap-2 mt-1">
-                              <p className="text-[9px] font-bold text-muted-foreground uppercase tracking-widest">C.I: {reg.applicationCedulaNumber}</p>
-                              <span className="text-muted-foreground/30">•</span>
-                              <div className="flex items-center gap-1">
-                                <BookOpen className="h-3 w-3 text-accent/60" />
-                                <p className="text-[9px] font-black text-accent uppercase">{reg.careerName}</p>
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-4">
+                            <div className="h-10 w-10 rounded-full bg-accent/10 flex items-center justify-center">
+                              <User className="h-5 w-5 text-accent" />
+                            </div>
+                            <div>
+                              <p className="font-black text-primary text-sm uppercase leading-none group-hover:text-accent transition-colors">
+                                {reg.applicationFirstName} {reg.applicationLastName}
+                              </p>
+                              <div className="flex items-center gap-2 mt-1">
+                                <p className="text-[9px] font-bold text-muted-foreground uppercase tracking-widest">C.I: {reg.applicationCedulaNumber}</p>
+                                <span className="text-muted-foreground/30">•</span>
+                                <div className="flex items-center gap-1">
+                                  <BookOpen className="h-3 w-3 text-accent/60" />
+                                  <p className="text-[9px] font-black text-accent uppercase">{reg.careerName}</p>
+                                </div>
                               </div>
                             </div>
                           </div>
+                          <div className="text-right">
+                            <Badge className={cn("text-[8px] font-black uppercase px-2 py-0.5 rounded-lg border-none shadow-sm", 
+                              reg.status === 'Aprobado' ? 'bg-blue-100 text-blue-700' : 
+                              reg.status === 'Pendiente' ? 'bg-orange-100 text-orange-700' : 'bg-red-100 text-red-700'
+                            )}>
+                              {reg.status}
+                            </Badge>
+                            <p className="text-[8px] font-bold text-muted-foreground uppercase mt-1 flex items-center justify-end gap-1">
+                              <Clock className="h-2.5 w-2.5" />
+                              {format(new Date(reg.submissionDateTime), 'HH:mm')}
+                            </p>
+                          </div>
                         </div>
-                        <div className="text-right">
-                          <Badge className={cn("text-[8px] font-black uppercase px-2 py-0.5 rounded-lg border-none shadow-sm", 
-                            reg.status === 'Aprobado' ? 'bg-blue-100 text-blue-700' : 
-                            reg.status === 'Pendiente' ? 'bg-orange-100 text-orange-700' : 'bg-red-100 text-red-700'
-                          )}>
-                            {reg.status}
-                          </Badge>
-                          <p className="text-[8px] font-bold text-muted-foreground uppercase mt-1 flex items-center justify-end gap-1">
-                            <Clock className="h-2.5 w-2.5" />
-                            {format(new Date(reg.submissionDateTime), 'HH:mm')}
-                          </p>
-                        </div>
+
+                        {/* Mostrar Observaciones si existen */}
+                        {reg.notes && (
+                          <div className="p-2.5 bg-amber-50/50 border border-amber-100 rounded-xl group-hover:bg-amber-50/80 transition-colors">
+                            <div className="flex items-center gap-1.5 mb-1 text-amber-700">
+                              <MessageSquare className="h-3 w-3" />
+                              <span className="text-[8px] font-black uppercase tracking-widest">Observaciones de Revisión</span>
+                            </div>
+                            <p className="text-[10px] font-medium text-amber-900 leading-tight italic truncate">
+                              "{reg.notes}"
+                            </p>
+                          </div>
+                        )}
                       </div>
                     ))
                   ) : (
