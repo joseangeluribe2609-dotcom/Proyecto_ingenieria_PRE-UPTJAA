@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { Navbar } from "@/components/navbar";
 import {
-  TrendingUp, Loader2, ArrowLeft, Search, User, BookOpen, ChevronRight, CheckCircle2, XCircle, Clock, Info, FileText, X, ZoomIn, MessageSquare, Save, CalendarRange
+  TrendingUp, Loader2, ArrowLeft, Search, User, BookOpen, ChevronRight, CheckCircle2, XCircle, Clock, Info, FileText, X, ZoomIn, MessageSquare, Save, CalendarRange, IdCard
 } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
