@@ -2,21 +2,6 @@
 
 Este es un sistema integral para la gestión de nuevos ingresos de la Universidad Politécnica José Antonio Anzoátegui.
 
-## Funciones Principales
-
-### 🎓 Módulo de Estudiantes
-- **Inicio y Registro:** Portal de bienvenida y creación de perfil de usuario.
-- **Catálogo PNF:** Visualización de todos los Programas Nacionales de Formación.
-- **Detalles Académicos:** Información sobre perfil del egresado y fechas de inscripción.
-- **Formulario de Preinscripción:** Registro digital de datos y carga de documentos.
-
-### 🛡️ Módulo de Administración
-- **Dashboard Estadístico:** Métricas en tiempo real sobre la afluencia de aspirantes.
-- **Gestión de Solicitudes:** Tabla de seguimiento de preinscritos con cambio de estatus.
-- **Expediente Digital:** Visualización detallada de la información y documentos de cada aspirante.
-
----
-
 ## 🚀 Guía de Instalación para Evaluación
 
 Siga estos pasos para ejecutar el proyecto en su máquina local y poder evaluarlo completamente.
@@ -29,26 +14,25 @@ La aplicación utiliza Firebase para la base de datos (Firestore) y la autentica
 
 1.  Vaya a la [Consola de Firebase](https://console.firebase.google.com/) y cree un nuevo proyecto.
 2.  Dentro de su proyecto, vaya a la sección **Authentication** y habilite el proveedor de **Email/Contraseña**.
-3.  Vaya a la sección **Firestore Database**, haga clic en "Crear base de datos" y láncela en **modo de prueba** (esto permite leer y escribir sin configurar reglas complejas para la evaluación).
-4.  En la configuración de su proyecto (haciendo clic en el engranaje ⚙️ > Configuración del proyecto), busque y cree una **"Aplicación web"** (icono `</>`).
+3.  Vaya a la sección **Firestore Database**, haga clic en "Crear base de datos" y láncela en **modo de prueba**.
+4.  En la configuración de su proyecto, busque y cree una **"Aplicación web"** (icono `</>`).
 5.  Firebase le proporcionará un objeto de configuración `firebaseConfig`. Cópielo.
-
-6.  **Pegue la configuración:** Abra el archivo `src/firebase/config.ts` en el código del proyecto y reemplace el objeto `firebaseConfig` existente con el que acaba de copiar.
+6.  **Pegue la configuración:** Abra el archivo `src/firebase/config.ts` en el código del proyecto y reemplace el objeto existente con el que acaba de copiar.
 
 ### **3. Instalar Dependencias**
-Abra una terminal en la raíz del proyecto y ejecute el siguiente comando para instalar todas las librerías necesarias:
+Abra una terminal en la raíz del proyecto y ejecute:
 ```bash
 npm install
 ```
 
-### **4. Poblar la Base de Datos (Opcional pero recomendado)**
-Para tener datos de ejemplo (como las carreras), puede ejecutar un script que las cargará en su Firestore.
+### **4. Poblar la Base de Datos**
+Para tener datos de ejemplo (como las carreras), ejecute:
 ```bash
 npx ts-node scripts/seed-careers.ts
 ```
 
 ### **5. Ejecutar la Aplicación**
-Una vez instaladas las dependencias, inicie el servidor de desarrollo:
+Inicie el servidor de desarrollo:
 ```bash
 npm run dev
 ```
@@ -56,8 +40,36 @@ La aplicación estará disponible en **http://localhost:9002**.
 
 ---
 
+## 📦 Cómo subir este proyecto a GitHub
+
+Si deseas guardar este proyecto en tu propia cuenta de GitHub para entregarlo o respaldarlo, sigue estos pasos:
+
+1.  **Crear un repositorio en GitHub:**
+    - Ve a [github.com](https://github.com/) e inicia sesión.
+    - Haz clic en el botón **"New"** para crear un repositorio.
+    - Ponle un nombre (ej: `admisiones-uptjaa`) y déjalo como **Public** o **Private**.
+    - **IMPORTANTE:** No marques las casillas de "Add a README", "Add .gitignore" o "Choose a license", ya que el proyecto ya los tiene.
+
+2.  **Inicializar Git en tu computadora:**
+    Abre una terminal en la carpeta del proyecto y ejecuta estos comandos uno por uno:
+    ```bash
+    git init
+    git add .
+    git commit -m "Primer commit: Sistema de Admisiones UPTJAA"
+    ```
+
+3.  **Vincular con GitHub y Subir:**
+    Copia el enlace de tu repositorio de GitHub (el que termina en `.git`) y ejecútalo así:
+    ```bash
+    git remote add origin https://github.com/TU_USUARIO/TU_REPOSITORIO.git
+    git branch -M main
+    git push -u origin main
+    ```
+
+---
+
 ## Tecnologías Utilizadas
-- **Frontend:** Next.js 15 (App Router), React 19, Tailwind CSS.
+- **Frontend:** Next.js 15, React 19, Tailwind CSS.
 - **UI Components:** Shadcn/UI & Lucide Icons.
-- **Backend y Base de Datos:** Firebase (Authentication & Firestore).
-- **APIs Internas:** Genkit para flujos de IA.
+- **Backend:** Firebase (Authentication & Firestore).
+- **AI:** Genkit para flujos inteligentes.
